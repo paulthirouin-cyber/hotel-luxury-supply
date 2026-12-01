@@ -318,6 +318,7 @@
 
     make({ ref: "F-001",
       slug: "essential-flip-flop",
+      flat: true,
       name: "The Essential Flip Flop",
       category: "flip-flops",
       type: "Flip Flop",
@@ -330,6 +331,7 @@
 
     make({ ref: "F-002",
       slug: "signature-flip-flop",
+      flat: true,
       name: "The Signature Flip Flop",
       category: "flip-flops",
       type: "Flip Flop",
@@ -342,6 +344,7 @@
 
     make({ ref: "F-003",
       slug: "canvas-flip-flop",
+      flat: true,
       name: "The Canvas Flip Flop",
       category: "flip-flops",
       type: "Flip Flop",
@@ -354,6 +357,7 @@
 
     make({ ref: "F-004",
       slug: "impression-sand-print-flip-flop",
+      flat: true,
       name: "The Impression Flip Flop",
       category: "flip-flops",
       type: "Flip Flop",
