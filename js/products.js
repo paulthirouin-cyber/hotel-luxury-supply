@@ -339,7 +339,7 @@
       description: "The Signature elevates branding with your logo featured on both the soft-touch strap and the premium footbed. Fully customizable in any color, it provides a high-visibility, luxurious experience for your resort guests.",
       customization: ["Any custom color", "Dual logo placement"],
       features: ["Soft-touch strap", "Enhanced arch support", "Durable premium build"],
-      alt: "The Signature Flip Flop \u2014 flip flop for luxury hotels and resorts, shown in a custom color",
+      alt: "The Signature Flip Flop — sand-coloured flip-flop with a raised palm logo on the strap, for luxury hotels and resorts",
       tint: "tint-poolside" }),
 
     make({ ref: "F-003",
@@ -365,7 +365,7 @@
       description: "The Impression leaves your mark with a custom-molded logo on the outsole that imprints in the sand. Available in any color, this premium sandal offers a playful yet elite branding touch for your beachside properties.",
       customization: ["Any custom color", "Sand-print outsole", "Custom molded logo"],
       features: ["High-rebound foam", "Beach-ready design"],
-      alt: "The Impression Flip Flop \u2014 flip flop for luxury hotels and resorts, shown in a custom color",
+      alt: "The Impression Flip Flop — clementine-orange flip-flop with a navy palm logo badge on each strap, for luxury hotels and resorts",
       tint: "tint-sand" }),
 
     make({ ref: "L-001",
