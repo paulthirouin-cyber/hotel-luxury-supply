@@ -49,7 +49,7 @@
       metaDescription: "Custom beach club goods for resorts and private clubs: drawstring totes, sand-print flip-flops, trucker hats, and mini totes in the club's colors. Quote-based.",
       keywords: ["beach club merchandise", "beach club branded goods", "custom beach amenities"],
       image: A("assets/catalog/cat-flip-flops.jpg"),
-      imageLabel: "Beach bags and flip-flops at the club entrance, cabana stripes behind.",
+      imageLabel: "Navy flip-flops with white straps on rippled ivory sand.",
       tint: "tint-sand"
     },
     {

@@ -70,7 +70,7 @@ afternoon light.
 stainless-steel bottles with machined caps — one deep navy, one cream —
 beside a rolled towel, soft light from a high window.
 
-**cat-flip-flops.jpg** — At the tiled edge of the pool, a pair of minimal
+**cat-flip-flops.jpg** — DELIVERED 2026-12-01 (navy flip-flops with white straps on rippled ivory sand; square crop `cat-flip-flops-square.jpg`). Original brief: At the tiled edge of the pool, a pair of minimal
 flip-flops, one askew, water reflections dancing on terracotta tile.
 
 **cat-leather-goods.jpg** — On a suite writing desk, a full-grain navy

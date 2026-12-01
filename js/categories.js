@@ -112,7 +112,7 @@ window.HL_CATEGORIES = [
     catalogIntro: "Guest-ready flip-flops in property colors, from spa amenities to beach club retail.",
     name: "Flip-flops",
     line: "Poolside and beach-ready essentials customized for the property.",
-    imageLabel: "Flip-flops on sand near striped towel and beach club chair.",
+    imageLabel: "Navy flip-flops with white straps resting on rippled ivory sand in soft sunlight.",
     tint: "tint-terra",
     accent: "pool",
     micro: "micro-sand",
