@@ -273,30 +273,7 @@ h2 { letter-spacing: 0.012em; }
 
 .concierge { position: relative; overflow: hidden; }
 
-/* thin inner frame, like a printed card */
-.concierge::before {
-  content: "";
-  position: absolute;
-  inset: clamp(16px, 2.4vw, 28px);
-  border: 1px solid rgba(255, 253, 248, 0.16);
-  pointer-events: none;
-}
-
-/* navy-trim stripe detail along the bottom edge */
-.concierge::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 5px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 253, 248, 0.55) 0 30px,
-    rgba(169, 194, 174, 0.55) 30px 60px
-  );
-  pointer-events: none;
-}
+/* (inner frame and bottom stripe removed 2026-12-02: lines that aligned to nothing) */
 
 .concierge__inner { position: relative; z-index: 1; }
 
