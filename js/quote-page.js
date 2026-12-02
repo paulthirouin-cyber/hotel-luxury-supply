@@ -87,14 +87,14 @@ window.HLQuotePage = (function () {
       "      <div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>") +
       "    </dl>" +
       '    <div class="qline__edit">' +
-      '      <label for="qline-qty-' + p.slug + '">Quantity (' + esc(p.unitLabel) + ")</label>" +
-      '      <input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="0" step="1"' +
-      '        value="' + item.quantity + '" data-qline-qty="' + p.slug + '" />' +
+      '      <label for="qline-qty-' + p.slug + '">Quantity</label>' +
+      '      <span class="qline__qty"><input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="0" step="1"' +
+      '        value="' + item.quantity + '" data-qline-qty="' + p.slug + '" /><span class="qline__unit">' + esc(p.unitLabel) + "</span></span>" +
       "    </div>" +
       '    <p class="qline__total" data-qline-total="' + p.slug + '">' +
       (res.belowMOQ
         ? '<span class="qline__moq">Minimum order for this item is ' + P.formatQty(res.moq) + " " + esc(p.unitLabel) + ".</span>"
-        : "<span>Estimated line total</span><strong>" + L.lineTotal + "</strong>") +
+        : "<span>Line total</span><strong>" + L.lineTotal + "</strong>") +
       "    </p>" +
       '    <div class="qline__notes">' +
       '      <label for="qline-notes-' + p.slug + '">Product notes</label>' +
@@ -444,7 +444,7 @@ window.HLQuotePage = (function () {
     var p = L.product, res = L.res;
     box.innerHTML = res.belowMOQ
       ? '<span class="qline__moq">Minimum order for this item is ' + P.formatQty(res.moq) + " " + esc(p.unitLabel) + ".</span>"
-      : "<span>Estimated line total</span><strong>" + L.lineTotal + "</strong>";
+      : "<span>Line total</span><strong>" + L.lineTotal + "</strong>";
     // refresh tier/unit meta rows
     var line = document.querySelector('[data-qline="' + slug + '"] .qline__meta');
     if (line) {

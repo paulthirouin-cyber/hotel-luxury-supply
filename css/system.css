@@ -256,3 +256,24 @@ html { overflow-x: clip; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); }
   .guide-toc { min-width: 0; max-width: 100vw; overflow: hidden; }
 }
+
+/* ---- Quote Cart datums (2026-12-02) ----
+   Header shares the two-column grid so its rules end exactly where the item cards end.
+   Inside a line item: one label column, one value column; every value (meta, quantity, line total) starts on the same x. */
+.qhead { max-width: none; display: grid; grid-template-columns: 1.45fr 1fr; column-gap: clamp(28px, 3.5vw, 56px); row-gap: 0; }
+.qhead > * { grid-column: 1; }
+.qhead > p:not(.qhead__note) { max-width: 60ch; }
+.qhead .qhead__note { max-width: none; }
+@media (max-width: 960px) { .qhead { grid-template-columns: 1fr; } }
+.qgrid__lines-title { line-height: 12px; height: 12px; margin-bottom: 18px; }
+.qgrid__side { padding-top: 30px; } /* = title height + its margin, so the first side card tops out with the first line card */
+@media (max-width: 960px) { .qgrid__side { padding-top: 0; } }
+.qline__media { aspect-ratio: 1 / 1; }
+.qline__meta div, .qline__edit, .qline__total { display: grid; grid-template-columns: 124px 1fr; column-gap: 12px; align-items: baseline; }
+.qline__meta dt { min-width: 0; }
+.qline__edit { align-items: center; margin-bottom: 12px; }
+.qline__qty { display: flex; align-items: center; gap: 10px; }
+.qline__unit { font-size: 13.5px; color: var(--navy-soft, #2A3A66); }
+.qline__total { justify-content: start; }
+.qline__total strong { text-align: left; }
+.qline__total .qline__moq { grid-column: 1 / -1; }
