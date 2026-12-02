@@ -9,8 +9,8 @@ window.HL_SCENES = [
   {
     number: "01",
     name: "The Boutique",
-    headline: "The piece a guest pays for is the one they chose to remember you by.",
-    copy: "Totes, caps, leather goods and bottles designed to sell at full price in the property’s own shop: bought because they are wanted, and worn for years with the property’s name on them.",
+    headline: "The boutique is where a guest takes a piece of the place home.",
+    copy: "A tote found on the shelf, a cap tried on in the mirror, a leather piece chosen for someone waiting at home. Objects that belong to the property first, and then to the people who loved it.",
     chips: ["Bags", "Hats", "Leather Goods", "Bottles"],
     // Photo is interim (the arrival weekender) until boutique photography is supplied; keep the file key so variants resolve.
     imageLabel:
