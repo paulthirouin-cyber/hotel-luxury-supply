@@ -140,7 +140,7 @@ window.HL_CATEGORIES = [
     catalogIntro: "Quiet leather details, debossed rather than printed: trays and boxes that finish a suite, and a tag that travels with the guest for years.",
     name: "Leather Goods",
     line: "Debossed trays, tags, and in-room details for a more finished suite.",
-    imageLabel: "Leather valet tray or luggage tag in luxury hotel suite.",
+    imageLabel: "Saddle-brown leather tissue box cover on a marble nightstand beside a brass lamp and a glass water bottle on a leather coaster, bed linens behind.",
     tint: "tint-navy",
     accent: "terracotta",
     micro: "micro-deboss",
