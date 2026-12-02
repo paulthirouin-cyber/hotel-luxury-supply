@@ -115,6 +115,25 @@ function crumbs(items) {
 
 function readingTime(words) { return Math.max(1, Math.round(words / 230)); }
 
+// Grid variant so a row never ends in a lone card: five → 3 + 2, six → 3 + 3.
+function gridClass(n) { return n === 5 ? " gcards--five" : n === 6 ? " gcards--six" : ""; }
+
+// At-a-glance facts for a guide or program, derived from the pieces it covers.
+function factsHTML(prods, cat) {
+  if (!prods || !prods.length) return "";
+  const fmt = (n) => n.toLocaleString("en-US");
+  const moqs = prods.map((p) => p.tiers[0].qty);
+  const lo = Math.min(...moqs), hi = Math.max(...moqs);
+  const units = [...new Set(prods.map((p) => p.unitLabel))];
+  const unit = units.length === 1 ? units[0] : "units";
+  const minimum = (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
+  const METHODS = [[/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
+  const methods = [];
+  prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
+  const cells = [["Minimum", minimum], ["Quantity tiers", "4 per piece"], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Production", "4\u20136 weeks after proof"]];
+  return '<dl class="facts" aria-label="At a glance">' + cells.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
+}
+
 function fmtDate(iso) {
   const d = new Date(iso + "T00:00:00Z");
   return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
@@ -130,7 +149,7 @@ function cardEyebrow(g) {
 function guideCard(g) {
   return '<a class="gcard" href="' + esc(g.path) + '">' +
     '<span class="eyebrow">' + esc(cardEyebrow(g)) + "</span>" +
-    "<h3>" + esc(g.meta.title.replace(/: The Complete Buyer.s Guide$/, "")) + "</h3>" +
+    "<h3>" + esc(g.meta.title.replace(/: The Complete Buyer.s Guide$/, "").replace(/:.*$/, "")) + "</h3>" +
     "<p>" + esc(g.meta.summary || g.meta.description) + "</p>" +
     '<span class="tlink">' + (g.meta.type === "work" ? "Read the case study" : "Read the guide") + "</span></a>";
 }
@@ -188,7 +207,7 @@ function renderGuide(guide, data, helpers) {
     : "";
 
   const related = (isWork && !others.length ? "" : '<section class="guide-related"><div class="section-head"><span class="eyebrow">' + (isWork ? "More work" : isUse ? "Other programs" : "More guides") + '</span><h2>' + (isWork ? "Other projects" : isUse ? "Custom goods for other properties and events" : "Other guides") + "</h2></div>" +
-    '<div class="gcards">' + others.map(guideCard).join("") + "</div>") +
+    '<div class="gcards' + gridClass(others.length) + '">' + others.map(guideCard).join("") + "</div>") +
     (isWork ? '<p class="page-note">' + list(meta.programs).map((s) => { const g = (data.USECASES || []).find((x) => x.slug === s); return g ? '<a href="/for/' + s + '/">' + esc(g.meta.title) + "</a>" : ""; }).filter(Boolean).concat(list(meta.collections).map((s) => { const c = (data.COLS || []).find((x) => x.slug === s); return c ? '<a href="/collections/' + s + '/">' + esc(c.title) + "</a>" : ""; }).filter(Boolean)).join(" \u00b7 ") + "</p>" : "") +
     (isUse ? relatedWorkHTML(data, { program: guide.slug }) : "") +
     '<p class="page-note">Unfamiliar term? The <a href="/glossary/">hospitality customization glossary</a> defines MOQs, tiers, proofs, embroidery, debossing, laser etching, and more.</p></section>';
@@ -203,6 +222,7 @@ function renderGuide(guide, data, helpers) {
     "<span>" + readingTime(r.words) + " min read</span><span>By HL Supply</span></p>" +
     "</header>" +
     (meta.answer ? '<p class="category-answer">' + esc(meta.answer) + "</p>" : "") +
+    (isWork ? "" : factsHTML(prods, cat)) +
     '<div class="guide-layout">' + toc + '<article class="guide-body">' + body + "</article></div>" +
     products + related;
 
@@ -220,8 +240,8 @@ function renderGuidesIndex(data) {
     '<header class="page-intro"><span class="eyebrow">HL Supply / Guides</span><h1>Buying guides for custom hospitality products</h1>' +
     '<p class="page-intro__lede">What to specify, what it costs to get wrong, and how the atelier produces it: one guide per category, written for the people who commission guest goods for hotels, resorts, clubs, and spas.</p></header>' +
     '<div class="gcards gcards--index">' + buying.map(guideCard).join("") + "</div>" +
-    (comparisons.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">Comparisons</span><h2>Side by side</h2></div><div class="gcards">' + comparisons.map(guideCard).join("") + "</div></section>" : "") +
-    (usecases.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">By property and event</span><h2>Custom goods for your program</h2></div><div class="gcards">' + usecases.map(guideCard).join("") + '</div><p class="page-note"><a href="/for/">All programs</a></p></section>' : "") +
+    (comparisons.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">Comparisons</span><h2>Side by side</h2></div><div class="gcards' + gridClass(comparisons.length) + '">' + comparisons.map(guideCard).join("") + "</div></section>" : "") +
+    (usecases.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">By property and event</span><h2>Custom goods for your program</h2></div><div class="gcards' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + '</div><p class="page-note"><a href="/for/">All programs</a></p></section>' : "") +
     '<section class="page-section page-section--tint"><h2>Glossary</h2><p>Every term used in these guides, defined in plain language: MOQ, quantity tiers, proof, mockup, embroidery, deboss, laser etching, Pantone matching, lead time, and more.</p><p><a class="tlink" href="/glossary/">Open the glossary</a></p></section>';
 }
 
@@ -262,7 +282,7 @@ function renderUseCasesIndex(data) {
   return crumbs([{ name: "Home", href: "/" }, { name: "For" }]) +
     '<header class="page-intro"><span class="eyebrow">HL Supply / Programs</span><h1>Custom guest goods by property and event</h1>' +
     '<p class="page-intro__lede">Golf resorts, beach clubs, spas, openings, the groups a property hosts, and the incentive programs that arrive each ask something different of a branded collection. These pages show what properties commission for each, built from the catalog, with the quantities and timelines that fit.</p></header>' +
-    '<div class="gcards gcards--index">' + usecases.map(guideCard).join("") + "</div>" +
+    '<div class="gcards gcards--index' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + "</div>" +
     '<section class="page-section page-section--tint"><h2>Buying guides and comparisons</h2><p>Materials, minimums, logo methods, and timelines by category, plus side-by-side comparisons of the decisions buyers ask about most.</p><p><a class="tlink" href="/guides/">Read the guides</a></p></section>';
 }
 

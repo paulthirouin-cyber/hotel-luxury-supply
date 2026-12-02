@@ -236,7 +236,7 @@
       '  <div class="section-head"><span class="eyebrow">Questions</span><h2 id="faqTitle">' + esc(heading || "Frequently asked questions") + "</h2></div>" +
       '  <div class="faq__list">' +
       faqs.map(function (f) {
-        return '<article class="faq__item"><h3 class="faq__q">' + esc(f.q) + '</h3><p class="faq__a">' + esc(f.a) + "</p></article>";
+        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + esc(f.a) + "</p></details>";
       }).join("") +
       "  </div>" +
       "</section>"
@@ -586,7 +586,7 @@
       '<span class="eyebrow">Collection</span>' +
       "<h3>" + esc(col.title) + "</h3>" +
       "<p>" + esc(col.line) + "</p>" +
-      '<span class="tlink">Explore the collection</span></a>'
+      '<span class="tlink">See the pieces</span></a>'
     );
   }
 
@@ -597,7 +597,7 @@
       crumbsHTML([{ name: "Home", href: HOME() }, { name: "Collections" }]) +
       '<header class="page-intro"><span class="eyebrow">HL Supply / Collections</span><h1>Collections built around the way guests move through a property</h1>' +
       '<p class="page-intro__lede">Five curated sets drawn from across the catalog: poolside, beach club, spa suite, golf and club, and sports and wellness. Each lists the catalog pieces that belong to one guest moment, in one colorway, with a bespoke path for what the catalog does not yet hold.</p></header>' +
-      '<div class="gcards gcards--index">' + COLS.map(collectionCardHTML).join("") + "</div>" +
+      '<div class="gcards gcards--index' + (COLS.length === 5 ? " gcards--five" : COLS.length === 6 ? " gcards--six" : "") + '">' + COLS.map(collectionCardHTML).join("") + "</div>" +
       '<section class="page-section page-section--tint"><h2>Browse by category instead</h2><p>Every piece in a collection lives in one of the eight product categories, where quantity tiers, specifications, and the buying guide sit beside it.</p>' +
       '<p><a class="tlink" href="' + U("#/products") + '">Open the catalog</a></p></section>';
   }
@@ -621,7 +621,7 @@
       "<h1>" + esc(col.title) + "</h1>" +
       '<p class="page-intro__lede">' + esc(col.intro) + "</p></header>" +
       '<p class="category-answer">' + esc(col.directAnswer) + "</p>" +
-      '<p class="collection-framing">' + esc(col.framing) + "</p>" +
+      '<p class="collection-framing"><span class="eyebrow">Who it is for</span>' + esc(col.framing) + "</p>" +
       '<section class="guide-products collection-products" aria-labelledby="colProductsTitle">' +
       '<div class="section-head"><span class="eyebrow">The pieces</span><h2 id="colProductsTitle">' + prods.length + " catalog pieces, one colorway</h2></div>" +
       '<div class="pgrid">' + prods.map(cardHTML).join("") + "</div>" +

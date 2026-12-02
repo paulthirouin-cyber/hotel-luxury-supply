@@ -1,0 +1,236 @@
+/* ============================================================
+   HL SUPPLY — layout system (loaded last on every page)
+   One spacing scale, one heading-to-content gap, shared row
+   datums inside every card grid, full-bleed bands that keep the
+   content gutter, and reading aids for the information pages.
+   ============================================================ */
+
+:root {
+  --section: clamp(72px, 9vw, 120px);      /* vertical rhythm between page sections */
+  --head-gap: clamp(28px, 3.4vw, 44px);    /* section heading → its content */
+  --block-gap: clamp(24px, 3vw, 40px);     /* between blocks inside a section */
+  --card-pad: 24px;                        /* inner padding of every card */
+  --grid-gap: clamp(18px, 2.2vw, 28px);    /* card grid gap */
+}
+@media (min-width: 1100px) { :root { --section: clamp(88px, 9.5vw, 132px); } }
+
+/* Full-bleed bands pull outside the centred column; clip the page, never the body
+   (an overflow on body would break the sticky header). */
+html { overflow-x: clip; }
+
+/* ---------- one heading gap everywhere ---------- */
+.section-head,
+.catalog-section .section-head,
+.categories .section-head,
+.collections .section-head,
+.process .section-head,
+.bsection .section-head,
+.faq .section-head,
+.guide-products .section-head,
+.guide-related .section-head,
+.collection-products .section-head { margin-bottom: var(--head-gap); }
+.clients .section-head { margin-bottom: var(--head-gap); }
+.section-head p { margin-top: 14px; }
+
+/* ---------- section rhythm ---------- */
+.catalog-section { padding: clamp(56px, 7vw, 96px) 0; }
+.page-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); }
+.bsection { padding: clamp(52px, 6.5vw, 88px) 0; }
+#viewPage .wrap { padding-bottom: clamp(56px, 7vw, 96px); }
+.journey__intro { padding-top: clamp(64px, 8vw, 104px); }
+.guide-products, .guide-related { margin-top: clamp(44px, 5.5vw, 72px); }
+.guide-related .page-note { margin-top: var(--block-gap); }
+.guide-products .btn-row { margin-top: var(--block-gap); }
+.page-section { margin-bottom: clamp(36px, 4.5vw, 56px); }
+.page-cta { margin-top: clamp(44px, 5.5vw, 72px); }
+.pd__related { margin-top: clamp(48px, 6vw, 80px); }
+
+/* link labels never wrap onto two lines inside a card */
+.tlink { white-space: nowrap; }
+
+/* ============================================================
+   Shared row datums: every card in a row lines up its label,
+   title, copy and link on the same lines (subgrid), whatever
+   the copy length. Each card still has equal height per row.
+   ============================================================ */
+
+/* guide / program / collection cards */
+.gcards { gap: var(--grid-gap); align-items: stretch; }
+.gcard { padding: var(--card-pad); }
+.gcard .eyebrow { display: block; }
+.gcard h3 { font-size: 21.6px; line-height: 1.28; }
+.gcard p { margin: 0; }
+.gcard .tlink { margin-top: 0; }
+@supports (grid-template-rows: subgrid) {
+  .gcard { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+  .gcard .eyebrow { margin-bottom: 12px; }
+  .gcard h3 { margin-bottom: 10px; }
+  .gcard p { margin-bottom: 20px; }
+  .gcard .tlink { align-self: end; }
+}
+/* five cards: 3 up, then 2, never a lone orphan */
+@media (min-width: 1000px) {
+  .gcards--five { grid-template-columns: repeat(6, 1fr); }
+  .gcards--five .gcard { grid-column: span 2; }
+  .gcards--five .gcard:nth-last-child(-n + 2) { grid-column: span 3; }
+}
+/* six cards: two rows of three */
+@media (min-width: 900px) {
+  .gcards--six { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* catalog landing category cards */
+.ccard-grid { gap: var(--grid-gap); }
+.ccard__body { padding: 20px var(--card-pad) var(--card-pad); gap: 0; }
+.ccard__body p { margin: 0; }
+@supports (grid-template-rows: subgrid) {
+  .ccard { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+  .ccard__body { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .ccard__body h3 { margin-bottom: 8px; }
+  .ccard__body p { margin-bottom: 18px; }
+  .ccard__body .tlink { margin-top: 0; align-self: end; }
+}
+
+/* homepage collection cards */
+.col-card__body { padding: 20px 2px 0; gap: 0; }
+.col-card p { margin-bottom: 0; }
+@supports (grid-template-rows: subgrid) {
+  .col-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+  .col-card__body { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .col-card h3 { margin-bottom: 8px; }
+  .col-card p { margin-bottom: 16px; }
+  .col-card .tlink { align-self: end; }
+}
+
+/* homepage process steps and bespoke tiles */
+@supports (grid-template-rows: subgrid) {
+  .step { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .bcap { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; padding: var(--card-pad); }
+  .bscen article { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; align-content: start; }
+  .bpath { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+  .bpath .tlink { margin-top: 0; align-self: end; }
+  .page-cols article { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; align-content: start; }
+}
+
+/* ============================================================
+   Full-bleed bands that keep the content gutter
+   ============================================================ */
+
+/* bespoke tint bands sit inside the centred .wrap: stretch them to the viewport
+   and pad back to the content edge so text stays on the page's datum */
+.bsection--tint {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: calc(50vw - 50%);
+  padding-right: calc(50vw - 50%);
+}
+
+/* customization note strip: content on the page gutter, rules on the band only */
+.custom-note { border-top: none; border-bottom: none; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ============================================================
+   Information pages: easier to digest
+   ============================================================ */
+
+/* numbered, ruled sections in long-form bodies */
+.guide-body { counter-reset: sec; }
+.guide-body > h2 {
+  counter-increment: sec;
+  border-top: 1px solid var(--hairline);
+  padding-top: clamp(22px, 2.6vw, 30px);
+  margin: clamp(36px, 4.5vw, 56px) 0 14px;
+}
+.guide-body > h2:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.guide-body > h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--terracotta-text);
+  margin-bottom: 10px;
+}
+.guide-body > p:first-of-type { font-size: 17.5px; color: var(--navy); }
+.guide-body > h2 + p { margin-top: 0; }
+
+/* contents rail: sticky on desktop, a scrollable chip row on small screens */
+.guide-toc { top: 92px; }
+.guide-toc li { font-size: 13.5px; display: grid; grid-template-columns: 30px 1fr; align-items: baseline; }
+.guide-toc li::before { width: auto; }
+.guide-toc li a { display: inline-block; padding: 2px 0; }
+@media (max-width: 900px) {
+  .guide-toc { position: sticky; top: 68px; z-index: 5; background: var(--cream); border-top: none; border-bottom: 1px solid var(--hairline); padding: 10px 0; margin: 0 calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); }
+  .guide-toc .eyebrow { display: none; }
+  .guide-toc ol { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .guide-toc ol::-webkit-scrollbar { display: none; }
+  .guide-toc li { flex: 0 0 auto; }
+  .guide-toc li::before { display: none; }
+  .guide-toc li a { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px; border: 1px solid var(--hairline); white-space: nowrap; }
+}
+
+/* at-a-glance facts strip (guides, programs, process) */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  margin: 0 0 var(--block-gap);
+  border-top: 1px solid var(--navy);
+  border-bottom: 1px solid var(--hairline);
+  max-width: 900px;
+}
+.facts div { padding: 16px 18px 16px 0; border-right: 1px solid var(--hairline); margin-right: 18px; }
+.facts div:last-child { border-right: none; margin-right: 0; }
+.facts dt { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--chrome-text); margin-bottom: 6px; }
+.facts dd { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 18.4px; line-height: 1.3; color: var(--navy); }
+@media (max-width: 600px) { .facts div { border-right: none; margin-right: 0; border-bottom: 1px solid var(--hairline); padding: 12px 0; } .facts div:last-child { border-bottom: none; } }
+
+/* FAQ as accordions: one question per line, open what you need */
+.faq__list { grid-template-columns: 1fr; gap: 0; max-width: 820px; border-top: 1px solid var(--hairline); }
+.faq__item { border-top: none; border-bottom: 1px solid var(--hairline); padding: 0; }
+.faq__item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 0;
+  margin: 0;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--terracotta-text);
+  transition: transform 0.3s var(--ease);
+}
+.faq__item[open] summary::after { content: "\2013"; }
+.faq__item .faq__a { padding: 0 44px 18px 0; max-width: 68ch; }
+.faq__item summary:hover { color: var(--terracotta-text); }
+.faq__item summary:focus-visible { outline: 2px solid var(--pool-deep); outline-offset: 2px; }
+/* guide bodies: the question is the summary, the answer paragraphs follow inside */
+.guide-body details.faq__item { margin: 0; }
+.guide-body details.faq__item summary.faq__q { font-size: 18px; margin: 0; padding: 16px 0; }
+.guide-body details.faq__item > p, .guide-body details.faq__item > ul { margin-right: 44px; }
+.guide-body details.faq__item > :last-child { margin-bottom: 18px; }
+.guide-body h2.faq-heading + details { border-top: 1px solid var(--hairline); }
+
+/* category pages: buying-guide box breathes before the collection heading */
+.guide-link { margin-bottom: clamp(36px, 4.5vw, 56px); }
+.category-answer { margin-bottom: var(--block-gap); }
+
+/* collection pages: who the collection is for, labelled */
+.collection-framing { border-left: 2px solid var(--pool); padding-left: 18px; }
+.collection-framing .eyebrow { display: block; margin-bottom: 8px; }
+
+/* glossary: the letter index stays reachable while scrolling */
+.glossary-index { position: sticky; top: 68px; z-index: 5; background: var(--cream); padding: 12px 0; margin-top: 0; border-bottom: 1px solid var(--hairline); }
+.glossary-group h2 { scroll-margin-top: 140px; }
+.glossary-term { scroll-margin-top: 140px; }
+
+/* about page: jump rail beside the body */
+.page-body .page-section h2 { scroll-margin-top: 96px; }

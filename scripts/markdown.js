@@ -101,7 +101,7 @@ function render(markdown, options) {
   let inFaq = false;
   let currentQ = null;
 
-  const flushQ = () => { if (currentQ) { faqs.push(currentQ); currentQ = null; } };
+  const flushQ = () => { if (currentQ) { faqs.push(currentQ); currentQ = null; out.push("</details>"); } };
   const para = (txt) => {
     words += txt.split(/\s+/).filter(Boolean).length;
     let html = inline(txt, ctx);
@@ -122,9 +122,9 @@ function render(markdown, options) {
         flushQ();
         inFaq = /^frequently asked questions$|^faq/i.test(text);
         headings.push({ id, text });
-        out.push('<h2 id="' + id + '">' + inline(text, ctx) + "</h2>");
+        out.push('<h2 id="' + id + '"' + (inFaq ? ' class="faq-heading"' : "") + ">" + inline(text, ctx) + "</h2>");
       } else if (level === 3) {
-        if (inFaq) { flushQ(); currentQ = { q: text, a: "" }; out.push('<h3 class="faq__q" id="' + id + '">' + esc(text) + "</h3>"); }
+        if (inFaq) { flushQ(); currentQ = { q: text, a: "" }; out.push('<details class="faq__item" id="' + id + '"><summary class="faq__q">' + esc(text) + "</summary>"); }
         else out.push('<h3 id="' + id + '">' + inline(text, ctx) + "</h3>");
       } else {
         out.push("<h1>" + inline(text, ctx) + "</h1>");

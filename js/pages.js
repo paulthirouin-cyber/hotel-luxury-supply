@@ -65,30 +65,33 @@ window.HL_PAGES = (function () {
       crumbs("About") +
       hero("HL Supply / The Atelier", "Bespoke product design and development for luxury hospitality.",
         "HL Supply partners with five-star resorts, luxury hotel groups, and independent boutique properties to create guest goods that feel inherently connected to the place they come from.") +
+      '<div class="guide-layout"><aside class="guide-toc"><nav aria-label="On this page"><span class="eyebrow">On this page</span><ol>' +
+      '<li><a href="#who-we-are">Who we are</a></li><li><a href="#philosophy">Our philosophy</a></li><li><a href="#starting-point">The catalog is a starting point</a></li><li><a href="#approach">Our approach to luxury</a></li><li><a href="#what-we-bring">What we bring</a></li><li><a href="#how-we-work">How we work</a></li>' +
+      '</ol></nav></aside>' +
       '<div class="page-body">' +
-      "<section class=\"page-section\">" +
+      "<section class=\"page-section\" id=\"who-we-are\">" +
       "<h2>Who we are</h2>" +
       "<p>HL Supply is a bespoke product design, development, and supply atelier for luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
       "<p>Our clientele is primarily five-star resorts, internationally recognized luxury hotel groups, independent luxury hotels, and boutique properties where presentation, individuality, and attention to detail are fundamental to the guest experience.</p>" +
       "</section>" +
-      "<section class=\"page-section\">" +
+      "<section class=\"page-section\" id=\"philosophy\">" +
       "<h2>Our philosophy</h2>" +
       "<p>Every exceptional hotel has its own identity, and the products associated with that property should reflect it. Luxury is defined not only by architecture, interiors, and service, but by the smaller details guests interact with throughout their stay. A beach tote, a cap worn on the course, the bottle waiting in the suite, the slippers remembered after checkout: these objects become part of the property’s experience.</p>" +
       '<blockquote class="page-quote"><p>We don’t simply put hotel names on products. We help hotels create products worthy of carrying their names.</p></blockquote>' +
       "<p>Sometimes that means a bold, recognizable signature piece. Other times it means understated colors, refined materials, subtle branding, and thoughtful construction. The objective is always the same: something that feels authentic to the property.</p>" +
       "</section>" +
-      "<section class=\"page-section\">" +
+      "<section class=\"page-section\" id=\"starting-point\">" +
       "<h2>The catalog is a starting point, not a limit</h2>" +
       "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply has a full design team able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
       "<p>If a property has an original concept, a sketch, a reference image, or simply an idea, our team can collaborate to bring it to life from the ground up. Every concept is evaluated with materials, production feasibility, quantities, and commercial requirements in mind.</p>" +
       '<p><a class="tlink" href="' + U("#/bespoke") + '">Visit the Bespoke Atelier</a></p>' +
       "</section>" +
-      "<section class=\"page-section\">" +
+      "<section class=\"page-section\" id=\"approach\">" +
       "<h2>Our approach to luxury</h2>" +
       "<p>Luxury is not a single aesthetic. A historic European estate, a contemporary urban hotel, a secluded tropical resort, and an intimate mountain retreat each interpret it differently, so we do not impose one design style across every client. Our role is to understand the property’s existing identity and work within that creative direction, whether it calls for traditional craftsmanship and natural materials or contemporary silhouettes, minimal branding, and architectural simplicity.</p>" +
       "<p>True sophistication often comes from restraint. A product does not need an oversized logo to feel unmistakably associated with a property: materials, proportions, colors, function, and the smallest details can express its identity together.</p>" +
       "</section>" +
-      "<section class=\"page-section\">" +
+      "<section class=\"page-section\" id=\"what-we-bring\">" +
       "<h2>What we bring to a property</h2>" +
       '<div class="page-cols">' +
       "<article><h3>Express identity</h3><p>Products consistent with the property’s aesthetic, personality, and brand standards.</p></article>" +
@@ -97,12 +100,12 @@ window.HL_PAGES = (function () {
       "</div>" +
       "<p>These objectives must also work commercially and operationally. Beautiful design matters, but so do specifications, quality expectations, purchasing requirements, and practical usability. Our intention is to bring creative ambition and commercial practicality together.</p>" +
       "</section>" +
-      "<section class=\"page-section\">" +
+      "<section class=\"page-section\" id=\"how-we-work\">" +
       "<h2>How we work</h2>" +
       "<p>We want to understand not just which product a hotel is interested in, but why it matters, how it will be used, who will interact with it, and what it should communicate about the property. A boutique director seeking a collection guests genuinely want to own, a director of rooms matching accessories to a renovated suite, a spa director coordinating a wellness set, an owner with an idea that does not yet exist: each begins the same way. Understand the vision first, then explore the product that best brings it to life.</p>" +
       '<p><a class="tlink" href="' + U("#/process") + '">See the process, step by step</a></p>' +
       "</section>" +
-      "</div>" +
+      "</div></div>" +
       conciergeCTA("Ready to explore an idea?", "Tell us about the property, the guest moment, and the product you have in mind. We’ll help shape the right direction.")
     );
   }
@@ -147,6 +150,7 @@ window.HL_PAGES = (function () {
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one concierge. A piece is briefed, shaped with the atelier, made, and delivered on a timeline you can plan an opening or a season around.") +
+      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Shape · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>4 per piece</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
       '<p class="category-answer">HL Supply’s process runs Begin, Shape, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
