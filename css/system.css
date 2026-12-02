@@ -268,7 +268,7 @@ html { overflow-x: clip; }
 .qgrid__lines-title { line-height: 12px; height: 12px; margin-bottom: 18px; }
 .qgrid__side { padding-top: 30px; } /* = title height + its margin, so the first side card tops out with the first line card */
 @media (max-width: 960px) { .qgrid__side { padding-top: 0; } }
-.qline__media { aspect-ratio: 1 / 1; }
+.qline__media { aspect-ratio: 4 / 3; } /* flat cutouts are baked 4:3 */
 .qline__meta div, .qline__edit, .qline__total { display: grid; grid-template-columns: 124px 1fr; column-gap: 12px; align-items: baseline; }
 .qline__meta dt { min-width: 0; }
 .qline__edit { align-items: center; margin-bottom: 12px; }
@@ -277,3 +277,7 @@ html { overflow-x: clip; }
 .qline__total { justify-content: start; }
 .qline__total strong { text-align: left; }
 .qline__total .qline__moq { grid-column: 1 / -1; }
+
+/* Product page hero: flat cutouts are baked 4:3 with equal margins, so the frame takes the same ratio
+   (a 4:4.4 frame left a wide tray floating in empty sun white). Photographed cutouts keep the tall frame. */
+.pd__ph.ph--flat { aspect-ratio: 4 / 3; }
