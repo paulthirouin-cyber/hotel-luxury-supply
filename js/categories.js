@@ -168,7 +168,7 @@ window.HL_CATEGORIES = [
     catalogIntro: "Embroidered slippers for spa, suite and wellness programs, in the texture and tone of the room. Often the detail a guest mentions first.",
     name: "Slippers",
     line: "Soft custom slippers for spa, suite, and wellness experiences.",
-    imageLabel: "Slippers beside bed or in spa bathroom with robe and towels.",
+    imageLabel: "White ribbed slippers on a sunlit limestone bathroom floor, sheer curtains and a freestanding bath behind.",
     tint: "tint-linen",
     accent: "chrome",
     micro: "micro-weave",
