@@ -12,13 +12,12 @@ window.HL_SCENES = [
     headline: "The boutique is where a guest takes a piece of the place home.",
     copy: "A tote found on the shelf, a cap tried on in the mirror, a leather piece chosen for someone waiting at home. Objects that belong to the property first, and then to the people who loved it.",
     chips: ["Bags", "Hats", "Leather Goods", "Bottles"],
-    // Photo is interim (the arrival weekender) until boutique photography is supplied; keep the file key so variants resolve.
     imageLabel:
-      "Canvas weekender with navy leather trim on a stone bench at a Mediterranean villa entrance, lemon tree and sea beyond.",
+      "Navy woven tote with a small leather crest on a travertine counter in a hotel boutique, folded striped linens, a panama hat and a straw bag on the oak shelves behind, arched windows open to the bay.",
     tint: "jt-tint-arrival",
-    image: A("assets/catalog/cat-scene-arrival-1600.webp"),
-    imageSmall: A("assets/catalog/cat-scene-arrival-960.webp"),
-    focus: "50% 70%"
+    image: A("assets/catalog/cat-scene-boutique-1600.webp"),
+    imageSmall: A("assets/catalog/cat-scene-boutique-960.webp"),
+    focus: "50% 52%"
   },
   {
     number: "02",
