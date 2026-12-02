@@ -108,6 +108,25 @@ function auditDoc(doc, ctx) {
   });
 }
 auditDoc(homeDom().window.document, "[home]");
+// Guest Journey: every scene carries real photography (client-rendered; lives outside the pre-render)
+{
+  const dom = homeDom();
+  ["js/homepage-scenes.js", "js/guest-journey.js"].forEach((f) => dom.window.eval(read(f)));
+  const doc = dom.window.document;
+  const scenes = dom.window.HL_SCENES;
+  t.ok(scenes.length === 5, "guest journey has five scenes");
+  scenes.forEach((s) => {
+    t.ok(s.image && exists(s.image.replace(/^\//, "")) && s.imageSmall && exists(s.imageSmall.replace(/^\//, "")), s.name + ": scene photo and 960px variant exist");
+    t.ok((s.imageLabel || "").length > 20, s.name + ": descriptive image label");
+  });
+  const imgs = [...doc.querySelectorAll("#guestJourney .journey__slide img.ph__img")];
+  t.ok(imgs.length === 5, "five scene photos rendered (" + imgs.length + ")");
+  imgs.forEach((img) => {
+    t.ok(img.closest(".journey__slide").classList.contains("ph--cover"), "scene photo is a cover image");
+    t.ok(img.getAttribute("srcset") && img.getAttribute("sizes") && (img.getAttribute("alt") || "").length > 20, "scene photo has srcset, sizes and alt");
+    t.ok(!img.closest(".journey__slide").querySelector(".ph__cap"), "no placeholder caption next to a real photo");
+  });
+}
 {
   const doc = catalogDom("#/products").window.document;
   t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === 8, "landing: 8 category cards");

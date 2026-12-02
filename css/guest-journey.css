@@ -254,6 +254,13 @@
   outline-offset: 3px;
 }
 
+/* ---------- scene photography ---------- */
+/* Portrait lifestyle photos fill the landscape stage; object-position (per scene, inline) keeps the product centred. */
+.journey__slide .ph__img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
 /* ---------- scene image tints ---------- */
 
 /* Arrival — cream stone, deep green, canvas, leather, soft daylight */

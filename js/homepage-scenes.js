@@ -2,6 +2,9 @@
 // Scene data for "The Guest Journey" scroll section.
 // Rendered by js/guest-journey.js — do not duplicate this content in index.html.
 
+// Scene photography lives in assets/catalog/cat-scene-<key>.jpg; `npm run images` builds the -960/-1600 WebP variants.
+var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };
+
 window.HL_SCENES = [
   {
     number: "01",
@@ -10,8 +13,11 @@ window.HL_SCENES = [
     copy: "Custom bags, luggage details, and welcome goods create a branded arrival moment before the room is even reached.",
     chips: ["Bags", "Leather Goods", "Accessories", "Pets"],
     imageLabel:
-      "Luxury hotel arrival: canvas bag, leather luggage tag, stone entrance, soft lobby light, Riviera travel mood.",
-    tint: "jt-tint-arrival"
+      "Canvas weekender with navy leather trim on a stone bench at a Mediterranean villa entrance, lemon tree and sea beyond.",
+    tint: "jt-tint-arrival",
+    image: A("assets/catalog/cat-scene-arrival-1600.webp"),
+    imageSmall: A("assets/catalog/cat-scene-arrival-960.webp"),
+    focus: "50% 70%"
   },
   {
     number: "02",
@@ -20,8 +26,11 @@ window.HL_SCENES = [
     copy: "Totes, caps, bottles, sunglasses, and towels turn leisure moments into property moments.",
     chips: ["Bags", "Hats", "Bottles", "Accessories"],
     imageLabel:
-      "Riviera pool deck: striped umbrellas, tote on lounger, embroidered cap, bottle, folded towels, blue water.",
-    tint: "jt-tint-poolside"
+      "Cream insulated bottle on a teak side table beside an infinity pool, striped lounger and olive branches in the sun.",
+    tint: "jt-tint-poolside",
+    image: A("assets/catalog/cat-scene-poolside-1600.webp"),
+    imageSmall: A("assets/catalog/cat-scene-poolside-960.webp"),
+    focus: "50% 50%"
   },
   {
     number: "03",
@@ -30,8 +39,11 @@ window.HL_SCENES = [
     copy: "Beach bags, flip-flops, bucket hats, and bottles give guests something useful, photogenic, and worth taking home.",
     chips: ["Bags", "Flip-flops", "Hats", "Bottles"],
     imageLabel:
-      "Beach club scene: sand, cabana stripes, flip-flops, beach bag, striped life preserver ring, yacht club mood.",
-    tint: "jt-tint-beach"
+      "Navy flip-flops with ivory straps on warm sand beneath a striped umbrella, lounger and sea behind.",
+    tint: "jt-tint-beach",
+    image: A("assets/catalog/cat-scene-beach-1600.webp"),
+    imageSmall: A("assets/catalog/cat-scene-beach-960.webp"),
+    focus: "50% 100%"
   },
   {
     number: "04",
@@ -40,8 +52,11 @@ window.HL_SCENES = [
     copy: "Slippers, leather trays, bottles, sleep masks, and bathroom goods bring a finished hospitality feeling into the room.",
     chips: ["Slippers", "Leather Goods", "Bottles", "Accessories", "Pets"],
     imageLabel:
-      "Luxury suite: slippers beside bed, leather valet tray, bottle, soft linens, marble bathroom, warm evening light.",
-    tint: "jt-tint-suite"
+      "Ivory terry slippers on travertine beside a linen-dressed bed, striped throw and sea view through the window.",
+    tint: "jt-tint-suite",
+    image: A("assets/catalog/cat-scene-suite-1600.webp"),
+    imageSmall: A("assets/catalog/cat-scene-suite-960.webp"),
+    focus: "50% 100%"
   },
   {
     number: "05",
@@ -50,7 +65,10 @@ window.HL_SCENES = [
     copy: "Caps, bottles, umbrellas, sunglasses, and carryalls extend the property experience into golf, tennis, yacht, and private club settings.",
     chips: ["Hats", "Bottles", "Bags", "Accessories"],
     imageLabel:
-      "Golf or yacht club scene: embroidered cap, bottle, umbrella, sunglasses, navy canvas, teak detail, soft afternoon sun.",
-    tint: "jt-tint-club"
+      "Navy cotton cap and tortoiseshell sunglasses on a teak marina table, yachts and the harbour town behind.",
+    tint: "jt-tint-club",
+    image: A("assets/catalog/cat-scene-club-1600.webp"),
+    imageSmall: A("assets/catalog/cat-scene-club-960.webp"),
+    focus: "50% 78%"
   }
 ];

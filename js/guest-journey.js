@@ -25,10 +25,16 @@
 
   function slideHTML(scene, i) {
     return (
-      '<div class="journey__slide ph ' + (i === 0 ? "is-active" : "") + '" data-slide="' + i + '"' +
+      '<div class="journey__slide ph' + (scene.image ? " ph--cover" : "") + " " + (i === 0 ? "is-active" : "") + '" data-slide="' + i + '"' +
       (i === 0 ? "" : ' aria-hidden="true"') + ">" +
-      '  <div class="ph__art ' + scene.tint + '"><span class="jt-detail" aria-hidden="true"></span></div>' +
-      '  <span class="ph__cap">Image — ' + esc(scene.imageLabel) + "</span>" +
+      (scene.image
+        ? '  <div class="ph__art ' + scene.tint + '">' +
+          '<img class="ph__img" src="' + scene.image + '"' +
+          (scene.imageSmall ? ' srcset="' + scene.imageSmall + ' 960w, ' + scene.image + ' 1122w" sizes="(max-width: 899px) 100vw, 58vw"' : "") +
+          ' alt="' + esc(scene.imageLabel) + '" loading="lazy" decoding="async"' +
+          (scene.focus ? ' style="object-position:' + esc(scene.focus) + '"' : "") + " /></div>"
+        : '  <div class="ph__art ' + scene.tint + '"><span class="jt-detail" aria-hidden="true"></span></div>' +
+          '  <span class="ph__cap">Image — ' + esc(scene.imageLabel) + "</span>") +
       "</div>"
     );
   }
