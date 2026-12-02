@@ -144,12 +144,14 @@ h2 { letter-spacing: 0.012em; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  /* Even wash under the copy, then a gradient fade that begins where the text column ends
+     (.hero__content is 620px wide inside .wrap, so its right edge is max(pad + 620px, 50% + pad)). */
+  --hero-text-end: max(calc(var(--pad) + 620px), calc(50% + var(--pad)));
   background: linear-gradient(
     90deg,
-    rgba(252, 248, 238, 0.66) 0%,
-    rgba(252, 248, 238, 0.5) 34%,
-    rgba(252, 248, 238, 0.18) 56%,
-    rgba(252, 248, 238, 0) 72%
+    rgba(252, 248, 238, 0.62) 0%,
+    rgba(252, 248, 238, 0.62) calc(var(--hero-text-end) - 70px),
+    rgba(252, 248, 238, 0) calc(var(--hero-text-end) + 170px)
   );
 }
 @media (max-width: 900px) {
