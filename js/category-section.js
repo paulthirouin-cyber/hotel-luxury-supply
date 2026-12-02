@@ -45,7 +45,7 @@
         '    <span class="at-card__accent" aria-hidden="true"></span>' +
         "    <h3>" + esc(cat.name) + "</h3>" +
         "    <p>" + esc(cat.line) + "</p>" +
-        '    <span class="at-card__cta">View Category ' + arrowSVG + "</span>" +
+        '    <span class="at-card__cta">See the pieces ' + arrowSVG + "</span>" +
         "  </div>" +
         "</a>"
       );

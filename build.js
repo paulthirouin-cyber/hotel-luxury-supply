@@ -56,14 +56,14 @@ function loadData() {
 /* ---------------- page meta ---------------- */
 
 const HOME_META = {
-  title: "Bespoke Branded Goods for Luxury Hospitality | HL Supply",
-  description: "HL Supply is a bespoke product atelier creating custom branded guest goods for luxury hotels, resorts, private clubs, spas, and destination events.",
+  title: "Bespoke Product Design for Luxury Hospitality | HL Supply",
+  description: "HL Supply is a bespoke product atelier for luxury hotels, resorts, private clubs and spas: guest goods designed, developed and produced around one property’s identity.",
   path: "/",
   image: "/assets/catalog/cat-home.jpg"
 };
 const LANDING_META = {
   title: "Custom Hospitality Products Catalog | HL Supply",
-  description: "Explore custom guest goods for hotels, resorts, private clubs, and destination events: bags, hats, bottles, flip-flops, leather goods, slippers, and accessories.",
+  description: "Guest goods for hotels, resorts and private clubs: bags, hats, bottles, flip-flops, leather goods, slippers and accessories, each a starting point for your property.",
   path: "/products/",
   image: "/assets/catalog/cat-bags.jpg"
 };

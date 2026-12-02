@@ -50,7 +50,7 @@ function build(data) {
   doc.addPage();
   doc.rect(0, 0, W, H, C.ivory);
   doc.text("HL · SUPPLY", M, H - 70, { size: 11, bold: true, color: C.navy, letterSpacing: 3 });
-  doc.text("Bespoke branded goods for luxury hospitality", W - M, H - 70, { size: 8.5, color: C.chrome, align: "right", letterSpacing: 0.6 });
+  doc.text("Bespoke product design for luxury hospitality", W - M, H - 70, { size: 8.5, color: C.chrome, align: "right", letterSpacing: 0.6 });
   const heroFile = asset(CATS[0].image || "assets/catalog/cat-bags.jpg");
   doc.image(heroFile, M, H - 470, W - 2 * M, 360, { cover: true });
   doc.rect(M, H - 470, W - 2 * M, 1, C.hairline);

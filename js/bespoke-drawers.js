@@ -233,7 +233,7 @@ window.HLBespokeDrawers = (function () {
       body.innerHTML = bespokeFormHTML(p);
     } else {
       title.textContent = "Request a Mockup";
-      sub.textContent = "Send us your product direction and artwork. We\u2019ll review the details and help prepare the next step.";
+      sub.textContent = "Send your artwork and the direction you have in mind. The atelier returns a mockup of the piece in your colors.";
       body.innerHTML = mockupFormHTML(p);
     }
 

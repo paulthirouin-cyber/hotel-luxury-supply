@@ -250,7 +250,7 @@
       '  <div class="ccard__body">' +
       "    <h3>" + esc(cat.name) + "</h3>" +
       "    <p>" + esc(cat.line) + "</p>" +
-      '    <span class="tlink">View Category</span>' +
+      '    <span class="tlink">See the pieces</span>' +
       "  </div>" +
       "</a>"
     );
@@ -421,7 +421,7 @@
         "  <h1>" + esc(cat.name) + "</h1>" +
         (cat.tagline ? '<p class="page-hero__tagline">' + esc(cat.tagline) + "</p>" : "") +
         "  <p>" + esc(cat.catalogSubtitle || cat.line) + "</p>" +
-        '  <a class="btn btn--solid" href="#categoryGrid">Explore ' + esc(cat.name) + "</a>" +
+        '  <a class="btn btn--solid" href="#categoryGrid">See the ' + esc(cat.name) + "</a>" +
         "</div>";
     }
 
@@ -598,7 +598,7 @@
       '<header class="page-intro"><span class="eyebrow">HL Supply / Collections</span><h1>Collections built around the way guests move through a property</h1>' +
       '<p class="page-intro__lede">Five curated sets drawn from across the catalog: poolside, beach club, spa suite, golf and club, and sports and wellness. Each lists the catalog pieces that belong to one guest moment, in one colorway, with a bespoke path for what the catalog does not yet hold.</p></header>' +
       '<div class="gcards gcards--index">' + COLS.map(collectionCardHTML).join("") + "</div>" +
-      '<section class="page-section page-section--tint"><h2>Browse by category instead</h2><p>Every piece in a collection lives in one of the eight product categories, where pricing tiers, specifications, and the buying guide sit beside it.</p>' +
+      '<section class="page-section page-section--tint"><h2>Browse by category instead</h2><p>Every piece in a collection lives in one of the eight product categories, where quantity tiers, specifications, and the buying guide sit beside it.</p>' +
       '<p><a class="tlink" href="' + U("#/products") + '">Open the catalog</a></p></section>';
   }
 

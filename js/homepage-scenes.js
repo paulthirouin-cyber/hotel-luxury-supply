@@ -10,7 +10,7 @@ window.HL_SCENES = [
     number: "01",
     name: "Arrival",
     headline: "The first object a guest touches should already feel considered.",
-    copy: "Custom bags, luggage details, and welcome goods create a branded arrival moment before the room is even reached.",
+    copy: "A weekender, a luggage tag, a welcome piece in the property’s own colors: the stay has begun before the key is handed over.",
     chips: ["Bags", "Leather Goods", "Accessories", "Pets"],
     imageLabel:
       "Canvas weekender with navy leather trim on a stone bench at a Mediterranean villa entrance, lemon tree and sea beyond.",
@@ -23,7 +23,7 @@ window.HL_SCENES = [
     number: "02",
     name: "Poolside",
     headline: "A pool deck becomes more memorable when every detail belongs.",
-    copy: "Totes, caps, bottles, sunglasses, and towels turn leisure moments into property moments.",
+    copy: "The tote on the lounger, the cap, the bottle in the shade, all in the stripe of the umbrellas. The whole deck reads as one idea.",
     chips: ["Bags", "Hats", "Bottles", "Accessories"],
     imageLabel:
       "Cream insulated bottle on a teak side table beside an infinity pool, striped lounger and olive branches in the sun.",
@@ -35,8 +35,8 @@ window.HL_SCENES = [
   {
     number: "03",
     name: "Beach Club",
-    headline: "The right object makes the whole destination feel branded.",
-    copy: "Beach bags, flip-flops, bucket hats, and bottles give guests something useful, photogenic, and worth taking home.",
+    headline: "What a guest carries off the beach is the photograph they post.",
+    copy: "Beach bags, flip-flops and bucket hats designed to be wanted, worn, and taken home, in the club’s own colors rather than anyone else’s.",
     chips: ["Bags", "Flip-flops", "Hats", "Bottles"],
     imageLabel:
       "Navy flip-flops with ivory straps on warm sand beneath a striped umbrella, lounger and sea behind.",
@@ -49,7 +49,7 @@ window.HL_SCENES = [
     number: "04",
     name: "The Suite",
     headline: "Quiet details are often the ones guests remember most.",
-    copy: "Slippers, leather trays, bottles, sleep masks, and bathroom goods bring a finished hospitality feeling into the room.",
+    copy: "Slippers at the bedside, a leather tray on the nightstand, a bottle on the ledge: pieces matched to the room’s stone, linen and timber rather than placed in it.",
     chips: ["Slippers", "Leather Goods", "Bottles", "Accessories", "Pets"],
     imageLabel:
       "Ivory terry slippers on travertine beside a linen-dressed bed, striped throw and sea view through the window.",
@@ -61,8 +61,8 @@ window.HL_SCENES = [
   {
     number: "05",
     name: "The Club",
-    headline: "From the course to the marina, branded goods should feel wearable.",
-    copy: "Caps, bottles, umbrellas, sunglasses, and carryalls extend the property experience into golf, tennis, yacht, and private club settings.",
+    headline: "From the first tee to the marina, the crest should be something members choose to wear.",
+    copy: "Caps, bottles, umbrellas, sunglasses and carryalls that carry the club’s standing onto the course, the court, and the water.",
     chips: ["Hats", "Bottles", "Bags", "Accessories"],
     imageLabel:
       "Navy cotton cap and tortoiseshell sunglasses on a teak marina table, yachts and the harbour town behind.",

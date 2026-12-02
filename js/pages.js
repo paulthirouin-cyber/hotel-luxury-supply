@@ -68,7 +68,7 @@ window.HL_PAGES = (function () {
       '<div class="page-body">' +
       "<section class=\"page-section\">" +
       "<h2>Who we are</h2>" +
-      "<p>HL Supply is a bespoke product design, development, and supply company specializing in luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
+      "<p>HL Supply is a bespoke product design, development, and supply atelier for luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
       "<p>Our clientele is primarily five-star resorts, internationally recognized luxury hotel groups, independent luxury hotels, and boutique properties where presentation, individuality, and attention to detail are fundamental to the guest experience.</p>" +
       "</section>" +
       "<section class=\"page-section\">" +
@@ -110,15 +110,15 @@ window.HL_PAGES = (function () {
   /* ================= PROCESS ================= */
 
   var STEPS = [
-    ["I", "Select", "Choose a direction",
+    ["I", "Begin", "Choose a direction",
       "Start from a catalog category, a specific product, or a guest moment you want to design for. Share the property, the audience, the setting (suite, spa, pool deck, course, boutique), and a target quantity.",
       "Your part: a brief, a logo or brand guide, and the quantity range. Ours: product recommendations and the questions that shape the piece.",
       "Day one"],
-    ["II", "Customize", "Shape the piece",
+    ["II", "Shape", "Shape the piece",
       "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware, and packaging are refined. The atelier prepares mockups and a proof for approval.",
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on four quantity tiers.",
       "Proof and quote"],
-    ["III", "Produce", "Make it, properly",
+    ["III", "Make", "Make it, properly",
       "Once the proof is approved, production begins. Each piece is customized in-house to the approved specification and inspected before packing.",
       "Your part: proof approval. Ours: production, quality review, and updates from the concierge.",
       "4–6 weeks after proof approval"],
@@ -146,8 +146,8 @@ window.HL_PAGES = (function () {
     return (
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
-        "Four steps, one concierge. Custom hospitality products are selected, customized, produced, and delivered on a timeline you can plan an opening or a season around.") +
-      '<p class="category-answer">HL Supply’s process runs Select, Customize, Produce, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
+        "Four steps, one concierge. A piece is briefed, shaped with the atelier, made, and delivered on a timeline you can plan an opening or a season around.") +
+      '<p class="category-answer">HL Supply’s process runs Begin, Shape, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -179,11 +179,11 @@ window.HL_PAGES = (function () {
     return (
       crumbs("Contact") +
       hero("HL Supply / Concierge", "Speak with the concierge.",
-        "Tell us what you are building. We’ll help guide the right product direction for your property, event, or guest experience.") +
+        "Tell us about the property and the moment you have in mind. The concierge replies with a direction, the questions that shape it, and what it would take to make.") +
       '<div class="contact-grid">' +
       '  <aside class="contact-card">' +
       "    <h2>HL Supply</h2>" +
-      '    <p class="contact-card__tag">Bespoke branded goods for luxury hospitality.</p>' +
+      '    <p class="contact-card__tag">Bespoke product design for luxury hospitality.</p>' +
       '    <dl class="contact-card__nap">' +
       '      <div><dt>Email</dt><dd><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></dd></div>" +
       '      <div><dt>Telephone</dt><dd><a href="tel:' + CONTACT.phoneHref + '">' + CONTACT.phone + "</a></dd></div>" +
@@ -421,7 +421,7 @@ window.HL_PAGES = (function () {
     },
     process: {
       path: "/process/",
-      title: "How It Works: Select, Customize, Produce | HL Supply",
+      title: "How It Works: Begin, Shape, Make, Deliver | HL Supply",
       description: "How custom hotel products are made with HL Supply: brief, mockup and proof, 4–6 week production after proof approval, then delivery. Minimums and tiers explained.",
       keywords: ["custom hotel products process", "how to order custom hotel amenities", "custom merchandise lead time"],
       schemaType: "WebPage",

@@ -30,7 +30,7 @@
     "      </div>" +
     '      <button type="button" class="cbell-close" id="cbellClose" aria-label="Close concierge drawer">&times;</button>' +
     "    </div>" +
-    '    <p class="cbell-drawer__intro">Tell us what you are building. We\u2019ll help guide the right product direction for your property, event, or guest experience.</p>' +
+    '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. The concierge replies with a direction and the questions that shape it.</p>' +
     '    <div class="cbell-divider" aria-hidden="true"></div>' +
     '    <form class="cbell-form" id="cbellForm" novalidate>' +
     '      <div class="cbell-field">' +

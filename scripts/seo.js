@@ -12,7 +12,7 @@ const ORG = {
   name: "HL Supply",
   alternateName: "Hotel Luxury Supply",
   url: SITE + "/",
-  description: "Bespoke product design, development, and supply for luxury hospitality: custom branded guest goods for hotels, resorts, private clubs, spas, and destination events.",
+  description: "Bespoke product design, development, and supply for luxury hospitality: guest goods designed around the identity of hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
   telephone: "+1-347-669-4417",
   contactPoint: [{
@@ -297,7 +297,7 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [Product catalog](${SITE}/products/)`,
     `- [Bespoke Atelier](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
     `- [About HL Supply](${SITE}/about/)`,
-    `- [How it works](${SITE}/process/): Select, Customize, Produce, Deliver`,
+    `- [How it works](${SITE}/process/): Begin, Shape, Make, Deliver`,
     `- [Contact the concierge](${SITE}/contact/)`,
     `- [Buying guides](${SITE}/guides/)`,
     `- [Glossary of customization terms](${SITE}/glossary/)`,

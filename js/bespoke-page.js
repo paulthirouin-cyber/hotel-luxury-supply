@@ -165,7 +165,7 @@ window.HLBespokePage = (function () {
       '    <div class="bhero__copy">' +
       '      <span class="eyebrow">HL Supply / Bespoke Atelier</span>' +
       "      <h1>Beyond the catalog.</h1>" +
-      "      <p>Custom dimensions, materials, colors, trims, packaging, and logo treatments for hospitality goods that need to feel completely your own.</p>" +
+      "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims, packaging and logo treatment are developed with the atelier until the piece could belong nowhere else.</p>" +
       '      <div class="btn-row">' +
       '        <a class="btn btn--solid" href="#bespokeForm">Start Bespoke Project</a>' +
       '        <a class="btn" href="#bespokeForm">Request a Mockup</a>' +
@@ -233,13 +233,13 @@ window.HLBespokePage = (function () {
     return (
       '<section class="bsection">' +
       '  <div class="section-head">' +
-      '    <span class="eyebrow">In Practice</span>' +
-      "    <h2>How properties use the atelier</h2>" +
+      '    <span class="eyebrow">Starting Points</span>' +
+      "    <h2>What a brief can become</h2>" +
       "  </div>" +
       '  <div class="bscen">' +
-      '    <article><h3>The cabana-stripe tote</h3><p>A beach club matched The Nautical Striped Tote to its umbrella stripe, added a woven label, and built a retail run.</p></article>' +
-      '    <article><h3>The tournament cap</h3><p>A golf property adapted The Fairway Golf Cap with a Pantone-matched crown and side embroidery for a member-guest event.</p></article>' +
-      '    <article><h3>The suite collection</h3><p>A resort coordinated slippers, a valet tray, and a sleep mask into a single arrival presentation with custom packaging.</p></article>' +
+      '    <article><h3>The cabana-stripe tote</h3><p>A beach club matches The Nautical Striped Tote to its umbrella stripe, adds a woven label, and sells the same bag it issues at the cabana.</p></article>' +
+      '    <article><h3>The tournament cap</h3><p>A golf property gives The Fairway Golf Cap a Pantone-matched crown and side embroidery for a member-guest weekend, then keeps the colorway for the season.</p></article>' +
+      '    <article><h3>The suite collection</h3><p>A resort brings slippers, a valet tray and a sleep mask into one arrival presentation, packaged in the suite’s palette so the room and the gift agree.</p></article>' +
       "  </div>" +
       "</section>"
     );
@@ -259,7 +259,7 @@ window.HLBespokePage = (function () {
       '<section class="bsection" id="bespokeForm">' +
       '  <div class="bform qcard">' +
       '    <h2>Start a Bespoke Project</h2>' +
-      '    <p class="qcard__intro">Tell us what you are building. We\u2019ll review your direction and help translate it into the right product, material, and production path.</p>' +
+      '    <p class="qcard__intro">Tell us about the property, the guest moment, and the piece you imagine. The atelier replies with a direction, a material path, and what it would take to make.</p>' +
       contextChipHTML() +
       '    <div class="qd-form bform__grid">' +
       inputHTML("name", "Name", true) +
