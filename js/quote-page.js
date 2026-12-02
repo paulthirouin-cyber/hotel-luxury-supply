@@ -65,8 +65,8 @@ window.HLQuotePage = (function () {
     var p = L.product, res = L.res;
     return (
       '<article class="qline" data-qline="' + p.slug + '">' +
-      '  <div class="qline__media ph' + (p.image ? " ph--photo" : "") + '">' +
-      '    <div class="ph__art ' + p.tint + '"></div>' +
+      '  <div class="qline__media ph' + (p.image ? (p.flat ? " ph--flat" : " ph--photo") : "") + '">' +
+      (p.image && p.flat ? "" : '    <div class="ph__art ' + p.tint + '"></div>') +
       (p.image
         ? '    <img class="ph__img" src="' + p.image + '" alt="' + esc(p.imageLabel) + '" loading="lazy" />'
         : '    <span class="ph__cap">' + esc(p.imageLabel) + "</span>") +
