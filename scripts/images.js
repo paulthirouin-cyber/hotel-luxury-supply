@@ -12,10 +12,11 @@ const path = require("path");
 const sharp = require("sharp");
 
 const DIR = path.join(__dirname, "..", "assets", "catalog");
-const HERO_WIDTHS = [2600, 1600, 960]; // largest first. Capped at 2600: the masters carry no real detail above that, and a 2600 file downscaled on a 4K screen reads crisper than a 3400 file at 1:1.
+const HERO_WIDTHS = [2600, 1600, 1200, 960, 640, 480, 320]; // largest first. Small widths exist so cards and slides load an image near their rendered size: browser downscaling of fine weaves (cap twill) produces moiré. Capped at 2600: the masters carry no real detail above that, and a 2600 file downscaled on a 4K screen reads crisper than a 3400 file at 1:1.
 // Mild unsharp mask after every downscale (resampling softens edges; this restores them without halos).
 const HERO_SHARPEN = { sigma: 0.9, m1: 0.8, m2: 1.6, x1: 2, y2: 10, y3: 20 };
 const CARD_WIDTH = 480;
+const DETAIL_WIDTH = 720; // product page hero column (~500px at 1x, ~1000px at 2x)
 const PRINT_WIDTH = 600;
 const CREAM = { r: 252, g: 249, b: 242 }; // brand cream #FFFDF8
 
@@ -40,7 +41,8 @@ async function main() {
         if (!wanted) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; return; }
         built = true;
         if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; return; }
-        jobs.push(sharp(full).resize({ width: w, withoutEnlargement: true }).sharpen(HERO_SHARPEN).webp({ quality: 86 }).toFile(out).then(() => { made++; }));
+        const sharpen = base === "cat-home"; // only the soft homepage hero; sharpening a weave at reduced size invites moiré
+        jobs.push((sharpen ? sharp(full).resize({ width: w, withoutEnlargement: true }).sharpen(HERO_SHARPEN) : sharp(full).resize({ width: w, withoutEnlargement: true })).webp({ quality: 86 }).toFile(out).then(() => { made++; }));
       });
       await Promise.all(jobs.splice(0));
     } else if (/\.webp$/i.test(f)) {
@@ -55,6 +57,7 @@ async function main() {
       if ((meta.width || 0) <= CARD_WIDTH) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; continue; }
       if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; continue; }
       await sharp(full).resize({ width: CARD_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
+      await sharp(full).resize({ width: DETAIL_WIDTH, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(DIR, `${base}-${DETAIL_WIDTH}.webp`));
       made++;
     }
   }

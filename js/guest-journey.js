@@ -30,7 +30,9 @@
       (scene.image
         ? '  <div class="ph__art ' + scene.tint + '">' +
           '<img class="ph__img" src="' + scene.image + '"' +
-          (scene.imageSmall ? ' srcset="' + scene.imageSmall + ' 960w, ' + scene.image + ' 1122w" sizes="(max-width: 899px) 100vw, 58vw"' : "") +
+          // the slide is 58% wide at a 4:3.4 ratio and the photo is portrait, so cover scales it by height:
+          // the needed width is ~0.85 of the slide width (0.8 photo ratio / 0.85 slot ratio × slot width)
+          (scene.imageSmall ? ' srcset="' + (scene.imageMid ? scene.imageMid + ' 640w, ' : '') + scene.imageSmall + ' 960w, ' + scene.image + ' 1122w" sizes="(max-width: 899px) 85vw, 34vw"' : "") +
           ' alt="' + esc(scene.imageLabel) + '" loading="lazy" decoding="async"' +
           (scene.focus ? ' style="object-position:' + esc(scene.focus) + '"' : "") + " /></div>"
         : '  <div class="ph__art ' + scene.tint + '"><span class="jt-detail" aria-hidden="true"></span></div>' +

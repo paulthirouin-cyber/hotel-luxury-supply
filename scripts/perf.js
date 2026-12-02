@@ -125,12 +125,21 @@ function eagerHero(doc) {
 // Responsive sources: use generated variants (scripts/images.js) when present.
 //   /assets/catalog/cat-x.jpg  → src = largest cat-x-<w>.webp present, srcset of every width present (hero, full-bleed)
 //   /assets/catalog/x.webp     → srcset x-480.webp 480w, x.webp <orig>w (cards, contained)
+// The slot each lifestyle image renders into (so the browser picks a file near 1:1 and leaves the
+// downscale to the pipeline's resampler: browser downscaling of fine textures produces moiré).
+function sizesFor(img) {
+  if (img.classList.contains("hero__img")) return "100vw";
+  if (img.closest(".at-card--small")) return "(max-width: 900px) 100vw, 260px";
+  if (img.closest(".at-card")) return "(max-width: 900px) 100vw, 540px";
+  return "(max-width: 900px) 100vw, 50vw";
+}
+
 function responsiveImages(doc, distDir) {
   doc.querySelectorAll("img[src^='/assets/catalog/']").forEach((img) => {
     const src = img.getAttribute("src");
     const m = src.match(/^\/assets\/catalog\/(cat-[a-z-]+)\.(jpg|jpeg|png)$/);
     if (m) {
-      const variants = [2600, 1600, 960]
+      const variants = [2600, 1600, 1200, 960, 640, 480, 320]
         .map((w) => ({ w, url: "/assets/catalog/" + m[1] + "-" + w + ".webp" }))
         .filter((v) => fs.existsSync(path.join(distDir, v.url)))
         .map((v) => ({ url: v.url, width: (readDims(path.join(distDir, v.url)) || { width: v.w }).width }))
@@ -140,7 +149,7 @@ function responsiveImages(doc, distDir) {
         const big = variants[variants.length - 1];
         img.setAttribute("src", big.url);
         img.setAttribute("srcset", variants.map((v) => v.url + " " + v.width + "w").join(", "));
-        img.setAttribute("sizes", img.classList.contains("hero__img") ? "100vw" : "(max-width: 900px) 100vw, 50vw");
+        img.setAttribute("sizes", sizesFor(img));
         const d = readDims(path.join(distDir, big.url));
         if (d) { img.setAttribute("width", String(d.width)); img.setAttribute("height", String(d.height)); }
       }
@@ -152,9 +161,10 @@ function responsiveImages(doc, distDir) {
       if (!fs.existsSync(path.join(distDir, small))) return;
       const d = readDims(path.join(distDir, src));
       const w = d ? d.width : 800;
-      img.setAttribute("srcset", small + " 480w, " + src + " " + w + "w");
+      const mid = "/assets/catalog/" + p[1] + "-720.webp";
+      img.setAttribute("srcset", small + " 480w, " + (fs.existsSync(path.join(distDir, mid)) ? mid + " 720w, " : "") + src + " " + w + "w");
       const main = img.closest(".pd__ph");
-      img.setAttribute("sizes", main ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 600px) 90vw, 400px");
+      img.setAttribute("sizes", main ? "(max-width: 900px) 100vw, 34vw" : "(max-width: 600px) 90vw, 400px"); // the product hero column is ~1/3 of the viewport at desktop
     }
   });
 }
