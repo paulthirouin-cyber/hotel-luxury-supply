@@ -328,6 +328,25 @@ function copyDir(src, dst) {
   }
 }
 
+// Images referenced from JS at runtime (Guest Journey scenes, drawers) never pass through perf.js,
+// yet /assets ships with a one-year immutable cache. Rewrite every "assets/catalog/<file>" literal in
+// dist/js to carry the file's content hash, so a replaced photo is a new URL (the beach-club scene
+// that "did not change" after new photography, 2026-12-02).
+function versionAssetUrlsInScripts() {
+  const dir = path.join(OUT, "js");
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith(".js")) continue;
+    const file = path.join(dir, f);
+    const src = fs.readFileSync(file, "utf8");
+    const out = src.replace(/(["'])(\/?assets\/catalog\/[\w.-]+\.(?:webp|jpe?g|png))\1/g, (m, q, url) => {
+      const abs = url.startsWith("/") ? url : "/" + url;
+      const v = perf.versioned(abs, OUT);
+      return q + (url.startsWith("/") ? v : v.slice(1)) + q;
+    });
+    if (out !== src) fs.writeFileSync(file, out);
+  }
+}
+
 /* ---------------- main ---------------- */
 
 function build() {
@@ -338,6 +357,7 @@ function build() {
   fs.mkdirSync(OUT, { recursive: true });
   STATIC_DIRS.forEach((d) => copyDir(path.join(ROOT, d), path.join(OUT, d)));
   fs.copyFileSync(path.join(ROOT, "favicon.svg"), path.join(OUT, "favicon.svg"));
+  versionAssetUrlsInScripts();
 
   const pages = [];
   const routes = []; // { path, title, noindex } — reused by sitemap/llms generation later

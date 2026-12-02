@@ -102,6 +102,13 @@ function auditPage(url) {
     const src = srcRaw.split("?")[0];
     t.ok(src.startsWith("/") && fs.existsSync(path.join(DIST, src)), ctx + " asset exists: " + src);
     if (el.tagName === "SCRIPT" && src.startsWith("/js/")) t.ok(/\?v=[0-9a-f]{8}$/.test(srcRaw), ctx + " script URL is content-hashed (immutable cache safety): " + srcRaw);
+    if (el.tagName === "SCRIPT" && src === "/js/guest-journey.js") {
+      // scene photos are referenced from JS at runtime; they must carry a content hash too (stale beach-club photo, 2026-12-02)
+      const scenes = fs.readFileSync(path.join(DIST, "js", "homepage-scenes.js"), "utf8");
+      const refs = scenes.match(/assets\/catalog\/[\w.-]+\.webp[^"']*/g) || [];
+      const bare = refs.filter((r) => !/\?v=[0-9a-f]{8}$/.test(r));
+      t.ok(refs.length >= 10 && bare.length === 0, ctx + " scene photos referenced from JS are content-hashed (" + bare.length + " unversioned of " + refs.length + ")");
+    }
   });
   return doc;
 }
