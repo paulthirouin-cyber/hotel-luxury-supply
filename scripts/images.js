@@ -12,7 +12,7 @@ const path = require("path");
 const sharp = require("sharp");
 
 const DIR = path.join(__dirname, "..", "assets", "catalog");
-const HERO_WIDTHS = [2600, 1600, 960]; // largest first
+const HERO_WIDTHS = [3400, 2600, 1600, 960]; // largest first (3400 only for masters >= 3060px, e.g. the homepage hero on retina/4K desktops)
 const CARD_WIDTH = 480;
 const PRINT_WIDTH = 600;
 const CREAM = { r: 252, g: 249, b: 242 }; // brand cream #FFFDF8
