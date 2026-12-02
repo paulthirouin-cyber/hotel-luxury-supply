@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Image pipeline: generates responsive variants next to the originals in
 // assets/catalog/ (committed, so Cloudflare needs no image tooling).
-//   cat-<slug>.jpg      → cat-<slug>-1600.webp, cat-<slug>-960.webp  (lifestyle heroes)
+//   cat-<slug>.jpg      → cat-<slug>-2600/-1600/-960.webp, sharpened  (lifestyle heroes)
 //   <slug>.webp         → <slug>-480.webp                             (product cutouts, card size)
 //   <slug>.webp         → <slug>-print.jpg                             (lookbook PDF: JPEG on cream, 600px)
 // perf.js adds srcset/sizes at build time whenever a variant exists;
@@ -12,7 +12,9 @@ const path = require("path");
 const sharp = require("sharp");
 
 const DIR = path.join(__dirname, "..", "assets", "catalog");
-const HERO_WIDTHS = [3400, 2600, 1600, 960]; // largest first (3400 only for masters >= 3060px, e.g. the homepage hero on retina/4K desktops)
+const HERO_WIDTHS = [2600, 1600, 960]; // largest first. Capped at 2600: the masters carry no real detail above that, and a 2600 file downscaled on a 4K screen reads crisper than a 3400 file at 1:1.
+// Mild unsharp mask after every downscale (resampling softens edges; this restores them without halos).
+const HERO_SHARPEN = { sigma: 0.9, m1: 0.8, m2: 1.6, x1: 2, y2: 10, y3: 20 };
 const CARD_WIDTH = 480;
 const PRINT_WIDTH = 600;
 const CREAM = { r: 252, g: 249, b: 242 }; // brand cream #FFFDF8
@@ -38,7 +40,7 @@ async function main() {
         if (!wanted) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; return; }
         built = true;
         if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; return; }
-        jobs.push(sharp(full).resize({ width: w, withoutEnlargement: true }).webp({ quality: 84 }).toFile(out).then(() => { made++; }));
+        jobs.push(sharp(full).resize({ width: w, withoutEnlargement: true }).sharpen(HERO_SHARPEN).webp({ quality: 86 }).toFile(out).then(() => { made++; }));
       });
       await Promise.all(jobs.splice(0));
     } else if (/\.webp$/i.test(f)) {

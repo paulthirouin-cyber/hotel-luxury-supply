@@ -130,7 +130,7 @@ function responsiveImages(doc, distDir) {
     const src = img.getAttribute("src");
     const m = src.match(/^\/assets\/catalog\/(cat-[a-z-]+)\.(jpg|jpeg|png)$/);
     if (m) {
-      const variants = [3400, 2600, 1600, 960]
+      const variants = [2600, 1600, 960]
         .map((w) => ({ w, url: "/assets/catalog/" + m[1] + "-" + w + ".webp" }))
         .filter((v) => fs.existsSync(path.join(distDir, v.url)))
         .map((v) => ({ url: v.url, width: (readDims(path.join(distDir, v.url)) || { width: v.w }).width }))
