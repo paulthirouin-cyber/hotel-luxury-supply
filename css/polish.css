@@ -283,18 +283,8 @@ h2 { letter-spacing: 0.012em; }
 
 .footer { border-top: none; position: relative; }
 
-/* double hairline, like printed letterhead */
-.footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  border-top: 1px solid rgba(17, 34, 75, 0.35);
-  border-bottom: 1px solid rgba(228, 217, 194, 0.9);
-  pointer-events: none;
-}
+/* single hairline above the footer (double rule removed 2026-12-02) */
+.footer { border-top: 1px solid rgba(17, 34, 75, 0.35); }
 
 .footer__contact { font-weight: 300; }
 

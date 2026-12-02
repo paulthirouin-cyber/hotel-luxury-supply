@@ -235,3 +235,24 @@ html { overflow-x: clip; }
 
 /* about page: jump rail beside the body */
 .page-body .page-section h2 { scroll-margin-top: 96px; }
+
+/* ============================================================
+   Gutter discipline (found by the edge probe, 2026-12-02)
+   ============================================================ */
+/* product and quote wraps: their padding shorthand had zeroed the side gutters */
+.pd, .qwrap { padding-left: var(--pad); padding-right: var(--pad); }
+/* homepage intro blocks were centred narrow columns with left-aligned text: put them on the gutter */
+.journey__intro { max-width: var(--max); }
+.journey__intro h2, .journey__intro p { max-width: 680px; }
+.concierge__inner { max-width: var(--max); }
+.concierge h2, .concierge p { max-width: 760px; }
+/* photo frames share one treatment */
+.statement .ph { border: 1px solid rgba(228, 217, 194, 0.85); border-radius: 4px; box-shadow: 0 16px 36px -28px rgba(17, 34, 75, 0.3); }
+.statement .ph__art::before { display: none; }
+/* no decorative frames or stripes over real photography */
+.at-card__micro { display: none; }
+/* mobile contents strip must never widen the page */
+@media (max-width: 900px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .guide-toc { min-width: 0; max-width: 100vw; overflow: hidden; }
+}
