@@ -8,10 +8,11 @@ var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };
 window.HL_SCENES = [
   {
     number: "01",
-    name: "Arrival",
-    headline: "The first object a guest touches should already feel considered.",
-    copy: "A weekender, a luggage tag, a welcome piece in the property’s own colors: the stay has begun before the key is handed over.",
-    chips: ["Bags", "Leather Goods", "Accessories", "Pets"],
+    name: "The Boutique",
+    headline: "The piece a guest pays for is the one they chose to remember you by.",
+    copy: "Totes, caps, leather goods and bottles designed to sell at full price in the property’s own shop: bought because they are wanted, and worn for years with the property’s name on them.",
+    chips: ["Bags", "Hats", "Leather Goods", "Bottles"],
+    // Photo is interim (the arrival weekender) until boutique photography is supplied; keep the file key so variants resolve.
     imageLabel:
       "Canvas weekender with navy leather trim on a stone bench at a Mediterranean villa entrance, lemon tree and sea beyond.",
     tint: "jt-tint-arrival",
