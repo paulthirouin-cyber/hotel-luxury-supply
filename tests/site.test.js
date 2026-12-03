@@ -3,29 +3,30 @@
 const { read, exists, catalogDom, homeDom, data, harness, click, type } = require("./helpers");
 
 const t = harness("SITE SUITE");
-const { CATS, PRODS, COLS } = data();
+const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
-const prodBy = Object.fromEntries(PRODS.map((p) => [p.slug, p]));
+const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
 const PAGE_SLUGS = ["about", "process", "contact", "lookbook", "privacy", "terms"];
 
 /* ---------- 1. data integrity (catalog as source of truth) ---------- */
-t.ok(PRODS.length === 45, "45 products");
-t.ok(CATS.length === 8, "8 categories");
+t.ok(ALL_PRODS.length === 45, "45 products in the data");
+t.ok(ALL_CATS.length === 8, "8 categories in the data");
+t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug === "pets").comingSoon, "pets is coming soon: 7 live categories, 39 live products");
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
 // draft pieces (no catalog photography yet) render the designed tint placeholder instead of a photo
 const DRAFT_CATS = new Set(["pets"]);
 for (const [slug, n] of Object.entries(COUNTS)) {
-  t.ok(PRODS.filter((p) => p.category === slug).length === n, `${slug} has ${n} products`);
+  t.ok(ALL_PRODS.filter((p) => p.category === slug).length === n, `${slug} has ${n} products`);
 }
-for (const p of PRODS) {
+for (const p of ALL_PRODS) {
   t.ok(p.tiers.length === 4, `${p.slug}: 4 tiers`);
   t.ok(p.ref && p.type && p.description && p.customization.length && p.features && p.features.length, `${p.slug}: catalog copy complete`);
   t.ok(p.image ? exists(p.image) : DRAFT_CATS.has(p.category), `${p.slug}: image file exists or draft placeholder (${p.image})`);
   t.ok(p.imageLabel && p.imageLabel.length > 10, `${p.slug}: alt text present`);
   t.ok(p.specifications.some((s) => s.label === "Reference" && s.value === p.ref), `${p.slug}: ref spec`);
 }
-for (const c of CATS) {
+for (const c of ALL_CATS) {
   t.ok(c.image ? exists(c.image) : DRAFT_CATS.has(c.slug), `${c.slug}: category hero image exists or draft placeholder`);
   t.ok(c.tagline, `${c.slug}: catalog tagline`);
 }
@@ -38,12 +39,13 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
 /* ---------- 2. homepage: images, links, pricing-free ---------- */
 {
   const dom = homeDom(); const doc = dom.window.document;
-  const cards = [...doc.querySelectorAll("#atelierGrid a.at-card")];
+  const cards = [...doc.querySelectorAll("#atelierGrid .at-card")];
   t.ok(cards.length === 8, "homepage renders 8 category cards");
   cards.forEach((card) => {
     const img = card.querySelector("img.ph__img");
-    const draft = DRAFT_CATS.has(card.getAttribute("href").split("/").filter(Boolean).pop());
-    t.ok(draft ? (!img && card.querySelector(".ph__cap")) : (img && img.getAttribute("alt")), "homepage card has real image with alt (or draft placeholder): " + card.getAttribute("href"));
+    const href = card.getAttribute("href");
+    const soon = card.classList.contains("at-card--soon");
+    t.ok(img && img.getAttribute("alt") && (soon ? (!href && card.tagName === "DIV" && /coming soon/i.test(card.textContent)) : href), "homepage card has a real image with alt and either links or says coming soon: " + (href || card.querySelector("h3").textContent));
   });
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
@@ -129,7 +131,7 @@ auditDoc(homeDom().window.document, "[home]");
 }
 {
   const doc = catalogDom("#/products").window.document;
-  t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === 8, "landing: 8 category cards");
+  t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === CATS.length, "landing: one card per live category (" + CATS.length + ")");
   t.ok(doc.querySelectorAll("#catalogCategories .ccard img.ph__img").length === CATS.filter((c) => c.image).length, "landing: real category images for every photographed category");
   auditDoc(doc, "[landing]");
 }

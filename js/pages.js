@@ -286,8 +286,9 @@ window.HL_PAGES = (function () {
   var LOOKBOOK_PDF = "downloads/hl-supply-lookbook.pdf";
 
   function lookbookHTML() {
-    var cats = (window.HL_CATEGORIES || []).map(function (c) { return c.name; });
-    var n = (window.HL_PRODUCTS || []).length;
+    var live = (window.HL_CATEGORIES || []).filter(function (c) { return !c.comingSoon; });
+    var cats = live.map(function (c) { return c.name; });
+    var n = (window.HL_PRODUCTS || []).filter(function (p) { return live.some(function (c) { return c.slug === p.category; }); }).length;
     return (
       crumbs("Lookbook") +
       hero("HL Supply / Lookbook", "The Collection Lookbook",

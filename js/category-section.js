@@ -27,9 +27,11 @@
     .map(function (cat, i) {
       // feature and small cards are near-square; use the square crop when the category has one
       var img = cat.size !== "wide" && cat.imageSquare ? cat.imageSquare : cat.image;
+      var soon = !!cat.comingSoon;
+      var tag = soon ? "div" : "a";
       return (
-        '<a class="at-card at-card--' + cat.size + " accent-" + cat.accent + " " + cat.micro + '"' +
-        ' href="' + esc(window.HLRoutes ? window.HLRoutes.href("#/products/" + cat.slug) : "products.html#/products/" + cat.slug) + '"' +
+        "<" + tag + ' class="at-card at-card--' + cat.size + (soon ? " at-card--soon" : "") + " accent-" + cat.accent + " " + cat.micro + '"' +
+        (soon ? "" : ' href="' + esc(window.HLRoutes ? window.HLRoutes.href("#/products/" + cat.slug) : "products.html#/products/" + cat.slug) + '"') +
         ' style="--stagger:' + i + '"' +
         ">" +
         '  <div class="at-card__media ph' + (img ? " ph--cover" : "") + '">' +
@@ -45,9 +47,9 @@
         '    <span class="at-card__accent" aria-hidden="true"></span>' +
         "    <h3>" + esc(cat.name) + "</h3>" +
         "    <p>" + esc(cat.line) + "</p>" +
-        '    <span class="at-card__cta">See the pieces ' + arrowSVG + "</span>" +
+        (soon ? '    <span class="at-card__cta at-card__cta--soon">Coming soon</span>' : '    <span class="at-card__cta">See the pieces ' + arrowSVG + "</span>") +
         "  </div>" +
-        "</a>"
+        "</" + tag + ">"
       );
     })
     .join("");

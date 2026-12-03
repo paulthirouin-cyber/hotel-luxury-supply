@@ -225,7 +225,10 @@ window.HL_CATEGORIES = [
     catalogIntro: "Luxury properties now welcome the four-legged guest; the Pet Collection gives that welcome a branded object in the room and in the boutique.",
     name: "Pets",
     line: "Bowls, bandanas, and leads made for the four-legged guest.",
-    imageLabel: "Etched steel bowl and bandana beside a suite doorway in afternoon light.",
+    comingSoon: true, // 2026-12-02: shown on the homepage as "Coming soon", no pages built or linked until Paul reopens the category
+    image: A("assets/catalog/cat-pets.jpg"),
+    imageSquare: A("assets/catalog/cat-pets-square.jpg"),
+    imageLabel: "Cream canvas bone toy with navy piping on a sunlit stone ledge beside a sage linen napkin and a teak chair.",
     tint: "tint-terra",
     accent: "terracotta",
     micro: "micro-deboss",

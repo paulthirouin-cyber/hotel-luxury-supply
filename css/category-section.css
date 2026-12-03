@@ -362,3 +362,20 @@
   .at-card:hover .at-card__panel { transform: none; }
   .micro-sheen:hover .at-card__micro::before { transform: translateX(-140%) rotate(6deg); }
 }
+
+/* ---- coming-soon card (not a link): still, labelled, no hover motion ---- */
+.at-card--soon { cursor: default; }
+.at-card--soon:hover,
+.categories.will-reveal.is-inview .at-card--soon:hover { transform: none; }
+.at-card--soon:hover .at-card__media .ph__img,
+.at-card--soon:hover .at-card__media .ph__art,
+.at-card--soon:hover .at-card__panel { transform: none; }
+.at-card--soon:hover .at-card__media::after { opacity: 0; }
+.at-card--soon .at-card__media::before {
+  content: "Coming soon";
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  font-family: var(--sans, "Hanken Grotesk", sans-serif); font-size: 10px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--navy, #11224B); background: rgba(252, 248, 238, 0.92); padding: 7px 10px 6px; border-radius: 2px;
+}
+.at-card__cta--soon { color: var(--chrome-text, #56617A); }
+.at-card--soon:hover .at-card__cta { color: var(--chrome-text, #56617A); }

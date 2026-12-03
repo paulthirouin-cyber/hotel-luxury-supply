@@ -115,15 +115,15 @@ function auditPage(url) {
 
 {
   const doc = auditPage("/");
-  t.ok(doc.querySelectorAll("#atelierGrid a.at-card").length === 8, "home: 8 category cards in source");
-  const sizes = [...doc.querySelectorAll("#atelierGrid a.at-card")].map((a) => (a.className.match(/at-card--(\w+)/) || [])[1]);
+  t.ok(doc.querySelectorAll("#atelierGrid .at-card").length === 8, "home: 8 category cards in source");
+  const sizes = [...doc.querySelectorAll("#atelierGrid .at-card")].map((a) => (a.className.match(/at-card--(\w+)/) || [])[1]);
   const span = { feature: 6, small: 3, wide: 6 };
   t.ok(sizes.reduce((n, s) => n + span[s], 0) + span.feature === 36, "home: atelier grid closes with no orphan row (" + sizes.join(",") + ")");
   t.ok(doc.querySelector('#atelierGrid a[href="/products/hats/"]'), "home: category card links clean URL");
 }
 {
   const doc = auditPage("/products/");
-  t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === 8, "landing: 8 category cards in source");
+  t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === CATS.length, "landing: one card per live category in source (" + CATS.length + ")");
   t.ok(!/\.ccard:nth-child\(n \+ 5\)/.test(doc.querySelector("head style").textContent), "landing: symmetric 4x2 category grid (no span-4 tail rule)");
   t.ok(doc.getElementById("viewLanding").hasAttribute("data-prerendered"), "landing: marked prerendered");
   t.ok(!doc.getElementById("viewCategory") && !doc.getElementById("viewProduct") && !doc.getElementById("viewQuote"), "landing: other views stripped");
@@ -307,12 +307,14 @@ function liveDom(url, opts) {
 }
 
 /* ---------- Phase 4: guides, glossary, link mesh ---------- */
-const GUIDES = fs.readdirSync(path.join(ROOT, "content", "guides")).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, ""));
-t.ok(GUIDES.length === 13, "8 buying guides + 5 comparisons in content/guides (" + GUIDES.length + ")");
+const ALL_GUIDES = fs.readdirSync(path.join(ROOT, "content", "guides")).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, ""));
+t.ok(ALL_GUIDES.length === 13, "8 buying guides + 5 comparisons in content/guides (" + ALL_GUIDES.length + ")");
+// a coming-soon category's guide stays in the repo but is not built
+const GUIDES = ALL_GUIDES.filter((g) => { const m = fs.readFileSync(path.join(ROOT, "content", "guides", g + ".md"), "utf8").match(/^category:\s*(\S+)/m); return !m || CATS.some((c) => c.slug === m[1]); });
 t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossary exist");
 {
   const doc = auditPage("/guides/");
-  t.ok(doc.querySelectorAll(".gcard").length === 8 + COMPARISONS.length + USECASES.length && doc.querySelector('a[href="/glossary/"]') && doc.querySelector('a[href="/for/"]'), "guides index: 8 guides + comparisons + programs, glossary + programs links (" + doc.querySelectorAll(".gcard").length + ")");
+  t.ok(doc.querySelectorAll(".gcard").length === CATS.length + COMPARISONS.length + USECASES.length && doc.querySelector('a[href="/glossary/"]') && doc.querySelector('a[href="/for/"]'), "guides index: one guide per live category + comparisons + programs, glossary + programs links (" + doc.querySelectorAll(".gcard").length + ")");
 }
 for (const c of CATS) {
   const url = "/guides/" + c.guide + "/";
@@ -453,7 +455,10 @@ for (const c of COLS) {
     const doc = staticDom("/products/" + p.category + "/" + p.slug + "/").window.document;
     t.ok(p.collections.every((s) => doc.querySelector('.pd__collections a[href="/collections/' + s + '/"]')), p.slug + ": Featured in links");
   });
-  t.ok(!staticDom("/products/pets/companion-bowl/").window.document.querySelector(".pd__collections"), "product without collections has no Featured-in block");
+  const bare = PRODS.find((p) => !p.collections.length);
+  t.ok(bare && !staticDom("/products/" + bare.category + "/" + bare.slug + "/").window.document.querySelector(".pd__collections"), "product without collections has no Featured-in block");
+  t.ok(!distExists("/products/pets/") && !distExists("/guides/custom-hotel-pet-amenities/") && !readDist("sitemap.xml").includes("/pets/") && !readDist("llms.txt").includes("/products/pets/"), "coming-soon pets category has no pages, sitemap or llms entries");
+  t.ok(!staticDom("/").window.document.querySelector('a[href^="/products/pets"]') && !staticDom("/products/").window.document.querySelector('a[href^="/products/pets"]'), "nothing links to the coming-soon category");
   const llms = readDist("llms.txt");
   t.ok(/## Collections/.test(llms) && COLS.every((c) => llms.includes("/collections/" + c.slug + "/")), "llms.txt lists collections");
   const sm = readDist("sitemap.xml");
@@ -634,7 +639,7 @@ function ldOf(url) {
   const { graph, types } = ldOf("/products/");
   t.ok(types.includes("CollectionPage") && types.includes("BreadcrumbList"), "landing: CollectionPage + BreadcrumbList");
   const list = graph.find((n) => n["@type"] === "CollectionPage").mainEntity;
-  t.ok(list["@type"] === "ItemList" && list.numberOfItems === 8, "landing: ItemList of 8 categories");
+  t.ok(list["@type"] === "ItemList" && list.numberOfItems === CATS.length, "landing: ItemList of live categories (" + CATS.length + ")");
 }
 for (const c of CATS) {
   const url = "/products/" + c.slug + "/";

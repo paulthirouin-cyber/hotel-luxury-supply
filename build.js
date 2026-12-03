@@ -50,7 +50,13 @@ const STATIC_DIRS = ["css", "js", "assets"];
 function loadData() {
   const dom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
   ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js"].forEach((f) => dom.window.eval(read(f)));
-  return { CATS: dom.window.HL_CATEGORIES, PRODS: dom.window.HL_PRODUCTS, COLS: dom.window.HL_COLLECTIONS };
+  // A category flagged comingSoon stays in the data (the homepage shows its card) but gets no pages,
+  // no product pages, no guide, no sitemap or llms entries, and nothing links to it.
+  const CATS = dom.window.HL_CATEGORIES.filter((c) => !c.comingSoon);
+  const PRODS = dom.window.HL_PRODUCTS.filter((p) => CATS.some((c) => c.slug === p.category));
+  // slugs that exist in the data but are parked: content links to them are dropped silently instead of failing the build
+  const PARKED = new Set(dom.window.HL_CATEGORIES.filter((c) => c.comingSoon).flatMap((c) => [c.slug, c.guide].filter(Boolean)).concat(dom.window.HL_PRODUCTS.filter((p) => !PRODS.includes(p)).map((p) => p.slug)));
+  return { CATS, PRODS, COLS: dom.window.HL_COLLECTIONS, PARKED };
 }
 
 /* ---------------- page meta ---------------- */
@@ -350,7 +356,7 @@ function versionAssetUrlsInScripts() {
 /* ---------------- main ---------------- */
 
 function build() {
-  const { CATS, PRODS, COLS } = loadData();
+  const { CATS, PRODS, COLS, PARKED } = loadData();
   const WORK = content.loadWork();
   WORK_LIVE = WORK.length > 0;
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -428,10 +434,10 @@ function build() {
     CATALOG_SCRIPTS.forEach((f) => probe.window.eval(read(f)));
     const PAGES = probe.window.HL_PAGES;
     const helpers = { cardHTML: probe.window.HLCatalog.cardHTML };
-    const GUIDES = content.loadGuides();
+    const GUIDES = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category)); // a coming-soon category's guide waits with it
     const USECASES = content.loadUseCases();
     const GLOSSARY = content.loadGlossary();
-    const data = { CATS, PRODS, COLS, GUIDES, USECASES, WORK, PAGES, GLOSSARY };
+    const data = { CATS, PRODS, COLS, GUIDES, USECASES, WORK, PAGES, GLOSSARY, PARKED };
     GUIDES.forEach((g) => { const c = CATS.find((x) => x.slug === g.meta.category); g.categoryName = c ? c.name : ""; });
     // every category must point at an existing guide and vice versa
     CATS.forEach((c) => { if (c.guide && !GUIDES.find((g) => g.slug === c.guide)) throw new Error("category " + c.slug + " points at missing guide " + c.guide); });

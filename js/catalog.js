@@ -7,8 +7,8 @@
 (function () {
   "use strict";
 
-  var CATS = window.HL_CATEGORIES || [];
-  var PRODS = window.HL_PRODUCTS || [];
+  var CATS = (window.HL_CATEGORIES || []).filter(function (c) { return !c.comingSoon; });
+  var PRODS = (window.HL_PRODUCTS || []).filter(function (p) { return CATS.some(function (c) { return c.slug === p.category; }); });
   var COLS = window.HL_COLLECTIONS || [];
   var COLS = window.HL_COLLECTIONS || [];
   var P = window.HLPricing;

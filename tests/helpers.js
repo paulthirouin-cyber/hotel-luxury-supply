@@ -65,7 +65,10 @@ function data() {
   dom.window.eval(read("js/categories.js"));
   dom.window.eval(read("js/products.js"));
   dom.window.eval(read("js/collections.js"));
-  return { CATS: dom.window.HL_CATEGORIES, PRODS: dom.window.HL_PRODUCTS, COLS: dom.window.HL_COLLECTIONS };
+  const ALL_CATS = dom.window.HL_CATEGORIES, ALL_PRODS = dom.window.HL_PRODUCTS;
+  const CATS = ALL_CATS.filter((c) => !c.comingSoon); // live categories (what gets pages); ALL_* for data integrity
+  const PRODS = ALL_PRODS.filter((p) => CATS.some((c) => c.slug === p.category));
+  return { CATS, PRODS, COLS: dom.window.HL_COLLECTIONS, ALL_CATS, ALL_PRODS };
 }
 
 function harness(name) {

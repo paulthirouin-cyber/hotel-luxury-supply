@@ -258,7 +258,8 @@ function renderGlossary(data) {
     groups[L].push(t);
   });
   const resolver = makeResolver(data);
-  const relLinks = (t) => (t.related || []).map((ref) => {
+  const parked = data.PARKED || new Set();
+  const relLinks = (t) => (t.related || []).filter((ref) => !parked.has(ref.split(":").pop())).map((ref) => {
     const [kind, slug] = ref.includes(":") ? ref.split(":") : ["page", ref];
     return '<a href="' + esc(resolver(kind, slug)) + '">' + esc(labelFor(ref, data)) + "</a>";
   }).join("");
@@ -271,7 +272,7 @@ function renderGlossary(data) {
       '<section class="glossary-group" id="letter-' + L.toLowerCase() + '"><h2>' + L + "</h2><dl>" +
       groups[L].map((t) =>
         '<div class="glossary-term" id="' + esc(t.slug) + '"><dt>' + esc(t.term) + "</dt><dd><p>" + esc(t.definition) + "</p>" +
-        (t.related && t.related.length ? '<p class="glossary-related"><span>See</span>' + relLinks(t) + "</p>" : "") + "</dd></div>").join("") +
+        (t.related && relLinks(t) ? '<p class="glossary-related"><span>See</span>' + relLinks(t) + "</p>" : "") + "</dd></div>").join("") +
       "</dl></section>").join("") +
     '<section class="page-cta"><h2>Need a term defined for your project?</h2><p>The concierge answers specification questions before a quote is ever built. Send the brief and we’ll translate it into product terms.</p>' +
     '<div class="btn-row"><a class="btn btn--solid" href="/contact/">Speak with the Concierge</a><a class="btn" href="/guides/">Read the guides</a></div></section>';
