@@ -79,7 +79,7 @@ function fillContact(win, doc) {
     click(win, doc.getElementById("btnSubmit")); await flush();
     const s = sent[1];
     t.ok(q.textContent.includes("Your selections have been sent to the concierge.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items), "quote success: logo uploaded as a file, email/subject/form_type/items present");
-    t.ok(!/Confirmation sent/i.test(q.textContent) && q.textContent.includes("Project email") && q.textContent.includes("paul@grandriviera.com"), "quote success names the project email and does not claim a confirmation was sent");
+    t.ok(!/Confirmation sent/i.test(q.textContent) && !/Project email/.test(q.textContent) && q.textContent.includes("We'll reply to") && q.textContent.includes("paul@grandriviera.com"), "quote success says we'll reply to the email and does not claim a confirmation was sent");
   }
   /* limits: never queue a file that would make the submission fail */
   {
@@ -88,12 +88,12 @@ function fillContact(win, doc) {
     const queued = [];
     for (let i = 0; i < 10; i++) queued.push({ name: "f" + i + ".png", size: 10 });
     const eleventh = HL.takeFiles(queued, [{ name: "extra.png", size: 10 }]);
-    t.ok(eleventh.files.length === 10 && eleventh.rejected && eleventh.rejected.reason === "too-many", "11th file is refused and not queued");
+    t.ok(eleventh.files.length === 10 && eleventh.rejected && eleventh.rejected.reason === "too-many" && eleventh.rejected.html.includes("You can attach up to 10 files. Please remove a few, or send the rest to ") && eleventh.rejected.html.includes('href="mailto:info@hotelluxurysupply.com"'), "11th file is refused and not queued, with the file-count copy");
     const over = HL.takeFiles([], [{ name: "huge.png", size: 26 * 1024 * 1024 }, small]);
     t.ok(over.files.length === 1 && over.files[0].name === "a.png" && over.rejected.reason === "file-too-large", "oversize file is skipped; a smaller file in the same batch is kept");
     const chunk = { name: "c.bin", size: 20 * 1024 * 1024 };
     const total = HL.takeFiles([], [chunk, chunk, chunk, chunk, chunk]);
-    t.ok(total.files.length === 4 && total.rejected.reason === "too-big", "combined files stay under the 100 MB request cap");
+    t.ok(total.files.length === 4 && total.rejected.reason === "too-big" && total.rejected.html.includes("Together, these files are over 95 MB. Please remove one or two, or send the larger files to ") && total.rejected.html.includes('href="mailto:info@hotelluxurysupply.com"'), "combined files stay under the 95 MB request cap");
   }
   /* honeypots on the forms that did not used to carry one through */
   {
@@ -104,10 +104,10 @@ function fillContact(win, doc) {
     doc.getElementById("lb-website").value = "http://spam.example";
     click(win, doc.getElementById("lbSubmit"));
     await flush();
-    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden, "lookbook honeypot: success shown, nothing sent");
+    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and the concierge will reply within one business day."), "lookbook honeypot: success shown, nothing sent");
     click(win, doc.getElementById("lbSampleKit"));
     await flush();
-    t.ok(sent.length === 0 && !/confirm/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot, and its success copy does not say a confirmation was sent");
+    t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("The concierge will be in touch within one business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a reply, not a confirmation email");
   }
   {
     const win = catalogDom("#/contact").window, doc = win.document;

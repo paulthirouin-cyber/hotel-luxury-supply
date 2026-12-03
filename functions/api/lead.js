@@ -24,7 +24,7 @@ function autoReply(lead, email) {
   const next = lead.type === "lookbook"
     ? `The lookbook opened on the page you submitted from; if you need it again, write back and we will send the PDF. If a piece caught your eye, build a quote at <a href="${SITE}/products/">${SITE}/products/</a> and the concierge replies with direction.`
     : lead.type === "sample-kit"
-      ? "We will confirm the sample kit and the delivery address by email before it ships."
+      ? "The concierge will be in touch within one business day to confirm the kit and the delivery address."
       : `A member of our team follows up on every ${label} and replies the same business day (Monday to Friday) with product direction and next steps, usually with a few questions to shape the brief.${refLine}`;
   const html = `<div style="font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;color:#11224B;max-width:600px;line-height:1.55">
 <p style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#56617A">HL Supply · Concierge</p>

@@ -209,7 +209,7 @@ window.HLQuotePage = (function () {
       "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
-      "    <div><dt>Project email</dt><dd>" + esc(sub.email) + "</dd></div>" +
+      "    <div><dt>We'll reply to</dt><dd>" + esc(sub.email) + "</dd></div>" +
       "    <div><dt>Artwork received</dt><dd>" + artwork + "</dd></div>" +
       "  </dl>" +
       '  <div class="btn-row">' +

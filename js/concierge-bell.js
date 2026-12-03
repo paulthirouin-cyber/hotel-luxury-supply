@@ -67,7 +67,7 @@
     "    </form>" +
     '    <div class="cbell-success" role="status">' +
     '      <div class="cbell-success__rule" aria-hidden="true"></div>' +
-    "      <p>The concierge has your request. We\u2019ll be in touch shortly.</p>" +
+    "      <p>The concierge has your request. We'll reply within one business day.</p>" +
     "    </div>" +
     "  </div>" +
     "</aside>";

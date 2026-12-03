@@ -210,12 +210,12 @@ window.HL_PAGES = (function () {
       '      <input type="text" name="website" id="cf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '      <div class="qerror" id="cfError" role="alert" hidden></div>' +
       '      <button type="submit" class="btn btn--solid qaction" id="cfSubmit">Send to Concierge</button>' +
-      '      <p class="qnote">Reviewed by the concierge team. We reply by email, usually with a few questions to shape the direction.</p>' +
+      '      <p class="qnote">Reviewed by the concierge team. We reply within one business day, usually with a few questions to shape the direction.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="contactSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
       "      <h2>The concierge has your request.</h2>" +
-      "      <p>We’ll be in touch shortly. In the meantime, the catalog and the Bespoke Design Studio are open.</p>" +
+      "      <p>We'll reply within one business day. In the meantime, the catalog and the Bespoke Design Studio are open.</p>" +
       '      <div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + HOME() + '">Back to Home</a></div>' +
       "    </div>" +
       "  </section>" +
@@ -320,7 +320,7 @@ window.HL_PAGES = (function () {
       '      <input type="text" name="website" id="lb-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '      <div class="qerror" id="lbError" role="alert" hidden></div>' +
       '      <button type="submit" class="btn btn--solid qaction" id="lbSubmit">Send Me the Lookbook</button>' +
-      '      <p class="qnote">PDF, about 1.5 MB. The concierge may follow up by email; no newsletter.</p>' +
+      '      <p class="qnote">PDF, about 1.5 MB. The concierge replies within one business day; no newsletter.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="lookbookSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
@@ -328,7 +328,7 @@ window.HL_PAGES = (function () {
       '      <div class="btn-row"><a class="btn btn--solid" id="lbDownload" href="' + A(LOOKBOOK_PDF) + '" download="HL-Supply-Lookbook.pdf">Download the Lookbook (PDF)</a><a class="btn" href="' + U("#/products") + '">Explore the Catalog</a></div>' +
       '      <div class="lookbook-samples" id="lbSamples">' +
       "        <h3>Prefer to hold the materials?</h3>" +
-      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge will be in touch.</p>" +
+      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge will reply within one business day.</p>" +
       '        <button type="button" class="btn" id="lbSampleKit">Request the Sample Kit</button>' +
       "      </div>" +
       "    </div>" +
@@ -406,7 +406,7 @@ window.HL_PAGES = (function () {
         HL.busy(kit, false);
         if (!res.ok) { HL.showFailure(kerr, res); return; }
         if (HL.track) HL.track("Sample Kit Request");
-        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will be in touch about the kit and the delivery address.</p>";
+        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will be in touch within one business day to confirm the kit and the delivery address.</p>";
       });
     });
   }

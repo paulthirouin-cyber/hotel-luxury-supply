@@ -38,7 +38,8 @@ window.HLLeads = (function () {
   var CONTACT_EMAIL = "info@hotelluxurysupply.com";
   var MAX_FILE_BYTES = 25 * 1024 * 1024;   // Formspree: 25 MB per file
   var MAX_FILES = 10;                      // Formspree: 10 files per submission
-  var MAX_REQUEST_BYTES = 95 * 1024 * 1024; // Formspree: 100 MB per request, with headroom
+  var MAX_REQUEST_MB = 95;                 // same MB unit as the 25 MB check: 1024 x 1024 bytes
+  var MAX_REQUEST_BYTES = MAX_REQUEST_MB * 1024 * 1024; // under Formspree's 100 MB request cap
   var TIMEOUT_MS = 30000;                  // Formspree requests must finish within 30 s
 
   // Customer-facing copy (from the Copy Director, verbatim)
@@ -47,10 +48,9 @@ window.HLLeads = (function () {
     '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a> and we'll take it from there. Everything you entered is still here.";
   var FILE_TOO_LARGE_HTML = "This file is over 25 MB. Please upload a smaller version, or send it to " +
     '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a> after you submit.";
-  // Not yet reviewed by the Copy Director
-  var TOO_MANY_FILES_HTML = "Please attach up to 10 files. Send any others to " +
+  var TOO_MANY_FILES_HTML = "You can attach up to 10 files. Please remove a few, or send the rest to " +
     '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a> after you submit.";
-  var TOO_BIG_TOTAL_HTML = "These files are too large to send together. Please attach fewer or smaller files, or send them to " +
+  var TOO_BIG_TOTAL_HTML = "Together, these files are over " + MAX_REQUEST_MB + " MB. Please remove one or two, or send the larger files to " +
     '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a> after you submit.";
 
   var OUTBOX = "hl_leads_outbox_v1";
