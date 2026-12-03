@@ -465,7 +465,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Contact Information",
-          "<p>For all privacy inquiries, legal notices, or data requests, please contact:<br />HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+          "<p>For all privacy inquiries, legal notices, or data requests, please contact:<br />HL Supply LLC · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
         ]
       ]
     },
@@ -504,7 +504,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Contact Information",
-          "<p>HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+          "<p>HL Supply LLC · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
         ]
       ]
     },
@@ -539,7 +539,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Contact Us",
-          "<p>HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+          "<p>HL Supply LLC · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
         ]
       ]
     },
@@ -554,7 +554,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Pricing and Shipping",
-          "<ul><li><strong>Per-Unit Pricing:</strong> Prices shown are per unit and depend on style and quantity, plus a one-time $95 logo setup fee per logo.</li><li><strong>Shipping Quoted Separately:</strong> Shipping and any applicable duties or customs charges are not included in the per-unit price; they are quoted separately and confirmed with your final quote.</li><li><strong>Regulatory Changes:</strong> We reserve the right to adjust website pricing at any time to reflect changes in material costs or trade policy.</li></ul>"
+          "<ul><li><strong>Per-Unit Pricing:</strong> Prices shown are per unit and depend on style and quantity.</li><li><strong>Shipping Quoted Separately:</strong> Shipping and any applicable duties or customs charges are not included in the per-unit price; they are quoted separately and confirmed with your final quote.</li><li><strong>Regulatory Changes:</strong> We reserve the right to adjust website pricing at any time to reflect changes in material costs or trade policy.</li></ul>"
         ],
         [
           "Product Variance and Color Accuracy",
@@ -601,11 +601,11 @@ window.HL_PAGES = (function () {
         ],
         [
           "Known Limitations and Alternatives",
-          "<p>Despite our efforts, some limitations may exist.</p><ul><li><strong>Artwork Upload Forms:</strong> Some users on older screen readers may encounter difficulty with the drag-and-drop artwork upload.</li><li><strong>Our Solution:</strong> If you encounter any issue uploading a logo or reviewing a proof, please call us at <a href=\"tel:+13022039882\">(302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>, and our team will manually process your assets and describe all design proofs.</li></ul>"
+          "<p>Despite our efforts, some limitations may exist.</p><ul><li><strong>Artwork Upload Forms:</strong> Some users on older screen readers may encounter difficulty with the drag-and-drop artwork upload.</li><li><strong>Our Solution:</strong> If you encounter any issue uploading a logo or reviewing a proof, please call us at <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>, and our team will manually process your assets and describe all design proofs.</li></ul>"
         ],
         [
           "Feedback",
-          "<p>We welcome your feedback on the accessibility of our website. If you encounter barriers, please contact us:<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a><br />We aim to respond to accessibility feedback within two (2) business days.</p>"
+          "<p>We welcome your feedback on the accessibility of our website. If you encounter barriers, please contact us:<br />Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a><br />We aim to respond to accessibility feedback within two (2) business days.</p>"
         ],
         [
           "Assessment Approach",
@@ -644,7 +644,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Contact Information",
-          "<p>HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+          "<p>HL Supply LLC · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
         ]
       ]
     }
