@@ -297,7 +297,7 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [Product catalog](${SITE}/products/)`,
     `- [Bespoke Atelier](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
     `- [About HL Supply](${SITE}/about/)`,
-    `- [How it works](${SITE}/process/): Begin, Shape, Make, Deliver`,
+    `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,
     `- [Contact the concierge](${SITE}/contact/)`,
     `- [Buying guides](${SITE}/guides/)`,
     `- [Glossary of customization terms](${SITE}/glossary/)`,

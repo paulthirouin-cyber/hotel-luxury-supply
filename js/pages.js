@@ -115,9 +115,9 @@ window.HL_PAGES = (function () {
   var STEPS = [
     ["I", "Begin", "Choose a direction",
       "Start from a catalog category, a specific product, or a guest moment you want to design for. Share the property, the audience, the setting (suite, spa, pool deck, course, boutique), and a target quantity.",
-      "Your part: a brief, a logo or brand guide, and the quantity range. Ours: product recommendations and the questions that shape the piece.",
+      "Your part: a brief, a logo or brand guide, and the quantity range. Ours: product recommendations and the questions that define the piece.",
       "Day one"],
-    ["II", "Shape", "Shape the piece",
+    ["II", "Design", "Design the piece",
       "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware, and packaging are refined. The atelier prepares mockups and a proof for approval.",
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on four quantity tiers.",
       "Proof and quote"],
@@ -150,8 +150,8 @@ window.HL_PAGES = (function () {
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one concierge. A piece is briefed, shaped with the atelier, made, and delivered on a timeline you can plan an opening or a season around.") +
-      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Shape · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>4 per piece</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">HL Supply’s process runs Begin, Shape, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>4 per piece</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
+      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -425,7 +425,7 @@ window.HL_PAGES = (function () {
     },
     process: {
       path: "/process/",
-      title: "How It Works: Begin, Shape, Make, Deliver | HL Supply",
+      title: "How It Works: Begin, Design, Make, Deliver | HL Supply",
       description: "How custom hotel products are made with HL Supply: brief, mockup and proof, 4–6 week production after proof approval, then delivery. Minimums and tiers explained.",
       keywords: ["custom hotel products process", "how to order custom hotel amenities", "custom merchandise lead time"],
       schemaType: "WebPage",
