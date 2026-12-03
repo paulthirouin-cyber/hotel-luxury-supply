@@ -49,7 +49,7 @@
         "Lifestyle context at the property"
       ],
       tint: o.tint,
-      flat: !!o.flat, // opaque 4:3 file with the neutral grey #ECEBE8 baked in (no tint frame, no alpha)
+      flat: !!o.flat, // opaque 4:3 file with the neutral beige #F1ECE6 baked in (no tint frame, no alpha)
       // SEO (defaults generated from catalog copy; hand-tune per product here)
       metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | HL Supply"),
       metaDescription: o.metaDescription || metaDesc(o.description),

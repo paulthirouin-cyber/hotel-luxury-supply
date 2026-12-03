@@ -18,7 +18,7 @@ const HERO_SHARPEN = { sigma: 0.9, m1: 0.8, m2: 1.6, x1: 2, y2: 10, y3: 20 };
 const CARD_WIDTH = 480;
 const DETAIL_WIDTH = 720; // product page hero column (~500px at 1x, ~1000px at 2x)
 const PRINT_WIDTH = 600;
-const CREAM = { r: 236, g: 235, b: 232 }; // product-frame grey #ECEBE8 (same as the bake behind every cutout)
+const CREAM = { r: 241, g: 236, b: 230 }; // product-frame beige #F1ECE6 (same as the bake behind every cutout)
 
 async function main() {
   const files = fs.readdirSync(DIR);
