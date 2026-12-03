@@ -52,7 +52,7 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
   t.ok(!/\$--|MOQ|Quantity Pricing|Add to Quote/.test(doc.body.textContent), "homepage is pricing-free");
-  t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(347\) 669-4417/.test(doc.body.textContent), "real contact in footer");
+  t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(302\) 203-9882/.test(doc.body.textContent), "real contact in footer");
   t.ok(/\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(read("css/styles.css")), "[hidden] overlay guard present");
 }
 
@@ -421,7 +421,7 @@ for (const slug of PAGE_SLUGS) {
   const dom = catalogDom("#/contact"); const win = dom.window, doc = win.document;
   const sent = []; win.fetch = (url, opts) => { sent.push({ url, body: JSON.parse(opts.body) }); return Promise.resolve({ ok: true, status: 200 }); };
   win.HL_LEAD_ENDPOINT = "/api/lead";
-  t.ok(/info@hotelluxurysupply\.com/.test(doc.getElementById("pageMount").textContent) && /\+1 \(347\) 669-4417/.test(doc.getElementById("pageMount").textContent), "contact: NAP present");
+  t.ok(/info@hotelluxurysupply\.com/.test(doc.getElementById("pageMount").textContent) && /\+1 \(302\) 203-9882/.test(doc.getElementById("pageMount").textContent), "contact: NAP present");
   click(win, doc.getElementById("cfSubmit"));
   t.ok(!doc.getElementById("cfError").hidden, "contact: validates");
   type(win, doc.getElementById("cf-name"), "Paul");
