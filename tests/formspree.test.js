@@ -43,7 +43,7 @@ function fillContact(win, doc) {
     t.ok(hp && sent.length === 0, "filled website honeypot: nothing is sent");
     hp.value = "";
     click(win, doc.getElementById("cfSubmit")); await flush();
-    t.ok(sent.length === 1 && sent[0].fields._gotcha === "" && sent[0].fields.page !== undefined && sent[0].fields.subject && sent[0].fields.form_type === "contact", "_gotcha present and empty, subject + form_type + page sent");
+    t.ok(sent.length === 1 && sent[0].fields._gotcha === "" && sent[0].fields.page !== undefined && sent[0].fields.subject === "HL Supply \u2014 Contact message from Paul" && sent[0].fields.form_type === "contact", "_gotcha present and empty, subject names the sender, form_type + page sent");
   }
   /* quote: failure keeps cart + file; oversize file blocked; success uploads */
   {
@@ -60,6 +60,8 @@ function fillContact(win, doc) {
     const sel = doc.getElementById("pd-propertyType"); sel.value = "Hotel / Resort"; sel.dispatchEvent(new win.Event("input", { bubbles: true }));
     type(win, doc.getElementById("pd-destination"), "New York, USA");
     type(win, doc.getElementById("pd-deliveryDate"), "2027-03-01");
+    type(win, doc.getElementById("qline-notes-fairway-golf-cap"), "Left panel embroidery");
+    type(win, doc.getElementById("pd-notes"), "Spring opening, tone on tone");
     click(win, doc.getElementById("btnPdf")); click(win, doc.getElementById("qdocClose"));
     const q = doc.getElementById("quoteMount");
     t.ok(doc.getElementById("q-website") && doc.getElementById("q-website").classList.contains("hp-field"), "quote form keeps the website honeypot");
@@ -78,7 +80,7 @@ function fillContact(win, doc) {
     sent.mode = "ok";
     click(win, doc.getElementById("btnSubmit")); await flush();
     const s = sent[1];
-    t.ok(q.textContent.includes("Your selections have been sent to the concierge.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items), "quote success: logo uploaded as a file, email/subject/form_type/items present");
+    t.ok(q.textContent.includes("Your selections have been sent to the concierge.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items) && /Notes: Left panel embroidery/.test(s.fields.Items) && s.fields["Details notes"] === "Spring opening, tone on tone", "quote success: logo uploaded, and line notes plus project notes are in the payload");
     t.ok(!/Confirmation sent/i.test(q.textContent) && !/Project email/.test(q.textContent) && q.textContent.includes("We'll reply to") && q.textContent.includes("paul@grandriviera.com"), "quote success says we'll reply to the email and does not claim a confirmation was sent");
   }
   /* limits: never queue a file that would make the submission fail */
@@ -104,10 +106,10 @@ function fillContact(win, doc) {
     doc.getElementById("lb-website").value = "http://spam.example";
     click(win, doc.getElementById("lbSubmit"));
     await flush();
-    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and the concierge will reply within one business day."), "lookbook honeypot: success shown, nothing sent");
+    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and the concierge will reply the same business day.") && doc.body.textContent.includes("Yours to download. No newsletter, and no follow-up unless you ask."), "lookbook honeypot: success shown, nothing sent");
     click(win, doc.getElementById("lbSampleKit"));
     await flush();
-    t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("The concierge will be in touch within one business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a reply, not a confirmation email");
+    t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("The concierge will be in touch the same business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a same-day reply, not a confirmation email");
   }
   {
     const win = catalogDom("#/contact").window, doc = win.document;
@@ -119,6 +121,14 @@ function fillContact(win, doc) {
     click(win, doc.querySelector(".cbell-submit"));
     await flush();
     t.ok(sent.length === 0 && doc.getElementById("cbellDrawer").classList.contains("is-sent"), "concierge honeypot: success shown, nothing sent");
+  }
+  {
+    const win = catalogDom("#/contact").window;
+    const sent = spyFormspree(win);
+    await win.HLLeads.send("contact", { name: "Jane\r\nDoe", email: "jane@grandriviera.com", message: "Hello" });
+    t.ok(sent[0].fields.subject === "HL Supply \u2014 Contact message from Jane Doe" && !/[\r\n]/.test(sent[0].fields.subject), "contact subject includes the sender name, with line breaks stripped");
+    await win.HLLeads.send("concierge", { name: "Jane Doe", email: "jane@grandriviera.com", message: "Hello" });
+    t.ok(sent[1].fields.subject === "HL Supply \u2014 Concierge request from Jane Doe", "concierge subject includes the sender name");
   }
   {
     const win = catalogDom("#/products/hats/fairway-golf-cap").window, doc = win.document;

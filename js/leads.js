@@ -156,12 +156,17 @@ window.HLLeads = (function () {
   function emailOf(p) {
     return String(p.email || (p.details && p.details.email) || (p.contact && p.contact.email) || "").trim();
   }
+  function nameOf(p) {
+    return String(p.name || (p.details && p.details.name) || (p.contact && p.contact.name) || "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  }
 
   function buildForm(type, payload, entry, opts) {
     var fd = new window.FormData();
     var ref = (opts && opts.reference) || referenceOf(payload);
     var email = emailOf(payload);
+    var who = nameOf(payload);
     var subject = "HL Supply \u2014 " + (SUBJECT_LABEL[type] || "Request") + (ref ? " " + ref : "");
+    if ((type === "contact" || type === "concierge") && who) subject += " from " + who;
     if (opts && opts.subject) subject = opts.subject;
     var skip = { website: 1, email: 1, subject: 1 };
     fd.append("email", email);            // Formspree sets Reply-To from this
