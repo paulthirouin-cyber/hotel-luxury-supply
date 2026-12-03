@@ -207,7 +207,7 @@ function liveDom(url, opts) {
   type(win, input, "40");
   t.ok(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent.includes("Minimum order"), "static: MOQ warning");
   doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
-  t.ok(input.value === "250", "static: tier click sets quantity");
+  t.ok(input.value === "500", "static: tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
   t.ok(doc.getElementById("quoteCount").textContent === "1" && !doc.getElementById("quoteCount").hidden, "static: add to quote updates chip");
   t.ok(JSON.parse(win.localStorage.getItem("hl_quote_v2")).items[0].slug === "fairway-golf-cap", "static: quote persisted");

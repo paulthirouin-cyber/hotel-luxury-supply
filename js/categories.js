@@ -40,7 +40,7 @@ window.HL_CATEGORIES = [
     guideTitle: "Custom Hotel & Resort Hats: The Complete Buyer’s Guide",
     directAnswer: "Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in your property’s colors for clubs, courses, cabanas, and guest retail. HL Supply’s six hat styles start at 100 units, with quantity tiers on each product page and in-house embroidery. Every hat is proofed for placement and thread color before production.",
     faqs: [
-      { q: "What is the minimum order for custom resort hats?", a: "Hat styles start at 100 units. The caps are tiered at 100, 250, 500, and 1,000 units; the bucket hat has its own ladder on the product page. Pricing is confirmed at quote review once the embroidery and color details are set." },
+      { q: "What is the minimum order for custom resort hats?", a: "Hat styles start at 100 units. The caps are priced from 250 units, at 250, 500, 1,000, and 2,500; quantities between 100 and 249 are confirmed with the quote. The bucket hat has its own ladder on the product page." },
       { q: "Which hat styles can be customized for a hotel or club?", a: "Six silhouettes: a structured classic cap, a bucket hat, a golf cap, a trucker hat with mesh backing, a relaxed dad hat, and a performance sports cap. Each is produced in any custom color with an embroidered logo." },
       { q: "How is the logo applied?", a: "All hats are embroidered in-house. Front, side, and back placements are available, and thread colors are matched to your artwork and confirmed on the proof." },
       { q: "Can we match our brand colors exactly?", a: "Yes. Every style is made in any custom color, including two-tone combinations for crowns, brims, and mesh panels on the trucker and sports caps." },
@@ -66,9 +66,9 @@ window.HL_CATEGORIES = [
     slug: "bottles",
     guide: "custom-hotel-water-bottles",
     guideTitle: "Custom Hotel Water Bottles: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel water bottles are triple-wall vacuum-insulated stainless steel bottles in 350ml or 500ml, finished in your property’s colors with a laser-etched logo. HL Supply’s four bottle styles start at 200 units with four quantity tiers. They are built for suites, spa bars, fitness programs, and days on the property.",
+    directAnswer: "Custom hotel water bottles are triple-wall vacuum-insulated stainless steel bottles in 350ml or 500ml, finished in your property’s colors with a laser-etched logo. HL Supply’s four bottle styles start at 200 units, with published prices from 250 units. They are built for suites, spa bars, fitness programs, and days on the property.",
     faqs: [
-      { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review." },
+      { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units. The published ladder is the 500 ml price: 250, 500, 1,000, and 2,500 units. Quantities from 200 to 249 are confirmed with the quote. Final pricing is confirmed by the design studio after artwork and finish review." },
       { q: "What sizes and materials are the bottles?", a: "Each style is offered in 350ml or 500ml, made from vacuum-insulated stainless steel with triple-wall construction for hot and cold drinks." },
       { q: "How is the hotel logo applied to a bottle?", a: "Logos are laser-etched into the finish for a permanent, dishwasher-safe mark with no printed layer to wear away. Etch placement and scale are confirmed on the proof." },
       { q: "Can bottles be made in our property’s colors?", a: "Yes. Bottles are produced in any custom color, from matte neutrals to a signature accent shade, so the piece reads as part of the suite or spa rather than a generic giveaway." },
@@ -124,7 +124,7 @@ window.HL_CATEGORIES = [
     guideTitle: "Custom Leather Goods for Hotels & Suites: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, tissue box covers, and cable snaps, finished in your property’s colors. HL Supply’s six leather pieces start at 100 units with four quantity tiers. Each piece is proofed for deboss depth and placement before production.",
     faqs: [
-      { q: "What is the minimum order for custom leather goods?", a: "Leather pieces start at 100 units, with quantity pricing tiers at 100, 250, 500, and 1,000 units. Pricing is confirmed at quote review once the deboss artwork and color are approved." },
+      { q: "What is the minimum order for custom leather goods?", a: "Leather pieces start at 100 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed at quote review once the deboss artwork and color are approved." },
       { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Design Studio." },
       { q: "Is the leather genuine or vegan?", a: "The catalog leather collection uses premium vegan leather with hand-finished edges, structured cores, and soft-touch or plush linings depending on the piece. Alternative materials can be quoted for bespoke projects." },
       { q: "Can we match a leather color to our interiors?", a: "Yes. Every piece is produced in any custom color, so a tray or tag can match the suite’s palette rather than defaulting to black or tan." },

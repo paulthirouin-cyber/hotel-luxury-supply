@@ -4,11 +4,13 @@
 // plus the Pet Collection P-001..P-006 (DRAFT, see below).
 // Names, descriptions, features, dimensions, and MOQs are the catalog's own.
 // Images: assets/catalog/<slug>.webp (extracted from the catalog, alpha-trimmed).
-// Published unit prices come from the numeric tier columns of the Dec 1, 2026
-// price list, and only for a product whose name matches one list item.
-// A null price still renders as "$--". Tiers below a product's MOQ are omitted.
-// Where the first published tier sits above the MOQ, moq stays on the product
-// and quantities in between are quoted rather than given a list price.
+// Published unit prices. Name-matched rows use the numeric tier columns.
+// Caps, bottles, flip-flops, the valet tray, slippers, the tissue cover,
+// and the bathroom box follow later direction from the owner. Research
+// notes are not stored here. A null price still renders as "$--".
+// Tiers below a product's MOQ are omitted. Where the first published tier
+// sits above the MOQ, moq stays on the product and quantities in between
+// are quoted rather than given a list price.
 
 (function () {
   "use strict";
@@ -31,12 +33,26 @@
     "petite-mini-tote": { tiers: [[200, 17.99], [500, 14.99], [1000, 11.99], [2500, 9.99], [5000, 8.5]] },
     "nomad-drawstring-tote": { tiers: [[200, 13.99], [500, 10.99], [1000, 9.5], [2500, 8.2], [5000, 7.5]] },
     "riviera-bucket-hat": { tiers: [[100, 14.75], [200, 13], [500, 9.75], [1000, 8.49], [1500, 7.99], [3000, 6.99]] },
-    "essential-flip-flop": { moq: 500 },
-    "signature-flip-flop": { moq: 500 },
-    "canvas-flip-flop": { moq: 500 },
-    "impression-sand-print-flip-flop": { moq: 500 },
-    "lattice-waffle-slipper": { tiers: [[1000, 3.49], [2000, 3.25], [2500, 3.25], [5000, 2.99], [7500, 2.75]] },
-    "cloud-fleece-slipper": { tiers: [[1000, 1.85]] },
+    "summit-trucker-hat": { moq: 100, tiers: [[250, 14.99], [500, 10.99], [1000, 9.99], [2500, 8.99]] },
+    "heritage-dad-hat": { moq: 100, tiers: [[250, 15.99], [500, 11.99], [1000, 10.75], [2500, 9.49]] },
+    "regent-classic-cap": { moq: 100, tiers: [[250, 16.99], [500, 12.49], [1000, 11.49], [2500, 9.99]] },
+    "aero-sports-cap": { moq: 100, tiers: [[250, 18.49], [500, 13.49], [1000, 11.99], [2500, 10.49]] },
+    "fairway-golf-cap": { moq: 100, tiers: [[250, 19.99], [500, 14.49], [1000, 12.75], [2500, 10.99]] },
+    "marquis-bottle": { moq: 200, tiers: [[250, 12.15], [500, 11.49], [1000, 10.59], [2500, 9.89]] },
+    "aura-bottle": { moq: 200, tiers: [[250, 12.15], [500, 11.49], [1000, 10.59], [2500, 9.89]] },
+    "vanguard-bottle": { moq: 200, tiers: [[250, 12.15], [500, 11.49], [1000, 10.59], [2500, 9.89]] },
+    "lumiere-bottle": { moq: 200, tiers: [[250, 12.15], [500, 11.49], [1000, 10.59], [2500, 9.89]] },
+    "essential-flip-flop": { moq: 500, tiers: [[500, 5.39], [1000, 3.29], [2500, 3.09]] },
+    "signature-flip-flop": { moq: 500, tiers: [[500, 5.75], [1000, 3.55], [2500, 3.29]] },
+    "canvas-flip-flop": { moq: 500, tiers: [[500, 6.99], [1000, 4.29], [2500, 3.79]] },
+    "impression-sand-print-flip-flop": { moq: 500, tiers: [[500, 8.49], [1000, 4.99], [2500, 4.49]] },
+    "cloud-fleece-slipper": { tiers: [[1000, 2.65], [2500, 2.15], [5000, 1.95]] },
+    "linear-ribbed-slipper": { tiers: [[1000, 2.8], [2500, 2.3], [5000, 2.1]] },
+    "lattice-waffle-slipper": { tiers: [[1000, 2.95], [2500, 2.45], [5000, 2.25]] },
+    "verdant-eco-friendly-slipper": { tiers: [[1000, 3.1], [2500, 2.6], [5000, 2.4]] },
+    "concierge-valet-tray": { moq: 100, tiers: [[250, 9.89], [500, 8.79], [1000, 8.09], [2500, 7.49]] },
+    "hideaway-tissue-box-cover": { tiers: [[100, 8.99], [250, 6.99], [500, 6.49], [1000, 5.99]] },
+    "vanity-bathroom-box": { tiers: [[100, 16.99], [250, 14.99], [500, 13.49], [1000, 11.99]] },
     "canopy-premium-umbrella": { moq: 200, tiers: [[250, 21.99], [500, 18.49], [1000, 16.99]] },
     "clarity-lens-cloth": { tiers: [[250, 1.15], [500, 1.06], [1000, 0.89], [2500, 0.69]] },
     "solace-sleeping-mask": { tiers: [[250, 12.95], [500, 9.95], [1000, 9.25], [2000, 8.65]] },

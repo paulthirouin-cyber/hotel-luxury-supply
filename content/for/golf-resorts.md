@@ -45,7 +45,7 @@ All hats and bags are embroidered in-house. For a club crest, three decisions ma
 
 ## Quantities and tiers
 
-A pro shop season, a member program, and an amenity restock each sit on the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles start at 200. Quantity tiers are on each product page. The caps break at 100, 250, 500, and 1,000. A club with 300 members typically orders caps at the 250 tier (shop plus gifts), tags at 100, and totes and bottles at 200 with cart stock included. The unit price follows the highest tier reached, so combining the shop order, the member gift, and the amenity restock into one run usually reaches the next price break. Pricing is confirmed at quote review once artwork and colors are set.
+A pro shop season, a member program, and an amenity restock each sit on the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles start at 200. Quantity tiers are on each product page. The caps are priced from 250 units, at 250, 500, 1,000, and 2,500. A club with 300 members typically orders caps at the 250 tier (shop plus gifts), tags at 100, and totes and bottles at 200 with cart stock included. The unit price follows the highest tier reached, so combining the shop order, the member gift, and the amenity restock into one run usually reaches the next price break. Pricing is confirmed at quote review once artwork and colors are set.
 
 ## Timeline for a golf season
 

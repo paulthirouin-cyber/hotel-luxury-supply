@@ -176,12 +176,14 @@ console.log("links audited:", linkCount);
   const win = dom.window, doc = win.document;
   const input = doc.querySelector('[data-qty-for="fairway-golf-cap"]');
   const active = () => { const e = doc.querySelector('.pt-tier.is-active .pt-tier__qty'); return e && e.textContent; };
-  type(win, input, "249"); t.ok(active() === "100", "qty 249 -> 100 tier (lower qualifying)");
+  type(win, input, "249");
+  t.ok(/Published pricing starts at 250/.test(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent), "qty 249 is above the 100 minimum and below the 250 price");
+  t.ok(active() === null, "qty 249 has no active tier");
   type(win, input, "250"); t.ok(active() === "250", "qty 250 -> 250 tier");
   type(win, input, "999"); t.ok(active() === "500", "qty 999 -> 500 tier");
   type(win, input, "40");
   t.ok(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent.includes("Minimum order for this item is 100 units."), "MOQ warning");
-  doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[2].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+  doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
   t.ok(input.value === "500", "tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
   t.ok(doc.getElementById("hlToast").textContent.indexOf("Added to quote selections.") === 0, "add toast");
@@ -203,13 +205,18 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(gap.belowMOQ === false && gap.tier === null && gap.unitPrice === null, "atelier at MOQ 200 has no list price below 250");
   const at = P.resolve(prodBy["atelier-woven-tote"], 250);
   t.ok(at.unitPrice === 64.99 && at.total === 16247.5, "atelier 250 uses $64.99");
-  t.ok(prodBy["essential-flip-flop"].moq === 500 && prodBy["essential-flip-flop"].tiers[0].qty === 500 && prodBy["essential-flip-flop"].tiers.every((tier) => tier.price === null), "flip-flops: MOQ 500, prices unchanged");
+  t.ok(prodBy["essential-flip-flop"].moq === 500 && prodBy["essential-flip-flop"].tiers[0].price === 5.39, "essential flip-flop opens at $5.39");
   t.ok(P.resolve(prodBy["essential-flip-flop"], 499).belowMOQ === true, "flip-flop quantity 499 is below MOQ");
+  const flopPrices = ["essential-flip-flop", "signature-flip-flop", "canvas-flip-flop", "impression-sand-print-flip-flop"].map((slug) => prodBy[slug].tiers[0].price);
+  t.ok(flopPrices[0] < flopPrices[1] && flopPrices[1] < flopPrices[2] && flopPrices[2] < flopPrices[3], "flip-flop prices rise in catalog order");
   t.ok(prodBy["zenith-yoga-mat"].tiers.length === 1 && prodBy["zenith-yoga-mat"].tiers[0].price === 18.99, "yoga mat is a single published tier");
-  t.ok(prodBy["fairway-golf-cap"].tiers.length === 4 && prodBy["fairway-golf-cap"].tiers.every((tier) => tier.price === null), "unmatched cap ladder unchanged");
-  t.ok(prodBy["marquis-bottle"].tiers.every((tier) => tier.price === null) && prodBy["concierge-valet-tray"].tiers.every((tier) => tier.price === null), "uncertain bottle and valet prices unchanged");
+  t.ok(prodBy["summit-trucker-hat"].tiers[0].price === 14.99 && prodBy["fairway-golf-cap"].tiers[0].price === 19.99 && prodBy["fairway-golf-cap"].moq === 100, "caps sit on or above the $14.99 baseline, minimum stays 100");
+  t.ok(prodBy["marquis-bottle"].tiers[0].price === 12.15 && prodBy["marquis-bottle"].moq === 200 && prodBy["lumiere-bottle"].tiers[1].price === 11.49, "bottles use the 500 ml ladder above a 200 minimum");
+  t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers[0].price === 9.89, "valet tray keeps MOQ 100 and the vegan-leather ladder from 250");
+  t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
+  t.ok(prodBy["hideaway-tissue-box-cover"].tiers[0].price === 8.99 && prodBy["vanity-bathroom-box"].tiers[0].price === 16.99, "tissue cover and bathroom box have premium ladders");
   const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
-  t.ok(cloud.unitPrice === 1.85 && cloud.total === 1850, "fleece slipper 1,000 uses $1.85");
+  t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
 }
 
 /* ---------- 5. info pages (about / process / contact / legal) ---------- */
