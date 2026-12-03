@@ -143,10 +143,10 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
     click(win, [...grid.querySelectorAll(".pcard")].find((c) => c.textContent.includes("Riviera Bucket Hat")).querySelector("a.tlink"));
     const pd = doc.getElementById("productDetail");
     t.ok(pd.querySelector("h1").textContent === "The Riviera Bucket Hat", "bucket hat page");
-    t.ok(pd.querySelectorAll(".pt-tier").length === 6 && pd.textContent.includes("H-002"), "pricing + specs");
+    t.ok(pd.querySelectorAll(".pt-tier").length === 5 && pd.textContent.includes("H-002"), "pricing + specs");
     type(win, pd.querySelector('[data-qty-for="riviera-bucket-hat"]'), "300");
     const act = pd.querySelector(".pt-tier.is-active .pt-tier__qty");
-    t.ok(act && act.textContent === "200", "qty 300 -> 200 tier in preview");
+    t.ok(act && act.textContent === "250", "qty 300 -> 250 tier in preview");
     click(win, doc.querySelector(".header .wordmark"));
     t.ok(!homeView.hidden, "wordmark returns home");
   }
