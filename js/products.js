@@ -6,8 +6,8 @@
 // Images: assets/catalog/<slug>.webp (extracted from the catalog, alpha-trimmed).
 // Published unit prices. Name-matched rows use the numeric tier columns.
 // Caps, bottles, flip-flops, the valet tray, slippers, the tissue cover,
-// and the bathroom box follow later direction from the owner. Research
-// notes are not stored here. A null price still renders as "$--".
+// and the bathroom box follow later direction from the owner.
+// A null price renders as "Request a quote".
 // Tiers below a product's MOQ are omitted. Where the first published tier
 // sits above the MOQ, moq stays on the product and quantities in between
 // are quoted rather than given a list price.
@@ -51,9 +51,15 @@
     "lattice-waffle-slipper": { tiers: [[1000, 2.95], [2500, 2.45], [5000, 2.25]] },
     "verdant-eco-friendly-slipper": { tiers: [[1000, 3.1], [2500, 2.6], [5000, 2.4]] },
     "concierge-valet-tray": { moq: 100, tiers: [[100, 14.5], [250, 13.25], [500, 12.25], [1000, 11.25]] },
+    "wayfarer-luggage-tag": { tiers: [[100, 19.99], [250, 15.99], [500, 14.49], [1000, 13.25]] },
+    "estate-leather-tray": { tiers: [[100, 57], [250, 45.99], [500, 41.99], [1000, 37.99]] },
+    "link-cable-snap": { tiers: [[100, 6.25], [250, 4.99], [500, 4.49], [1000, 4.15]] },
     "hideaway-tissue-box-cover": { tiers: [[100, 59], [250, 52], [500, 45], [1000, 39]] },
     "vanity-bathroom-box": { tiers: [[100, 65], [250, 57], [500, 49], [1000, 43]] },
     "canopy-premium-umbrella": { moq: 200, tiers: [[200, 23.75], [500, 18.49], [1000, 16.99]] },
+    "pilot-aviator-sunglasses": { tiers: [[250, 29.99], [500, 23.99], [1000, 21.49], [2500, 19.49]] },
+    "icon-classic-sunglasses": { tiers: [[250, 27.99], [500, 21.99], [1000, 19.99], [2500, 17.99]] },
+    "avant-modern-sunglasses": { tiers: [[250, 28.99], [500, 22.99], [1000, 20.75], [2500, 18.75]] },
     "clarity-lens-cloth": { tiers: [[250, 1.15], [500, 1.06], [1000, 0.89], [2500, 0.69]] },
     "solace-sleeping-mask": { tiers: [[250, 12.95], [500, 9.95], [1000, 9.25], [2000, 8.65]] },
     "zenith-yoga-mat": { tiers: [[100, 18.99]] }

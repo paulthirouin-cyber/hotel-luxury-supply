@@ -205,7 +205,9 @@ function liveDom(url, opts) {
   const active = () => { const e = doc.querySelector(".pt-tier.is-active .pt-tier__qty"); return e && e.textContent; };
   type(win, input, "999"); t.ok(active() === "500", "static: qty 999 -> 500 tier");
   type(win, input, "40");
-  t.ok(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent.includes("Minimum order"), "static: MOQ warning");
+  t.ok(input.value === "40", "static: typing 40 does not rewrite the quantity");
+  input.dispatchEvent(new win.Event("focusout", { bubbles: true }));
+  t.ok(input.value === "100" && doc.querySelector('[data-qty-note="fairway-golf-cap"]').textContent.includes("Minimum order is 100 units."), "static: blur clamps 40 to 100");
   doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
   t.ok(input.value === "250", "static: tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
@@ -216,6 +218,25 @@ function liveDom(url, opts) {
   // drawers still work on the static page
   click(win, doc.querySelector('[data-bespoke="fairway-golf-cap"]'));
   t.ok(doc.getElementById("bdrDrawer") && !doc.getElementById("bdrDrawer").hidden, "static: bespoke drawer opens");
+}
+{
+  t.ok(PRODS.every((p) => p.tiers.every((tier) => typeof tier.price === "number")), "no live product is left unpriced");
+  const publishedPages = {
+    "leather-goods/link-cable-snap": "$6.25 / unit",
+    "leather-goods/wayfarer-luggage-tag": "$19.99 / unit",
+    "leather-goods/estate-leather-tray": "$57.00 / unit",
+    "accessories/icon-classic-sunglasses": "$27.99 / unit",
+    "accessories/avant-modern-sunglasses": "$28.99 / unit",
+    "accessories/pilot-aviator-sunglasses": "$29.99 / unit"
+  };
+  Object.keys(publishedPages).forEach((path) => {
+    const body = staticDom("/products/" + path + "/").window.document.getElementById("productDetail");
+    t.ok(body && body.textContent.includes(publishedPages[path]) && !body.textContent.includes("Request a quote") && !body.textContent.includes("$--"), "prerendered " + path + " shows its price");
+  });
+  const cap = staticDom("/products/hats/fairway-golf-cap/").window.document;
+  const capQty = cap.querySelector('[data-qty-for="fairway-golf-cap"]');
+  t.ok(capQty.getAttribute("min") === "100" && capQty.getAttribute("step") === "1" && cap.querySelector('[data-qty-step="-1"]').hasAttribute("disabled"), "prerendered cap quantity control");
+  t.ok(cap.querySelector(".pt-tier__price").textContent === "$25.00 / unit", "prerendered cap keeps its published price");
 }
 {
   // category page: hydrate without re-render
