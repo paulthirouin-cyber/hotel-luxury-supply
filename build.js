@@ -25,6 +25,7 @@ const seo = require("./scripts/seo");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const lookbook = require("./scripts/lookbook");
+const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook PDF and /lookbook/ parked until after launch (see js/pages.js)
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -65,19 +66,19 @@ const HOME_META = {
   title: "Bespoke Product Design for Luxury Hospitality | HL Supply",
   description: "HL Supply is a bespoke product design studio for luxury hotels, resorts, private clubs and spas: guest goods designed and produced around one property’s identity.",
   path: "/",
-  image: "/assets/catalog/cat-home.jpg"
+  image: "/assets/catalog/luxury-hotel-suite-bespoke-guest-amenities.jpg"
 };
 const LANDING_META = {
   title: "Custom Hospitality Products Catalog | HL Supply",
   description: "Guest goods for hotels, resorts and private clubs: bags, hats, bottles, flip-flops, leather goods, slippers and accessories, each a starting point for your property.",
   path: "/products/",
-  image: "/assets/catalog/cat-bags.jpg"
+  image: "/assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"
 };
 const BESPOKE_META = {
   title: "Bespoke Hospitality Products & Custom Guest Goods | HL Supply",
   description: "Custom dimensions, materials, colors, trims, packaging, and logo treatments for hospitality goods that need to feel completely your own. Start a bespoke project.",
   path: "/bespoke/",
-  image: "/assets/catalog/cat-leather-goods.jpg"
+  image: "/assets/catalog/custom-leather-hotel-suite-amenities.jpg"
 };
 const QUOTE_META = {
   title: "Quote Cart | HL Supply",
@@ -112,7 +113,7 @@ function verificationHTML() {
 
 function headHTML(meta) {
   const url = SITE + meta.path;
-  const img = SITE + (meta.image || "/assets/catalog/cat-bags.jpg");
+  const img = SITE + (meta.image || "/assets/catalog/custom-hotel-tote-bags-woven-resort.jpg");
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -370,7 +371,7 @@ function build() {
 
   function emit(rel, html, meta) {
     pages.push(write(rel, html));
-    routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex });
+    routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex, image: meta.image || null }); // image feeds the image sitemap (Google Images)
   }
 
   emit("index.html", renderHome(), HOME_META);
@@ -515,9 +516,11 @@ function build() {
     }
   }), NOT_FOUND_META);
 
-  // lookbook PDF from the same data (gated behind /lookbook/ by email, not by robots alone)
-  fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "downloads", "hl-supply-lookbook.pdf"), lookbook.build({ CATS, PRODS, COLS, root: ROOT }));
+  // lookbook PDF from the same data (gated behind /lookbook/ by email, not by robots alone). Parked 2026-12-03 (LOOKBOOK_LIVE).
+  if (LOOKBOOK_LIVE) {
+    fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
+    fs.writeFileSync(path.join(OUT, "downloads", "hl-supply-lookbook.pdf"), lookbook.build({ CATS, PRODS, COLS, root: ROOT }));
+  }
 
   write("products.html", PRODUCTS_SHIM);
   write("category.html", CATEGORY_SHIM);

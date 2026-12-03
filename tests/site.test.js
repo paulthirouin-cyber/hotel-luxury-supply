@@ -8,7 +8,8 @@ const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
 const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
-const PAGE_SLUGS = ["about", "process", "contact", "lookbook", "privacy", "terms"];
+const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook parked (no page, no PDF, no links)
+const PAGE_SLUGS = ["about", "process", "contact", "privacy", "terms", "cookie-policy", "disclaimers", "accessibility", "refund-return-policy"];
 
 /* ---------- 1. data integrity (catalog as source of truth) ---------- */
 t.ok(ALL_PRODS.length === 45, "45 products in the data");
@@ -53,7 +54,7 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
   t.ok(!/\$--|MOQ|Quantity Pricing|Add to Quote/.test(doc.body.textContent), "homepage is pricing-free");
-  t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(347\) 669-4417/.test(doc.body.textContent), "real contact in footer");
+  t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(302\) 203-9882/.test(doc.body.textContent) && /Wilmington, DE 19806/.test(doc.body.textContent), "real contact in footer (email, phone, address)");
   t.ok(/\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(read("css/styles.css")), "[hidden] overlay guard present");
 }
 
@@ -421,7 +422,7 @@ for (const slug of PAGE_SLUGS) {
 {
   const dom = catalogDom("#/contact"); const win = dom.window, doc = win.document;
   const sent = spyFormspree(win);
-  t.ok(/info@hotelluxurysupply\.com/.test(doc.getElementById("pageMount").textContent) && /\+1 \(347\) 669-4417/.test(doc.getElementById("pageMount").textContent), "contact: NAP present");
+  t.ok(/info@hotelluxurysupply\.com/.test(doc.getElementById("pageMount").textContent) && /\+1 \(302\) 203-9882/.test(doc.getElementById("pageMount").textContent), "contact: NAP present");
   click(win, doc.getElementById("cfSubmit"));
   t.ok(!doc.getElementById("cfError").hidden, "contact: validates");
   type(win, doc.getElementById("cf-name"), "Paul");
@@ -433,7 +434,12 @@ for (const slug of PAGE_SLUGS) {
   t.ok(!doc.getElementById("contactSuccess").hidden && doc.getElementById("contactForm").hidden, "contact: success state");
   t.ok(sent.length === 1 && sent[0].url === "https://formspree.io/f/mgakggzj" && sent[0].type === "contact" && sent[0].fields.email === "paul@grandriviera.com" && sent[0].accept === "application/json" && sent[0].isFormData, "contact: lead POSTed to the Contact & Concierge form as FormData with Accept: application/json");
   t.ok(win.HLLeads.outbox().length === 1 && win.HLLeads.outbox()[0].type === "contact", "contact: lead mirrored to local outbox");
-  t.ok(doc.querySelector('.contact-actions a[href="tel:+13476694417"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
+  t.ok(doc.querySelector('.contact-actions a[href="tel:+13022039882"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
+}
+{
+  const doc = catalogDom("#/privacy").window.document;
+  const html = doc.getElementById("pageMount").innerHTML;
+  t.ok(/Privacy Policy/.test(doc.getElementById("pageMount").textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(doc.getElementById("pageMount").textContent), "privacy policy is the ported legal page and names Formspree");
 }
 {
   // Phase 9.5: scheduling link is config-driven
@@ -443,7 +449,7 @@ for (const slug of PAGE_SLUGS) {
   const html = win.HL_PAGES.contact.render();
   t.ok(/href="https:\/\/cal\.example\.com\/hl-supply\/20min"[^>]*>Book a Call</.test(html) && !/Request a Call Back/.test(html), "contact: configured scheduling URL renders Book a Call");
 }
-{
+if (LOOKBOOK_LIVE) {
   // Phase 9.2: lookbook gate (SPA mode) + 9.3 events
   const dom = catalogDom("#/lookbook"); const win = dom.window, doc = win.document;
   const events = []; win.plausible = (n, o) => events.push([n, o]);

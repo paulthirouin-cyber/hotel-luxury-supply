@@ -7,6 +7,7 @@ var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };
 window.HL_CATEGORIES = [
   {
     slug: "bags",
+    landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-tote-bags",
     guideTitle: "Custom Hotel Tote Bags: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel tote bags are resort-grade canvas, woven, or leather-trimmed totes produced in your property’s colors and finished with an embroidered logo. HL Supply’s eight bag styles start at 200 units, with quantity tiers on each product page and a 4–6 week production window after proof approval. Each piece is designed as a guest object first and a branded item second.",
@@ -22,8 +23,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Custom tote bags for hotels, resorts, and beach clubs: cotton canvas, woven leather, and striped totes embroidered with your logo. Bespoke colors, low MOQs, quote-based.",
     keywords: ["custom hotel tote bags","branded resort totes","custom beach bags for resorts"],
     tagline: "100% Pure Cotton Canvas",
-    image: A("assets/catalog/cat-bags.jpg"),
-    imageSquare: A("assets/catalog/cat-bags-square.jpg"), // square crop centred on the tote for the homepage feature card
+    image: A("assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"),
+    imageSquare: A("assets/catalog/custom-hotel-tote-bags-woven-resort-square.jpg"), // square crop centred on the tote for the homepage feature card
     catalogSubtitle: "Resort totes, beach bags, and carryalls made for arrival, poolside, retail, and guest gifting.",
     catalogIntro: "From the arrival gift to the boutique shelf, each bag is built on resort-grade canvas and finished in your property\u2019s colors and mark. Change the proportions, the handles or the stripe, and it becomes yours alone.",
     name: "Bags",
@@ -38,7 +39,7 @@ window.HL_CATEGORIES = [
     slug: "hats",
     guide: "custom-hotel-hats",
     guideTitle: "Custom Hotel & Resort Hats: The Complete Buyer’s Guide",
-    directAnswer: "Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in your property’s colors for clubs, courses, cabanas, and guest retail. HL Supply’s six hat styles start at 100 units, with quantity tiers on each product page and an embroidered mark. Every hat is proofed for placement and thread color before production.",
+    directAnswer: "Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in your property’s colors for clubs, courses, cabanas, and guest retail. HL Supply’s six hat styles start at 100 units, with five quantity tiers and an embroidered mark. Every hat is proofed for placement and thread color before production.",
     faqs: [
       { q: "What is the minimum order for custom resort hats?", a: "Hat styles start at 100 units. The caps are tiered at 100, 250, 500, 1,000, and 2,500 units. The bucket hat has its own ladder on the product page." },
       { q: "Which hat styles can be customized for a hotel or club?", a: "Six silhouettes: a structured classic cap, a bucket hat, a golf cap, a trucker hat with mesh backing, a relaxed dad hat, and a performance sports cap. Each is produced in any custom color with an embroidered logo." },
@@ -50,8 +51,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Custom embroidered caps, bucket hats, and trucker hats for hotels, golf clubs, and beach clubs. Any color, with an embroidered mark, quote-based pricing.",
     keywords: ["custom resort hats","embroidered hotel caps","golf club hats with logo"],
     tagline: "Bespoke Embroidered Detail",
-    image: A("assets/catalog/cat-hats.jpg"),
-    imageSquare: A("assets/catalog/cat-hats-square.jpg"), // 4:3 card crop (1024x768 from the hero, window starts 256px down) so the small card shows the whole cap with stone under the brim
+    image: A("assets/catalog/custom-embroidered-resort-caps-poolside.jpg"),
+    imageSquare: A("assets/catalog/custom-embroidered-resort-caps-poolside-square.jpg"), // 4:3 card crop (1024x768 from the hero, window starts 256px down) so the small card shows the whole cap with stone under the brim
     catalogSubtitle: "Embroidered caps and sun-ready silhouettes for clubs, courses, cabanas, and guest retail.",
     catalogIntro: "Structured caps and relaxed sun shapes, with an embroidered mark. The one piece a guest wears in public, so the crest, the color and the fit are decided together.",
     name: "Hats",
@@ -78,8 +79,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Custom insulated water bottles for hotels, spas, and resorts, laser-etched with your logo. Triple-wall vacuum insulation, custom colors, quote-based.",
     keywords: ["custom hotel water bottles","branded insulated bottles for resorts","laser etched logo bottles"],
     tagline: "Triple-Wall Vacuum Insulation",
-    image: A("assets/catalog/cat-bottles.jpg"),
-    imageSquare: A("assets/catalog/cat-bottles-square.jpg"), // square crop centred on the bottle for the homepage card
+    image: A("assets/catalog/custom-branded-hotel-water-bottles-terrace.jpg"),
+    imageSquare: A("assets/catalog/custom-branded-hotel-water-bottles-terrace-square.jpg"), // square crop centred on the bottle for the homepage card
     catalogSubtitle: "Custom bottles for suites, spas, fitness programs, and outdoor guest moments.",
     catalogIntro: "Insulated bottles etched with your mark, in the color of the suite, the spa or the course. Made to be refilled all stay and packed on the last day.",
     name: "Bottles",
@@ -106,8 +107,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Custom flip-flops for hotels, spas, and beach clubs in your property colors, with logo straps and sand-print soles. Guest amenity and retail ready, quote-based.",
     keywords: ["custom hotel flip flops","branded resort flip flops","spa flip flops with logo"],
     tagline: "Made for Sand, Deck and Spa",
-    image: A("assets/catalog/cat-flip-flops.jpg"),
-    imageSquare: A("assets/catalog/cat-flip-flops-square.jpg"), // square crop centred on the product for the homepage card
+    image: A("assets/catalog/custom-logo-resort-flip-flops-beach-sand.jpg"),
+    imageSquare: A("assets/catalog/custom-logo-resort-flip-flops-beach-sand-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Poolside and beach-ready essentials customized for the property.",
     catalogIntro: "Flip-flops in the property\u2019s colors, from the spa amenity to the beach club shop. One style leaves your mark in the sand with every step.",
     name: "Flip-flops",
@@ -134,8 +135,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Debossed leather valet trays, luggage tags, tissue box covers, and suite details for luxury hotels. Hand-finished vegan leather, custom colors, quote-based pricing.",
     keywords: ["custom hotel leather goods","debossed leather valet tray","hotel luggage tags with logo"],
     tagline: "Hand-Finished Vegan Leather",
-    image: A("assets/catalog/cat-leather-goods.jpg"),
-    imageSquare: A("assets/catalog/cat-leather-goods-square.jpg"), // square crop centred on the product for the homepage card
+    image: A("assets/catalog/custom-leather-hotel-suite-amenities.jpg"),
+    imageSquare: A("assets/catalog/custom-leather-hotel-suite-amenities-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Debossed trays, tags, and in-room details for a more finished suite.",
     catalogIntro: "Quiet leather details, debossed rather than printed: trays and boxes that finish a suite, and a tag that travels with the guest for years.",
     name: "Leather Goods",
@@ -150,7 +151,7 @@ window.HL_CATEGORIES = [
     slug: "slippers",
     guide: "custom-hotel-slippers",
     guideTitle: "Custom Hotel Slippers: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle-weave, ribbed knit, or a woven natural-fiber sole, produced in your property’s colors. HL Supply’s four slipper styles start at 1,000 pairs, with quantity tiers on each product page, sized for amenity programs across an entire property. Every pair is proofed for embroidery placement before production.",
+    directAnswer: "Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle-weave, ribbed knit, or a woven natural-fiber sole, produced in your property’s colors. HL Supply’s four slipper styles start at 1,000 pairs with three quantity tiers, sized for amenity programs across an entire property. Every pair is proofed for embroidery placement before production.",
     faqs: [
       { q: "What is the minimum order for custom hotel slippers?", a: "Slipper styles start at 1,000 pairs, with quantity pricing tiers at 1,000, 2,500, and 5,000 pairs, reflecting their use as a property-wide amenity. Pricing is confirmed at quote review." },
       { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color." },
@@ -162,8 +163,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Custom embroidered hotel slippers for spas, suites, and wellness programs: terry, waffle, ribbed, and natural-fiber styles in your colors. Quote-based.",
     keywords: ["custom hotel slippers","embroidered spa slippers","luxury hotel slippers with logo"],
     tagline: "Plush Terry Cotton Fleece",
-    image: A("assets/catalog/cat-slippers.jpg"),
-    imageSquare: A("assets/catalog/cat-slippers-square.jpg"), // square crop centred on the product for the homepage card
+    image: A("assets/catalog/custom-hotel-slippers-spa-suite.jpg"),
+    imageSquare: A("assets/catalog/custom-hotel-slippers-spa-suite-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Soft custom slippers for spa, suite, and wellness experiences.",
     catalogIntro: "Embroidered slippers for spa, suite and wellness programs, in the texture and tone of the room. Often the detail a guest mentions first.",
     name: "Slippers",
@@ -176,6 +177,7 @@ window.HL_CATEGORIES = [
   },
   {
     slug: "accessories",
+    landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-accessories",
     guideTitle: "Custom Hotel Guest Accessories: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel accessories are the guest extras that complete a stay: umbrellas, sunglasses, sleep masks, lens cloths, and yoga mats produced in your property’s colors with laser-etched or embroidered logos. HL Supply’s seven accessory pieces start at 100 to 250 units depending on the item, with quantity tiers on each product page. They are designed for suites, spas, pool decks, and wellness programs.",
@@ -190,8 +192,8 @@ window.HL_CATEGORIES = [
     metaDescription: "Custom umbrellas, sunglasses, sleep masks, yoga mats, and lens cloths for luxury hotels and resorts, finished with your logo. Quote-based, bespoke colors.",
     keywords: ["custom hotel accessories","branded resort accessories","hotel guest amenities with logo"],
     tagline: "The Details That Complete a Stay",
-    image: A("assets/catalog/cat-accessories.jpg"),
-    imageSquare: A("assets/catalog/cat-accessories-square.jpg"), // square crop centred on the product for the homepage card
+    image: A("assets/catalog/custom-hotel-accessories-umbrella-resort.jpg"),
+    imageSquare: A("assets/catalog/custom-hotel-accessories-umbrella-resort-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Umbrellas, sunglasses, sleep masks, yoga mats, and guest extras.",
     catalogIntro: "The pieces that complete a stay: an umbrella for the walk back, sunglasses for the deck, a sleep mask for the suite, a mat for the morning. Each in the property\u2019s colors.",
     name: "Accessories",
@@ -226,8 +228,8 @@ window.HL_CATEGORIES = [
     name: "Pets",
     line: "Bowls, bandanas, and leads made for the four-legged guest.",
     comingSoon: true, // 2026-12-02: shown on the homepage as "Coming soon", no pages built or linked until Paul reopens the category
-    image: A("assets/catalog/cat-pets.jpg"),
-    imageSquare: A("assets/catalog/cat-pets-square.jpg"),
+    image: A("assets/catalog/custom-hotel-pet-amenities-dog-toy.jpg"),
+    imageSquare: A("assets/catalog/custom-hotel-pet-amenities-dog-toy-square.jpg"),
     imageLabel: "Cream canvas bone toy with navy piping on a sunlit stone ledge beside a sage linen napkin and a teak chair.",
     tint: "tint-terra",
     accent: "terracotta",

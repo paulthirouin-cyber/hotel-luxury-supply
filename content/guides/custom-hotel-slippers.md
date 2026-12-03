@@ -7,7 +7,7 @@ keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers
 published: 2026-10-20
 updated: 2026-10-20
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
-answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. HL Supply offers four styles from 1,000 pairs, with quantity tiers on each product page, produced in 4 to 6 weeks after proof approval. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
+answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. HL Supply offers four styles from 1,000 pairs with three quantity tiers, produced in 4 to 6 weeks after proof approval. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
 
 # Custom Hotel Slippers: The Complete Buyer's Guide

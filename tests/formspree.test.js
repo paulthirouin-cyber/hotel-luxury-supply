@@ -97,19 +97,27 @@ function fillContact(win, doc) {
     const total = HL.takeFiles([], [chunk, chunk, chunk, chunk, chunk]);
     t.ok(total.files.length === 4 && total.rejected.reason === "too-big" && total.rejected.html.includes("Together, these files are over 95 MB. Please remove one or two, or send the larger files to ") && total.rejected.html.includes('href="mailto:info@hotelluxurysupply.com"'), "combined files stay under the 95 MB request cap");
   }
-  /* honeypots on the forms that did not used to carry one through */
+  /* honeypots on the forms that did not used to carry one through.
+     The lookbook page is parked; the Formspree mapping and honeypot still apply. */
   {
     const win = catalogDom("#/lookbook").window, doc = win.document;
     const sent = spyFormspree(win);
-    type(win, doc.getElementById("lb-name"), "Bot");
-    type(win, doc.getElementById("lb-email"), "bot@spam.test");
-    doc.getElementById("lb-website").value = "http://spam.example";
-    click(win, doc.getElementById("lbSubmit"));
-    await flush();
-    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and your project lead will reply the same business day.") && doc.body.textContent.includes("Yours to download. No newsletter, and no follow-up unless you ask."), "lookbook honeypot: success shown, nothing sent");
-    click(win, doc.getElementById("lbSampleKit"));
-    await flush();
-    t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("Your project lead will be in touch the same business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a same-day reply, not a confirmation email");
+    const form = doc.getElementById("lb-name");
+    if (form) {
+      type(win, form, "Bot");
+      type(win, doc.getElementById("lb-email"), "bot@spam.test");
+      doc.getElementById("lb-website").value = "http://spam.example";
+      click(win, doc.getElementById("lbSubmit"));
+      await flush();
+      t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and your project lead will reply the same business day.") && doc.body.textContent.includes("Yours to download. No newsletter, and no follow-up unless you ask."), "lookbook honeypot: success shown, nothing sent");
+      click(win, doc.getElementById("lbSampleKit"));
+      await flush();
+      t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("Your project lead will be in touch the same business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a same-day reply, not a confirmation email");
+    } else {
+      await win.HLLeads.send("lookbook", { name: "Bot", email: "bot@spam.test", website: "http://spam.example" });
+      await win.HLLeads.send("sample-kit", { name: "Bot", email: "bot@spam.test", website: "http://spam.example" });
+      t.ok(sent.length === 0 && win.HLLeads.endpoint("lookbook") === "https://formspree.io/f/mvkaeeqe" && win.HLLeads.endpoint("sample-kit") === "https://formspree.io/f/mvkaeeqe", "parked lookbook: honeypot sends nothing and both types still map to Formspree");
+    }
   }
   {
     const win = catalogDom("#/contact").window, doc = win.document;

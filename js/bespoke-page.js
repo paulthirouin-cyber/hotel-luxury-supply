@@ -171,8 +171,8 @@ window.HLBespokePage = (function () {
       '        <a class="btn" href="#bespokeForm">Request a Mockup</a>' +
       "      </div>" +
       "    </div>" +
-      '    <div class="ph bhero__ph">' +
-      '      <div class="ph__art jt-tint-arrival"><span class="ph__line"></span></div>' +
+      '    <div class="ph bhero__ph ph--cover">' +
+      '      <img class="ph__img" src="' + (R ? R.asset("assets/catalog/bespoke-hospitality-product-design-studio.jpg") : "assets/catalog/bespoke-hospitality-product-design-studio.jpg") + '" alt="Design studio in daylight: an oak table laid with fabric swatches, tote sketches and a screen of bag drawings, canvas totes and a burgundy pouch beside it, bolts of cloth and a pinboard behind, the Manhattan skyline through tall windows." decoding="async" />' +
       "    </div>" +
       "  </div>" +
       "</section>"

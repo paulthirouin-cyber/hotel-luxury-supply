@@ -7,7 +7,7 @@ keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, 
 published: 2026-10-20
 updated: 2026-10-20
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
-answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
+answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and five quantity tiers, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
 ---
 
 # Custom Hotel & Resort Hats: The Complete Buyer's Guide

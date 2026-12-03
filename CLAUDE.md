@@ -34,8 +34,8 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 
 - URLs: `/`, `/products/`, `/products/:cat/` ×8, `/products/:cat/:slug/` ×45,
   `/collections/` + 5 collections, `/bespoke/`, `/quote/` (noindex),
-  `/about/`, `/process/`, `/contact/`, `/lookbook/`, `/privacy/` + `/terms/` (noindex
-  placeholders), `/guides/` + 13 guides (8 buying guides, 5 comparisons),
+  `/about/`, `/process/`, `/contact/`, legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
+  `/guides/` + 13 guides (8 buying guides, 5 comparisons),
   `/for/` + 6 program pages (golf-resorts, beach-clubs, spa-wellness,
   hotel-openings, corporate-retreats, incentive-travel), `/glossary/`,
   `/404.html`, legacy `.html` shims, `sitemap.xml`, `robots.txt`, `llms.txt`,
@@ -78,7 +78,8 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   Quote, Instant Quote PDF, Quote Submit, Bespoke Submit, Mockup Request,
   Contact/Concierge Submit, Lookbook Request/Download, Sample Kit Request);
   a no-op unless the analytics snippet is enabled.
-- Lookbook (Phase 9.2): `scripts/lookbook.js` + `scripts/pdf.js` (zero-dep
+- Lookbook (Phase 9.2, PARKED 2026-12-03 via LOOKBOOK_LIVE=false in js/pages.js, build.js and both
+  suites; no page, PDF or links until Paul reopens it): `scripts/lookbook.js` + `scripts/pdf.js` (zero-dep
   PDF writer) build `dist/downloads/hl-supply-lookbook.pdf` from the same
   data (no prices; JPEG cutouts `<slug>-print.jpg` from `npm run images`);
   `/lookbook/` (js/pages.js) gates the download behind an email lead and
@@ -92,8 +93,7 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 - Config: `config/site.json` (analytics gate, verification tags),
   `config/indexnow.key`. Paul's click-steps: `docs/LAUNCH-CHECKLIST.md`.
   Keyword map: `docs/KEYWORD-MAP.md`. Decisions: `docs/ROADMAP.md` log.
-- Images: `assets/catalog/` holds 39 alpha-trimmed cutouts (`<slug>.webp`)
-  and 7 lifestyle heroes (`cat-<slug>.jpg`) from the catalog PDF; the Pets
+- Images: `assets/catalog/` holds 39 product cutouts (opaque 1200×900 or 1600×1200 WebP, item fitted with an 11% margin on a neutral beige #F1ECE6; the baked files ARE the photography Paul supplied, never rebuild them from older git versions) and the lifestyle photography (JPEG masters with -<w>.webp variants). **Every file carries a descriptive, keyword-led SEO filename** (2026-12-03; map in `docs/IMAGE-FILENAMES.md`): products via `imageFile` in `js/products.js` (the slug stays the URL), categories via `image`/`imageSquare`. New photography: name it the same way, then `npm run images`. The Pets
   category, Guest Journey, and homepage collection cards use tint
   placeholders until photography day (`npm run images` after adding files). Product copy
   source of truth: HL Supply Product Catalog 2025-2026 + `docs/BRAND-BRIEF.md`
@@ -169,7 +169,8 @@ until all suites pass.** Add a regression test for every bug fixed.
 ## Company facts (from the catalog & brief — use everywhere relevant)
 
 - Domain: **hotelluxurysupply.com** · Email: info@hotelluxurysupply.com ·
-  Phone: +1 (347) 669-4417. Footer and quote documents already carry these.
+  Phone: +1 (302) 203-9882 · Address: 24a Trolley Sq. Unit #4143, Wilmington, DE 19806. Footer, contact page,
+  Organization schema, PDFs and lead emails carry these.
 - Clientele: five-star resorts, luxury hotel groups, independent and boutique
   luxury properties. Positioning: bespoke product design & development, not a
   merchandise supplier; the catalog is "a starting point for inspiration."

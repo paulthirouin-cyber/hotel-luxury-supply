@@ -14,12 +14,13 @@ const ORG = {
   url: SITE + "/",
   description: "Bespoke product design, development, and supply for luxury hospitality: guest goods designed around the identity of hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
-  telephone: "+1-347-669-4417",
+  telephone: "+1-302-203-9882",
+  address: { "@type": "PostalAddress", streetAddress: "24a Trolley Sq. Unit #4143", addressLocality: "Wilmington", addressRegion: "DE", postalCode: "19806", addressCountry: "US" },
   contactPoint: [{
     "@type": "ContactPoint",
     contactType: "sales",
     email: "info@hotelluxurysupply.com",
-    telephone: "+1-347-669-4417",
+    telephone: "+1-302-203-9882",
     availableLanguage: ["English"]
   }],
   knowsAbout: ["custom hotel amenities", "branded resort merchandise", "bespoke hospitality products", "hotel pet amenities", "embroidery", "debossing", "laser etching"]
@@ -249,10 +250,17 @@ function simpleLd(meta) {
 
 /* ---------------- site files ---------------- */
 
+// Image sitemap entries (2026-12-03): each indexable page lists its primary photograph with a title, so Google Images
+// and AI crawlers discover the descriptive SEO filenames straight from the sitemap.
+function xmlEsc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function sitemapXml(routes, lastmod) {
-  const rows = routes.filter((r) => !r.noindex).map((r) =>
-    `  <url>\n    <loc>${SITE + r.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`;
+  const rows = routes.filter((r) => !r.noindex).map((r) => {
+    const img = r.image
+      ? "\n    <image:image>\n      <image:loc>" + SITE + (r.image.startsWith("/") ? r.image : "/" + r.image) + "</image:loc>\n      <image:title>" + xmlEsc(String(r.title || "").replace(/ \| HL Supply$/, "")) + "</image:title>\n    </image:image>"
+      : "";
+    return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + lastmod + "</lastmod>" + img + "\n  </url>";
+  }).join("\n");
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "\n</urlset>\n";
 }
 
 function robotsTxt() {
@@ -288,7 +296,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
     "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
     "- Lead time: 4–6 weeks after proof approval, plus delivery.",
-    "- Contact: info@hotelluxurysupply.com · +1 (347) 669-4417",
+    "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882 · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806",
     "",
     "## Pages",
     "",
@@ -301,7 +309,6 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [Buying guides](${SITE}/guides/)`,
     `- [Glossary of customization terms](${SITE}/glossary/)`,
     `- [Collections](${SITE}/collections/): curated sets by guest moment (poolside, beach club, spa suite, golf and club, sports and wellness)`,
-    `- [Lookbook](${SITE}/lookbook/): the catalog as a PDF, sent by email on request`,
     ...((extra.guides || []).map((g) => `- [${g.title}](${SITE}${g.path}): ${g.summary}`)),
     ""
   ];

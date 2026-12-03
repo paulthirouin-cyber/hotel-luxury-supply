@@ -296,7 +296,7 @@
   font-weight: 300;
   font-size: 15px;
   color: var(--navy, #11224B);
-  background: #fffdf8; /* white linen */
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
   padding: 13px 14px;

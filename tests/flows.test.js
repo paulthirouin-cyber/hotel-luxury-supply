@@ -27,7 +27,7 @@ function leadSpy(win) { return spyFormspree(win); }
   t.ok(!doc.getElementById("viewQuote").hidden && q.textContent.includes("Quote Cart"), "quote cart opens");
   t.ok(q.querySelector(".qline img.ph__img"), "line item shows catalog photo");
   const qm = q.querySelector(".qline__media");
-  t.ok(qm.classList.contains("ph--flat") && !qm.querySelector(".ph__art"), "flat cutout keeps its sun-white box in the quote line (no tinted frame)");
+  t.ok(qm.classList.contains("ph--flat") && !qm.querySelector(".ph__art"), "flat cutout keeps its grey box in the quote line (no tinted frame)");
   t.ok(q.textContent.includes("Club logo left panel"), "notes carried");
   t.ok(q.textContent.includes("250+ units"), "active tier for qty 300");
   // edit + MOQ

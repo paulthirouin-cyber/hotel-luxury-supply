@@ -96,7 +96,7 @@
       moq: moq,
       tiers: tiers,
       specifications: specs,
-      image: o.noImage ? null : asset("assets/catalog/" + o.slug + ".webp"),
+      image: o.noImage ? null : asset("assets/catalog/" + (o.imageFile || o.slug) + ".webp"), // imageFile: SEO filename (2026-12-03); the slug stays the URL
       imageLabel: o.alt,
       gallery: [
         "Logo placement mockup \u2014 " + o.type.toLowerCase(),
@@ -104,7 +104,7 @@
         "Lifestyle context at the property"
       ],
       tint: o.tint,
-      flat: !!o.flat, // opaque photo with the brand beige baked in (no tint frame, no alpha)
+      flat: !!o.flat, // opaque 4:3 file with the neutral beige #F1ECE6 baked in (no tint frame, no alpha)
       // SEO (defaults generated from catalog copy; hand-tune per product here)
       metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | HL Supply"),
       metaDescription: o.metaDescription || metaDesc(o.description),
@@ -125,6 +125,7 @@
   window.HL_PRODUCTS = [
     make({ ref: "B-001",
       slug: "signature-tote",
+      imageFile: "custom-canvas-hotel-tote-bag",
       flat: true,
       name: "The Signature Solid Tote",
       category: "bags",
@@ -139,6 +140,7 @@
 
     make({ ref: "B-002",
       slug: "atelier-woven-tote",
+      imageFile: "woven-leather-luxury-resort-tote-bag",
       flat: true,
       name: "The Atelier Woven Leather Tote",
       category: "bags",
@@ -153,6 +155,7 @@
 
     make({ ref: "B-003",
       slug: "nautical-striped-tote",
+      imageFile: "nautical-striped-beach-club-tote-bag",
       flat: true,
       name: "The Nautical Striped Tote",
       category: "bags",
@@ -167,6 +170,7 @@
 
     make({ ref: "B-004",
       slug: "sovereign-leather-strap-tote",
+      imageFile: "leather-strap-canvas-resort-tote-bag",
       flat: true,
       name: "The Sovereign Leather Strap Tote",
       category: "bags",
@@ -181,6 +185,7 @@
 
     make({ ref: "B-005",
       slug: "pavilion-squared-tote",
+      imageFile: "square-canvas-hotel-boutique-tote-bag",
       flat: true,
       name: "The Pavilion Squared Tote",
       category: "bags",
@@ -195,6 +200,7 @@
 
     make({ ref: "B-006",
       slug: "envoy-accent-tote",
+      imageFile: "contrast-trim-branded-hotel-tote-bag",
       flat: true,
       name: "The Envoy Accent Tote",
       category: "bags",
@@ -209,6 +215,7 @@
 
     make({ ref: "B-007",
       slug: "petite-mini-tote",
+      imageFile: "mini-canvas-hotel-gift-tote-bag",
       flat: true,
       name: "The Petite Mini Tote",
       category: "bags",
@@ -223,6 +230,7 @@
 
     make({ ref: "B-008",
       slug: "nomad-drawstring-tote",
+      imageFile: "drawstring-canvas-beach-bag-custom-logo",
       flat: true,
       name: "The Nomad Drawstring Tote",
       category: "bags",
@@ -237,6 +245,7 @@
 
     make({ ref: "H-001",
       slug: "regent-classic-cap",
+      imageFile: "custom-embroidered-hotel-baseball-cap",
       flat: true,
       name: "The Regent Classic Cap",
       category: "hats",
@@ -251,6 +260,7 @@
 
     make({ ref: "H-002",
       slug: "riviera-bucket-hat",
+      imageFile: "custom-embroidered-resort-bucket-hat",
       flat: true,
       name: "The Riviera Bucket Hat",
       category: "hats",
@@ -265,6 +275,7 @@
 
     make({ ref: "H-003",
       slug: "heritage-dad-hat",
+      imageFile: "custom-logo-hotel-dad-hat",
       flat: true,
       name: "The Heritage Dad Hat",
       category: "hats",
@@ -279,6 +290,7 @@
 
     make({ ref: "H-004",
       slug: "aero-sports-cap",
+      imageFile: "performance-sports-cap-club-logo",
       flat: true,
       name: "The Aero Sports Cap",
       category: "hats",
@@ -293,6 +305,7 @@
 
     make({ ref: "H-005",
       slug: "fairway-golf-cap",
+      imageFile: "custom-embroidered-golf-club-cap",
       flat: true,
       name: "The Fairway Golf Cap",
       category: "hats",
@@ -307,6 +320,7 @@
 
     make({ ref: "H-006",
       slug: "summit-trucker-hat",
+      imageFile: "custom-resort-trucker-hat-logo",
       flat: true,
       name: "The Summit Trucker Hat",
       category: "hats",
@@ -321,6 +335,7 @@
 
     make({ ref: "W-001",
       slug: "marquis-bottle",
+      imageFile: "custom-insulated-stainless-steel-hotel-water-bottle",
       flat: true,
       name: "The Marquis Bottle",
       category: "bottles",
@@ -334,6 +349,7 @@
 
     make({ ref: "W-002",
       slug: "aura-bottle",
+      imageFile: "custom-branded-spa-wellness-water-bottle",
       flat: true,
       name: "The Aura Bottle",
       category: "bottles",
@@ -347,6 +363,7 @@
 
     make({ ref: "W-003",
       slug: "vanguard-bottle",
+      imageFile: "custom-logo-resort-sports-water-bottle",
       flat: true,
       name: "The Vanguard Bottle",
       category: "bottles",
@@ -360,6 +377,7 @@
 
     make({ ref: "W-004",
       slug: "lumiere-bottle",
+      imageFile: "custom-glass-hotel-suite-water-bottle",
       flat: true,
       name: "The Lumi\u00e8re Bottle",
       category: "bottles",
@@ -373,6 +391,7 @@
 
     make({ ref: "F-001",
       slug: "essential-flip-flop",
+      imageFile: "custom-hotel-flip-flops-essential",
       flat: true,
       name: "The Essential Flip Flop",
       category: "flip-flops",
@@ -386,6 +405,7 @@
 
     make({ ref: "F-002",
       slug: "signature-flip-flop",
+      imageFile: "custom-logo-resort-flip-flops",
       flat: true,
       name: "The Signature Flip Flop",
       category: "flip-flops",
@@ -399,6 +419,7 @@
 
     make({ ref: "F-003",
       slug: "canvas-flip-flop",
+      imageFile: "canvas-strap-beach-club-flip-flops",
       flat: true,
       name: "The Canvas Flip Flop",
       category: "flip-flops",
@@ -412,6 +433,7 @@
 
     make({ ref: "F-004",
       slug: "impression-sand-print-flip-flop",
+      imageFile: "logo-sand-imprint-resort-flip-flops",
       flat: true,
       name: "The Impression Flip Flop",
       category: "flip-flops",
@@ -425,6 +447,7 @@
 
     make({ ref: "L-001",
       slug: "concierge-valet-tray",
+      imageFile: "custom-leather-hotel-valet-tray",
       flat: true,
       name: "The Concierge Valet Tray",
       category: "leather-goods",
@@ -439,6 +462,7 @@
 
     make({ ref: "L-002",
       slug: "wayfarer-luggage-tag",
+      imageFile: "custom-leather-hotel-luggage-tag",
       flat: true,
       name: "The Wayfarer Luggage Tag",
       category: "leather-goods",
@@ -453,6 +477,7 @@
 
     make({ ref: "L-003",
       slug: "estate-leather-tray",
+      imageFile: "debossed-leather-hotel-catchall-tray",
       flat: true,
       name: "The Estate Leather Tray",
       category: "leather-goods",
@@ -467,6 +492,7 @@
 
     make({ ref: "L-004",
       slug: "link-cable-snap",
+      imageFile: "leather-cable-organizer-hotel-amenity",
       flat: true,
       name: "The Link Leather Cable Snap",
       category: "leather-goods",
@@ -481,6 +507,7 @@
 
     make({ ref: "L-005",
       slug: "hideaway-tissue-box-cover",
+      imageFile: "leather-hotel-tissue-box-cover",
       flat: true,
       name: "The Hideaway Tissue Box Cover",
       category: "leather-goods",
@@ -495,6 +522,7 @@
 
     make({ ref: "L-006",
       slug: "vanity-bathroom-box",
+      imageFile: "leather-hotel-bathroom-amenity-box",
       flat: true,
       name: "The Vanity Bathroom Box",
       category: "leather-goods",
@@ -509,6 +537,7 @@
 
     make({ ref: "S-001",
       slug: "cloud-fleece-slipper",
+      imageFile: "custom-fleece-closed-toe-hotel-slippers",
       flat: true,
       name: "The Cloud Fleece Slipper",
       category: "slippers",
@@ -524,6 +553,7 @@
 
     make({ ref: "S-002",
       slug: "lattice-waffle-slipper",
+      imageFile: "custom-waffle-knit-spa-slippers",
       flat: true,
       name: "The Lattice Waffle Slipper",
       category: "slippers",
@@ -539,6 +569,7 @@
 
     make({ ref: "S-003",
       slug: "linear-ribbed-slipper",
+      imageFile: "custom-embroidered-ribbed-hotel-slippers",
       flat: true,
       name: "The Linear Ribbed Slipper",
       category: "slippers",
@@ -554,6 +585,7 @@
 
     make({ ref: "S-004",
       slug: "verdant-eco-friendly-slipper",
+      imageFile: "eco-friendly-sustainable-hotel-slippers",
       flat: true,
       name: "The Verdant Slipper",
       category: "slippers",
@@ -569,6 +601,8 @@
 
     make({ ref: "A-001",
       slug: "pilot-aviator-sunglasses",
+      imageFile: "custom-logo-aviator-sunglasses-resort",
+      flat: true,
       name: "The Pilot Aviator Sunglasses",
       category: "accessories",
       type: "Aviator Sunglasses",
@@ -582,6 +616,8 @@
 
     make({ ref: "A-002",
       slug: "icon-classic-sunglasses",
+      imageFile: "custom-branded-classic-sunglasses-beach-club",
+      flat: true,
       name: "The Icon Classic Sunglasses",
       category: "accessories",
       type: "Classic Sunglasses",
@@ -595,6 +631,8 @@
 
     make({ ref: "A-003",
       slug: "avant-modern-sunglasses",
+      imageFile: "modern-custom-sunglasses-hotel-retail",
+      flat: true,
       name: "The Avant Modern Sunglasses",
       category: "accessories",
       type: "Modern Sunglasses",
@@ -608,6 +646,8 @@
 
     make({ ref: "A-004",
       slug: "canopy-premium-umbrella",
+      imageFile: "custom-logo-navy-golf-umbrella-resort",
+      flat: true,
       name: "The Canopy Premium Umbrella",
       category: "accessories",
       type: "Premium Umbrella",
@@ -620,6 +660,8 @@
 
     make({ ref: "A-005",
       slug: "clarity-lens-cloth",
+      imageFile: "custom-printed-lens-cleaning-cloth-hotel",
+      flat: true,
       name: "The Clarity Lens Cloth",
       category: "accessories",
       type: "Lens Cloth",
@@ -633,6 +675,8 @@
 
     make({ ref: "A-006",
       slug: "solace-sleeping-mask",
+      imageFile: "custom-embroidered-hotel-sleep-mask",
+      flat: true,
       name: "The Solace Sleeping Mask",
       category: "accessories",
       type: "Sleeping Mask",
@@ -646,6 +690,8 @@
 
     make({ ref: "A-007",
       slug: "zenith-yoga-mat",
+      imageFile: "custom-branded-hotel-spa-yoga-mat",
+      flat: true,
       name: "The Zenith Yoga Mat",
       category: "accessories",
       type: "Yoga Mat",
