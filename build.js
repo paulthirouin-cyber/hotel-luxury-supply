@@ -530,6 +530,10 @@ function build() {
     "/for/golf-tournaments /for/golf-resorts/ 301",
     ""
   ].join("\n"));
+  // IndexNow ownership file: config/indexnow.key → /<key>.txt (key only, no trailing newline)
+  const keyFile = path.join(ROOT, "config", "indexnow.key");
+  const indexNowKey = fs.existsSync(keyFile) ? fs.readFileSync(keyFile, "utf8").trim() : "";
+  const indexNowOk = /^[a-f0-9]{32}$/.test(indexNowKey);
   write("_headers", [
     "/*",
     "  X-Content-Type-Options: nosniff",
@@ -549,15 +553,11 @@ function build() {
     "  Cache-Control: public, max-age=86400",
     "  X-Robots-Tag: noindex",
     "",
+    ...(indexNowOk ? ["/" + indexNowKey + ".txt", "  Content-Type: text/plain; charset=utf-8", ""] : []),
     ...previewHosts.headerLines(),
     ""
   ].join("\n"));
-  // IndexNow ownership file (config/indexnow.key → /<key>.txt)
-  const keyFile = path.join(ROOT, "config", "indexnow.key");
-  if (fs.existsSync(keyFile)) {
-    const key = fs.readFileSync(keyFile, "utf8").trim();
-    if (/^[a-f0-9]{32}$/.test(key)) write(key + ".txt", key + "\n");
-  }
+  if (indexNowOk) write(indexNowKey + ".txt", indexNowKey);
   const today = new Date().toISOString().slice(0, 10);
   const builtPages = indexablePages.collect(OUT);
   for (const p of builtPages) {
