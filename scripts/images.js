@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Image pipeline: generates responsive variants next to the originals in
 // assets/catalog/ (committed, so Cloudflare needs no image tooling).
-//   cat-<slug>.jpg      → cat-<slug>-2600/-1600/-960.webp, sharpened  (lifestyle heroes)
+//   <photo>.jpg         → <photo>-2600/-1600/-960.webp              (lifestyle heroes; descriptive SEO filenames)
 //   <slug>.webp         → <slug>-480.webp                             (product cutouts, card size)
 //   <slug>.webp         → <slug>-print.jpg                             (lookbook PDF: JPEG on cream, 600px)
 // perf.js adds srcset/sizes at build time whenever a variant exists;
@@ -28,7 +28,7 @@ async function main() {
     const full = path.join(DIR, f);
     const base = f.replace(/\.(jpg|jpeg|png|webp)$/i, "");
     if (/-\d+\.webp$/.test(f) || /-print\.jpg$/.test(f) || f === "cover.webp") continue; // already a variant / not referenced
-    if (/^cat-.*\.(jpg|jpeg|png)$/i.test(f)) {
+    if (/\.(jpg|jpeg|png)$/i.test(f)) { // lifestyle photography: every JPEG master (product cutouts are WebP; -print.jpg was skipped above)
       const hmeta = await sharp(full).metadata();
       let built = false;
       const sw = hmeta.width || 0;
@@ -41,7 +41,7 @@ async function main() {
         if (!wanted) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; return; }
         built = true;
         if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; return; }
-        const sharpen = base === "cat-home"; // only the soft homepage hero; sharpening a weave at reduced size invites moiré
+        const sharpen = base === "luxury-hotel-suite-bespoke-guest-amenities"; // only the soft homepage hero; sharpening a weave at reduced size invites moiré
         jobs.push((sharpen ? sharp(full).resize({ width: w, withoutEnlargement: true }).sharpen(HERO_SHARPEN) : sharp(full).resize({ width: w, withoutEnlargement: true })).webp({ quality: 86 }).toFile(out).then(() => { made++; }));
       });
       await Promise.all(jobs.splice(0));

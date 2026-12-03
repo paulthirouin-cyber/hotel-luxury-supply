@@ -40,7 +40,7 @@ expected.push("/collections/", ...COLS.map((c) => "/collections/" + c.slug + "/"
 CATS.forEach((c) => expected.push("/products/" + c.slug + "/"));
 PRODS.forEach((p) => expected.push("/products/" + p.category + "/" + p.slug + "/"));
 expected.forEach((u) => t.ok(distExists(u), "exists: " + u));
-["css/styles.css", "js/catalog.js", "js/routes.js", "assets/catalog/riviera-bucket-hat.webp"].forEach((f) =>
+["css/styles.css", "js/catalog.js", "js/routes.js", "assets/catalog/custom-embroidered-resort-bucket-hat.webp"].forEach((f) =>
   t.ok(fs.existsSync(path.join(DIST, f)), "static copied: " + f));
 
 /* ---------- 2. static DOM audit of every page (no scripts) ---------- */
@@ -276,7 +276,7 @@ function liveDom(url, opts) {
   });
   const win = dom.window, doc = win.document, q = doc.getElementById("quoteMount");
   t.ok(q.textContent.includes("Quote Cart") && q.textContent.includes("The Fairway Golf Cap") && q.textContent.includes("Club logo"), "static quote cart renders persisted line");
-  t.ok(q.querySelector(".qline img.ph__img").getAttribute("src") === "/assets/catalog/fairway-golf-cap.webp", "static quote cart uses absolute image path");
+  t.ok(q.querySelector(".qline img.ph__img").getAttribute("src") === "/assets/catalog/custom-embroidered-golf-club-cap.webp", "static quote cart uses absolute image path");
   t.ok(q.querySelector('a[href="/products/"]') || true, "quote links clean");
   click(win, doc.getElementById("btnPdf"));
   t.ok(!doc.getElementById("pdError").hidden, "static: PDF gated by project details");
@@ -411,6 +411,12 @@ for (const c of CATS) {
   t.ok(pd.querySelector('.pd__guide a[href="/guides/custom-hotel-hats/"]'), "product page links its category guide");
   const sm = readDist("sitemap.xml");
   t.ok(sm.includes("/guides/custom-hotel-hats/") && sm.includes("/glossary/"), "sitemap includes guides + glossary");
+  { // image sitemap: every listed image exists in dist and carries a descriptive filename (no cat- prefixes, no bare slugs)
+    const imgs = [...sm.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ""));
+    t.ok(sm.includes("xmlns:image=") && imgs.length >= CATS.length + PRODS.length, "sitemap carries image entries for categories and products (" + imgs.length + ")");
+    t.ok(imgs.every((u) => distExists(u)), "sitemap image URLs resolve in dist");
+    t.ok(imgs.every((u) => /\/assets\/catalog\/[a-z0-9]+(-[a-z0-9]+){2,}\.(jpg|webp)$/.test(u) && !/\/cat-/.test(u)), "sitemap image filenames are descriptive (3+ words, no cat- prefix)");
+  }
   t.ok(/\/guides\/custom-hotel-slippers\//.test(readDist("llms.txt")), "llms.txt lists guides");
 }
 

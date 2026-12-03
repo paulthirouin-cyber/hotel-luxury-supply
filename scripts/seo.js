@@ -250,10 +250,17 @@ function simpleLd(meta) {
 
 /* ---------------- site files ---------------- */
 
+// Image sitemap entries (2026-12-03): each indexable page lists its primary photograph with a title, so Google Images
+// and AI crawlers discover the descriptive SEO filenames straight from the sitemap.
+function xmlEsc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function sitemapXml(routes, lastmod) {
-  const rows = routes.filter((r) => !r.noindex).map((r) =>
-    `  <url>\n    <loc>${SITE + r.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`;
+  const rows = routes.filter((r) => !r.noindex).map((r) => {
+    const img = r.image
+      ? "\n    <image:image>\n      <image:loc>" + SITE + (r.image.startsWith("/") ? r.image : "/" + r.image) + "</image:loc>\n      <image:title>" + xmlEsc(String(r.title || "").replace(/ \| HL Supply$/, "")) + "</image:title>\n    </image:image>"
+      : "";
+    return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + lastmod + "</lastmod>" + img + "\n  </url>";
+  }).join("\n");
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "\n</urlset>\n";
 }
 
 function robotsTxt() {

@@ -123,7 +123,7 @@ function eagerHero(doc) {
 }
 
 // Responsive sources: use generated variants (scripts/images.js) when present.
-//   /assets/catalog/cat-x.jpg  → src = largest cat-x-<w>.webp present, srcset of every width present (hero, full-bleed)
+//   /assets/catalog/x.jpg      → src = largest x-<w>.webp present, srcset of every width present (hero, full-bleed)
 //   /assets/catalog/x.webp     → srcset x-480.webp 480w, x.webp <orig>w (cards, contained)
 // The slot each lifestyle image renders into (so the browser picks a file near 1:1 and leaves the
 // downscale to the pipeline's resampler: browser downscaling of fine textures produces moiré).
@@ -137,7 +137,7 @@ function sizesFor(img) {
 function responsiveImages(doc, distDir) {
   doc.querySelectorAll("img[src^='/assets/catalog/']").forEach((img) => {
     const src = img.getAttribute("src");
-    const m = src.match(/^\/assets\/catalog\/(cat-[a-z-]+)\.(jpg|jpeg|png)$/);
+    const m = src.match(/^\/assets\/catalog\/([a-z0-9-]+)\.(jpg|jpeg|png)$/); // lifestyle photography (JPEG masters with -<w>.webp variants)
     if (m) {
       const variants = [2600, 1600, 1200, 960, 640, 480, 320]
         .map((w) => ({ w, url: "/assets/catalog/" + m[1] + "-" + w + ".webp" }))

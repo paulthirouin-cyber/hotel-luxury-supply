@@ -93,8 +93,7 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 - Config: `config/site.json` (analytics gate, verification tags),
   `config/indexnow.key`. Paul's click-steps: `docs/LAUNCH-CHECKLIST.md`.
   Keyword map: `docs/KEYWORD-MAP.md`. Decisions: `docs/ROADMAP.md` log.
-- Images: `assets/catalog/` holds 39 product cutouts (`<slug>.webp`, opaque 1200×900, item fitted with an 11% margin on a neutral beige #F1ECE6; the baked files ARE the photography Paul supplied, so never rebuild them from older git versions; sharper product pages need new renders at 2000px+)
-  and 7 lifestyle heroes (`cat-<slug>.jpg`) from the catalog PDF; the Pets
+- Images: `assets/catalog/` holds 39 product cutouts (opaque 1200×900 or 1600×1200 WebP, item fitted with an 11% margin on a neutral beige #F1ECE6; the baked files ARE the photography Paul supplied, never rebuild them from older git versions) and the lifestyle photography (JPEG masters with -<w>.webp variants). **Every file carries a descriptive, keyword-led SEO filename** (2026-12-03; map in `docs/IMAGE-FILENAMES.md`): products via `imageFile` in `js/products.js` (the slug stays the URL), categories via `image`/`imageSquare`. New photography: name it the same way, then `npm run images`. The Pets
   category, Guest Journey, and homepage collection cards use tint
   placeholders until photography day (`npm run images` after adding files). Product copy
   source of truth: HL Supply Product Catalog 2025-2026 + `docs/BRAND-BRIEF.md`
