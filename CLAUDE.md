@@ -177,20 +177,20 @@ until all suites pass.** Add a regression test for every bug fixed.
 
 ## Branching & publish discipline (IMPORTANT)
 
-Two lanes, enforced always:
-- **`dev`** — ALL work happens here. Every roadmap phase, content piece, fix,
-  and experiment is committed and pushed to `dev`. Cloudflare Pages builds a
-  preview URL per push (branch alias: dev.<project>.pages.dev) where Paul
-  reviews work-in-progress.
-- **`main`** — the live site. **Never commit to or merge into `main` unless
-  Paul explicitly says to publish** (words like "publish", "go live", "push
-  to live", "release"). When he does: verify `npm test` is green on `dev`,
-  merge `dev` into `main` (no squash needed), push, confirm the production
-  deploy, and tag the release. If a session somehow starts on `main`, switch
-  to `dev` before changing anything.
+**Since 2026-12-03 every fix goes straight live** (Paul: "from now on, all fixes go
+straight live"). The site on `main` is the full site, not a coming-soon page.
 
-"Continue the roadmap" therefore always means: work on `dev`, push `dev`,
-report the preview URL. Publishing is a separate, explicit instruction.
+- Work on the current working branch (`copy-fixes` while the copy pass runs, otherwise
+  `dev`). Commit and push it after every change with every suite green (`npm test`:
+  site, flows, dist, formspree, lead, contrast).
+- **Then publish the same change immediately**: fetch, merge `origin/main` into the working
+  branch if it moved (other people merge PRs to main), re-run `npm test` on the merged
+  result, push the working branch, fast-forward `main` to it (`git push origin HEAD:main`),
+  bring `dev` up to date the same way (merge when it is not an ancestor), and run
+  `npm run indexnow`.
+- Never push to `main` with a failing suite. Never force-push. If the merge from main
+  conflicts, resolve, test, then publish.
+- Tag a release (`vX.Y.Z`) at natural milestones, not on every push.
 
 ## Deployment model
 
