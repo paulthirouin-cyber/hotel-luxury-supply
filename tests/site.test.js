@@ -308,8 +308,10 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   const acc = catalogDom("#/products/accessories").window.document;
   const sunCard = acc.querySelector('[data-product="pilot-aviator-sunglasses"]');
   const clothCard = acc.querySelector('[data-product="clarity-lens-cloth"]');
-  t.ok(sunCard.querySelector(".pcard__pricing-note").textContent === "Quantity pricing shown on the product page." && !/\$--/.test(sunCard.textContent) && !sunCard.textContent.includes("Request a quote"), "pilot card shows pricing, not a quote placeholder");
-  t.ok(clothCard.querySelector(".pcard__pricing-note").textContent === "Quantity pricing shown on the product page.", "priced catalog card keeps its pricing note");
+  t.ok(sunCard.querySelector(".pcard__from").textContent === "From $29.99 at 250 units" && sunCard.querySelector(".pcard__low").textContent === "As low as $19.49 at 2,500+" && !/\$--/.test(sunCard.textContent) && !sunCard.textContent.includes("Request a quote") && !sunCard.textContent.includes("Quantity pricing shown on the product page"), "pilot card shows its first and last tier");
+  t.ok(clothCard.querySelector(".pcard__from").textContent === "From $1.15 at 250 units" && clothCard.querySelector(".pcard__low").textContent === "As low as $0.69 at 2,500+", "lens cloth card shows its tier prices");
+  const matCard = acc.querySelector('[data-product="zenith-yoga-mat"]');
+  t.ok(matCard.querySelector(".pcard__from").textContent === "From $18.99 at 100 units" && !matCard.querySelector(".pcard__low") && (matCard.textContent.match(/MOQ/g) || []).length === 1, "yoga mat card shows only the From line and one MOQ");
   const sun = catalogDom("#/products/accessories/pilot-aviator-sunglasses");
   const sdoc = sun.window.document;
   const sunPrices = [...sdoc.querySelectorAll(".pt-tier__price")].map((el) => el.textContent);

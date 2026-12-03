@@ -128,12 +128,31 @@ function auditPage(url) {
   t.ok(doc.getElementById("viewLanding").hasAttribute("data-prerendered"), "landing: marked prerendered");
   t.ok(!doc.getElementById("viewCategory") && !doc.getElementById("viewProduct") && !doc.getElementById("viewQuote"), "landing: other views stripped");
 }
+function money(price) { return "$" + Number(price).toFixed(2); }
+function qty(n) { return Number(n).toLocaleString("en-US"); }
+
 for (const c of CATS) {
   const doc = auditPage("/products/" + c.slug + "/");
   t.ok(doc.querySelector("#categoryHero h1").textContent === c.name, c.slug + ": h1 in source");
   t.ok(doc.querySelectorAll("#categoryGrid .pcard").length === COUNTS[c.slug], c.slug + ": product cards in source");
   t.ok(doc.querySelector('.cat-bespoke a[href="/bespoke/?category=' + c.slug + '"]'), c.slug + ": bespoke CTA prefill link");
   t.ok(!doc.querySelector(".pt-tier"), c.slug + ": no pricing UI on category page");
+  t.ok(!doc.getElementById("categoryGrid").textContent.includes("Quantity pricing shown on the product page"), c.slug + ": no quantity-pricing placeholder");
+  doc.querySelectorAll("#categoryGrid .pcard").forEach((card) => {
+    const p = PRODS.find((x) => x.slug === card.getAttribute("data-product"));
+    const first = p.tiers[0];
+    const from = card.querySelector(".pcard__from");
+    t.ok(from && from.textContent === "From " + money(first.price) + " at " + qty(first.qty) + " " + p.unitLabel, p.slug + ": card From price is the first tier");
+    const low = card.querySelector(".pcard__low");
+    if (p.tiers.length < 2) {
+      t.ok(!low, p.slug + ": single tier shows only the From line");
+    } else {
+      const last = p.tiers[p.tiers.length - 1];
+      t.ok(low && low.textContent === "As low as " + money(last.price) + " at " + qty(last.qty) + "+", p.slug + ": As low as is the last tier");
+    }
+    t.ok((card.textContent.match(/MOQ/g) || []).length === 1, p.slug + ": MOQ shown once");
+    t.ok(!card.textContent.includes("Request a quote"), p.slug + ": priced card does not fall back to a quote");
+  });
 }
 for (const p of PRODS) {
   const url = "/products/" + p.category + "/" + p.slug + "/";
