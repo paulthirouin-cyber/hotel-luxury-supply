@@ -147,9 +147,9 @@ window.HLBespokePage = (function () {
   var FAQS = [
     { q: "What does \u201cbespoke\u201d mean at HL Supply?", a: "Bespoke means the catalog is a starting point, not a limit. We adapt an existing piece (dimensions, materials, colors, trims, hardware, packaging, logo method) or develop an entirely new product from a sketch, reference image, or guest moment." },
     { q: "What is the minimum order for a bespoke product?", a: "Minimums follow the closest catalog category: hats and leather goods from 100 units, bags, bottles, and flip-flops from 200, slippers from 1,000 pairs. Fully custom developments are quoted individually once the design is defined." },
-    { q: "How long does a bespoke project take?", a: "Catalog adaptations typically follow the standard 4\u20136 week production window after proof approval. New product developments add design and sampling time, which the atelier confirms in the project proposal." },
+    { q: "How long does a bespoke project take?", a: "Catalog adaptations typically follow the standard 4\u20136 week production window after proof approval. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "Yes. Pantone matching, alternate fabrics and leathers, custom hardware, and coordinated packaging are all part of the bespoke process, evaluated against production feasibility and quantity." },
-    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The atelier prepares mockups and a proof; logo files are uploaded at quote or mockup submission." },
+    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof; logo files are uploaded at quote or mockup submission." },
     { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. The concierge replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
 
@@ -163,9 +163,9 @@ window.HLBespokePage = (function () {
       '<section class="bhero">' +
       '  <div class="bhero__grid">' +
       '    <div class="bhero__copy">' +
-      '      <span class="eyebrow">HL Supply / Bespoke Atelier</span>' +
+      '      <span class="eyebrow">HL Supply / Bespoke Design Studio</span>' +
       "      <h1>Beyond the catalog.</h1>" +
-      "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims, packaging and logo treatment are developed with the atelier until the piece could belong nowhere else.</p>" +
+      "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims, packaging and logo treatment are developed with the design studio until the piece could belong nowhere else.</p>" +
       '      <div class="btn-row">' +
       '        <a class="btn btn--solid" href="#bespokeForm">Start Bespoke Project</a>' +
       '        <a class="btn" href="#bespokeForm">Request a Mockup</a>' +
@@ -173,7 +173,7 @@ window.HLBespokePage = (function () {
       "    </div>" +
       '    <div class="ph bhero__ph">' +
       '      <div class="ph__art jt-tint-arrival"><span class="ph__line"></span></div>' +
-      '      <span class="ph__cap">Image \u2014 Riviera atelier desk with fabric swatches, embroidered cap, canvas tote, leather tag, Pantone cards, and hotel stationery.</span>' +
+      '      <span class="ph__cap">Image \u2014 Riviera design studio desk with fabric swatches, embroidered cap, canvas tote, leather tag, Pantone cards, and hotel stationery.</span>' +
       "    </div>" +
       "  </div>" +
       "</section>"
@@ -186,7 +186,7 @@ window.HLBespokePage = (function () {
       '  <div class="section-head">' +
       '    <span class="eyebrow">Two Ways In</span>' +
       "    <h2>Start with a signature item. Make it entirely your own.</h2>" +
-      "    <p>Choose a product from the atelier catalog, then refine the details \u2014 size, material, color, trim, logo method, packaging, and finish. Some projects begin with a tote or cap. Others become a full property collection.</p>" +
+      "    <p>Choose a product from the collection, then refine the details \u2014 size, material, color, trim, logo method, packaging, and finish. Some projects begin with a tote or cap. Others become a full property collection.</p>" +
       "  </div>" +
       '  <div class="bpaths">' +
       '    <article class="bpath">' +
@@ -259,7 +259,7 @@ window.HLBespokePage = (function () {
       '<section class="bsection" id="bespokeForm">' +
       '  <div class="bform qcard">' +
       '    <h2>Start a Bespoke Project</h2>' +
-      '    <p class="qcard__intro">Tell us about the property, the guest moment, and the piece you imagine. The atelier replies with a direction, a material path, and what it would take to make.</p>' +
+      '    <p class="qcard__intro">Tell us about the property, the guest moment, and the piece you imagine. The design studio replies with a direction, a material path, and what it would take to make.</p>' +
       contextChipHTML() +
       '    <div class="qd-form bform__grid">' +
       inputHTML("name", "Name", true) +

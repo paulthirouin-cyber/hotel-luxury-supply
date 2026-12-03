@@ -83,7 +83,7 @@ Pieces ship individually wrapped; the Pilot includes a premium carry case and th
 
 ## Beyond the catalog
 
-A different frame shape, a compact umbrella, a printed mat, a robe to pair with the sleep mask, or a new accessory for a specific guest moment is a bespoke request. Open the [Bespoke Atelier](bespoke) from any product page, or browse the [full accessories collection](category:accessories).
+A different frame shape, a compact umbrella, a printed mat, a robe to pair with the sleep mask, or a new accessory for a specific guest moment is a bespoke request. Open the [Bespoke Design Studio](bespoke) from any product page, or browse the [full accessories collection](category:accessories).
 
 ## Writing the brief
 

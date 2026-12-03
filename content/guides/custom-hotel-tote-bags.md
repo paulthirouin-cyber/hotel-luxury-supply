@@ -59,7 +59,7 @@ Dimensions in the catalog are width by height. A few rules of thumb from how pro
 - **Gift and VIP (10″ wide):** the Petite is the right scale for an arrival gift that holds a bottle, a lens cloth, and a note card without looking empty.
 - **Wellness (14″ wide, drawstring):** the Nomad carries slippers, a yoga mat strap, and a bottle to the spa.
 
-If the exact dimensions matter to a program (a specific towel, a retail shelf, a packaging box), the Bespoke Atelier can adjust size, pockets, strap length, and closures starting from any catalog style.
+If the exact dimensions matter to a program (a specific towel, a retail shelf, a packaging box), the Bespoke Design Studio can adjust size, pockets, strap length, and closures starting from any catalog style.
 
 ## Logo methods and placement
 
@@ -69,11 +69,11 @@ Embroidery is the finish across the entire tote collection. It is the premium ch
 2. **Choose thread color deliberately.** A tone-on-tone crest in a thread one shade off the canvas reads as luxury; a contrast crest reads as retail. Both are correct, for different programs.
 3. **Placement is confirmed on the proof.** Centered on the front panel is standard; offset or near-handle placements suit smaller marks and striped bodies.
 
-For a different logo treatment, such as a woven label, a leather patch, or a printed interior, start a bespoke request from the product page and the atelier will advise what is feasible at your quantity.
+For a different logo treatment, such as a woven label, a leather patch, or a printed interior, start a bespoke request from the product page and the design studio will advise what is feasible at your quantity.
 
 ## Minimums, tiers, and how pricing works
 
-Every tote style starts at **200 units**, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. The unit price applies to the highest tier an order qualifies for, so 480 bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the atelier at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+Every tote style starts at **200 units**, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. The unit price applies to the highest tier an order qualifies for, so 480 bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
 
 ## Timelines
 
@@ -98,17 +98,17 @@ A retail tote has to earn its price on a shelf next to fashion brands. That argu
 
 ## Sustainability notes
 
-Cotton canvas is a natural fiber that ages well and is easy to repair, which matters more to guests than any claim printed on a tag. Vegan leather avoids animal hide and gives consistent color across a run. For properties with stricter sourcing standards, the Bespoke Atelier can explore alternative fabrics and finishes; share the standard in the brief so it is evaluated against feasibility and quantity from the start.
+Cotton canvas is a natural fiber that ages well and is easy to repair, which matters more to guests than any claim printed on a tag. Vegan leather avoids animal hide and gives consistent color across a run. For properties with stricter sourcing standards, the Bespoke Design Studio can explore alternative fabrics and finishes; share the standard in the brief so it is evaluated against feasibility and quantity from the start.
 
 ## Working with the HL Supply catalog
 
-The catalog is a starting point, not a limit. Most tote projects begin with one of the eight styles and adjust a detail or two; some become something new. Either way, the process is the same: brief, mockup and proof, production, delivery. Browse the [full bags collection](category:bags), add styles to a quote, or open the [Bespoke Atelier](bespoke) with a sketch.
+The catalog is a starting point, not a limit. Most tote projects begin with one of the eight styles and adjust a detail or two; some become something new. Either way, the process is the same: brief, mockup and proof, production, delivery. Browse the [full bags collection](category:bags), add styles to a quote, or open the [Bespoke Design Studio](bespoke) with a sketch.
 
 ## Frequently asked questions
 
 ### What is the minimum order for custom hotel tote bags?
 
-Every HL Supply tote style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Pricing is confirmed by the atelier at quote review, after artwork and customization are settled.
+Every HL Supply tote style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
 
 ### How long do custom totes take to produce?
 
@@ -128,4 +128,4 @@ Yes. Every bag is produced in any custom color; striped and trimmed styles accep
 
 ### Can we change the size, pockets, or straps?
 
-Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, hardware, or packaging through the Bespoke Atelier. The catalog is a starting point for inspiration.
+Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, hardware, or packaging through the Bespoke Design Studio. The catalog is a starting point for inspiration.

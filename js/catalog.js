@@ -383,7 +383,7 @@
       '<div class="wrap pd nf">' +
       '<nav class="pd__crumbs" aria-label="Breadcrumb"><a href="' + U("#/products") + '">Products</a></nav>' +
       '<h1 class="nf__title">' + kind + " not found</h1>" +
-      '<p class="nf__copy">The page you were looking for isn\u2019t in the atelier catalog. It may have moved.</p>' +
+      '<p class="nf__copy">The page you were looking for isn\u2019t in the collection. It may have moved.</p>' +
       '<div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Back to Catalog</a></div>' +
       "</div>"
     );
@@ -417,7 +417,7 @@
       hero.innerHTML =
         '<div class="page-hero__media">' + phHTML(cat.tint, cat.imageLabel, "page-hero__ph", cat.image, true) + "</div>" +
         '<div class="page-hero__copy">' +
-        '  <span class="eyebrow">The Atelier Catalog</span>' +
+        '  <span class="eyebrow">The Collection</span>' +
         "  <h1>" + esc(cat.name) + "</h1>" +
         (cat.tagline ? '<p class="page-hero__tagline">' + esc(cat.tagline) + "</p>" : "") +
         "  <p>" + esc(cat.catalogSubtitle || cat.line) + "</p>" +
@@ -549,7 +549,7 @@
       "    </div>" +
       '    <div class="pd__notes">' +
       '      <label for="notes-' + product.slug + '">Product notes</label>' +
-      '      <textarea id="notes-' + product.slug + '" rows="3" placeholder="Colors, packaging, event date, or anything the atelier should know."></textarea>' +
+      '      <textarea id="notes-' + product.slug + '" rows="3" placeholder="Colors, packaging, event date, or anything the design studio should know."></textarea>' +
       "    </div>" +
       '    <div class="pd__ctas">' +
       '      <button type="button" class="btn btn--solid" data-add="' + product.slug + '">Add to Quote</button>' +
@@ -695,7 +695,7 @@
 
     if (seg[0] === "bespoke") {
       showView("viewBespoke");
-      if (!STATIC) document.title = "Bespoke Atelier \u2014 HL Supply";
+      if (!STATIC) document.title = "Bespoke Design Studio \u2014 HL Supply";
       if (window.HLBespokePage) window.HLBespokePage.render(query);
       scrollTop();
       return;
@@ -756,7 +756,7 @@
       if (!prerendered("viewCategory")) renderCategory(seg[1]);
     } else {
       showView("viewLanding");
-      if (!STATIC) document.title = "The Atelier Catalog \u2014 HL Supply";
+      if (!STATIC) document.title = "The Collection \u2014 HL Supply";
       if (!prerendered("viewLanding")) renderLanding();
     }
     scrollTop();

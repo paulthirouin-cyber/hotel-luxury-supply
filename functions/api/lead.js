@@ -32,7 +32,7 @@ function autoReply(lead, email) {
 <p>${greet}</p>
 <p>Thank you. We have your ${esc(label)}.</p>
 <p>${next}</p>
-<p>Meanwhile, the <a href="${SITE}/products/">catalog</a>, the <a href="${SITE}/collections/">collections</a>, and the <a href="${SITE}/bespoke/">Bespoke Atelier</a> are open, and you can reply to this email with artwork, a brand guide, or questions.</p>
+<p>Meanwhile, the <a href="${SITE}/products/">catalog</a>, the <a href="${SITE}/collections/">collections</a>, and the <a href="${SITE}/bespoke/">Bespoke Design Studio</a> are open, and you can reply to this email with artwork, a brand guide, or questions.</p>
 <p style="margin-top:24px">HL Supply<br><a href="mailto:info@hotelluxurysupply.com" style="color:#11224B">info@hotelluxurysupply.com</a> · +1 (347) 669-4417 · <a href="${SITE}/" style="color:#11224B">hotelluxurysupply.com</a></p>
 <p style="font-size:12px;color:#56617A;margin-top:24px">We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.</p>
 </div>`;
@@ -42,7 +42,7 @@ Thank you. We have your ${label}.
 
 ${next.replace(/<[^>]+>/g, "")}
 
-Meanwhile, the catalog (${SITE}/products/), the collections (${SITE}/collections/), and the Bespoke Atelier (${SITE}/bespoke/) are open, and you can reply to this email with artwork, a brand guide, or questions.
+Meanwhile, the catalog (${SITE}/products/), the collections (${SITE}/collections/), and the Bespoke Design Studio (${SITE}/bespoke/) are open, and you can reply to this email with artwork, a brand guide, or questions.
 
 HL Supply · info@hotelluxurysupply.com · +1 (347) 669-4417 · hotelluxurysupply.com`;
   return { subject: "Your HL Supply request — next steps", html, text };

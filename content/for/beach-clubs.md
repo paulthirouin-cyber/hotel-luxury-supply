@@ -56,7 +56,7 @@ Issued pieces ship individually wrapped; a simple branded paper band suits a loc
 
 ## Beyond the catalog
 
-A tote with a wet pocket, a strap in a club webbing, a printed outsole, or a coordinated towel program is a bespoke request. Open the [Bespoke Atelier](bespoke) from any product page, and browse the [bags](category:bags), [hats](category:hats), [flip-flops](category:flip-flops), and [accessories](category:accessories) collections.
+A tote with a wet pocket, a strap in a club webbing, a printed outsole, or a coordinated towel program is a bespoke request. Open the [Bespoke Design Studio](bespoke) from any product page, and browse the [bags](category:bags), [hats](category:hats), [flip-flops](category:flip-flops), and [accessories](category:accessories) collections.
 
 ## Frequently asked questions
 

@@ -71,7 +71,7 @@ Every style is offered in any custom color, including two-tone combinations: a c
 
 ## Minimums, tiers, and pricing
 
-Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods, with quantity pricing tiers at 100, 250, 500, and 1,000 units. The unit price follows the highest tier an order qualifies for, so a 240-unit run is priced at the 100 tier and 250 units at the 250 tier. Pricing is confirmed by the atelier at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
+Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods, with quantity pricing tiers at 100, 250, 500, and 1,000 units. The unit price follows the highest tier an order qualifies for, so a 240-unit run is priced at the 100 tier and 250 units at the 250 tier. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
 
 ## Timelines
 
@@ -83,7 +83,7 @@ A hat program sells best as a small, coherent family rather than a wall of optio
 
 ## Beyond the catalog
 
-If the program needs a specific fabric, a woven label inside the crown, a leather patch instead of embroidery, or a closure not in the collection, the [Bespoke Atelier](bespoke) starts from any of the six styles and adjusts. The catalog is a starting point; the proof is the specification.
+If the program needs a specific fabric, a woven label inside the crown, a leather patch instead of embroidery, or a closure not in the collection, the [Bespoke Design Studio](bespoke) starts from any of the six styles and adjusts. The catalog is a starting point; the proof is the specification.
 
 ## Writing the brief
 

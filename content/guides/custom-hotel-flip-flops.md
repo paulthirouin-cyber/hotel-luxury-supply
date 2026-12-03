@@ -73,7 +73,7 @@ The Essential is produced in 100% recyclable high-density foam, which makes it t
 
 ## Beyond the catalog
 
-A different strap construction, a woven label, a printed outsole, or a coordinated beach set with a tote from the [bags collection](category:bags) is a bespoke request. Open the [Bespoke Atelier](bespoke) from any flip-flop page, or browse the [full flip-flops collection](category:flip-flops) to compare styles.
+A different strap construction, a woven label, a printed outsole, or a coordinated beach set with a tote from the [bags collection](category:bags) is a bespoke request. Open the [Bespoke Design Studio](bespoke) from any flip-flop page, or browse the [full flip-flops collection](category:flip-flops) to compare styles.
 
 ## Writing the brief
 

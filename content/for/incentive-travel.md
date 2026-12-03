@@ -67,7 +67,7 @@ Every piece arrives individually wrapped; custom gift packaging is available for
 
 ## Beyond the catalog
 
-A co-branded packaging box, a tote with an interior laptop sleeve for a sales-meeting program, a notebook cover in the leather collection's color, or a bespoke keepsake for a milestone trip is a bespoke request. Open the [Bespoke Atelier](bespoke) with the program brief, and browse the [bags](category:bags), [hats](category:hats), [leather goods](category:leather-goods), [accessories](category:accessories), and [bottles](category:bottles) collections. Programs built around a sport or a spa day can start from the [Sports & Wellness](collection:sports-wellness) or [Spa Suite](collection:spa-suite) collections.
+A co-branded packaging box, a tote with an interior laptop sleeve for a sales-meeting program, a notebook cover in the leather collection's color, or a bespoke keepsake for a milestone trip is a bespoke request. Open the [Bespoke Design Studio](bespoke) with the program brief, and browse the [bags](category:bags), [hats](category:hats), [leather goods](category:leather-goods), [accessories](category:accessories), and [bottles](category:bottles) collections. Programs built around a sport or a spa day can start from the [Sports & Wellness](collection:sports-wellness) or [Spa Suite](collection:spa-suite) collections.
 
 ## Frequently asked questions
 

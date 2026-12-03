@@ -20,7 +20,7 @@
       directAnswer: "The Poolside Collection curates six catalog pieces for pool decks: the Signature and Nautical Striped totes, the Riviera bucket hat, the Essential flip-flop, the Pilot aviator sunglasses, and the Marquis bottle. Minimums run from 100 units for the hat to 250 for the sunglasses, every piece in any custom color, produced in 4–6 weeks after proof approval.",
       hook: {
         title: "Need a cabana set the catalog doesn’t hold yet?",
-        copy: "Send the deck plan, the stripe, and the number of loungers; the atelier develops the towel clip, the lounger tag, or the cabana kit around these pieces.",
+        copy: "Send the deck plan, the stripe, and the number of loungers; the design studio develops the towel clip, the lounger tag, or the cabana kit around these pieces.",
         cta: "Start a Poolside Project"
       },
       products: ["signature-tote", "nautical-striped-tote", "riviera-bucket-hat", "essential-flip-flop", "pilot-aviator-sunglasses", "marquis-bottle"],
@@ -41,7 +41,7 @@
       directAnswer: "The Beach Club Collection curates five catalog pieces for beach clubs: the Nomad drawstring tote, the Canvas and Impression sand-print flip-flops, the Summit trucker hat, and the Petite mini tote. Minimums run from 100 units for the hat to 200 for the totes and flip-flops, in any custom color, produced in 4–6 weeks after proof approval.",
       hook: {
         title: "Need a club-specific stripe, strap, or sand-print mold?",
-        copy: "Send the club’s stripe, the artwork, and the season date; the atelier develops the outsole mold, the stripe weave, or the day-pass kit around these pieces.",
+        copy: "Send the club’s stripe, the artwork, and the season date; the design studio develops the outsole mold, the stripe weave, or the day-pass kit around these pieces.",
         cta: "Start a Beach Club Project"
       },
       products: ["nomad-drawstring-tote", "canvas-flip-flop", "impression-sand-print-flip-flop", "summit-trucker-hat", "petite-mini-tote"],
@@ -62,7 +62,7 @@
       directAnswer: "The Spa Suite Collection curates eight catalog pieces: the Cloud, Lattice, Linear, and Verdant slippers, the Solace sleeping mask, the Vanity bathroom box, the Hideaway tissue box cover, and the Marquis bottle. Slippers start at 1,000 pairs, leather pieces at 100 units, the mask at 250, and the bottle at 200, produced in 4–6 weeks after proof approval.",
       hook: {
         title: "Need a robe, a treatment-room set, or a turndown ritual we don’t make yet?",
-        copy: "Send the spa’s palette and materials; the atelier develops the robe program, the treatment tray, or the turndown set around these pieces.",
+        copy: "Send the spa’s palette and materials; the design studio develops the robe program, the treatment tray, or the turndown set around these pieces.",
         cta: "Start a Spa Project"
       },
       products: ["cloud-fleece-slipper", "lattice-waffle-slipper", "linear-ribbed-slipper", "verdant-eco-friendly-slipper", "solace-sleeping-mask", "vanity-bathroom-box", "hideaway-tissue-box-cover", "marquis-bottle"],
@@ -83,7 +83,7 @@
       directAnswer: "The Golf & Club Collection curates six catalog pieces for golf resorts and private clubs: the Fairway golf cap, the Regent classic cap, the Heritage dad hat, the Canopy umbrella, the Wayfarer luggage tag, and the Vanguard bottle. Hats and leather start at 100 units, the umbrella and bottle at 200, embroidered or laser-etched, produced in 4–6 weeks after proof approval.",
       hook: {
         title: "Need a member gift, a locker-room set, or a season colorway?",
-        copy: "Send the crest, the season, and the member count; the atelier develops the gift box, the locker amenity, or the event edition around these pieces.",
+        copy: "Send the crest, the season, and the member count; the design studio develops the gift box, the locker amenity, or the event edition around these pieces.",
         cta: "Start a Club Project"
       },
       products: ["fairway-golf-cap", "regent-classic-cap", "heritage-dad-hat", "canopy-premium-umbrella", "wayfarer-luggage-tag", "vanguard-bottle"],
@@ -104,7 +104,7 @@
       directAnswer: "The Sports & Wellness Collection curates six catalog pieces for golf, tennis, fitness, and spa programs: the Aero sports cap, the Fairway golf cap, the Zenith yoga mat, the Vanguard bottle, the Nomad drawstring tote, and the Clarity lens cloth. Minimums run from 100 units for the caps and mat to 250 for the lens cloth, every piece in any custom color, produced in 4–6 weeks after proof approval.",
       hook: {
         title: "Building a tennis or padel program?",
-        copy: "The atelier develops the program pieces the catalog does not yet hold, from racquet covers and court towels to sweatbands and the welcome kit, around these pieces and in the property’s colors.",
+        copy: "The design studio develops the program pieces the catalog does not yet hold, from racquet covers and court towels to sweatbands and the welcome kit, around these pieces and in the property’s colors.",
         cta: "Start a Sports Program"
       },
       products: ["aero-sports-cap", "fairway-golf-cap", "zenith-yoga-mat", "vanguard-bottle", "nomad-drawstring-tote", "clarity-lens-cloth"],

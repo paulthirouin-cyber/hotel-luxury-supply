@@ -45,7 +45,7 @@ A debossed logo is pressed down into the leather, leaving a recessed impression 
 
 ## Vegan leather, and when to consider alternatives
 
-The catalog collection is premium vegan leather, chosen for consistent color across a run, clean deboss impressions, hand-finished edges, and, on the Vanity box, moisture resistance for bathrooms. It takes custom color reliably, which is how a tray can match a headboard or a drapery rather than defaulting to black or tan. Properties with a specific material standard, a particular grain, or a preference for hide leather can raise it through the Bespoke Atelier, where alternative materials are evaluated against feasibility and quantity.
+The catalog collection is premium vegan leather, chosen for consistent color across a run, clean deboss impressions, hand-finished edges, and, on the Vanity box, moisture resistance for bathrooms. It takes custom color reliably, which is how a tray can match a headboard or a drapery rather than defaulting to black or tan. Properties with a specific material standard, a particular grain, or a preference for hide leather can raise it through the Bespoke Design Studio, where alternative materials are evaluated against feasibility and quantity.
 
 ## Color: match the room, not the logo
 
@@ -73,7 +73,7 @@ Pieces ship individually wrapped; custom gift packaging is available and is the 
 
 ## Beyond the catalog
 
-A suite-specific size, a second logo, a lined tray, a coordinated set in a new piece (a coaster, a menu holder, a key fob) is a bespoke request. Open the [Bespoke Atelier](bespoke) from any product page, or browse the [full leather goods collection](category:leather-goods) and the matching [slippers](category:slippers) that complete a suite presentation.
+A suite-specific size, a second logo, a lined tray, a coordinated set in a new piece (a coaster, a menu holder, a key fob) is a bespoke request. Open the [Bespoke Design Studio](bespoke) from any product page, or browse the [full leather goods collection](category:leather-goods) and the matching [slippers](category:slippers) that complete a suite presentation.
 
 ## Writing the brief
 
@@ -97,7 +97,7 @@ Leather pieces start at 100 units, with quantity pricing tiers at 100, 250, 500,
 
 ### How is the logo applied to leather?
 
-Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes and embossing can be explored through the Bespoke Atelier.
+Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes and embossing can be explored through the Bespoke Design Studio.
 
 ### Is the leather genuine or vegan?
 

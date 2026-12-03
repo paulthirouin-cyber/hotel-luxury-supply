@@ -189,7 +189,7 @@ function collectionLd(meta, col, prods) {
 function bespokeLd(meta, faqs) {
   return graph([
     webPage(meta),
-    breadcrumb([{ name: "Home", path: "/" }, { name: "Bespoke Atelier", path: "/bespoke/" }]),
+    breadcrumb([{ name: "Home", path: "/" }, { name: "Bespoke Design Studio", path: "/bespoke/" }]),
     faqPage(faqs)
   ]);
 }
@@ -279,7 +279,7 @@ function llmsTxt(CATS, PRODS, extra) {
   const lines = [
     "# HL Supply",
     "",
-    "> HL Supply (hotelluxurysupply.com) is a bespoke product design, development, and supply atelier for luxury hospitality. It creates custom branded guest goods — bags, hats, bottles, flip-flops, leather goods, slippers, accessories, and pet amenities — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
+    "> HL Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded guest goods — bags, hats, bottles, flip-flops, leather goods, slippers, accessories, and pet amenities — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
     "",
     "Essence: We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.",
     "",
@@ -287,7 +287,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "",
     "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), custom packaging, bespoke dimensions and materials.",
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 200, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
-    "- Every product has four quantity pricing tiers; pricing is confirmed by the atelier at quote review.",
+    "- Every product has four quantity pricing tiers; pricing is confirmed by the design studio at quote review.",
     "- Lead time: 4–6 weeks after proof approval, plus delivery.",
     "- Contact: info@hotelluxurysupply.com · +1 (347) 669-4417",
     "",
@@ -295,7 +295,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "",
     `- [Homepage](${SITE}/)`,
     `- [Product catalog](${SITE}/products/)`,
-    `- [Bespoke Atelier](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
+    `- [Bespoke Design Studio](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
     `- [About HL Supply](${SITE}/about/)`,
     `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,
     `- [Contact the concierge](${SITE}/contact/)`,

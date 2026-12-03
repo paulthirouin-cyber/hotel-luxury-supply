@@ -53,7 +53,7 @@ Slippers and masks ship individually wrapped, which is the standard treatment-su
 
 ## Beyond the catalog
 
-A robe to match the slippers, a mat strap, a bottle sleeve, an open-toe slipper, or a treatment-suite tray in a specific size is a bespoke request. Open the [Bespoke Atelier](bespoke) from any product page, and browse the [slippers](category:slippers), [accessories](category:accessories), [bottles](category:bottles), and [leather goods](category:leather-goods) collections.
+A robe to match the slippers, a mat strap, a bottle sleeve, an open-toe slipper, or a treatment-suite tray in a specific size is a bespoke request. Open the [Bespoke Design Studio](bespoke) from any product page, and browse the [slippers](category:slippers), [accessories](category:accessories), [bottles](category:bottles), and [leather goods](category:leather-goods) collections.
 
 ## Frequently asked questions
 

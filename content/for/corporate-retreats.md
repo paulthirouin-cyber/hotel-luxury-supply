@@ -58,7 +58,7 @@ Kits are assembled from individually wrapped pieces; custom gift packaging is av
 
 ## Beyond the catalog
 
-A notebook cover in the leather collection's color, a tote with an interior laptop sleeve, a co-branded packaging box, or a bespoke keepsake designed for a milestone event is a bespoke request. Open the [Bespoke Atelier](bespoke) with the event brief, and browse the [bags](category:bags), [bottles](category:bottles), [hats](category:hats), [accessories](category:accessories), and [leather goods](category:leather-goods) collections.
+A notebook cover in the leather collection's color, a tote with an interior laptop sleeve, a co-branded packaging box, or a bespoke keepsake designed for a milestone event is a bespoke request. Open the [Bespoke Design Studio](bespoke) with the event brief, and browse the [bags](category:bags), [bottles](category:bottles), [hats](category:hats), [accessories](category:accessories), and [leather goods](category:leather-goods) collections.
 
 ## Frequently asked questions
 

@@ -63,7 +63,7 @@ window.HL_PAGES = (function () {
   function aboutHTML() {
     return (
       crumbs("About") +
-      hero("HL Supply / The Atelier", "Bespoke product design and development for luxury hospitality.",
+      hero("HL Supply / The Design Studio", "Bespoke product design and development for luxury hospitality.",
         "HL Supply partners with five-star resorts, luxury hotel groups, and independent boutique properties to create guest goods that feel inherently connected to the place they come from.") +
       '<div class="guide-layout"><aside class="guide-toc"><nav aria-label="On this page"><span class="eyebrow">On this page</span><ol>' +
       '<li><a href="#who-we-are">Who we are</a></li><li><a href="#philosophy">Our philosophy</a></li><li><a href="#starting-point">The catalog is a starting point</a></li><li><a href="#approach">Our approach to luxury</a></li><li><a href="#what-we-bring">What we bring</a></li><li><a href="#how-we-work">How we work</a></li>' +
@@ -71,7 +71,7 @@ window.HL_PAGES = (function () {
       '<div class="page-body">' +
       "<section class=\"page-section\" id=\"who-we-are\">" +
       "<h2>Who we are</h2>" +
-      "<p>HL Supply is a bespoke product design, development, and supply atelier for luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
+      "<p>HL Supply is a bespoke product design studio for luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
       "<p>Our clientele is primarily five-star resorts, internationally recognized luxury hotel groups, independent luxury hotels, and boutique properties where presentation, individuality, and attention to detail are fundamental to the guest experience.</p>" +
       "</section>" +
       "<section class=\"page-section\" id=\"philosophy\">" +
@@ -84,7 +84,7 @@ window.HL_PAGES = (function () {
       "<h2>The catalog is a starting point, not a limit</h2>" +
       "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply has a full design team able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
       "<p>If a property has an original concept, a sketch, a reference image, or simply an idea, our team can collaborate to bring it to life from the ground up. Every concept is evaluated with materials, production feasibility, quantities, and commercial requirements in mind.</p>" +
-      '<p><a class="tlink" href="' + U("#/bespoke") + '">Visit the Bespoke Atelier</a></p>' +
+      '<p><a class="tlink" href="' + U("#/bespoke") + '">Visit the Bespoke Design Studio</a></p>' +
       "</section>" +
       "<section class=\"page-section\" id=\"approach\">" +
       "<h2>Our approach to luxury</h2>" +
@@ -118,7 +118,7 @@ window.HL_PAGES = (function () {
       "Your part: a brief, a logo or brand guide, and the quantity range. Ours: product recommendations and the questions that define the piece.",
       "Day one"],
     ["II", "Design", "Design the piece",
-      "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware, and packaging are refined. The atelier prepares mockups and a proof for approval.",
+      "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware, and packaging are refined. The design studio prepares mockups and a proof for approval.",
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on four quantity tiers.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
@@ -149,7 +149,7 @@ window.HL_PAGES = (function () {
     return (
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
-        "Four steps, one concierge. A piece is briefed, shaped with the atelier, made, and delivered on a timeline you can plan an opening or a season around.") +
+        "Four steps, one concierge. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
       '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>4 per piece</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
       '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
@@ -167,7 +167,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       '<section class="page-section">' +
       "<h2>Minimums and quantity tiers</h2>" +
-      "<p>Every product carries four quantity pricing tiers. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 200, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Pricing is confirmed by the atelier at quote review, after artwork and customization are settled.</p>" +
+      "<p>Every product carries four quantity pricing tiers. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 200, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
       conciergeCTA("Start with a conversation.", "Send the brief, the date, and the quantity you have in mind. The concierge replies with product direction and next steps.")
@@ -215,7 +215,7 @@ window.HL_PAGES = (function () {
       '    <div class="qsuccess contact-success" id="contactSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
       "      <h2>The concierge has your request.</h2>" +
-      "      <p>We’ll be in touch shortly. In the meantime, the catalog and the Bespoke Atelier are open.</p>" +
+      "      <p>We’ll be in touch shortly. In the meantime, the catalog and the Bespoke Design Studio are open.</p>" +
       '      <div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + HOME() + '">Back to Home</a></div>' +
       "    </div>" +
       "  </section>" +
@@ -290,7 +290,7 @@ window.HL_PAGES = (function () {
     var n = (window.HL_PRODUCTS || []).length;
     return (
       crumbs("Lookbook") +
-      hero("HL Supply / Lookbook", "The Atelier Lookbook",
+      hero("HL Supply / Lookbook", "The Collection Lookbook",
         "The whole catalog as a PDF: every piece with materials, logo methods, minimums, and quantity tiers, plus the five collections and how a project runs. Enter your details and the download opens immediately.") +
       '<div class="contact-grid lookbook-grid">' +
       '  <aside class="contact-card">' +
@@ -301,7 +301,7 @@ window.HL_PAGES = (function () {
       "      <li>The five collections: poolside, beach club, spa suite, golf and club, sports and wellness</li>" +
       "      <li>How a project runs from brief to delivery, and how bespoke development works</li>" +
       "    </ul>" +
-      '    <p class="page-note">No prices: pricing is confirmed by the atelier at quote review. Quantity tiers are shown on every <a href="' + U("#/products") + '">product page</a>.</p>' +
+      '    <p class="page-note">No prices: pricing is confirmed by the design studio at quote review. Quantity tiers are shown on every <a href="' + U("#/products") + '">product page</a>.</p>' +
       "  </aside>" +
       '  <section class="qcard contact-form" aria-labelledby="lookbookFormTitle">' +
       '    <h2 id="lookbookFormTitle">Download the lookbook</h2>' +
@@ -416,9 +416,9 @@ window.HL_PAGES = (function () {
   var PAGES = {
     about: {
       path: "/about/",
-      title: "About HL Supply: Bespoke Hospitality Product Atelier",
+      title: "About HL Supply: Bespoke Hospitality Design Studio",
       description: "HL Supply designs, develops, and supplies bespoke branded guest goods for luxury hotels, resorts, private clubs, and spas. Our story, philosophy, and approach to luxury.",
-      keywords: ["bespoke hospitality products", "luxury hotel merchandise supplier", "hotel product design atelier"],
+      keywords: ["bespoke hospitality products", "luxury hotel merchandise supplier", "hotel product design studio"],
       schemaType: "AboutPage",
       crumb: "About",
       render: aboutHTML

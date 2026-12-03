@@ -54,7 +54,7 @@ function build(data) {
   const heroFile = asset(CATS[0].image || "assets/catalog/cat-bags.jpg");
   doc.image(heroFile, M, H - 470, W - 2 * M, 360, { cover: true });
   doc.rect(M, H - 470, W - 2 * M, 1, C.hairline);
-  doc.text("THE ATELIER LOOKBOOK", M, H - 520, { size: 9, color: C.terracotta, letterSpacing: 3 });
+  doc.text("THE COLLECTION LOOKBOOK", M, H - 520, { size: 9, color: C.terracotta, letterSpacing: 3 });
   doc.text(`Custom guest goods, ${year}`, M, H - 560, { size: 30, bold: true, color: C.navy });
   doc.paragraph(ESSENCE, M, H - 600, W - 2 * M - 120, { size: 11.5, color: C.navySoft, leading: 17 });
   doc.line(M, 120, W - M, 120, C.hairline, 0.5);
@@ -66,11 +66,11 @@ function build(data) {
   doc.text("HOW TO USE THIS LOOKBOOK", M, H - 72, { size: 9, color: C.terracotta, letterSpacing: 3 });
   doc.text("A starting point for inspiration", M, H - 104, { size: 22, bold: true, color: C.navy });
   let y = H - 134;
-  y = doc.paragraph("HL Supply is a bespoke product atelier for hotels, resorts, private clubs, beach clubs, golf properties, and spas. Every piece in this lookbook is produced in your property’s colors with your mark applied by embroidery, debossing, laser etching, or print. Dimensions, materials, trims, and packaging can be adapted; the catalog is where a project starts, not where it ends.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
+  y = doc.paragraph("HL Supply is a bespoke product design studio for hotels, resorts, private clubs, beach clubs, golf properties, and spas. Every piece in this lookbook is produced in your property’s colors with your mark applied by embroidery, debossing, laser etching, or print. Dimensions, materials, trims, and packaging can be adapted; the catalog is where a project starts, not where it ends.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
   y -= 10;
   const facts = [
     ["Minimums", "Hats and leather goods from 100 units; bags, bottles, and flip-flops from 200; slippers from 1,000 pairs; accessories 100–250; pet pieces 100–200. Four quantity tiers per piece."],
-    ["Pricing", "Confirmed by the atelier at quote review, after artwork and customization are settled. Build a quote on the website and the concierge replies with direction."],
+    ["Pricing", "Confirmed by the design studio at quote review, after artwork and customization are settled. Build a quote on the website and the concierge replies with direction."],
     ["Lead time", "4–6 weeks after proof approval, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
     ["Logo methods", "Embroidery (textiles), debossing (leather), laser etching (steel, acetate, wood), print and woven labels. Placement and scale are confirmed on the proof."],
     ["Bespoke", "Adapt any piece or develop a new one: dimensions, materials, colors, trims, packaging. Start at " + SITE + "/bespoke/."]
@@ -111,7 +111,7 @@ function build(data) {
           doc.text(cat.imageLabel || cat.name, M + 16, H - 48 - 120 + 14, { size: 8, color: C.chrome });
         }
         top = H - 48 - 120 - 30;
-        doc.text(cat.tagline ? cat.tagline.toUpperCase() : "THE ATELIER CATALOG", M, top, { size: 8.5, color: C.terracotta, letterSpacing: 2.5 });
+        doc.text(cat.tagline ? cat.tagline.toUpperCase() : "THE COLLECTION", M, top, { size: 8.5, color: C.terracotta, letterSpacing: 2.5 });
         top -= 28;
         doc.text(cat.name, M, top, { size: 26, bold: true, color: C.navy });
         top -= 18;
@@ -158,7 +158,7 @@ function build(data) {
   y = H - 136;
   const steps = [
     ["01  Select", "Choose pieces from the catalog, a collection, or a guide. Add them to a quote on the website with quantities and notes, or send the brief to the concierge."],
-    ["02  Customize", "Colors, logo method and placement, trims, packaging. The atelier prepares a mockup, then a proof on the confirmed material; nothing is produced before the proof is approved."],
+    ["02  Customize", "Colors, logo method and placement, trims, packaging. The design studio prepares a mockup, then a proof on the confirmed material; nothing is produced before the proof is approved."],
     ["03  Produce", "4–6 weeks after proof approval. Every piece is inspected and individually wrapped; custom gift packaging is quoted alongside the goods."],
     ["04  Deliver", "Shipped to the property, staged by season or program where needed. The concierge stays on the project through delivery."]
   ];
@@ -171,12 +171,12 @@ function build(data) {
   y -= 10;
   doc.text("BESPOKE", M, y, { size: 9, color: C.terracotta, letterSpacing: 3 });
   y -= 20;
-  y = doc.paragraph("Beyond the catalog, the atelier designs and develops products from a brief: a tote with a property-specific pocket, a slipper in a new texture, a pet program, a tennis or padel kit, a room-drop vehicle for an incentive group. Send the guest moment, the materials you have in mind, the artwork, and the quantity, and the concierge replies with direction, a mockup, and a quote.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
+  y = doc.paragraph("Beyond the catalog, the design studio designs and develops products from a brief: a tote with a property-specific pocket, a slipper in a new texture, a pet program, a tennis or padel kit, a room-drop vehicle for an incentive group. Send the guest moment, the materials you have in mind, the artwork, and the quantity, and the concierge replies with direction, a mockup, and a quote.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
   y -= 24;
   doc.rect(M, y - 92, W - 2 * M, 96, C.ivory);
   doc.text("Speak with the concierge", M + 20, y - 24, { size: 14, bold: true, color: C.navy });
   doc.text(`${EMAIL}   ·   ${PHONE}   ·   ${SITE}`, M + 20, y - 46, { size: 10, color: C.navy });
-  doc.text("Pricing is confirmed by the atelier at quote review. This lookbook carries no prices; quantity tiers are shown on every product page.", M + 20, y - 66, { size: 8.5, color: C.chrome });
+  doc.text("Pricing is confirmed by the design studio at quote review. This lookbook carries no prices; quantity tiers are shown on every product page.", M + 20, y - 66, { size: 8.5, color: C.chrome });
   chrome("Process and contact");
 
   return doc.render();

@@ -99,7 +99,7 @@ window.HLQuotePage = (function () {
       '    <div class="qline__notes">' +
       '      <label for="qline-notes-' + p.slug + '">Product notes</label>' +
       '      <textarea id="qline-notes-' + p.slug + '" rows="2" data-qline-notes="' + p.slug + '"' +
-      '        placeholder="Colors, placement, packaging, or anything the atelier should know.">' + esc(item.notes) + "</textarea>" +
+      '        placeholder="Colors, placement, packaging, or anything the design studio should know.">' + esc(item.notes) + "</textarea>" +
       "    </div>" +
       "  </div>" +
       "</article>"
@@ -194,7 +194,7 @@ window.HLQuotePage = (function () {
     return (
       '<div class="qempty">' +
       "  <h1>Your quote cart is waiting.</h1>" +
-      "  <p>Explore the atelier and add the guest goods you would like quoted for your property, event, or collection.</p>" +
+      "  <p>Explore the collection and add the guest goods you would like quoted for your property, event, or collection.</p>" +
       '  <a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a>' +
       "</div>"
     );

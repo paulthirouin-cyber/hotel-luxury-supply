@@ -6,7 +6,7 @@
 //   /products/                        catalog landing
 //   /products/:category/              8 category pages
 //   /products/:category/:slug/        45 product pages
-//   /bespoke/                         bespoke atelier
+//   /bespoke/                         bespoke design studio
 //   /quote/                           quote cart (noindex)
 //   /404.html                         not found
 //   /products.html, /category.html, /product.html   legacy redirect shims
@@ -57,7 +57,7 @@ function loadData() {
 
 const HOME_META = {
   title: "Bespoke Product Design for Luxury Hospitality | HL Supply",
-  description: "HL Supply is a bespoke product atelier for luxury hotels, resorts, private clubs and spas: guest goods designed, developed and produced around one property’s identity.",
+  description: "HL Supply is a bespoke product design studio for luxury hotels, resorts, private clubs and spas: guest goods designed and produced around one property’s identity.",
   path: "/",
   image: "/assets/catalog/cat-home.jpg"
 };
@@ -81,7 +81,7 @@ const QUOTE_META = {
 };
 const NOT_FOUND_META = {
   title: "Page Not Found | HL Supply",
-  description: "The page you were looking for isn’t in the atelier. Explore the catalog instead.",
+  description: "The page you were looking for isn’t in the collection. Explore the catalog instead.",
   path: "/404.html",
   noindex: true
 };
@@ -300,18 +300,18 @@ function shimPage(title, body, script) {
 `;
 }
 
-const PRODUCTS_SHIM = shimPage("HL Supply", 'Redirecting to the <a href="/products/">Atelier Catalog</a>&hellip;',
+const PRODUCTS_SHIM = shimPage("HL Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
   `// legacy hash routes (#/products/...) are handled by routes.js; otherwise go to the catalog
   if ((window.location.hash || "").indexOf("#/") !== 0) window.HLRoutes.go("/products/", true);`);
 
-const CATEGORY_SHIM = shimPage("HL Supply", 'Redirecting to the <a href="/products/">Atelier Catalog</a>&hellip;',
+const CATEGORY_SHIM = shimPage("HL Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
   `var cat = new URLSearchParams(window.location.search).get("cat") || "";
   window.HLRoutes.go("/products/" + (cat ? cat.replace(/[^a-z0-9-]/g, "") + "/" : ""), true);`);
 
 function productShim(PRODS) {
   const map = {};
   PRODS.forEach((p) => { map[p.slug] = "/products/" + p.category + "/" + p.slug + "/"; });
-  return shimPage("HL Supply", 'Redirecting to the <a href="/products/">Atelier Catalog</a>&hellip;',
+  return shimPage("HL Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
     `var MAP = ${JSON.stringify(map)};
   var item = new URLSearchParams(window.location.search).get("item") || "";
   window.HLRoutes.go(MAP[item] || "/products/", true);`);
@@ -481,7 +481,7 @@ function build() {
         }), meta);
         GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
       }
-      const workMeta = { title: "Work: Custom Guest Goods Projects | HL Supply", description: "Case studies from the HL Supply atelier: branded guest goods programs and collections produced for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
+      const workMeta = { title: "Work: Custom Guest Goods Projects | HL Supply", description: "Case studies from the HL Supply design studio: branded guest goods programs and collections produced for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
       emit("work/index.html", renderCatalogPage("#/work", workMeta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderWorkIndex(data); },

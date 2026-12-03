@@ -1,5 +1,5 @@
 // HL Supply — Phase 3
-// Category data for the "Explore the atelier" section.
+// Category data for the "Explore the collection" section.
 // Rendered by js/category-section.js — do not duplicate this content in index.html.
 
 var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };
@@ -11,12 +11,12 @@ window.HL_CATEGORIES = [
     guideTitle: "Custom Hotel Tote Bags: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel tote bags are resort-grade canvas, woven, or leather-trimmed totes produced in your property’s colors and finished with an embroidered logo. HL Supply’s eight bag styles start at 200 units, with four quantity tiers and a 4–6 week production window after proof approval. Each piece is designed as a guest object first and a branded item second.",
     faqs: [
-      { q: "What is the minimum order for custom hotel tote bags?", a: "Every HL Supply bag style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Pricing is confirmed by the atelier at quote review, after artwork and customization are settled." },
+      { q: "What is the minimum order for custom hotel tote bags?", a: "Every HL Supply bag style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled." },
       { q: "Which materials are available for resort totes?", a: "The collection spans 100% cotton canvas, heavy-duty structured canvas, canvas with contrast stripes or trim, canvas with genuine leather straps, and hand-woven vegan leather. Bespoke projects can change the body fabric, lining, handles, and hardware." },
       { q: "How is a hotel logo applied to a tote bag?", a: "Embroidery is the standard finish across the bag collection: a precise, durable, premium-feeling mark that suits resort retail and guest gifting. Placement, thread colors, and size are confirmed on the proof before production." },
       { q: "Can the tote be made in our property’s exact colors?", a: "Yes. Every bag is produced in any custom color or color pairing, matched to your brand palette. Striped and trimmed styles accept bespoke color combinations for the body, stripes, straps, and trim." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval for production, plus transit to your property. Share your delivery date in the quote so the concierge can plan around an opening, season launch, or event." },
-      { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or packaging through the Bespoke Atelier. The catalog is a starting point, not a limit." }
+      { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or packaging through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
     ],
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | HL Supply",
     metaDescription: "Custom tote bags for hotels, resorts, and beach clubs: cotton canvas, woven leather, and striped totes embroidered with your logo. Bespoke colors, low MOQs, quote-based.",
@@ -68,7 +68,7 @@ window.HL_CATEGORIES = [
     guideTitle: "Custom Hotel Water Bottles: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel water bottles are triple-wall vacuum-insulated stainless steel bottles in 350ml or 500ml, finished in your property’s colors with a laser-etched logo. HL Supply’s four bottle styles start at 200 units with four quantity tiers. They are built for suites, spa bars, fitness programs, and days on the property.",
     faqs: [
-      { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the atelier after artwork and finish review." },
+      { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review." },
       { q: "What sizes and materials are the bottles?", a: "Each style is offered in 350ml or 500ml, made from vacuum-insulated stainless steel with triple-wall construction for hot and cold drinks." },
       { q: "How is the hotel logo applied to a bottle?", a: "Logos are laser-etched into the finish for a permanent, dishwasher-safe mark with no printed layer to wear away. Etch placement and scale are confirmed on the proof." },
       { q: "Can bottles be made in our property’s colors?", a: "Yes. Bottles are produced in any custom color, from matte neutrals to a signature accent shade, so the piece reads as part of the suite or spa rather than a generic giveaway." },
@@ -125,7 +125,7 @@ window.HL_CATEGORIES = [
     directAnswer: "Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, tissue box covers, and cable snaps, finished in your property’s colors. HL Supply’s six leather pieces start at 100 units with four quantity tiers. Each piece is proofed for deboss depth and placement before production.",
     faqs: [
       { q: "What is the minimum order for custom leather goods?", a: "Leather pieces start at 100 units, with quantity pricing tiers at 100, 250, 500, and 1,000 units. Pricing is confirmed at quote review once the deboss artwork and color are approved." },
-      { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Atelier." },
+      { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Design Studio." },
       { q: "Is the leather genuine or vegan?", a: "The catalog leather collection uses premium vegan leather with hand-finished edges, structured cores, and soft-touch or plush linings depending on the piece. Alternative materials can be quoted for bespoke projects." },
       { q: "Can we match a leather color to our interiors?", a: "Yes. Every piece is produced in any custom color, so a tray or tag can match the suite’s palette rather than defaulting to black or tan." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery to the property. Gift packaging is available and quoted with the pieces." }
@@ -209,11 +209,11 @@ window.HL_CATEGORIES = [
     collectionTitle: "Custom pet amenities for hotels, resorts, and clubs",
     directAnswer: "Custom hotel pet amenities are the bowl, bandana, lead, and travel pieces a property produces in its own colors for a VIP pet program and its boutique. HL Supply\u2019s six pet pieces start at 100 or 200 units, each one-size with four quantity tiers, finished with laser etching, embroidery, print, or debossed vegan leather, and produced in 4\u20136 weeks after proof approval.",
     faqs: [
-      { q: "What is the minimum order for custom hotel pet amenities?", a: "The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the atelier at quote review." },
+      { q: "What is the minimum order for custom hotel pet amenities?", a: "The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the design studio at quote review." },
       { q: "Which pieces make up a hotel pet program?", a: "An in-room set is usually a bowl and a toy waiting at check-in, with a bandana as the take-home piece. The lead, travel bowl, and waste-bag pouch sit in the boutique or go into a VIP arrival kit. Everything is one-size; the collection deliberately excludes beds, collars, and clothing." },
       { q: "How is the property\u2019s logo applied to pet pieces?", a: "Laser etching on the stainless bowl, embroidery or print on the bandana, a woven label on the rope toy, and debossing on the vegan leather handle wrap and pouch. Placement and scale are confirmed on the proof before production." },
       { q: "Can the pieces match our property\u2019s colors?", a: "Yes. Every piece is produced in any custom color, including the bowl finish, the bandana fabric, the lead webbing, and the rope-toy strands, so the pet program reads as part of the suite rather than a pet-store add-on." },
-      { q: "Are the materials suitable for pets?", a: "Materials are specified for pet use: food-grade stainless steel bowls with a non-slip base, pet-safe textiles and dyes for the bandana, lead, and rope toy, and vegan leather for the handle wrap and pouch. Final material specifications are confirmed with the atelier at proofing." },
+      { q: "Are the materials suitable for pets?", a: "Materials are specified for pet use: food-grade stainless steel bowls with a non-slip base, pet-safe textiles and dyes for the bandana, lead, and rope toy, and vegan leather for the handle wrap and pouch. Final material specifications are confirmed with the design studio at proofing." },
       { q: "How long does production take?", a: "Allow 4\u20136 weeks after proof approval, plus delivery. Pet programs often launch with a season or an opening; share the date in the quote so staged delivery can be planned." }
     ],
     metaTitle: "Custom Hotel Pet Amenities with Logo | HL Supply",

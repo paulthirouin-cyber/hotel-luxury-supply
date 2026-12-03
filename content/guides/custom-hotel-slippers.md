@@ -74,7 +74,7 @@ The Verdant is the biodegradable option. For the other textures, the anti-slip, 
 
 ## Beyond the catalog
 
-An open-toe version, a specific sole, a woven label, a different weight of terry, or a coordinated robe program is a bespoke request. Open the [Bespoke Atelier](bespoke) from any slipper page, or browse the [full slippers collection](category:slippers) to compare textures.
+An open-toe version, a specific sole, a woven label, a different weight of terry, or a coordinated robe program is a bespoke request. Open the [Bespoke Design Studio](bespoke) from any slipper page, or browse the [full slippers collection](category:slippers) to compare textures.
 
 ## Writing the brief
 

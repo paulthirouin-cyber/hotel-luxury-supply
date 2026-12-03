@@ -100,7 +100,7 @@ function labelFor(ref, data) {
   if (kind === "collection") { const c = (data.COLS || []).find((x) => x.slug === slug); return c ? c.title : slug; }
   if (kind === "glossary") { const t = data.GLOSSARY.terms.find((x) => x.slug === slug); return t ? t.term : slug; }
   if (slug === "quote") return "Quote cart";
-  if (slug === "bespoke") return "Bespoke Atelier";
+  if (slug === "bespoke") return "Bespoke Design Studio";
   const pg = data.PAGES[slug];
   return pg ? pg.crumb || pg.title : slug;
 }
@@ -238,7 +238,7 @@ function renderGuidesIndex(data) {
   const usecases = data.USECASES || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides" }]) +
     '<header class="page-intro"><span class="eyebrow">HL Supply / Guides</span><h1>Buying guides for custom hospitality products</h1>' +
-    '<p class="page-intro__lede">What to specify, what it costs to get wrong, and how the atelier produces it: one guide per category, written for the people who commission guest goods for hotels, resorts, clubs, and spas.</p></header>' +
+    '<p class="page-intro__lede">What to specify, what it costs to get wrong, and how the design studio produces it: one guide per category, written for the people who commission guest goods for hotels, resorts, clubs, and spas.</p></header>' +
     '<div class="gcards gcards--index">' + buying.map(guideCard).join("") + "</div>" +
     (comparisons.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">Comparisons</span><h2>Side by side</h2></div><div class="gcards' + gridClass(comparisons.length) + '">' + comparisons.map(guideCard).join("") + "</div></section>" : "") +
     (usecases.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">By property and event</span><h2>Custom goods for your program</h2></div><div class="gcards' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + '</div><p class="page-note"><a href="/for/">All programs</a></p></section>' : "") +
@@ -289,7 +289,7 @@ function renderUseCasesIndex(data) {
 function renderWorkIndex(data) {
   const WORK = data.WORK || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "Work" }]) +
-    '<header class="page-intro"><span class="eyebrow">HL Supply / Work</span><h1>Projects from the atelier</h1>' +
+    '<header class="page-intro"><span class="eyebrow">HL Supply / Work</span><h1>Projects from the design studio</h1>' +
     '<p class="page-intro__lede">Programs and collections produced for properties, written up with the brief, the pieces, and what the property learned. Each is a real project; names appear only with the property\u2019s permission.</p></header>' +
     '<div class="gcards gcards--index">' + WORK.map(guideCard).join("") + "</div>" +
     '<section class="page-section page-section--tint"><h2>Start your own</h2><p>Every project begins with a brief: the guest moment, the pieces, the colors, the quantity, the date.</p><p><a class="tlink" href="/contact/">Speak with the concierge</a></p></section>';

@@ -66,7 +66,7 @@ Shop pieces arrive individually wrapped with a hangtag on request. Member gifts 
 
 ## Beyond the catalog
 
-A cap in a specific fabric, a tote with an interior pocket for scorecards, a bottle in a custom size, a divot tool and ball-marker set, or a locker-room amenity the catalog does not hold is a bespoke request. Start from any product page or open the [Bespoke Atelier](bespoke) with the club brief, and browse the [hats](category:hats), [bags](category:bags), [bottles](category:bottles), and [leather goods](category:leather-goods) collections to assemble the season.
+A cap in a specific fabric, a tote with an interior pocket for scorecards, a bottle in a custom size, a divot tool and ball-marker set, or a locker-room amenity the catalog does not hold is a bespoke request. Start from any product page or open the [Bespoke Design Studio](bespoke) with the club brief, and browse the [hats](category:hats), [bags](category:bags), [bottles](category:bottles), and [leather goods](category:leather-goods) collections to assemble the season.
 
 ## Frequently asked questions
 

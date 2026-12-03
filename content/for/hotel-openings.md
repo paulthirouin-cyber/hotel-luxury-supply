@@ -59,7 +59,7 @@ Suite pieces are placed, not packaged; the room is the presentation. Arrival gif
 
 ## Beyond the catalog
 
-Openings are where bespoke pieces usually begin: a key fob, a do-not-disturb sign, a coaster, a menu holder, a robe to match the slippers, a signature piece designed for the property's story. Open the [Bespoke Atelier](bespoke) with the interiors brief, and browse the [leather goods](category:leather-goods), [slippers](category:slippers), [bottles](category:bottles), and [bags](category:bags) collections for the catalog pieces.
+Openings are where bespoke pieces usually begin: a key fob, a do-not-disturb sign, a coaster, a menu holder, a robe to match the slippers, a signature piece designed for the property's story. Open the [Bespoke Design Studio](bespoke) with the interiors brief, and browse the [leather goods](category:leather-goods), [slippers](category:slippers), [bottles](category:bottles), and [bags](category:bags) collections for the catalog pieces.
 
 ## Frequently asked questions
 

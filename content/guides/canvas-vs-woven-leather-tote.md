@@ -56,7 +56,7 @@ Canvas can be spot-cleaned, laundered where construction allows, and lives happi
 
 ## Customization on each material
 
-All three take an embroidered logo in any thread color, and every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Atelier can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven leather holds a rich, saturated color particularly well; canvas is the better base for a tone-on-tone crest.
+All three take an embroidered logo in any thread color, and every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven leather holds a rich, saturated color particularly well; canvas is the better base for a tone-on-tone crest.
 
 ## Running both
 

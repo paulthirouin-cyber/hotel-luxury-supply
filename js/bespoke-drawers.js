@@ -98,7 +98,7 @@ window.HLBespokeDrawers = (function () {
       field("packaging", "Packaging Needs", false) +
       upload("bdLogo", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       upload2() +
-      area("notes", "Notes", false, "Anything else the atelier should know.") +
+      area("notes", "Notes", false, "Anything else the design studio should know.") +
       "</div>" +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Send Bespoke Inquiry</button>'
@@ -131,7 +131,7 @@ window.HLBespokeDrawers = (function () {
       field("color", "Preferred Color", false) +
       field("placement", "Logo Placement Notes", false) +
       upload("bdLogo", "Vector artwork is preferred for embroidery, etching, debossing, or production-ready review.") +
-      area("notes", "Notes", true, "Placement, colors, event date, or anything the atelier should know.") +
+      area("notes", "Notes", true, "Placement, colors, event date, or anything the design studio should know.") +
       "</div>" +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Request Mockup</button>'
@@ -233,7 +233,7 @@ window.HLBespokeDrawers = (function () {
       body.innerHTML = bespokeFormHTML(p);
     } else {
       title.textContent = "Request a Mockup";
-      sub.textContent = "Send your artwork and the direction you have in mind. The atelier returns a mockup of the piece in your colors.";
+      sub.textContent = "Send your artwork and the direction you have in mind. The design studio returns a mockup of the piece in your colors.";
       body.innerHTML = mockupFormHTML(p);
     }
 

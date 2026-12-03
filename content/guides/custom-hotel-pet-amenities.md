@@ -16,7 +16,7 @@ Pet-friendly used to mean a policy. At luxury properties it now means a program:
 
 ## Why a pet program needs its own collection
 
-The guest who travels with a dog is a high-value, high-loyalty guest who returns to properties that made the animal welcome, and who posts about it. A branded bowl in the room costs less than a single night's rate and is photographed more than the lobby. The economics are also unusual: there is no established hospitality supplier for pet amenities, so a property that commissions a collection defines the standard rather than matching one. The six pieces below were selected on three rules. Every item is one-size, so there is no inventory by breed. Nothing is clothing, because fit and comfort vary too much to brand responsibly. And every piece reuses a finishing method the atelier already runs for the rest of the catalog, so the pet collection can be matched exactly to the bottles, the leather suite set, and the totes.
+The guest who travels with a dog is a high-value, high-loyalty guest who returns to properties that made the animal welcome, and who posts about it. A branded bowl in the room costs less than a single night's rate and is photographed more than the lobby. The economics are also unusual: there is no established hospitality supplier for pet amenities, so a property that commissions a collection defines the standard rather than matching one. The six pieces below were selected on three rules. Every item is one-size, so there is no inventory by breed. Nothing is clothing, because fit and comfort vary too much to brand responsibly. And every piece reuses a finishing method the design studio already runs for the rest of the catalog, so the pet collection can be matched exactly to the bottles, the leather suite set, and the totes.
 
 ## The six HL Supply pet pieces
 
@@ -29,7 +29,7 @@ The guest who travels with a dog is a high-value, high-loyalty guest who returns
 | [The Beacon Waste-Bag Pouch](product:beacon-waste-bag-pouch) | P-005 | Vegan leather, metal clip, fits standard bag rolls | Debossed | 100 |
 | [The Harbor Rope Toy](product:harbor-rope-toy) | P-006 | Woven cotton rope in custom color strands | Woven label | 200 |
 
-Specifications for the pet collection are being confirmed with the atelier's sourcing partners; materials and minimums above are the working brief and are finalized on the proof.
+Specifications for the pet collection are being confirmed with the design studio's sourcing partners; materials and minimums above are the working brief and are finalized on the proof.
 
 ## Etched steel, debossed leather, or printed textile: which finish for which use
 
@@ -65,7 +65,7 @@ The two halves of a pet program have different jobs, and the brief should treat 
 
 ## Color, logo, and coordination with the rest of the collection
 
-Every pet piece is produced in any custom color, and the program works best when it is not specified in isolation. Match the bowl to the suite bottle, the leather pieces to the valet tray and luggage tag, and the bandana to the pool-deck stripe or the spa palette. Supply vector artwork and Pantone references with the brief; the atelier produces a mockup showing the mark at bowl, handle-wrap, pouch, bandana, and label scale, then a proof on the confirmed material. The etch on steel and the deboss on leather suit a wordmark or monogram; the print on the bandana can carry a full-color crest. Tone-on-tone treatments read as the most expensive and photograph the most calmly.
+Every pet piece is produced in any custom color, and the program works best when it is not specified in isolation. Match the bowl to the suite bottle, the leather pieces to the valet tray and luggage tag, and the bandana to the pool-deck stripe or the spa palette. Supply vector artwork and Pantone references with the brief; the design studio produces a mockup showing the mark at bowl, handle-wrap, pouch, bandana, and label scale, then a proof on the confirmed material. The etch on steel and the deboss on leather suit a wordmark or monogram; the print on the bandana can carry a full-color crest. Tone-on-tone treatments read as the most expensive and photograph the most calmly.
 
 ## Writing the brief
 
@@ -79,7 +79,7 @@ A complete brief for a pet program covers seven things, and a brief that covers 
 6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
 7. **The date.** A season launch, an opening, or a boutique reset. Production is 4 to 6 weeks after proof approval, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 
-Put the pieces in the [quote cart](quote) with notes on each, and the concierge replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Atelier](bespoke).
+Put the pieces in the [quote cart](quote) with notes on each, and the concierge replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
 
 ## Common mistakes
 
@@ -93,7 +93,7 @@ Put the pieces in the [quote cart](quote) with notes on each, and the concierge 
 
 ### What is the minimum order for custom hotel pet amenities?
 
-The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the atelier at quote review once artwork and finish are set.
+The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the design studio at quote review once artwork and finish are set.
 
 ### Which pieces make up a hotel pet program?
 
@@ -109,7 +109,7 @@ Yes. Every piece is produced in any custom color, including the bowl finish, the
 
 ### Are the materials suitable for pets?
 
-Materials are specified for pet use: food-grade stainless steel bowls with a non-slip base, pet-safe textiles and dyes for the bandana, lead, and rope toy, and vegan leather for the handle wrap and pouch. Final material specifications are confirmed with the atelier at proofing.
+Materials are specified for pet use: food-grade stainless steel bowls with a non-slip base, pet-safe textiles and dyes for the bandana, lead, and rope toy, and vegan leather for the handle wrap and pouch. Final material specifications are confirmed with the design studio at proofing.
 
 ### How long does production take?
 
