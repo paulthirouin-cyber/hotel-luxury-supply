@@ -100,12 +100,18 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   (essence line: "We don't simply put hotel names on products. We help
   hotels create products worthy of carrying their names.").
 - **Homepage is lifestyle-only: no pricing, MOQs, SKUs, or quote UI. Ever.**
-- Published tier prices live in `js/products.js` and calculate on the product
-  page, the catalog card, the quote line, and the quote summary. Every live
-  product has a ladder, including the three sunglasses and the Wayfarer tag,
-  Estate tray, and Link cable snap. A null price, if a future product has
-  one, shows "Request a quote". Schema has no `offers`; the number on the
-  page is a preliminary tier, confirmed on the quote.
+- Published tier prices live in `js/products.js`. The product page, the quote
+  line, and the quote summary calculate the active tier. A catalog card
+  (category grid, collection grid, or any other `cardHTML` card) shows the
+  ladder as "From $14.99 at 200 units", plus a smaller second line
+  "As low as $7.50 at 5,000+" when the product has more than one tier. A
+  single tier shows only the From line. Prices use two decimals and quantities
+  use thousands separators. The MOQ row stays as it is and is not repeated in
+  the price lines. A product with no tiers, or a null first price, shows
+  "Request a quote". Every live product has a ladder, including the three
+  sunglasses and the Wayfarer tag, Estate tray, and Link cable snap. Schema
+  has no `offers`; the number on the page is a preliminary tier, confirmed
+  on the quote.
 
 ## Brand system (non-negotiable)
 
