@@ -14,6 +14,8 @@ const CATALOG_SCRIPTS = [
 ];
 
 function stub(win) {
+  // Never let a test reach Formspree. Suites that submit install their own fetch.
+  win.fetch = () => Promise.reject(new Error("blocked test fetch"));
   win.matchMedia = win.matchMedia || (() => ({ matches: false, addEventListener() {}, addListener() {} }));
   win.scrollTo = () => {};
   win.print = () => { win.__printed = true; };

@@ -328,7 +328,7 @@ window.HL_PAGES = (function () {
       '      <div class="btn-row"><a class="btn btn--solid" id="lbDownload" href="' + A(LOOKBOOK_PDF) + '" download="HL-Supply-Lookbook.pdf">Download the Lookbook (PDF)</a><a class="btn" href="' + U("#/products") + '">Explore the Catalog</a></div>' +
       '      <div class="lookbook-samples" id="lbSamples">' +
       "        <h3>Prefer to hold the materials?</h3>" +
-      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge confirms by email.</p>" +
+      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge will be in touch.</p>" +
       '        <button type="button" class="btn" id="lbSampleKit">Request the Sample Kit</button>' +
       "      </div>" +
       "    </div>" +
@@ -385,8 +385,12 @@ window.HL_PAGES = (function () {
     });
     var kit = root.querySelector("#lbSampleKit");
     if (kit) kit.addEventListener("click", function () {
+      if (kit.disabled) return;
       var payload = details || {};
-      payload = { name: payload.name || "", email: payload.email || "", property: payload.property || "", request: "sample kit" };
+      payload = {
+        name: payload.name || "", email: payload.email || "", property: payload.property || "",
+        request: "sample kit", website: payload.website || ""
+      };
       var box = root.querySelector("#lbSamples");
       var kerr = box && box.querySelector(".qerror");
       if (box && !kerr) {
@@ -402,7 +406,7 @@ window.HL_PAGES = (function () {
         HL.busy(kit, false);
         if (!res.ok) { HL.showFailure(kerr, res); return; }
         if (HL.track) HL.track("Sample Kit Request");
-        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will confirm the kit and the delivery address by email.</p>";
+        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will be in touch about the kit and the delivery address.</p>";
       });
     });
   }

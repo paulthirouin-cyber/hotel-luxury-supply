@@ -179,6 +179,7 @@ window.HLQuotePage = (function () {
       '    <input type="file" id="logoInput" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
       '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded artwork files"></ul>' +
+      '  <input type="text" name="website" id="q-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '  <div class="qerror" id="upError" role="alert" hidden></div>' +
       '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to Concierge</button>' +
       '  <p class="qnote">Our team reviews artwork, customization, quantities, and production requirements, then follows up with a formal quote and proof.</p>' +
@@ -208,7 +209,7 @@ window.HLQuotePage = (function () {
       "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
-      "    <div><dt>Confirmation sent to</dt><dd>" + esc(sub.email) + "</dd></div>" +
+      "    <div><dt>Project email</dt><dd>" + esc(sub.email) + "</dd></div>" +
       "    <div><dt>Artwork received</dt><dd>" + artwork + "</dd></div>" +
       "  </dl>" +
       '  <div class="btn-row">' +
@@ -357,7 +358,8 @@ window.HLQuotePage = (function () {
         var p = prod(it.slug);
         return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" };
       }),
-      attachedFiles: sub.fileNames
+      attachedFiles: sub.fileNames,
+      website: (document.getElementById("q-website") || {}).value || ""
     };
     HL.busy(btn, true);
     HL.send("quote", payload, {
@@ -383,15 +385,18 @@ window.HLQuotePage = (function () {
   }
 
   function addFiles(fileList) {
-    var rejected = null;
-    for (var i = 0; i < fileList.length; i++) {
-      var chk = window.HLLeads ? window.HLLeads.checkFiles([fileList[i]]) : { ok: true };
-      if (!chk.ok && chk.reason === "file-too-large") { rejected = chk; continue; } // never queued, so it cannot block the submit
-      sessionFiles.push(fileList[i]);
+    var HL = window.HLLeads;
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(sessionFiles, fileList);
+      sessionFiles = taken.files;
+      renderFileList();
+      clearError("upError");
+      if (taken.rejected) HL.showFailure(document.getElementById("upError"), taken.rejected);
+      return;
     }
+    for (var i = 0; i < fileList.length; i++) sessionFiles.push(fileList[i]);
     renderFileList();
     clearError("upError");
-    if (rejected) window.HLLeads.showFailure(document.getElementById("upError"), rejected);
   }
 
   /* ---------------- events (bound once) ---------------- */

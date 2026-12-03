@@ -282,6 +282,7 @@ window.HLBespokePage = (function () {
       inputHTML("packaging", "Packaging Requirements", false) +
       uploadHTML("bfLogo", "Upload Logo / Artwork", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       uploadHTML("bfInspo", "Upload Inspiration / Reference Images", "Pantone references, sketches, inspiration images, or brand standards.") +
+      '      <input type="text" name="website" id="bf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       "    </div>" +
       '    <div class="qerror" id="bfError" role="alert" hidden></div>' +
       '    <button type="button" class="btn btn--solid qaction" id="bfSubmit">Submit Bespoke Request</button>' +
@@ -385,6 +386,7 @@ window.HLBespokePage = (function () {
         inspirationFiles: inspoFiles.map(function (f) { return f.name; })
       }
     );
+    submission.website = (document.getElementById("bf-website") || {}).value || "";
     var HL = window.HLLeads;
     var btn = document.getElementById("bfSubmit");
     if (btn && btn.disabled) return;
@@ -432,15 +434,26 @@ window.HLBespokePage = (function () {
     });
 
     root.addEventListener("change", function (e) {
-      if (e.target.id === "bfLogo" && e.target.files) {
-        for (var i = 0; i < e.target.files.length; i++) logoFiles.push(e.target.files[i]);
-        fileList("bfLogoList", logoFiles);
-      }
-      if (e.target.id === "bfInspo" && e.target.files) {
-        for (var j = 0; j < e.target.files.length; j++) inspoFiles.push(e.target.files[j]);
-        fileList("bfInspoList", inspoFiles);
-      }
+      if (e.target.id === "bfLogo" && e.target.files) addUpload("logo", e.target.files);
+      if (e.target.id === "bfInspo" && e.target.files) addUpload("inspo", e.target.files);
     });
+  }
+
+  function addUpload(which, incoming) {
+    var HL = window.HLLeads;
+    var mine = which === "logo" ? logoFiles : inspoFiles;
+    var other = which === "logo" ? inspoFiles : logoFiles;
+    var listId = which === "logo" ? "bfLogoList" : "bfInspoList";
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(mine, incoming, other);
+      if (which === "logo") logoFiles = taken.files; else inspoFiles = taken.files;
+      fileList(listId, which === "logo" ? logoFiles : inspoFiles);
+      if (taken.rejected) HL.showFailure(document.getElementById("bfError"), taken.rejected);
+      return;
+    }
+    var bucket = which === "logo" ? logoFiles : inspoFiles;
+    for (var i = 0; i < incoming.length; i++) bucket.push(incoming[i]);
+    fileList(listId, bucket);
   }
 
   function fileList(id, files) {

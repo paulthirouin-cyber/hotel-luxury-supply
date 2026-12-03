@@ -100,6 +100,7 @@ window.HLBespokeDrawers = (function () {
       upload2() +
       area("notes", "Notes", false, "Anything else the design studio should know.") +
       "</div>" +
+      '<input type="text" name="website" id="bd-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Send Bespoke Inquiry</button>'
     );
@@ -133,6 +134,7 @@ window.HLBespokeDrawers = (function () {
       upload("bdLogo", "Add your logo now or send it later. Vector artwork is preferred.", true) +
       area("notes", "Notes", false, "Placement, colors, event date, or anything the design studio should know.") +
       "</div>" +
+      '<input type="text" name="website" id="bd-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Request Mockup</button>'
     );
@@ -166,15 +168,8 @@ window.HLBespokeDrawers = (function () {
     var body = document.getElementById("bdrBody");
 
     body.addEventListener("change", function (e) {
-      if (e.target.id === "bdLogo" && e.target.files) {
-        for (var i = 0; i < e.target.files.length; i++) state.files.push(e.target.files[i]);
-        renderFiles("bdLogoList", state.files);
-        clearError();
-      }
-      if (e.target.id === "bdInspo" && e.target.files) {
-        for (var j = 0; j < e.target.files.length; j++) state.inspo.push(e.target.files[j]);
-        renderFiles("bdInspoList", state.inspo);
-      }
+      if (e.target.id === "bdLogo" && e.target.files) addDrawerFiles("files", "bdLogoList", e.target.files);
+      if (e.target.id === "bdInspo" && e.target.files) addDrawerFiles("inspo", "bdInspoList", e.target.files);
     });
 
     body.addEventListener("input", function (e) {
@@ -186,6 +181,22 @@ window.HLBespokeDrawers = (function () {
       if (e.target.id === "bdSubmit") submit();
       if (e.target.id === "bdrDone") close();
     });
+  }
+
+  function addDrawerFiles(key, listId, incoming) {
+    var HL = window.HLLeads;
+    var also = key === "files" ? state.inspo : state.files;
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(state[key], incoming, also);
+      state[key] = taken.files;
+      renderFiles(listId, state[key]);
+      if (taken.rejected) HL.showFailure(document.getElementById("bdError"), taken.rejected);
+      else clearError();
+      return;
+    }
+    for (var i = 0; i < incoming.length; i++) state[key].push(incoming[i]);
+    renderFiles(listId, state[key]);
+    clearError();
   }
 
   function renderFiles(id, files) {
@@ -347,6 +358,7 @@ window.HLBespokeDrawers = (function () {
         inspirationFiles: state.inspo.map(function (f) { return f.name; })
       }
     );
+    submission.website = (document.getElementById("bd-website") || {}).value || "";
     var HL = window.HLLeads;
     var btn = document.getElementById("bdSubmit");
     if (btn && btn.disabled) return;

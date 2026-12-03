@@ -82,16 +82,41 @@ window.HLLeads = (function () {
   /* ---- files ---- */
 
   /** Check a list of File objects. Returns { ok: true } or { ok: false, html: "..." }. */
+  function fileSize(file) {
+    var n = file && Number(file.size);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
   function checkFiles(files) {
     files = files || [];
     var total = 0;
     for (var i = 0; i < files.length; i++) {
-      if (files[i].size > MAX_FILE_BYTES) return { ok: false, reason: "file-too-large", file: files[i], html: FILE_TOO_LARGE_HTML };
-      total += files[i].size;
+      var size = fileSize(files[i]);
+      if (size > MAX_FILE_BYTES) return { ok: false, reason: "file-too-large", file: files[i], html: FILE_TOO_LARGE_HTML };
+      total += size;
     }
     if (files.length > MAX_FILES) return { ok: false, reason: "too-many", html: TOO_MANY_FILES_HTML };
     if (total > MAX_REQUEST_BYTES) return { ok: false, reason: "too-big", html: TOO_BIG_TOTAL_HTML };
     return { ok: true };
+  }
+  /**
+   * Add incoming files to existing ones without ever queueing a file that would
+   * break Formspree's limits. `also` counts toward the same submission (logo + inspiration).
+   * Returns { files, rejected }.
+   */
+  function takeFiles(existing, incoming, also) {
+    var files = (existing || []).slice();
+    var rest = also || [];
+    var rejected = null;
+    var list = incoming || [];
+    for (var i = 0; i < list.length; i++) {
+      var chk = checkFiles(rest.concat(files, [list[i]]));
+      if (!chk.ok) { rejected = chk; continue; }
+      files.push(list[i]);
+    }
+    return { files: files, rejected: rejected };
+  }
+  function cleanSubject(s) {
+    return String(s || "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
   }
 
   /* ---- readable fields ---- */
@@ -138,9 +163,10 @@ window.HLLeads = (function () {
     var email = emailOf(payload);
     var subject = "HL Supply \u2014 " + (SUBJECT_LABEL[type] || "Request") + (ref ? " " + ref : "");
     if (opts && opts.subject) subject = opts.subject;
-    var skip = { website: 1, email: 1 };
+    var skip = { website: 1, email: 1, subject: 1 };
     fd.append("email", email);            // Formspree sets Reply-To from this
-    fd.append("subject", subject);
+    // Notification Subject is the field "subject" (Formspree help, updated 2025-12-10). "_subject" is legacy.
+    fd.append("subject", cleanSubject(subject));
     fd.append("form_type", type);
     if (ref) fd.append("reference", ref);
     // existing contact fields first, in a stable order, then everything else
@@ -176,7 +202,7 @@ window.HLLeads = (function () {
       delivered: null
     };
     // Honeypot: bots fill the hidden "website" field. Pretend it worked, send nothing.
-    if (payload.website) return Promise.resolve({ ok: true, spam: true });
+    if (String(payload.website || "").trim()) return Promise.resolve({ ok: true, spam: true });
 
     var all = [];
     var groups = (opts && opts.files) || {};
@@ -250,7 +276,7 @@ window.HLLeads = (function () {
 
   return {
     send: send, outbox: outbox, endpoint: endpoint, configured: configured, track: track,
-    checkFiles: checkFiles, busy: busy, showFailure: showFailure, clearFailure: clearFailure,
+    checkFiles: checkFiles, takeFiles: takeFiles, busy: busy, showFailure: showFailure, clearFailure: clearFailure,
     FAILURE_HTML: FAILURE_HTML, SENDING: SENDING, FORM_IDS: FORM_IDS
   };
 })();

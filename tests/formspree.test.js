@@ -62,6 +62,7 @@ function fillContact(win, doc) {
     type(win, doc.getElementById("pd-deliveryDate"), "2027-03-01");
     click(win, doc.getElementById("btnPdf")); click(win, doc.getElementById("qdocClose"));
     const q = doc.getElementById("quoteMount");
+    t.ok(doc.getElementById("q-website") && doc.getElementById("q-website").classList.contains("hp-field"), "quote form keeps the website honeypot");
     const fi = doc.getElementById("logoInput");
     const big = new win.File(["x"], "huge.png"); Object.defineProperty(big, "size", { value: 26 * 1024 * 1024 });
     Object.defineProperty(fi, "files", { configurable: true, value: [big] });
@@ -77,7 +78,60 @@ function fillContact(win, doc) {
     sent.mode = "ok";
     click(win, doc.getElementById("btnSubmit")); await flush();
     const s = sent[1];
-    t.ok(q.textContent.includes("Your selections have been sent to the concierge.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items), "quote success: logo uploaded as a file, email/subject/form_type/items present");
+    t.ok(q.textContent.includes("Your selections have been sent to the concierge.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items), "quote success: logo uploaded as a file, email/subject/form_type/items present");
+    t.ok(!/Confirmation sent/i.test(q.textContent) && q.textContent.includes("Project email") && q.textContent.includes("paul@grandriviera.com"), "quote success names the project email and does not claim a confirmation was sent");
+  }
+  /* limits: never queue a file that would make the submission fail */
+  {
+    const HL = catalogDom("#/contact").window.HLLeads;
+    const small = { name: "a.png", size: 100 };
+    const queued = [];
+    for (let i = 0; i < 10; i++) queued.push({ name: "f" + i + ".png", size: 10 });
+    const eleventh = HL.takeFiles(queued, [{ name: "extra.png", size: 10 }]);
+    t.ok(eleventh.files.length === 10 && eleventh.rejected && eleventh.rejected.reason === "too-many", "11th file is refused and not queued");
+    const over = HL.takeFiles([], [{ name: "huge.png", size: 26 * 1024 * 1024 }, small]);
+    t.ok(over.files.length === 1 && over.files[0].name === "a.png" && over.rejected.reason === "file-too-large", "oversize file is skipped; a smaller file in the same batch is kept");
+    const chunk = { name: "c.bin", size: 20 * 1024 * 1024 };
+    const total = HL.takeFiles([], [chunk, chunk, chunk, chunk, chunk]);
+    t.ok(total.files.length === 4 && total.rejected.reason === "too-big", "combined files stay under the 100 MB request cap");
+  }
+  /* honeypots on the forms that did not used to carry one through */
+  {
+    const win = catalogDom("#/lookbook").window, doc = win.document;
+    const sent = spyFormspree(win);
+    type(win, doc.getElementById("lb-name"), "Bot");
+    type(win, doc.getElementById("lb-email"), "bot@spam.test");
+    doc.getElementById("lb-website").value = "http://spam.example";
+    click(win, doc.getElementById("lbSubmit"));
+    await flush();
+    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden, "lookbook honeypot: success shown, nothing sent");
+    click(win, doc.getElementById("lbSampleKit"));
+    await flush();
+    t.ok(sent.length === 0 && !/confirm/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot, and its success copy does not say a confirmation was sent");
+  }
+  {
+    const win = catalogDom("#/contact").window, doc = win.document;
+    win.eval(read("js/concierge-bell.js"));
+    const sent = spyFormspree(win);
+    type(win, doc.getElementById("cbellName"), "Bot");
+    type(win, doc.getElementById("cbellEmail"), "bot@spam.test");
+    doc.getElementById("cbellWebsite").value = "http://spam.example";
+    click(win, doc.querySelector(".cbell-submit"));
+    await flush();
+    t.ok(sent.length === 0 && doc.getElementById("cbellDrawer").classList.contains("is-sent"), "concierge honeypot: success shown, nothing sent");
+  }
+  {
+    const win = catalogDom("#/products/hats/fairway-golf-cap").window, doc = win.document;
+    const sent = spyFormspree(win);
+    click(win, doc.querySelector('[data-bespoke="fairway-golf-cap"]'));
+    t.ok(doc.getElementById("bd-website"), "bespoke drawer has the website honeypot");
+    type(win, doc.getElementById("bd-name"), "Paul");
+    type(win, doc.getElementById("bd-email"), "p@g.com");
+    type(win, doc.getElementById("bd-property"), "GR");
+    doc.getElementById("bd-website").value = "http://spam.example";
+    click(win, doc.getElementById("bdSubmit"));
+    await flush();
+    t.ok(sent.length === 0 && doc.getElementById("bdrBody").textContent.includes("has been sent"), "bespoke drawer honeypot: success shown, nothing sent");
   }
   /* the slipper form must never appear */
   {
