@@ -616,8 +616,13 @@ for (const c of COLS) {
 {
   const h = readDist("_headers");
   t.ok(/X-Content-Type-Options: nosniff/.test(h) && /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/.test(h), "_headers: security + immutable asset caching");
-  const key = fs.readFileSync(path.join(ROOT, "config", "indexnow.key"), "utf8").trim();
-  t.ok(/^[a-f0-9]{32}$/.test(key) && readDist(key + ".txt").trim() === key, "IndexNow key published at /<key>.txt");
+  const key = "2d20fce445589e76c706ac1c96aee897";
+  const keyBody = fs.readFileSync(path.join(DIST, key + ".txt"));
+  t.ok(Buffer.compare(keyBody, Buffer.from(key, "utf8")) === 0, "IndexNow key file at dist root is exactly the key, UTF-8, no trailing extras");
+  t.ok(fs.readFileSync(path.join(ROOT, "config", "indexnow.key"), "utf8").trim() === key, "config/indexnow.key matches the published key");
+  t.ok(new RegExp("/" + key + "\\.txt\\n  Content-Type: text/plain; charset=utf-8").test(readDist("_headers")), "IndexNow key is served as text/plain");
+  t.ok(!readDist("_redirects").includes(key), "IndexNow key is not rewritten by _redirects");
+  t.ok(!readDist("sitemap.xml").includes(key) && !readDist("llms.txt").includes(key), "IndexNow key is absent from sitemap and llms.txt");
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
   const home = readDist("index.html");
   if (cfg.analytics && cfg.analytics.enabled) t.ok(/plausible\.io|googletagmanager/.test(home), "analytics snippet present when enabled");
