@@ -171,8 +171,8 @@ window.HLBespokePage = (function () {
       '        <a class="btn" href="#bespokeForm">Request a Mockup</a>' +
       "      </div>" +
       "    </div>" +
-      '    <div class="ph bhero__ph">' +
-      '      <div class="ph__art jt-tint-arrival"><span class="ph__line"></span></div>' +
+      '    <div class="ph bhero__ph ph--cover">' +
+      '      <img class="ph__img" src="' + (R ? R.asset("assets/catalog/cat-bespoke.jpg") : "assets/catalog/cat-bespoke.jpg") + '" alt="Design studio desk with canvas totes, a burgundy pouch and fabric swatches beside a screen of tote sketches, the city skyline beyond the window." decoding="async" />' +
       "    </div>" +
       "  </div>" +
       "</section>"

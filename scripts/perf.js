@@ -115,7 +115,7 @@ function imageDims(doc, distDir) {
 
 // The largest above-the-fold image must not be lazy-loaded (LCP).
 function eagerHero(doc) {
-  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img");
+  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img");
   if (!hero) return;
   hero.removeAttribute("loading");
   hero.setAttribute("fetchpriority", "high");

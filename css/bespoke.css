@@ -1,5 +1,5 @@
 /* ============================================================
-   HL SUPPLY — Phase 8: Bespoke atelier
+   HL SUPPLY — Phase 8: Bespoke Design Studio
    /bespoke page + Make It Bespoke / Request Mockup drawers.
    Form fields reuse the Phase 7 stationery classes (qd-*, qdrop, qfiles).
    ============================================================ */
@@ -22,7 +22,7 @@
 
 /* ---------- hero ---------- */
 
-/* atelier-desk tint (self-contained; guest-journey.css is homepage-only) */
+/* design-desk tint, kept for the tint fallback (self-contained; guest-journey.css is homepage-only) */
 .bhero__ph .jt-tint-arrival {
   background:
     radial-gradient(110% 80% at 20% 0%, rgba(255, 253, 248, 0.75) 0%, rgba(255, 253, 248, 0) 55%),
