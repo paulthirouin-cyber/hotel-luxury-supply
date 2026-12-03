@@ -268,7 +268,7 @@
   function categoryCardHTML(cat) {
     return (
       '<a class="ccard" href="' + U("#/products/" + cat.slug) + '">' +
-      phHTML(cat.tint, cat.imageLabel, "ccard__media", cat.imageSquare || cat.image, true) + // the 4:2.9 card box is near-square: the square crop keeps the subject centred (the landscape hero puts the cap at the left edge)
+      phHTML(cat.tint, cat.imageLabel, "ccard__media", cat.landingImage === "wide" ? cat.image : (cat.imageSquare || cat.image), true) + // 4:2.9 box: square crop by default (keeps the cap centred); a category can opt into the landscape hero when its subject fills the square top to bottom
       '  <div class="ccard__body">' +
       "    <h3>" + esc(cat.name) + "</h3>" +
       "    <p>" + esc(cat.line) + "</p>" +

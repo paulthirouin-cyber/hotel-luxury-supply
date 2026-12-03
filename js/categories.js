@@ -7,6 +7,7 @@ var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };
 window.HL_CATEGORIES = [
   {
     slug: "bags",
+    landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-tote-bags",
     guideTitle: "Custom Hotel Tote Bags: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel tote bags are resort-grade canvas, woven, or leather-trimmed totes produced in your property’s colors and finished with an embroidered logo. HL Supply’s eight bag styles start at 200 units, with quantity tiers on each product page and a 4–6 week production window after proof approval. Each piece is designed as a guest object first and a branded item second.",
@@ -176,6 +177,7 @@ window.HL_CATEGORIES = [
   },
   {
     slug: "accessories",
+    landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-accessories",
     guideTitle: "Custom Hotel Guest Accessories: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel accessories are the guest extras that complete a stay: umbrellas, sunglasses, sleep masks, lens cloths, and yoga mats produced in your property’s colors with laser-etched or embroidered logos. HL Supply’s seven accessory pieces start at 100 to 250 units depending on the item, with quantity tiers on each product page. They are designed for suites, spas, pool decks, and wellness programs.",
