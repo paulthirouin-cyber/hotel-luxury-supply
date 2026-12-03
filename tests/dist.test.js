@@ -615,7 +615,25 @@ for (const c of COLS) {
 }
 {
   const h = readDist("_headers");
+  const previewHosts = require("../scripts/preview-hosts");
   t.ok(/X-Content-Type-Options: nosniff/.test(h) && /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/.test(h), "_headers: security + immutable asset caching");
+  const blocks = [];
+  let cur = null;
+  for (const line of h.split("\n")) {
+    if (!line.trim() || line.trim().charAt(0) === "#") continue;
+    if (line.charAt(0) !== " " && line.charAt(0) !== "\t") { cur = { pattern: line.trim(), headers: [] }; blocks.push(cur); }
+    else if (cur) cur.headers.push(line.trim());
+  }
+  const star = blocks.find((b) => b.pattern === "/*");
+  t.ok(star && !star.headers.some((line) => /X-Robots-Tag/i.test(line)), "/* does not set X-Robots-Tag (that would noindex the apex)");
+  previewHosts.PAGES_DEV_NOINDEX_RULES.forEach((rule) => {
+    const b = blocks.find((x) => x.pattern === rule);
+    t.ok(b && b.headers.some((line) => line === "X-Robots-Tag: noindex"), "pages.dev rule present: " + rule);
+  });
+  ["hotel-luxury-supply.pages.dev", "dev.hotel-luxury-supply.pages.dev", "373f31e2.hotel-luxury-supply.pages.dev", "DEV.HOTEL-LUXURY-SUPPLY.PAGES.DEV:443"].forEach((host) =>
+    t.ok(previewHosts.pagesDevNoindex(host), "noindex host: " + host));
+  ["hotelluxurysupply.com", "www.hotelluxurysupply.com", "pages.dev", "notpages.dev", "hotel-luxury-supply.pages.dev.evil.com", "localhost", ""].forEach((host) =>
+    t.ok(!previewHosts.pagesDevNoindex(host), "indexable host: " + host));
   const key = fs.readFileSync(path.join(ROOT, "config", "indexnow.key"), "utf8").trim();
   t.ok(/^[a-f0-9]{32}$/.test(key) && readDist(key + ".txt").trim() === key, "IndexNow key published at /<key>.txt");
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
@@ -727,6 +745,37 @@ for (const p of PRODS) {
   t.ok(!locs.includes("/quote/") && !locs.some((l) => l.endsWith(".html")), "sitemap excludes /quote/ and .html shims");
   t.ok(locs.every((u) => distExists(u)), "sitemap URLs all exist");
   t.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sm), "sitemap lastmod");
+  // Sitemap locs are exactly the apex canonicals of built pages that are
+  // allowed to be indexed. Derived from the HTML, not from a hand list.
+  {
+    function walk(dir, acc) {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, ent.name);
+        if (ent.isDirectory()) walk(p, acc);
+        else if (ent.name.endsWith(".html")) acc.push(p);
+      }
+      return acc;
+    }
+    const pages = walk(DIST, []).map((file) => {
+      const rel = path.relative(DIST, file).split(path.sep).join("/");
+      const url = rel === "index.html" ? "/" : rel.endsWith("/index.html") ? "/" + rel.slice(0, -"index.html".length) : "/" + rel;
+      const html = fs.readFileSync(file, "utf8");
+      const robotsMeta = (html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i) || [])[1] || "";
+      const canonical = (html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || [])[1] || "";
+      const utility = url === "/404.html" || /\/[^/]+\.html$/.test(url);
+      const noindex = /noindex/i.test(robotsMeta) || url.startsWith("/quote/") || url.startsWith("/downloads/") || utility;
+      return { url, canonical, noindex };
+    });
+    const want = pages.filter((p) => !p.noindex).map((p) => p.canonical).sort();
+    const got = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+    t.ok(want.length === got.length && want.every((u, i) => u === got[i]), "sitemap equals the indexable canonical set (" + got.length + ")");
+    const blocked = new Set(pages.filter((p) => p.noindex).flatMap((p) => [p.canonical, "https://hotelluxurysupply.com" + p.url].filter(Boolean)));
+    t.ok(got.every((u) => !blocked.has(u)), "sitemap contains no noindex URL");
+    const atelier = pages.find((p) => p.url === "/products/bags/atelier-woven-tote/");
+    t.ok(atelier && !atelier.noindex && atelier.canonical === "https://hotelluxurysupply.com/products/bags/atelier-woven-tote/", "atelier woven tote page is indexable");
+    t.ok(got.includes("https://hotelluxurysupply.com/products/bags/atelier-woven-tote/"), "sitemap includes the atelier tote");
+    t.ok(readDist("llms.txt").includes("https://hotelluxurysupply.com/products/bags/atelier-woven-tote/"), "llms.txt includes the atelier tote");
+  }
   const robots = readDist("robots.txt");
   t.ok(/User-agent: \*\s+Allow: \/\s+Disallow: \/quote\//.test(robots), "robots: allow all, disallow /quote/");
   ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"].forEach((ua) =>

@@ -25,6 +25,8 @@ const seo = require("./scripts/seo");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const lookbook = require("./scripts/lookbook");
+const indexablePages = require("./scripts/indexable-pages");
+const previewHosts = require("./scripts/preview-hosts");
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -546,6 +548,8 @@ function build() {
     "/downloads/*",
     "  Cache-Control: public, max-age=86400",
     "  X-Robots-Tag: noindex",
+    "",
+    ...previewHosts.headerLines(),
     ""
   ].join("\n"));
   // IndexNow ownership file (config/indexnow.key → /<key>.txt)
@@ -555,12 +559,16 @@ function build() {
     if (/^[a-f0-9]{32}$/.test(key)) write(key + ".txt", key + "\n");
   }
   const today = new Date().toISOString().slice(0, 10);
-  write("sitemap.xml", seo.sitemapXml(routes, today));
+  const builtPages = indexablePages.collect(OUT);
+  for (const p of builtPages) {
+    if (p.indexable && p.canonical !== SITE + p.urlPath) throw new Error("canonical drift on " + p.urlPath + " (" + p.canonical + ")");
+  }
+  write("sitemap.xml", indexablePages.sitemapXml(builtPages, today));
   write("robots.txt", seo.robotsTxt());
   write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS }));
   write("build-manifest.json", JSON.stringify({ builtAt: new Date().toISOString(), site: SITE, routes }, null, 2));
 
-  console.log(`built ${pages.length} pages into ${path.relative(ROOT, OUT) || "."}/ (${routes.filter((r) => !r.noindex).length} indexable)`);
+  console.log(`built ${pages.length} pages into ${path.relative(ROOT, OUT) || "."}/ (${builtPages.filter((p) => p.indexable).length} indexable)`);
   return { pages, routes };
 }
 
