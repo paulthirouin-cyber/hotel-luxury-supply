@@ -169,7 +169,8 @@ until all suites pass.** Add a regression test for every bug fixed.
 ## Company facts (from the catalog & brief — use everywhere relevant)
 
 - Domain: **hotelluxurysupply.com** · Email: info@hotelluxurysupply.com ·
-  Phone: +1 (302) 203-9882. Footer and quote documents already carry these.
+  Phone: +1 (302) 203-9882 · Address: 24a Trolley Sq. Unit #4143, Wilmington, DE 19806. Footer, contact page,
+  Organization schema, PDFs and lead emails carry these.
 - Clientele: five-star resorts, luxury hotel groups, independent and boutique
   luxury properties. Positioning: bespoke product design & development, not a
   merchandise supplier; the catalog is "a starting point for inspiration."

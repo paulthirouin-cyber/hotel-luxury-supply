@@ -24,6 +24,8 @@ window.HL_PAGES = (function () {
     email: "info@hotelluxurysupply.com",
     phone: "+1 (302) 203-9882",
     phoneHref: "+13022039882",
+    street: "24a Trolley Sq. Unit #4143",
+    city: "Wilmington, DE 19806",
     domain: "hotelluxurysupply.com"
   };
 
@@ -191,6 +193,7 @@ window.HL_PAGES = (function () {
       '    <dl class="contact-card__nap">' +
       '      <div><dt>Email</dt><dd><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></dd></div>" +
       '      <div><dt>Telephone</dt><dd><a href="tel:' + CONTACT.phoneHref + '">' + CONTACT.phone + "</a></dd></div>" +
+      "      <div><dt>Address</dt><dd>" + CONTACT.street + "<br />" + CONTACT.city + "</dd></div>" +
       "      <div><dt>Web</dt><dd>" + CONTACT.domain + "</dd></div>" +
       "    </dl>" +
       contactActionsHTML() +
@@ -436,7 +439,7 @@ window.HL_PAGES = (function () {
     contact: {
       path: "/contact/",
       title: "Contact the Concierge | HL Supply",
-      description: "Contact HL Supply for custom branded guest goods: info@hotelluxurysupply.com, +1 (302) 203-9882. Send a request and the concierge replies with product direction.",
+      description: "Contact HL Supply, Wilmington, Delaware: info@hotelluxurysupply.com or +1 (302) 203-9882. Send a request and the concierge replies with product direction.",
       keywords: ["contact HL Supply", "hotel luxury supply contact"],
       schemaType: "ContactPage",
       crumb: "Contact",

@@ -25,6 +25,7 @@ const C = {
 const SITE = "hotelluxurysupply.com";
 const EMAIL = "info@hotelluxurysupply.com";
 const PHONE = "+1 (302) 203-9882";
+const ADDRESS = "24a Trolley Sq. Unit #4143, Wilmington, DE 19806";
 const ESSENCE = "We don’t simply put hotel names on products. We help hotels create products worthy of carrying their names.";
 
 function build(data) {
@@ -178,6 +179,7 @@ function build(data) {
   doc.rect(M, y - 92, W - 2 * M, 96, C.ivory);
   doc.text("Speak with the concierge", M + 20, y - 24, { size: 14, bold: true, color: C.navy });
   doc.text(`${EMAIL}   ·   ${PHONE}   ·   ${SITE}`, M + 20, y - 46, { size: 10, color: C.navy });
+  doc.text(ADDRESS, M + 20, y - 30, { size: 9, color: C.navySoft });
   doc.text("Pricing is confirmed by the design studio at quote review. This lookbook carries no prices; quantity tiers are shown on every product page.", M + 20, y - 66, { size: 8.5, color: C.chrome });
   chrome("Process and contact");
 

@@ -104,7 +104,7 @@ window.HLQuotePDF = (function () {
       '    <div class="qdoc__total"><dt>Estimated total</dt><dd>' + esc(data.summary.subtotal) + "</dd></div>" +
       "  </dl>" +
       '  <p class="qdoc__disclaimer">This is a preliminary instant quote generated from current selections. Final pricing, artwork suitability, setup fees, shipping, production timing, and customization details are confirmed after HL Supply review.</p>' +
-      '  <footer class="qdoc__foot">HL Supply &mdash; Bespoke product design for luxury hospitality.<br />info@hotelluxurysupply.com &middot; +1 (302) 203-9882 &middot; hotelluxurysupply.com</footer>' +
+      '  <footer class="qdoc__foot">HL Supply &mdash; Bespoke product design for luxury hospitality.<br />info@hotelluxurysupply.com &middot; +1 (302) 203-9882 &middot; hotelluxurysupply.com<br />24a Trolley Sq. Unit #4143 &middot; Wilmington, DE 19806</footer>' +
       "</div>";
 
     document.body.appendChild(el);

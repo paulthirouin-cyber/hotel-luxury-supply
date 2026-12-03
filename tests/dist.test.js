@@ -662,7 +662,7 @@ function ldOf(url) {
   const types = graph.map((n) => n["@type"]);
   t.ok(types.includes("Organization") && types.includes("WebSite"), "[" + url + "] Organization + WebSite present");
   const org = graph.find((n) => n["@type"] === "Organization");
-  t.ok(org && org.telephone === "+1-302-203-9882" && org.email === "info@hotelluxurysupply.com", "[" + url + "] organization NAP");
+  t.ok(org && org.telephone === "+1-302-203-9882" && org.email === "info@hotelluxurysupply.com" && org.address && org.address.postalCode === "19806" && org.address.addressLocality === "Wilmington", "[" + url + "] organization NAP incl. postal address");
   const crumbs = graph.find((n) => n["@type"] === "BreadcrumbList");
   if (crumbs) crumbs.itemListElement.forEach((li) => {
     const p = li.item.replace("https://hotelluxurysupply.com", "");

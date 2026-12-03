@@ -15,6 +15,7 @@ const ORG = {
   description: "Bespoke product design, development, and supply for luxury hospitality: guest goods designed around the identity of hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
   telephone: "+1-302-203-9882",
+  address: { "@type": "PostalAddress", streetAddress: "24a Trolley Sq. Unit #4143", addressLocality: "Wilmington", addressRegion: "DE", postalCode: "19806", addressCountry: "US" },
   contactPoint: [{
     "@type": "ContactPoint",
     contactType: "sales",
@@ -288,7 +289,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
     "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
     "- Lead time: 4–6 weeks after proof approval, plus delivery.",
-    "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882",
+    "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882 · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806",
     "",
     "## Pages",
     "",
