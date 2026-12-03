@@ -55,12 +55,12 @@ window.HL_SCENES = [
     copy: "Slippers at the bedside, a leather tray on the nightstand, a bottle on the ledge: pieces matched to the room’s stone, linen and timber rather than placed in it.",
     chips: ["Slippers", "Leather Goods", "Bottles", "Accessories", "Pets"],
     imageLabel:
-      "White ribbed slippers with a navy crest on a limestone floor at the foot of a linen-dressed bed, arched window open to olive trees and the sea.",
+      "White terry slippers on a warm stone floor at the foot of a white-dressed bed with navy-piped pillows, an oak nightstand with hydrangeas and a brass lamp, morning light through the window.",
     tint: "jt-tint-suite",
     image: A("assets/catalog/cat-scene-suite-1200.webp"),
     imageSmall: A("assets/catalog/cat-scene-suite-960.webp"),
     imageMid: A("assets/catalog/cat-scene-suite-640.webp"),
-    focus: "50% 84%"
+    focus: "50% 78%" // portrait source in a landscape stage: keep the slippers and the duvet edge, let the top of the pillows go
   },
   {
     number: "05",
