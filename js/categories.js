@@ -196,7 +196,7 @@ window.HL_CATEGORIES = [
     catalogIntro: "The pieces that complete a stay: an umbrella for the walk back, sunglasses for the deck, a sleep mask for the suite, a mat for the morning. Each in the property\u2019s colors.",
     name: "Accessories",
     line: "Umbrellas, sunglasses, sleep masks, yoga mats, and guest extras.",
-    imageLabel: "Sunglasses, umbrella, sleeping mask, or yoga mat in resort wellness setting.",
+    imageLabel: "Navy umbrella with a curved wooden handle open on a sunlit limestone terrace against a plaster wall, dappled with leaf shadows.",
     tint: "tint-green",
     accent: "pool",
     micro: "micro-glint",
