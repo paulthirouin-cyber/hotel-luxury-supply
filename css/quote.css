@@ -319,6 +319,20 @@
 }
 
 .qaction { width: 100%; text-align: center; }
+.qaction:disabled,
+.qaction:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--navy, #11224B);
+  border-color: var(--navy, #11224B);
+}
+.btn--solid.qaction:disabled,
+.btn--solid.qaction:disabled:hover {
+  background: var(--terracotta, #EE5E22);
+  border-color: var(--terracotta, #EE5E22);
+  color: var(--btn-ink, #0A1020);
+}
 
 /* ---------- logo upload ---------- */
 

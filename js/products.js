@@ -6,8 +6,8 @@
 // Images: assets/catalog/<slug>.webp (extracted from the catalog, alpha-trimmed).
 // Published unit prices. Name-matched rows use the numeric tier columns.
 // Caps, bottles, flip-flops, the valet tray, slippers, the tissue cover,
-// and the bathroom box follow later direction from the owner. Research
-// notes are not stored here. A null price still renders as "$--".
+// and the bathroom box follow later direction from the owner.
+// A null price renders as "Request a quote".
 // Tiers below a product's MOQ are omitted. Where the first published tier
 // sits above the MOQ, moq stays on the product and quantities in between
 // are quoted rather than given a list price.

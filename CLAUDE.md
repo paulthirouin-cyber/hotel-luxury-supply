@@ -100,8 +100,11 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   (essence line: "We don't simply put hotel names on products. We help
   hotels create products worthy of carrying their names.").
 - **Homepage is lifestyle-only: no pricing, MOQs, SKUs, or quote UI. Ever.**
-- Pricing stays `$--` / "Estimate pending" until Paul supplies numbers in
-  `js/products.js`; schema deliberately has no `offers` until then.
+- Published tier prices live in `js/products.js` and calculate on the product
+  page and in the quote. A null price (the three sunglasses, the Wayfarer
+  luggage tag, the Estate leather tray, the Link cable snap, and any other
+  unpublished ladder) shows "Request a quote". Schema has no `offers`; the
+  number on the page is a preliminary tier, confirmed on the quote.
 
 ## Brand system (non-negotiable)
 
@@ -126,8 +129,8 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 - Language: Quote Cart, Project Selections, Add to Quote, Submit to Concierge,
   Request Mockup, Bespoke. **Never:** Buy Now, Add to Cart, Checkout, Payment,
   sale/discount language, swag, merch, fake reviews, fake client names.
-- Pricing stays `$--` / "Estimate pending" until Paul supplies real numbers in
-  `js/products.js` (then everything calculates automatically).
+- Published numbers in `js/products.js` calculate automatically. A null price
+  shows "Request a quote", not a dollar placeholder.
 
 ## Hard-won engineering rules (bugs we already paid for)
 

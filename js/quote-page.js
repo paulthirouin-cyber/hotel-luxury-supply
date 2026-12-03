@@ -53,7 +53,7 @@ window.HLQuotePage = (function () {
       res: res,
       unitPrice: res.belowMOQ ? "\u2014" : P.formatUnit(res.unitPrice),
       lineTotal: res.belowMOQ ? "\u2014" :
-        (typeof res.total === "number" ? P.formatTotal(res.total) : "Estimate pending final pricing review")
+        (typeof res.total === "number" ? P.formatTotal(res.total) : "Request a quote")
     };
   }
 
@@ -88,8 +88,16 @@ window.HLQuotePage = (function () {
       "    </dl>" +
       '    <div class="qline__edit">' +
       '      <label for="qline-qty-' + p.slug + '">Quantity</label>' +
-      '      <span class="qline__qty"><input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="' + p.moq + '" step="1"' +
-      '        value="' + item.quantity + '" data-qline-qty="' + p.slug + '" /><span class="qline__unit">' + esc(p.unitLabel) + "</span></span>" +
+      '      <span class="qline__qty">' +
+      '        <span class="qty-stepper">' +
+      '          <button type="button" class="qty-step" data-qty-step="-1" aria-label="Decrease quantity"' + (p.moq > 0 && item.quantity <= p.moq ? " disabled" : "") + ">&minus;</button>" +
+      '          <input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="' + p.moq + '" step="1"' +
+      '            value="' + item.quantity + '" data-qline-qty="' + p.slug + '" />' +
+      '          <button type="button" class="qty-step" data-qty-step="1" aria-label="Increase quantity">+</button>' +
+      "        </span>" +
+      '        <span class="qline__unit">' + esc(p.unitLabel) + "</span>" +
+      '        <p class="qty-clamp" data-qty-note="' + p.slug + '" aria-live="polite" hidden></p>' +
+      "      </span>" +
       "    </div>" +
       '    <p class="qline__total" data-qline-total="' + p.slug + '">' +
       (res.belowMOQ
@@ -271,8 +279,8 @@ window.HLQuotePage = (function () {
         quantity: P.formatQty(item.quantity),
         unitLabel: p.unitLabel,
         tierQty: res.tier ? P.formatQty(res.tier.qty) : P.formatQty(res.moq),
-        unitPrice: L.unitPrice === "\u2014" ? "$--" : L.unitPrice,
-        lineTotal: typeof res.total === "number" ? P.formatTotal(res.total) : "Estimate pending",
+        unitPrice: L.unitPrice,
+        lineTotal: L.lineTotal,
         customization: p.customization.join(", "),
         notes: item.notes || ""
       };
@@ -298,9 +306,42 @@ window.HLQuotePage = (function () {
 
   /* ---------------- actions ---------------- */
 
+  function anyBelowMinimum() {
+    return Q.items().some(function (item) {
+      var p = prod(item.slug);
+      if (!p) return false;
+      var min = P.moq(p);
+      if (!(min > 0)) return false;
+      if (Math.floor(Number(item.quantity) || 0) < min) return true;
+      var input = document.getElementById("qline-qty-" + item.slug);
+      if (!input) return false;
+      var raw = String(input.value).trim();
+      if (raw === "") return false;
+      var typed = Math.floor(Number(raw));
+      return isFinite(typed) && typed < min;
+    });
+  }
+
+  function syncActions() {
+    var blocked = anyBelowMinimum();
+    ["btnPdf", "btnSubmit", "btnPdfLate"].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (!btn) return;
+      btn.disabled = blocked;
+      btn.title = blocked ? "Each line must meet its minimum order." : "";
+    });
+    var gate = document.getElementById("qtyGate");
+    if (gate) gate.hidden = !blocked;
+  }
+
   function onPdfClick() {
     clearError("pdError");
     if (!Q.count()) return;
+    if (anyBelowMinimum()) {
+      showError("pdError", "Each line must meet its minimum order.");
+      syncActions();
+      return;
+    }
     var missing = missingDetails();
     if (missing.length) {
       showError("pdError", "Please complete your project details before downloading your instant quote.", missing);
@@ -320,6 +361,11 @@ window.HLQuotePage = (function () {
     clearError("upError");
     clearError("pdError");
     if (!Q.count()) return;
+    if (anyBelowMinimum()) {
+      showError("upError", "Each line must meet its minimum order.");
+      syncActions();
+      return;
+    }
     var missing = missingDetails();
     if (missing.length) {
       showError("pdError", "Please complete your project details before submitting to the concierge.", missing);
@@ -362,6 +408,56 @@ window.HLQuotePage = (function () {
     clearError("upError");
   }
 
+  /* ---------------- quantity field ---------------- */
+
+  function quoteQtyInput(t) {
+    return !!(t && t.hasAttribute && t.hasAttribute("data-qline-qty"));
+  }
+
+  function syncQuoteStep(input, product) {
+    if (!input || !product) return;
+    var stepper = input.closest ? input.closest(".qty-stepper") : null;
+    if (!stepper) return;
+    var dec = stepper.querySelector('[data-qty-step="-1"]');
+    if (!dec) return;
+    var min = P.moq(product);
+    var raw = String(input.value).trim();
+    var qty = Math.floor(Number(raw));
+    var parsed = raw !== "" && isFinite(qty);
+    dec.disabled = min > 0 ? (!parsed || qty <= min) : (parsed && qty <= 0);
+  }
+
+  function setQuoteNote(slug, clamped, product, value) {
+    var note = document.querySelector('[data-qline="' + slug + '"] [data-qty-note="' + slug + '"]');
+    if (!note) return;
+    var min = product ? P.moq(product) : 0;
+    if (clamped && min > 0) {
+      note.textContent = P.minimumNote(product);
+      note.hidden = false;
+      return;
+    }
+    if (!clamped && value != null && (!(min > 0) || value > min)) {
+      note.textContent = "";
+      note.hidden = true;
+    }
+  }
+
+  function applyQuoteQty(input, opts) {
+    var slug = input.getAttribute("data-qline-qty");
+    var product = prod(slug);
+    if (!product) return;
+    var result = P.readQty(product, input.value, opts || {});
+    if (result.value != null) {
+      input.value = String(result.value);
+      Q.updateQty(slug, result.value);
+      refreshLine(slug);
+    }
+    if (result.clamped || result.value != null) setQuoteNote(slug, result.clamped, product, result.value);
+    syncQuoteStep(input, product);
+    syncActions();
+    if (window.HLCatalog) window.HLCatalog.refreshCount();
+  }
+
   /* ---------------- events (bound once) ---------------- */
 
   var bound = false;
@@ -379,15 +475,37 @@ window.HLQuotePage = (function () {
         if (field) { field.classList.remove("is-invalid"); t.removeAttribute("aria-invalid"); }
         return;
       }
-      if (t.hasAttribute("data-qline-qty")) {
-        var slug = t.getAttribute("data-qline-qty");
-        Q.updateQty(slug, t.value);
-        refreshLine(slug);
-        if (window.HLCatalog) window.HLCatalog.refreshCount();
+      if (quoteQtyInput(t)) {
+        applyQuoteQty(t, {});
         return;
       }
       if (t.hasAttribute("data-qline-notes")) {
         Q.updateNotes(t.getAttribute("data-qline-notes"), t.value);
+      }
+    });
+
+    root.addEventListener("paste", function (e) {
+      if (!quoteQtyInput(e.target)) return;
+      var text = "";
+      try { text = e.clipboardData ? e.clipboardData.getData("text") : ""; } catch (err) { text = ""; }
+      if (!text) return;
+      e.preventDefault();
+      e.target.value = text;
+      applyQuoteQty(e.target, {});
+    });
+
+    root.addEventListener("focusout", function (e) {
+      if (quoteQtyInput(e.target)) applyQuoteQty(e.target, { commit: true });
+    });
+
+    root.addEventListener("keydown", function (e) {
+      if (!quoteQtyInput(e.target)) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyQuoteQty(e.target, { commit: true });
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        applyQuoteQty(e.target, { delta: e.key === "ArrowDown" ? -1 : 1 });
       }
     });
 
@@ -399,6 +517,15 @@ window.HLQuotePage = (function () {
     });
 
     root.addEventListener("click", function (e) {
+      var stepBtn = e.target.closest ? e.target.closest("[data-qty-step]") : null;
+      if (stepBtn) {
+        var stepper = stepBtn.closest(".qty-stepper");
+        var stepInput = stepper && stepper.querySelector("[data-qline-qty]");
+        if (stepInput) {
+          if (!stepBtn.disabled) applyQuoteQty(stepInput, { delta: Number(stepBtn.getAttribute("data-qty-step")) });
+          return;
+        }
+      }
       var rm = e.target.closest("[data-qline-remove]");
       if (rm) {
         Q.remove(rm.getAttribute("data-qline-remove"));
@@ -488,6 +615,7 @@ window.HLQuotePage = (function () {
       '<div class="qgrid">' +
       '  <div class="qgrid__lines" aria-label="Project Selections">' +
       '    <h2 class="qgrid__lines-title">Project Selections</h2>' +
+      '    <p class="qty-clamp" id="qtyGate" hidden>Each line must meet its minimum order.</p>' +
       Q.items().map(lineHTML).join("") +
       "  </div>" +
       '  <aside class="qgrid__side">' +
@@ -499,6 +627,7 @@ window.HLQuotePage = (function () {
       '<p class="qnote qnote--foot">Final pricing is confirmed after artwork and production review.</p>';
 
     renderFileList();
+    syncActions();
   }
 
   return { render: render };

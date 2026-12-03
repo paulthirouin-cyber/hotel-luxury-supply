@@ -205,7 +205,7 @@ function liveDom(url, opts) {
   const active = () => { const e = doc.querySelector(".pt-tier.is-active .pt-tier__qty"); return e && e.textContent; };
   type(win, input, "999"); t.ok(active() === "500", "static: qty 999 -> 500 tier");
   type(win, input, "40");
-  t.ok(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent.includes("Minimum order"), "static: MOQ warning");
+  t.ok(input.value === "100" && doc.querySelector('[data-qty-note="fairway-golf-cap"]').textContent.includes("Minimum order is 100 units."), "static: qty 40 clamps to 100");
   doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
   t.ok(input.value === "250", "static: tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
@@ -216,6 +216,18 @@ function liveDom(url, opts) {
   // drawers still work on the static page
   click(win, doc.querySelector('[data-bespoke="fairway-golf-cap"]'));
   t.ok(doc.getElementById("bdrDrawer") && !doc.getElementById("bdrDrawer").hidden, "static: bespoke drawer opens");
+}
+{
+  PRODS.filter((p) => p.tiers.every((tier) => typeof tier.price !== "number")).forEach((p) => {
+    const body = staticDom("/products/" + p.category + "/" + p.slug + "/").window.document.getElementById("productDetail");
+    t.ok(body && [...body.querySelectorAll(".pt-tier__price")].every((el) => el.textContent === "Request a quote") && !body.textContent.includes("$--"), "prerendered " + p.slug + ": Request a quote");
+    const card = staticDom("/products/" + p.category + "/").window.document.querySelector('[data-product="' + p.slug + '"] .pcard__pricing-note');
+    t.ok(card && card.textContent === "Request a quote", "prerendered card " + p.slug + ": Request a quote");
+  });
+  const cap = staticDom("/products/hats/fairway-golf-cap/").window.document;
+  const capQty = cap.querySelector('[data-qty-for="fairway-golf-cap"]');
+  t.ok(capQty.getAttribute("min") === "100" && capQty.getAttribute("step") === "1" && cap.querySelector('[data-qty-step="-1"]').hasAttribute("disabled"), "prerendered cap quantity control");
+  t.ok(cap.querySelector(".pt-tier__price").textContent === "$25.00 / unit", "prerendered cap keeps its published price");
 }
 {
   // category page: hydrate without re-render

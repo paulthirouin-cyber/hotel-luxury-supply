@@ -31,8 +31,11 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   t.ok(q.textContent.includes("250+ units"), "active tier for qty 300");
   // edit + MOQ
   type(win, doc.getElementById("qline-qty-fairway-golf-cap"), "40");
-  t.ok(q.textContent.includes("Minimum order for this item is 100 units."), "MOQ warning in cart");
+  t.ok(doc.getElementById("qline-qty-fairway-golf-cap").value === "100", "quote qty clamps up to the minimum");
+  t.ok(q.querySelector('[data-qty-note="fairway-golf-cap"]').textContent === "Minimum order is 100 units.", "clamp note in cart");
+  t.ok(q.querySelector('[data-qty-step="-1"]').disabled, "quote decrement disabled at the minimum");
   type(win, doc.getElementById("qline-qty-fairway-golf-cap"), "600");
+  t.ok(q.querySelector('[data-qty-note="fairway-golf-cap"]').hidden, "clamp note clears above the minimum");
   // PDF gated
   click(win, doc.getElementById("btnPdf"));
   t.ok(!doc.getElementById("pdError").hidden, "PDF blocked without details");
@@ -69,6 +72,29 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   delete win.plausible;
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
   t.ok(doc.getElementById("quoteCount").textContent === "1", "analytics: tracking without a provider is a silent no-op");
+}
+{
+  // PDF and submit stay blocked while a line is under its minimum,
+  // even if the buttons are re-enabled by hand.
+  const dom = catalogDom("#/quote");
+  const win = dom.window, doc = win.document;
+  win.HLQuote.add("marquis-bottle", 200);
+  win.HLQuote.items()[0].quantity = 150;
+  win.HLQuotePage.render();
+  const q = doc.getElementById("quoteMount");
+  const pdf = doc.getElementById("btnPdf");
+  const submit = doc.getElementById("btnSubmit");
+  t.ok(pdf.disabled && submit.disabled && !doc.getElementById("qtyGate").hidden, "pdf and submit disabled while a line is below its minimum");
+  t.ok(q.textContent.includes("Minimum order for this item is 200 units."), "below-minimum line still explains the minimum");
+  pdf.disabled = false;
+  submit.disabled = false;
+  click(win, pdf);
+  t.ok(!doc.getElementById("hlQuoteDoc") && doc.getElementById("pdError").textContent.includes("minimum order"), "pdf handler refuses a below-minimum line");
+  click(win, submit);
+  t.ok(!q.textContent.includes("Your selections have been sent") && doc.getElementById("upError").textContent.includes("minimum order"), "submit handler refuses a below-minimum line");
+  win.HLQuote.updateQty("marquis-bottle", 200);
+  win.HLQuotePage.render();
+  t.ok(!doc.getElementById("btnPdf").disabled && !doc.getElementById("btnSubmit").disabled, "pdf and submit enable once every line meets its minimum");
 }
 
 /* ================= Bespoke E2E ================= */

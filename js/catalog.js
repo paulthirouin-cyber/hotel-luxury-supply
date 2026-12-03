@@ -153,7 +153,7 @@
           ' aria-pressed="' + (active ? "true" : "false") + '"' +
           ' title="Set quantity to ' + P.formatQty(t.qty) + " " + product.unitLabel + '">' +
           '  <span class="pt-tier__qty">' + P.formatQty(t.qty) + "</span>" +
-          '  <span class="pt-tier__price">' + P.formatUnit(t.price) + " / unit</span>" +
+          '  <span class="pt-tier__price">' + tierPriceText(t.price) + "</span>" +
           (active ? '<span class="pt-tier__mark">Active tier</span>' : "") +
           "</button>"
         );
@@ -182,12 +182,7 @@
         P.formatQty(product.tiers[0].qty) + " " + esc(product.unitLabel) + ".</p>"
       );
     }
-    var totalText =
-      typeof res.total === "number"
-        ? P.formatTotal(res.total)
-        : detail
-          ? "Estimate pending final pricing review"
-          : "Estimate pending";
+    var totalText = typeof res.total === "number" ? P.formatTotal(res.total) : "Request a quote";
     return (
       '<p class="pcard__total"><span>Estimated total</span><strong>' +
       totalText +
@@ -212,7 +207,7 @@
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(moq) + " " + esc(product.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(product.customization.join(", ")) + "</dd></div>" +
       "    </dl>" +
-      '    <p class="pcard__pricing-note">Quantity pricing shown on the product page.</p>' +
+      '    <p class="pcard__pricing-note">' + (hasListPrice(product) ? "Quantity pricing shown on the product page." : "Request a quote") + "</p>" +
       '    <div class="pcard__ctas pcard__ctas--single">' +
       '      <a class="tlink" href="' + U("#/products/" + product.category + "/" + product.slug) + '">View Details</a>' +
       "    </div>" +
@@ -298,6 +293,62 @@
     // summary
     var summary = scope.querySelector('[data-summary="' + slug + '"]');
     if (summary) summary.innerHTML = summaryHTML(product, res, qty, summary.hasAttribute("data-detail"));
+    if (input) syncQtyStep(input, product);
+  }
+
+  function hasListPrice(product) {
+    return (product.tiers || []).some(function (t) { return typeof t.price === "number"; });
+  }
+
+  function tierPriceText(price) {
+    if (typeof price !== "number") return "Request a quote";
+    return P.formatUnit(price) + " / unit";
+  }
+
+  function isProductQty(t) {
+    return !!(t && t.hasAttribute && t.hasAttribute("data-qty-for"));
+  }
+
+  function syncQtyStep(input, product) {
+    if (!input || !product) return;
+    var stepper = input.closest ? input.closest(".qty-stepper") : null;
+    if (!stepper) return;
+    var dec = stepper.querySelector('[data-qty-step="-1"]');
+    if (!dec) return;
+    var min = P.moq(product);
+    var raw = String(input.value).trim();
+    var qty = Math.floor(Number(raw));
+    var parsed = raw !== "" && isFinite(qty);
+    dec.disabled = min > 0 ? (!parsed || qty <= min) : (parsed && qty <= 0);
+  }
+
+  function setClampNote(scope, slug, clamped, product, value) {
+    var note = scope.querySelector('[data-qty-note="' + slug + '"]');
+    if (!note) return;
+    var min = product ? P.moq(product) : 0;
+    if (clamped && min > 0) {
+      note.textContent = P.minimumNote(product);
+      note.hidden = false;
+      return;
+    }
+    // Leave the note up at the minimum so a blur right after a clamp
+    // doesn't hide the explanation. A higher quantity clears it.
+    if (!clamped && value != null && (!(min > 0) || value > min)) {
+      note.textContent = "";
+      note.hidden = true;
+    }
+  }
+
+  function commitQtyField(input, opts) {
+    var slug = input.getAttribute("data-qty-for");
+    var product = prodBySlug(slug);
+    if (!product) return;
+    var result = P.readQty(product, input.value, opts || {});
+    var scope = scopeFor(input);
+    if (result.value != null) input.value = String(result.value);
+    if (result.clamped || result.value != null) setClampNote(scope, slug, result.clamped, product, result.value);
+    if (result.value != null) updateProductUI(slug, scope);
+    else syncQtyStep(input, product);
   }
 
   function bindGlobalHandlers() {
@@ -305,13 +356,46 @@
     bindGlobalHandlers.done = true;
 
     document.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t && t.hasAttribute && t.hasAttribute("data-qty-for")) {
-        updateProductUI(t.getAttribute("data-qty-for"), scopeFor(t));
+      if (isProductQty(e.target)) commitQtyField(e.target, {});
+    });
+
+    document.addEventListener("paste", function (e) {
+      if (!isProductQty(e.target)) return;
+      var text = "";
+      try { text = e.clipboardData ? e.clipboardData.getData("text") : ""; } catch (err) { text = ""; }
+      if (!text) return;
+      e.preventDefault();
+      e.target.value = text;
+      commitQtyField(e.target, {});
+    });
+
+    document.addEventListener("focusout", function (e) {
+      if (isProductQty(e.target)) commitQtyField(e.target, { commit: true });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!isProductQty(e.target)) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitQtyField(e.target, { commit: true });
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        commitQtyField(e.target, { delta: e.key === "ArrowDown" ? -1 : 1 });
       }
     });
 
     document.addEventListener("click", function (e) {
+      var stepBtn = e.target.closest ? e.target.closest("[data-qty-step]") : null;
+      if (stepBtn) {
+        var stepper = stepBtn.closest(".qty-stepper");
+        var stepInput = stepper && stepper.querySelector("[data-qty-for]");
+        if (stepInput) {
+          if (stepBtn.disabled) return;
+          commitQtyField(stepInput, { delta: Number(stepBtn.getAttribute("data-qty-step")) });
+          return;
+        }
+      }
+
       var tierBtn = e.target.closest ? e.target.closest("[data-tier-qty]") : null;
       if (tierBtn) {
         var slug = tierBtn.getAttribute("data-tier-for");
@@ -319,6 +403,8 @@
         var input = tierScope.querySelector('[data-qty-for="' + slug + '"]');
         if (input) {
           input.value = tierBtn.getAttribute("data-tier-qty");
+          var tierNote = tierScope.querySelector('[data-qty-note="' + slug + '"]');
+          if (tierNote) { tierNote.textContent = ""; tierNote.hidden = true; }
           updateProductUI(slug, tierScope);
         }
         return;
@@ -329,6 +415,7 @@
         var pslug = addBtn.getAttribute("data-add");
         var product = prodBySlug(pslug);
         var qinput = scopeFor(addBtn).querySelector('[data-qty-for="' + pslug + '"]');
+        if (qinput) commitQtyField(qinput, { commit: true });
         var qty = qinput ? Math.floor(Number(qinput.value) || 0) : 0;
         var res = P.resolve(product, qty);
         if (res.belowMOQ) {
@@ -547,9 +634,14 @@
       '    <p class="pd__pricenote">Final pricing is confirmed after artwork, customization, and production review.</p>' +
       '    <div class="pcard__qtyrow">' +
       '      <label for="qty-' + product.slug + '">Quantity (' + esc(product.unitLabel) + ")</label>" +
-      '      <input id="qty-' + product.slug + '" class="pcard__qty" type="number" inputmode="numeric"' +
-      '        min="' + moq + '" step="1" value="' + moq + '" data-qty-for="' + product.slug + '" />' +
+      '      <span class="qty-stepper">' +
+      '        <button type="button" class="qty-step" data-qty-step="-1" aria-label="Decrease quantity"' + (moq > 0 ? " disabled" : "") + ">&minus;</button>" +
+      '        <input id="qty-' + product.slug + '" class="pcard__qty" type="number" inputmode="numeric"' +
+      '          min="' + moq + '" step="1" value="' + moq + '" data-qty-for="' + product.slug + '" />' +
+      '        <button type="button" class="qty-step" data-qty-step="1" aria-label="Increase quantity">+</button>' +
+      "      </span>" +
       "    </div>" +
+      '    <p class="qty-clamp" data-qty-note="' + product.slug + '" aria-live="polite" hidden></p>' +
       '    <div class="pcard__summary" data-summary="' + product.slug + '" data-detail="1">' + summaryHTML(product, res, moq, true) + "</div>" +
       '    <div class="pd__specs">' +
       '      <h2>Product Specifications</h2>' +
