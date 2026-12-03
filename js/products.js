@@ -49,7 +49,7 @@
         "Lifestyle context at the property"
       ],
       tint: o.tint,
-      flat: !!o.flat, // opaque photo with the brand beige baked in (no tint frame, no alpha)
+      flat: !!o.flat, // opaque 4:3 file with the neutral grey #ECEBE8 baked in (no tint frame, no alpha)
       // SEO (defaults generated from catalog copy; hand-tune per product here)
       metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | HL Supply"),
       metaDescription: o.metaDescription || metaDesc(o.description),
@@ -514,6 +514,7 @@
 
     make({ ref: "A-001",
       slug: "pilot-aviator-sunglasses",
+      flat: true,
       name: "The Pilot Aviator Sunglasses",
       category: "accessories",
       type: "Aviator Sunglasses",
@@ -527,6 +528,7 @@
 
     make({ ref: "A-002",
       slug: "icon-classic-sunglasses",
+      flat: true,
       name: "The Icon Classic Sunglasses",
       category: "accessories",
       type: "Classic Sunglasses",
@@ -540,6 +542,7 @@
 
     make({ ref: "A-003",
       slug: "avant-modern-sunglasses",
+      flat: true,
       name: "The Avant Modern Sunglasses",
       category: "accessories",
       type: "Modern Sunglasses",
@@ -553,6 +556,7 @@
 
     make({ ref: "A-004",
       slug: "canopy-premium-umbrella",
+      flat: true,
       name: "The Canopy Premium Umbrella",
       category: "accessories",
       type: "Premium Umbrella",
@@ -565,6 +569,7 @@
 
     make({ ref: "A-005",
       slug: "clarity-lens-cloth",
+      flat: true,
       name: "The Clarity Lens Cloth",
       category: "accessories",
       type: "Lens Cloth",
@@ -578,6 +583,7 @@
 
     make({ ref: "A-006",
       slug: "solace-sleeping-mask",
+      flat: true,
       name: "The Solace Sleeping Mask",
       category: "accessories",
       type: "Sleeping Mask",
@@ -591,6 +597,7 @@
 
     make({ ref: "A-007",
       slug: "zenith-yoga-mat",
+      flat: true,
       name: "The Zenith Yoga Mat",
       category: "accessories",
       type: "Yoga Mat",

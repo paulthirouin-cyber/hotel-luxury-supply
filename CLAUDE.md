@@ -92,7 +92,7 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 - Config: `config/site.json` (analytics gate, verification tags),
   `config/indexnow.key`. Paul's click-steps: `docs/LAUNCH-CHECKLIST.md`.
   Keyword map: `docs/KEYWORD-MAP.md`. Decisions: `docs/ROADMAP.md` log.
-- Images: `assets/catalog/` holds 39 alpha-trimmed cutouts (`<slug>.webp`)
+- Images: `assets/catalog/` holds 39 product cutouts (`<slug>.webp`, opaque 1200×900, item fitted with an 11% margin on a neutral grey #ECEBE8; the catalog originals are small PDF extractions, so real sharpness needs new renders at 2000px+)
   and 7 lifestyle heroes (`cat-<slug>.jpg`) from the catalog PDF; the Pets
   category, Guest Journey, and homepage collection cards use tint
   placeholders until photography day (`npm run images` after adding files). Product copy

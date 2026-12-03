@@ -348,18 +348,18 @@
   .pd__grid { grid-template-columns: 1fr; }
 }
 
-.pd__ph {
+.pd__media .pd__ph {
   aspect-ratio: 4 / 4.4;
   border: 1px solid rgba(228, 217, 194, 0.9);
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 24px 50px -36px rgba(17, 34, 75, 0.35);
-  position: sticky;
+  position: sticky; /* scoped selector: the generic .ph { position: relative } must not win, or top:100px becomes a permanent push-down and the frame no longer lines up with the title */
   top: 100px;
 }
 
 /* Keep the frame positioned: .ph__img is absolute and must stay inside it (390px overlap bug). */
-@media (max-width: 900px) { .pd__ph { position: relative; aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .pd__media .pd__ph { position: relative; top: 0; aspect-ratio: 4 / 3; } }
 
 .pd__info h1 {
   font-family: var(--serif, "Cormorant Garamond", serif);
