@@ -1,30 +1,30 @@
 ---
-title: Terry vs Waffle vs Ribbed Knit vs Eco Fibers: Hotel Slipper Materials Compared
-metaTitle: Hotel Slipper Materials Compared: Terry, Waffle, Knit, Eco | HL Supply
-description: Terry, waffle weave, ribbed knit, and eco fibers compared for hotel slippers: feel, climate, laundering, embroidery, sustainability, and which to specify where.
+title: Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
+metaTitle: Hotel Slipper Materials: Terry, Waffle, Knit, Fiber | HL Supply
+description: Terry, waffle weave, ribbed knit, and a natural-fiber sole compared for hotel slippers: feel, climate, laundering, embroidery, and which to specify where.
 type: comparison
-keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, eco-friendly hotel slippers
+keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, natural fiber hotel slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper
 published: 2026-10-20
 updated: 2026-10-20
-summary: Feel, climate, laundering, embroidery, and sustainability for the four textures, with a program-by-program recommendation.
-answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; biodegradable eco fibers meet sustainability standards without giving up embroidery or custom color. All four HL Supply styles start at 1,000 pairs and are produced in 4 to 6 weeks after proof approval.
+summary: Feel, climate, laundering, and embroidery for the four textures, with a program-by-program recommendation.
+answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four HL Supply styles start at 1,000 pairs and are produced in 4 to 6 weeks after proof approval.
 ---
 
-# Terry vs Waffle vs Ribbed Knit vs Eco Fibers: Hotel Slipper Materials Compared
+# Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
 
 A slipper is judged in the first three seconds a guest's foot is inside it, and that judgment is almost entirely about texture. The HL Supply collection offers four, each built for a different room, climate, and program. This comparison sets them side by side so a director of rooms or a spa director can specify by setting rather than by photograph.
 
 ## At a glance
 
-| | Terry fleece | Waffle weave | Ribbed knit | Eco fibers |
+| | Terry fleece | Waffle weave | Ribbed knit | Natural fiber |
 | --- | --- | --- | --- | --- |
-| HL Supply style | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | [The Verdant Eco-Friendly Slipper](product:verdant-eco-friendly-slipper) |
+| HL Supply style | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | [The Verdant Slipper](product:verdant-eco-friendly-slipper) |
 | Feel | Plush, towel-like, warm | Light, airy, textured | Structured, cushioned, modern | Soft, natural, understated |
 | Climate | Cooler rooms, classic spa | Warm climates, poolside | Any; suits stone floors | Any |
-| Laundering | Machine washable, reissue-ready | Lightweight, dries fast | Cushioned footbed, suite use | Biodegradable at end of life |
-| Sole | Anti-slip | Reinforced stitching | Cushioned footbed | Sustainable build |
-| Signature use | Turndown, spa | Spa, pool | Design-led suites | Sustainability programs |
+| Laundering | Machine washable, reissue-ready | Lightweight, dries fast | Cushioned footbed, suite use | Woven herringbone sole |
+| Sole | Anti-slip | Reinforced stitching | Cushioned footbed | Natural-fiber sole |
+| Signature use | Turndown, spa | Spa, pool | Design-led suites | Natural-fiber programs |
 
 ## Terry fleece: the classic
 
@@ -44,9 +44,9 @@ The Linear's ribbed knit upper reads as fashion rather than bathrobe. Its linear
 
 **Watch for:** program fit. It is a suite slipper first; spa programs usually pair it with the Lattice.
 
-## Eco fibers: sustainability without compromise
+## Natural fiber: the woven sole
 
-The Verdant is crafted from sustainable, biodegradable fibers and still carries an embroidered logo and any custom color, so the eco choice does not look like one. For properties with a sustainability standard to meet, or guests who ask, it is the slipper to specify across the property rather than as a token option. Share the standard in the brief so materials and packaging are evaluated against it.
+The Verdant has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo and any custom color. It is the slipper to specify when the brief calls for a natural fiber. The mockup and a sample confirm the hand.
 
 **Watch for:** expectations. Natural fibers feel softer and more matte than terry; the mockup and a sample confirm the hand.
 
@@ -56,7 +56,7 @@ All four are embroidered on the vamp. Tone-on-tone thread is the luxury default 
 
 ## Color
 
-Every texture is produced in any custom color. White and ivory remain the most specified for their match to linens; a slipper in the property's signature shade hides spa wear better and is a stronger brand moment. The proof confirms the color on the actual fabric, and the same shade can be matched across textures so a Cloud in the suite and a Lattice in the spa read as one program.
+Every texture is produced in any custom color. White and ivory match linens; a slipper in the property's signature shade hides spa wear better and is a stronger brand moment. The proof confirms the color on the actual fabric, and the same shade can be matched across textures so a Cloud in the suite and a Lattice in the spa read as one program.
 
 ## Specifying by program
 
@@ -64,7 +64,7 @@ Every texture is produced in any custom color. White and ivory remain the most s
 - **Turndown, warm climate:** Lattice, or Linear for a contemporary suite.
 - **Spa and pool:** Lattice; Cloud where slippers are laundered and reissued.
 - **Design-led suites:** Linear.
-- **Sustainability programs:** Verdant across the property.
+- **Natural-fiber programs:** Verdant across the property.
 - **Two-texture properties:** Cloud or Linear in the suite, Lattice in the spa, one color across both.
 
 ## Minimums, laundering, and deliveries
@@ -85,9 +85,9 @@ The Lattice Waffle Slipper: breathable waffle-weave cotton, a lightweight build,
 
 The Cloud Fleece Slipper is machine washable with an anti-slip sole, built for a launder-and-reissue program. State the operating model in the brief so quantities and texture match it.
 
-### Is there an eco-friendly hotel slipper?
+### Is there a natural-fiber hotel slipper?
 
-Yes. The Verdant Eco-Friendly Slipper is crafted from sustainable, biodegradable fibers and still carries an embroidered logo in any custom color.
+Yes. The Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo in any custom color.
 
 ### Can we run two textures in one program?
 

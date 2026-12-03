@@ -96,7 +96,7 @@
       moq: moq,
       tiers: tiers,
       specifications: specs,
-      image: o.noImage ? null : asset("assets/catalog/" + o.slug + ".webp"),
+      image: o.noImage ? null : asset("assets/catalog/" + (o.imageFile || o.slug) + ".webp"), // imageFile: SEO filename (2026-12-03); the slug stays the URL
       imageLabel: o.alt,
       gallery: [
         "Logo placement mockup \u2014 " + o.type.toLowerCase(),
@@ -104,7 +104,7 @@
         "Lifestyle context at the property"
       ],
       tint: o.tint,
-      flat: !!o.flat, // opaque photo with the brand beige baked in (no tint frame, no alpha)
+      flat: !!o.flat, // opaque 4:3 file with the neutral beige #F1ECE6 baked in (no tint frame, no alpha)
       // SEO (defaults generated from catalog copy; hand-tune per product here)
       metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | HL Supply"),
       metaDescription: o.metaDescription || metaDesc(o.description),
@@ -125,6 +125,7 @@
   window.HL_PRODUCTS = [
     make({ ref: "B-001",
       slug: "signature-tote",
+      imageFile: "custom-canvas-hotel-tote-bag",
       flat: true,
       name: "The Signature Solid Tote",
       category: "bags",
@@ -139,6 +140,7 @@
 
     make({ ref: "B-002",
       slug: "atelier-woven-tote",
+      imageFile: "woven-leather-luxury-resort-tote-bag",
       flat: true,
       name: "The Atelier Woven Leather Tote",
       category: "bags",
@@ -153,6 +155,7 @@
 
     make({ ref: "B-003",
       slug: "nautical-striped-tote",
+      imageFile: "nautical-striped-beach-club-tote-bag",
       flat: true,
       name: "The Nautical Striped Tote",
       category: "bags",
@@ -167,6 +170,7 @@
 
     make({ ref: "B-004",
       slug: "sovereign-leather-strap-tote",
+      imageFile: "leather-strap-canvas-resort-tote-bag",
       flat: true,
       name: "The Sovereign Leather Strap Tote",
       category: "bags",
@@ -181,6 +185,7 @@
 
     make({ ref: "B-005",
       slug: "pavilion-squared-tote",
+      imageFile: "square-canvas-hotel-boutique-tote-bag",
       flat: true,
       name: "The Pavilion Squared Tote",
       category: "bags",
@@ -195,6 +200,7 @@
 
     make({ ref: "B-006",
       slug: "envoy-accent-tote",
+      imageFile: "contrast-trim-branded-hotel-tote-bag",
       flat: true,
       name: "The Envoy Accent Tote",
       category: "bags",
@@ -209,6 +215,7 @@
 
     make({ ref: "B-007",
       slug: "petite-mini-tote",
+      imageFile: "mini-canvas-hotel-gift-tote-bag",
       flat: true,
       name: "The Petite Mini Tote",
       category: "bags",
@@ -223,6 +230,7 @@
 
     make({ ref: "B-008",
       slug: "nomad-drawstring-tote",
+      imageFile: "drawstring-canvas-beach-bag-custom-logo",
       flat: true,
       name: "The Nomad Drawstring Tote",
       category: "bags",
@@ -237,13 +245,14 @@
 
     make({ ref: "H-001",
       slug: "regent-classic-cap",
+      imageFile: "custom-embroidered-hotel-baseball-cap",
       flat: true,
       name: "The Regent Classic Cap",
       category: "hats",
       type: "Classic Cap",
       material: "Structured cotton twill",
       tierPattern: "t100",
-      description: "The Regent is a structured six-panel cap in cotton twill with a brass buckle closure. It presents a crest crisply, which is why it tends to be the cap a boutique sells most. Any color, embroidered in-house.",
+      description: "The Regent is a structured six-panel cap in cotton twill with a brass buckle closure. The structured crown holds a crest flat, so the mark reads cleanly. Any color, with your embroidered mark.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Structured cotton twill", "Brass buckle closure", "Reinforced 6-panel"],
       alt: "The Regent Classic Cap \u2014 classic cap for luxury hotels and resorts, shown in a custom color",
@@ -251,13 +260,14 @@
 
     make({ ref: "H-002",
       slug: "riviera-bucket-hat",
+      imageFile: "custom-embroidered-resort-bucket-hat",
       flat: true,
       name: "The Riviera Bucket Hat",
       category: "hats",
       type: "Bucket Hat",
       material: "Premium cotton twill",
       tierPattern: "t100",
-      description: "The Riviera is a relaxed-crown bucket hat in premium cotton twill with a brim wide enough for the whole afternoon. In the club’s color with a small embroidered mark, it is the hat guests buy at the pool and wear for the rest of the summer.",
+      description: "The Riviera is a relaxed-crown bucket hat in premium cotton twill with a brim wide enough for the whole afternoon. In the club’s color with a small embroidered mark, the brim shades the pool deck and the beach.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Premium cotton twill", "Full sun protection", "Relaxed crown fit"],
       alt: "The Riviera Bucket Hat \u2014 bucket hat for luxury hotels and resorts, shown in a custom color",
@@ -265,13 +275,14 @@
 
     make({ ref: "H-003",
       slug: "heritage-dad-hat",
+      imageFile: "custom-logo-hotel-dad-hat",
       flat: true,
       name: "The Heritage Dad Hat",
       category: "hats",
       type: "Dad Hat",
       material: "Unstructured washed cotton twill",
       tierPattern: "t100",
-      description: "The Heritage is an unstructured cap in washed cotton twill with a curved brim and an antique metal clasp. It looks lived-in from the first day, which suits a property that would rather be remembered than announced. Any color, embroidered in-house.",
+      description: "The Heritage is an unstructured cap in washed cotton twill with a curved brim and an antique metal clasp. It looks lived-in from the first day, which suits a property that would rather be remembered than announced. Any color, with your embroidered mark.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Cotton twill finish", "Curved brim profile", "Antique metal clasp"],
       alt: "The Heritage Dad Hat \u2014 dad hat for luxury hotels and resorts, shown in a custom color",
@@ -279,6 +290,7 @@
 
     make({ ref: "H-004",
       slug: "aero-sports-cap",
+      imageFile: "performance-sports-cap-club-logo",
       flat: true,
       name: "The Aero Sports Cap",
       category: "hats",
@@ -293,13 +305,14 @@
 
     make({ ref: "H-005",
       slug: "fairway-golf-cap",
+      imageFile: "custom-embroidered-golf-club-cap",
       flat: true,
       name: "The Fairway Golf Cap",
       category: "hats",
       type: "Golf Cap",
       material: "Performance twill",
       tierPattern: "t100",
-      description: "The Fairway is the golf cap: performance twill, structured front panels, a stay-dry headband and a sharp profile for the crest. In the club’s color, embroidered in-house, it is the piece that leads the pro shop and the tournament gift.",
+      description: "The Fairway is the golf cap: performance twill, structured front panels, a stay-dry headband and a sharp profile for the crest. In the club’s color, with an embroidered crest, it is the cap for the pro shop counter and the tournament gift.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Performance build", "Structured front panels", "Stay-dry headband"],
       alt: "The Fairway Golf Cap \u2014 golf cap for luxury hotels and resorts, shown in a custom color",
@@ -307,6 +320,7 @@
 
     make({ ref: "H-006",
       slug: "summit-trucker-hat",
+      imageFile: "custom-resort-trucker-hat-logo",
       flat: true,
       name: "The Summit Trucker Hat",
       category: "hats",
@@ -321,6 +335,7 @@
 
     make({ ref: "W-001",
       slug: "marquis-bottle",
+      imageFile: "custom-insulated-stainless-steel-hotel-water-bottle",
       flat: true,
       name: "The Marquis Bottle",
       category: "bottles",
@@ -334,6 +349,7 @@
 
     make({ ref: "W-002",
       slug: "aura-bottle",
+      imageFile: "custom-branded-spa-wellness-water-bottle",
       flat: true,
       name: "The Aura Bottle",
       category: "bottles",
@@ -347,6 +363,7 @@
 
     make({ ref: "W-003",
       slug: "vanguard-bottle",
+      imageFile: "custom-logo-resort-sports-water-bottle",
       flat: true,
       name: "The Vanguard Bottle",
       category: "bottles",
@@ -360,6 +377,7 @@
 
     make({ ref: "W-004",
       slug: "lumiere-bottle",
+      imageFile: "custom-glass-hotel-suite-water-bottle",
       flat: true,
       name: "The Lumi\u00e8re Bottle",
       category: "bottles",
@@ -373,19 +391,21 @@
 
     make({ ref: "F-001",
       slug: "essential-flip-flop",
+      imageFile: "custom-hotel-flip-flops-essential",
       flat: true,
       name: "The Essential Flip Flop",
       category: "flip-flops",
       type: "Flip Flop",
-      material: "Premium high-density foam, 100% recyclable",
-      description: "The Essential is the flip-flop in its purest form: premium high-density foam, a slip-resistant sole, a discreet printed mark on the footbed, and 100% recyclable. In the property’s color it is the pair issued at the spa and the pool, and the one guests ask to keep.",
+      material: "Premium high-density foam, slip-resistant sole",
+      description: "The Essential is the flip-flop in its purest form: premium high-density foam, a slip-resistant sole, and a discreet printed mark on the footbed. In the property’s color it is the pair issued at the spa and the pool.",
       customization: ["Any custom color", "Printed footbed logo"],
-      features: ["Premium density foam", "Slip-resistant sole", "100% recyclable"],
+      features: ["Premium density foam", "Slip-resistant sole", "Discreet footbed mark"],
       alt: "The Essential Flip Flop \u2014 flip flop for luxury hotels and resorts, shown in a custom color",
       tint: "tint-pool" }),
 
     make({ ref: "F-002",
       slug: "signature-flip-flop",
+      imageFile: "custom-logo-resort-flip-flops",
       flat: true,
       name: "The Signature Flip Flop",
       category: "flip-flops",
@@ -399,6 +419,7 @@
 
     make({ ref: "F-003",
       slug: "canvas-flip-flop",
+      imageFile: "canvas-strap-beach-club-flip-flops",
       flat: true,
       name: "The Canvas Flip Flop",
       category: "flip-flops",
@@ -412,6 +433,7 @@
 
     make({ ref: "F-004",
       slug: "impression-sand-print-flip-flop",
+      imageFile: "logo-sand-imprint-resort-flip-flops",
       flat: true,
       name: "The Impression Flip Flop",
       category: "flip-flops",
@@ -425,6 +447,7 @@
 
     make({ ref: "L-001",
       slug: "concierge-valet-tray",
+      imageFile: "custom-leather-hotel-valet-tray",
       flat: true,
       name: "The Concierge Valet Tray",
       category: "leather-goods",
@@ -439,6 +462,7 @@
 
     make({ ref: "L-002",
       slug: "wayfarer-luggage-tag",
+      imageFile: "custom-leather-hotel-luggage-tag",
       flat: true,
       name: "The Wayfarer Luggage Tag",
       category: "leather-goods",
@@ -453,6 +477,7 @@
 
     make({ ref: "L-003",
       slug: "estate-leather-tray",
+      imageFile: "debossed-leather-hotel-catchall-tray",
       flat: true,
       name: "The Estate Leather Tray",
       category: "leather-goods",
@@ -467,6 +492,7 @@
 
     make({ ref: "L-004",
       slug: "link-cable-snap",
+      imageFile: "leather-cable-organizer-hotel-amenity",
       flat: true,
       name: "The Link Leather Cable Snap",
       category: "leather-goods",
@@ -481,6 +507,7 @@
 
     make({ ref: "L-005",
       slug: "hideaway-tissue-box-cover",
+      imageFile: "leather-hotel-tissue-box-cover",
       flat: true,
       name: "The Hideaway Tissue Box Cover",
       category: "leather-goods",
@@ -495,6 +522,7 @@
 
     make({ ref: "L-006",
       slug: "vanity-bathroom-box",
+      imageFile: "leather-hotel-bathroom-amenity-box",
       flat: true,
       name: "The Vanity Bathroom Box",
       category: "leather-goods",
@@ -509,6 +537,7 @@
 
     make({ ref: "S-001",
       slug: "cloud-fleece-slipper",
+      imageFile: "custom-fleece-closed-toe-hotel-slippers",
       flat: true,
       name: "The Cloud Fleece Slipper",
       category: "slippers",
@@ -524,6 +553,7 @@
 
     make({ ref: "S-002",
       slug: "lattice-waffle-slipper",
+      imageFile: "custom-waffle-knit-spa-slippers",
       flat: true,
       name: "The Lattice Waffle Slipper",
       category: "slippers",
@@ -539,6 +569,7 @@
 
     make({ ref: "S-003",
       slug: "linear-ribbed-slipper",
+      imageFile: "custom-embroidered-ribbed-hotel-slippers",
       flat: true,
       name: "The Linear Ribbed Slipper",
       category: "slippers",
@@ -554,21 +585,24 @@
 
     make({ ref: "S-004",
       slug: "verdant-eco-friendly-slipper",
+      imageFile: "eco-friendly-sustainable-hotel-slippers",
       flat: true,
-      name: "The Verdant Eco-Friendly Slipper",
+      name: "The Verdant Slipper",
       category: "slippers",
-      type: "Eco-Friendly Slipper",
-      material: "Sustainable, biodegradable fibers",
+      type: "Natural-Fiber Slipper",
+      material: "Woven herringbone natural-fiber sole, linen-toned upper",
       tierPattern: "t1000",
       unitLabel: "pairs",
-      description: "The Verdant is made from sustainable, biodegradable fibers for properties whose sustainability commitments extend to the slipper by the bed. In your color with an embroidered mark, it keeps the comfort of the program and loses the landfill.",
+      description: "The Verdant is a closed-toe slipper with a woven herringbone natural-fiber sole and a linen-toned upper. In your color with an embroidered mark, it is the natural-fiber pair for the bedside.",
       customization: ["Any custom color", "Embroidered logo"],
-      features: ["Sustainable materials", "Biodegradable", "Eco-conscious luxury"],
-      alt: "The Verdant Eco-Friendly Slipper — natural linen-toned closed-toe slipper pair with white binding and a woven herringbone natural-fiber sole, for luxury hotels and spas",
+      features: ["Woven natural-fiber sole", "Linen-toned upper", "Embroidered mark"],
+      alt: "The Verdant Slipper — natural linen-toned closed-toe slipper pair with white binding and a woven herringbone natural-fiber sole, for luxury hotels and spas",
       tint: "tint-green" }),
 
     make({ ref: "A-001",
       slug: "pilot-aviator-sunglasses",
+      imageFile: "custom-logo-aviator-sunglasses-resort",
+      flat: true,
       name: "The Pilot Aviator Sunglasses",
       category: "accessories",
       type: "Aviator Sunglasses",
@@ -582,6 +616,8 @@
 
     make({ ref: "A-002",
       slug: "icon-classic-sunglasses",
+      imageFile: "custom-branded-classic-sunglasses-beach-club",
+      flat: true,
       name: "The Icon Classic Sunglasses",
       category: "accessories",
       type: "Classic Sunglasses",
@@ -595,6 +631,8 @@
 
     make({ ref: "A-003",
       slug: "avant-modern-sunglasses",
+      imageFile: "modern-custom-sunglasses-hotel-retail",
+      flat: true,
       name: "The Avant Modern Sunglasses",
       category: "accessories",
       type: "Modern Sunglasses",
@@ -608,11 +646,13 @@
 
     make({ ref: "A-004",
       slug: "canopy-premium-umbrella",
+      imageFile: "custom-logo-navy-golf-umbrella-resort",
+      flat: true,
       name: "The Canopy Premium Umbrella",
       category: "accessories",
       type: "Premium Umbrella",
       material: "Windproof canopy with ergonomic wood grip",
-      description: "The Canopy is a windproof umbrella with automatic opening and an ergonomic wood grip, laser-etched with your mark on the handle. In the property’s color it waits at the door and on the first tee, and it is the one umbrella guests return rather than lose.",
+      description: "The Canopy is a windproof umbrella with automatic opening and an ergonomic wood grip, laser-etched with your mark on the handle. In the property’s color it waits at the door and on the first tee.",
       customization: ["Any custom color", "Laser-etched handle"],
       features: ["Windproof frame", "Automatic opening", "Ergonomic wood grip"],
       alt: "The Canopy Premium Umbrella \u2014 premium umbrella for luxury hotels and resorts, shown in a custom color",
@@ -620,6 +660,8 @@
 
     make({ ref: "A-005",
       slug: "clarity-lens-cloth",
+      imageFile: "custom-printed-lens-cleaning-cloth-hotel",
+      flat: true,
       name: "The Clarity Lens Cloth",
       category: "accessories",
       type: "Lens Cloth",
@@ -633,6 +675,8 @@
 
     make({ ref: "A-006",
       slug: "solace-sleeping-mask",
+      imageFile: "custom-embroidered-hotel-sleep-mask",
+      flat: true,
       name: "The Solace Sleeping Mask",
       category: "accessories",
       type: "Sleeping Mask",
@@ -646,14 +690,16 @@
 
     make({ ref: "A-007",
       slug: "zenith-yoga-mat",
+      imageFile: "custom-branded-hotel-spa-yoga-mat",
+      flat: true,
       name: "The Zenith Yoga Mat",
       category: "accessories",
       type: "Yoga Mat",
-      material: "Eco-friendly non-slip material, extra-thick cushioning",
+      material: "Non-slip mat, extra-thick cushioning",
       tierPattern: "t100",
-      description: "The Zenith is an extra-thick, non-slip yoga mat in eco-friendly material, laser-etched with your mark. In the property’s color it unrolls in the suite, the studio and on the terrace at sunrise, and goes home as the mat the guest keeps practicing on.",
+      description: "The Zenith is an extra-thick, non-slip yoga mat, laser-etched with your mark. In the property’s color it unrolls in the suite, the studio and on the terrace at sunrise.",
       customization: ["Any custom color", "Laser-etched logo"],
-      features: ["Non-slip surface", "Eco-friendly material", "Extra-thick cushioning"],
+      features: ["Non-slip surface", "Extra-thick cushioning", "For stone and decking"],
       alt: "The Zenith Yoga Mat \u2014 yoga mat for luxury hotels and resorts, shown in a custom color",
       tint: "tint-linen" }),
 
@@ -742,7 +788,7 @@
       material: "Woven cotton rope with woven label",
       tierPattern: "t200",
       noImage: true,
-      description: "The Harbor rope toy is the object waiting on the pet bed at arrival: woven cotton rope in custom colors with a woven label carrying the property\u2019s mark. It is the most photographed piece in the collection and the one most often bought again at the boutique.",
+      description: "The Harbor rope toy is the object waiting on the pet bed at arrival: woven cotton rope in custom colors with a woven label carrying the property\u2019s mark.",
       customization: ["Custom rope colors", "Woven label"],
       features: ["Woven cotton rope", "Custom color strands", "Woven label"],
       alt: "The Harbor Rope Toy \u2014 woven cotton rope toy with woven label for luxury hotel pet programs, shown in custom colors",

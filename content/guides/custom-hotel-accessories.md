@@ -34,23 +34,23 @@ Every piece is produced in any custom color. Logo method and minimum vary by ite
 | [The Canopy Premium Umbrella](product:canopy-premium-umbrella) | A-004 | Windproof frame, automatic opening, ergonomic wood grip | Laser-etched handle | 200 |
 | [The Clarity Lens Cloth](product:clarity-lens-cloth) | A-005 | Ultra-soft lint-free microfiber, travel pouch | Laser-etched | 250 |
 | [The Solace Sleeping Mask](product:solace-sleeping-mask) | A-006 | Plush light-blocking build, adjustable silk strap | Embroidered | 250 |
-| [The Zenith Yoga Mat](product:zenith-yoga-mat) | A-007 | Eco-friendly non-slip material, extra-thick cushioning | Laser-etched | 100 |
+| [The Zenith Yoga Mat](product:zenith-yoga-mat) | A-007 | Non-slip mat, extra-thick cushioning | Laser-etched | 100 |
 
 ## Sunglasses: three frames, one logo method
 
 The three sunglass styles cover the three faces a property might show. The **Pilot** is the aviator: a lightweight frame with polarized UV lenses that cut glare off water and sand, supplied with a premium carry case, suited to coastal and pool-deck retail. The **Icon** is the classic acetate frame with integrated nose pads, the timeless silhouette for a boutique or a city hotel. The **Avant** is the modern matte acetate frame with scratch-resistant lenses for the design-led property. All three are produced in any custom frame color and carry a laser-etched logo on the temple, a permanent, ink-free mark that reads as a maker's signature rather than a sponsor's.
 
-## Umbrella: the amenity guests are most grateful for
+## Umbrella: for the door and the first tee
 
 The Canopy is a windproof, automatic-opening umbrella with an ergonomic wood grip, produced in any custom canopy color with a laser-etched logo on the handle. It belongs in the wardrobe of a coastal or mountain property, at the door for guests heading into town, and in the boutique after the first unexpected shower. Because the etch is on the handle, the canopy can be a solid brand color or a quieter neutral.
 
 ## Sleep mask and lens cloth: the suite pair
 
-The Solace is a plush, light-blocking sleep mask with an adjustable silk strap, produced in any custom color with an embroidered logo. The Clarity is an ultra-soft, lint-free microfiber lens cloth with a laser-etched logo and a travel-size pouch. Together they are the most specified suite set in the collection: placed at turndown, given at arrival, or presented in a leather valet tray from the [leather goods collection](category:leather-goods). Both are compact enough to go home in a pocket, which is the point.
+The Solace is a plush, light-blocking sleep mask with an adjustable silk strap, produced in any custom color with an embroidered logo. The Clarity is an ultra-soft, lint-free microfiber lens cloth with a laser-etched logo and a travel-size pouch. Together they are a suite pair: placed at turndown, given at arrival, or presented in a leather valet tray from the [leather goods collection](category:leather-goods). Both are compact enough to go home in a pocket, which is the point.
 
 ## Yoga mat: the wellness anchor
 
-The Zenith is an eco-friendly, non-slip yoga mat with extra-thick cushioning and a laser-etched logo, produced in any custom color. It serves in-room fitness, spa studios, and guided morning sessions on a terrace or a beach. With a minimum of 100 units it is the easiest accessory to specify for a single studio or a wellness retreat, and the extra-thick cushioning makes it comfortable on stone and decking.
+The Zenith is a non-slip yoga mat with extra-thick cushioning and a laser-etched logo, produced in any custom color. It serves in-room fitness, spa studios, and guided morning sessions on a terrace or a beach. With a minimum of 100 units it is the easiest accessory to specify for a single studio or a wellness retreat, and the extra-thick cushioning makes it comfortable on stone and decking.
 
 ## Logo methods
 
@@ -89,14 +89,14 @@ A different frame shape, a compact umbrella, a printed mat, a robe to pair with 
 
 An accessories brief works best organized by set rather than by item: which pieces go in the suite set, the pool set, and the wellness set, in which colors, with which logo treatment, for which room count or program size. Add the logo in vector format, Pantone references for each color, the quantity per piece, and the date the first delivery is needed. If pieces are gifts, say where they are presented (the valet tray, the pillow, the mini tote at arrival) so packaging can be specified to match; if they are retail, add how they will be displayed.
 
-Because minimums differ by item, the quote is where a set is balanced. The yoga mat reaches its minimum at 100 units, the umbrella at 200, and the sunglasses, lens cloth, and sleep mask at 250. A suite set for a 120-key property might pair 250 sleep masks and 250 lens cloths with 100 yoga mats for the studio, and the concierge can show the tiers side by side before anything is confirmed.
+Because minimums differ by item, the quote is where a set is balanced. The yoga mat reaches its minimum at 100 units, the umbrella at 200, and the sunglasses, lens cloth, and sleep mask at 250. A suite set for a 120-key property might pair 250 sleep masks and 250 lens cloths with 100 yoga mats for the studio, and a project lead can show the tiers side by side before anything is confirmed.
 
 ## Common mistakes, and how to avoid them
 
 - **Buying items instead of sets.** A sleep mask in one color and a lens cloth in another, ordered months apart, do not read as a collection. Specify the set in one quote.
 - **Choosing sunglasses by fashion alone.** Polarized lenses matter beside water and sand; acetate matters for comfort and color. Match the frame to where it will be worn and sold.
 - **A full-size logo on a temple arm.** Etch scale on acetate is small. Use a wordmark or a simple icon and approve it at true scale on the mockup.
-- **Skipping the umbrella.** It is the amenity guests are most grateful for on the one afternoon it rains, and the laser-etched handle keeps the canopy quiet.
+- **Skipping the umbrella.** On the afternoon it rains it is the piece at the door, and the laser-etched handle keeps the canopy quiet.
 - **Over-ordering the mat, under-ordering the mask.** Yoga mats are studio stock; sleep masks and lens cloths leave with guests. Plan replacement rhythms separately.
 
 ## Frequently asked questions
@@ -115,7 +115,7 @@ The Pilot aviator for pool decks and coastlines (polarized UV lenses), the Icon 
 
 ### Can accessories be coordinated as a guest collection?
 
-Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. The concierge can quote a coordinated set in one project.
+Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. A project lead can quote a coordinated set in one project.
 
 ### Are the accessories suitable as arrival gifts?
 

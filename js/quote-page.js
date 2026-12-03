@@ -16,11 +16,7 @@ window.HLQuotePage = (function () {
   var REQUIRED = [
     ["name", "Name"],
     ["email", "Email"],
-    ["phone", "Phone"],
-    ["property", "Property / Company / Event Name"],
-    ["propertyType", "Property Type"],
-    ["destination", "Shipping Destination"],
-    ["deliveryDate", "Desired Delivery Date"]
+    ["property", "Property / Company / Event Name"]
   ];
 
   var PROPERTY_TYPES = ["Hotel / Resort", "Private Club", "Golf Property", "Beach Club",
@@ -93,7 +89,7 @@ window.HLQuotePage = (function () {
       (p.image && p.flat ? "" : '    <div class="ph__art ' + p.tint + '"></div>') +
       (p.image
         ? '    <img class="ph__img" src="' + p.image + '" alt="' + esc(p.imageLabel) + '" loading="lazy" />'
-        : '    <span class="ph__cap">' + esc(p.imageLabel) + "</span>") +
+        : '    <span class="ph__cap"></span>') +
       "  </div>" +
       '  <div class="qline__body">' +
       '    <div class="qline__top">' +
@@ -156,7 +152,9 @@ window.HLQuotePage = (function () {
     );
   }
 
-  function fieldHTML(key, label, value, type) {
+  function fieldHTML(key, label, value, type, optional) {
+    var opt = optional ? ' <span class="qd-optional">(optional)</span>' : "";
+    var req = optional ? "" : " required";
     if (key === "propertyType") {
       var opts = ['<option value="">Select property type</option>'].concat(
         PROPERTY_TYPES.map(function (t) {
@@ -165,15 +163,15 @@ window.HLQuotePage = (function () {
       ).join("");
       return (
         '<div class="qd-field" data-field="' + key + '">' +
-        '  <label for="pd-' + key + '">' + esc(label) + "</label>" +
-        '  <select id="pd-' + key + '" data-pd="' + key + '" required>' + opts + "</select>" +
+        '  <label for="pd-' + key + '">' + esc(label) + opt + "</label>" +
+        '  <select id="pd-' + key + '" data-pd="' + key + '"' + req + ">" + opts + "</select>" +
         "</div>"
       );
     }
     return (
       '<div class="qd-field" data-field="' + key + '">' +
-      '  <label for="pd-' + key + '">' + esc(label) + "</label>" +
-      '  <input id="pd-' + key + '" type="' + (type || "text") + '" data-pd="' + key + '" value="' + esc(value) + '" required />' +
+      '  <label for="pd-' + key + '">' + esc(label) + opt + "</label>" +
+      '  <input id="pd-' + key + '" type="' + (type || "text") + '" data-pd="' + key + '" value="' + esc(value) + '"' + req + " />" +
       "</div>"
     );
   }
@@ -187,11 +185,11 @@ window.HLQuotePage = (function () {
       '  <div class="qd-form">' +
       fieldHTML("name", "Name", d.name) +
       fieldHTML("email", "Email", d.email, "email") +
-      fieldHTML("phone", "Phone", d.phone, "tel") +
+      fieldHTML("phone", "Phone", d.phone, "tel", true) +
       fieldHTML("property", "Property / Company / Event Name", d.property) +
-      fieldHTML("propertyType", "Property Type", d.propertyType) +
-      fieldHTML("destination", "Shipping Destination", d.destination) +
-      fieldHTML("deliveryDate", "Desired Delivery Date", d.deliveryDate, "date") +
+      fieldHTML("propertyType", "Property Type", d.propertyType, null, true) +
+      fieldHTML("destination", "Shipping Destination", d.destination, null, true) +
+      fieldHTML("deliveryDate", "Desired Delivery Date", d.deliveryDate, "date", true) +
       '    <div class="qd-field qd-field--wide">' +
       '      <label for="pd-notes">Project Notes <span class="qd-optional">(optional)</span></label>' +
       '      <textarea id="pd-notes" rows="3" data-pd="notes" placeholder="Tell us anything important about your property, event, timeline, brand standards, packaging, or customization needs.">' + esc(d.notes) + "</textarea>" +
@@ -207,16 +205,17 @@ window.HLQuotePage = (function () {
   function uploadHTML() {
     return (
       '<section class="qcard" aria-labelledby="qupTitle">' +
-      '  <h2 id="qupTitle">Upload your logo or artwork</h2>' +
-      '  <p class="qcard__intro">Please upload your logo before submitting your project to the concierge team. Vector files are preferred for embroidery, etching, debossing, printing, and production review.</p>' +
+      '  <h2 id="qupTitle">Add your logo</h2>' +
+      '  <p class="qcard__intro">Add your logo now or send it later. Vector files are preferred for embroidery, etching, debossing, printing, and production review.</p>' +
       '  <label class="qdrop" id="logoDrop" for="logoInput">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">Vector artwork is preferred. AI, EPS, SVG, PDF, PNG, JPG.</span>' +
       '    <input type="file" id="logoInput" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
       '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded artwork files"></ul>' +
+      '  <input type="text" name="website" id="q-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '  <div class="qerror" id="upError" role="alert" hidden></div>' +
-      '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to Concierge</button>' +
+      '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to a project lead</button>' +
       '  <p class="qnote">Our team reviews artwork, customization, quantities, and production requirements, then follows up with a formal quote and proof.</p>' +
       "</section>"
     );
@@ -236,15 +235,16 @@ window.HLQuotePage = (function () {
 
   function successHTML(sub) {
     var files = (sub.fileNames || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+    var artwork = files ? "<ul>" + files + "</ul>" : "To be sent later";
     return (
       '<div class="qsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <h1>Your selections have been sent to the concierge.</h1>" +
+      "  <h1>Your selections have been sent to your project lead.</h1>" +
       "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
-      "    <div><dt>Confirmation sent to</dt><dd>" + esc(sub.email) + "</dd></div>" +
-      "    <div><dt>Artwork received</dt><dd><ul>" + files + "</ul></dd></div>" +
+      "    <div><dt>We'll reply to</dt><dd>" + esc(sub.email) + "</dd></div>" +
+      "    <div><dt>Artwork received</dt><dd>" + artwork + "</dd></div>" +
       "  </dl>" +
       '  <div class="btn-row">' +
       '    <a class="btn btn--solid" href="' + U("#/products") + '">Explore More Products</a>' +
@@ -264,6 +264,13 @@ window.HLQuotePage = (function () {
       var v = (d[f[0]] || "").trim();
       if (f[0] === "email") return !v || v.indexOf("@") === -1;
       return !v;
+    });
+  }
+
+  function quantityMissing() {
+    return Q.items().some(function (item) {
+      var n = Number(item.quantity);
+      return !isFinite(n) || n < 1;
     });
   }
 
@@ -362,13 +369,17 @@ window.HLQuotePage = (function () {
       showError("pdError", "Please complete your project details before downloading your instant quote.", missing);
       return;
     }
+    if (quantityMissing()) {
+      showError("pdError", "Please add an approximate quantity for each piece.", []);
+      return;
+    }
     var data = buildDocData();
     window.HLQuotePDF.open(data);
     Q.markPdfDownloaded();
     if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Instant Quote PDF", { ref: data.ref, lines: data.lines ? data.lines.length : 0 });
     Q.setLead(Q.buildLead(data.lines, data.summary));
     if (window.HLCatalog && window.HLCatalog.toast) {
-      window.HLCatalog.toast("Your instant quote has been generated. Submit to Concierge when you\u2019re ready for formal review.");
+      window.HLCatalog.toast("Your instant quote has been generated. Submit to a project lead when you\u2019re ready for formal review.");
     }
   }
 
@@ -383,30 +394,49 @@ window.HLQuotePage = (function () {
     }
     var missing = missingDetails();
     if (missing.length) {
-      showError("pdError", "Please complete your project details before submitting to the concierge.", missing);
+      showError("pdError", "Please complete your project details before submitting to a project lead.", missing);
       return;
     }
-    if (!sessionFiles.length) {
-      showError("upError", "Please upload your logo or artwork before submitting your project for review.");
+    if (quantityMissing()) {
+      showError("pdError", "Please add an approximate quantity for each piece.", []);
       return;
     }
+    var HL = window.HLLeads;
+    var btn = document.getElementById("btnSubmit");
+    if (btn && btn.disabled) return;
+    var files = sessionFiles.slice();
+    var check = HL.checkFiles(files);
+    if (!check.ok) { HL.showFailure(document.getElementById("upError"), check); return; }
     var sub = {
       ref: Q.ensureRef(),
       email: (Q.details().email || "").trim(),
-      fileNames: sessionFiles.map(function (f) { return f.name; }),
+      fileNames: files.map(function (f) { return f.name; }),
       submittedAt: new Date().toISOString()
     };
-    Q.setSubmission(sub);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Quote Submit", { ref: sub.ref, lines: sub.items ? sub.items.length : 0 });
-    if (window.HLLeads) {
-      window.HLLeads.send("quote", {
-        ref: sub.ref, email: sub.email, fileNames: sub.fileNames, submittedAt: sub.submittedAt,
-        details: Q.details(), lead: Q.lead ? Q.lead() : null,
-        items: Q.items().map(function (it) { var p = prod(it.slug); return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" }; })
-      });
-    }
-    render();
-    window.scrollTo(0, 0);
+    var d = Q.details();
+    var payload = {
+      ref: sub.ref, email: sub.email, submittedAt: sub.submittedAt,
+      details: d,
+      items: Q.items().map(function (it) {
+        var p = prod(it.slug);
+        return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" };
+      }),
+      attachedFiles: sub.fileNames,
+      website: (document.getElementById("q-website") || {}).value || ""
+    };
+    HL.busy(btn, true);
+    HL.send("quote", payload, {
+      reference: sub.ref,
+      subject: "HL Supply \u2014 Quote " + sub.ref + (d.property ? " \u2014 " + d.property : ""),
+      files: { logo: files }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(document.getElementById("upError"), res); return; }
+      Q.setSubmission(sub);
+      if (HL.track) HL.track("Quote Submit", { ref: sub.ref, lines: payload.items.length });
+      render();
+      window.scrollTo(0, 0);
+    });
   }
 
   function renderFileList() {
@@ -418,6 +448,15 @@ window.HLQuotePage = (function () {
   }
 
   function addFiles(fileList) {
+    var HL = window.HLLeads;
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(sessionFiles, fileList);
+      sessionFiles = taken.files;
+      renderFileList();
+      clearError("upError");
+      if (taken.rejected) HL.showFailure(document.getElementById("upError"), taken.rejected);
+      return;
+    }
     for (var i = 0; i < fileList.length; i++) sessionFiles.push(fileList[i]);
     renderFileList();
     clearError("upError");
@@ -645,7 +684,7 @@ window.HLQuotePage = (function () {
     root.innerHTML =
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
-      "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to the HL Supply concierge team.</p>" +
+      "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
       '  <p class="qhead__note">Instant quotes are preliminary. Final pricing is confirmed after artwork, customization, shipping, and production review.</p>' +
       "</header>" +
       '<div class="qgrid">' +

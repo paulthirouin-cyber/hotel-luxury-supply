@@ -6,6 +6,7 @@
    ============================================================ */
 
 :root {
+  --field-bg: #FFFFFF; /* form fields: a touch lighter than the sun-white page/panels so the fillable area reads at a glance (2026-12-03) */
   /* Brand palette (2026-11-23). Variable names are historical; roles are in the comments. */
   --ivory: #FCF8EE;           /* Sun white — main page background */
   --cream: #FFFDF8;           /* Chalk — brighter sections and cards */
@@ -124,7 +125,19 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 /* ---------- buttons ---------- */
 
 .btn {
-  display: inline-block;
+  /* 2026-12-03: one box model for <a> and <button> so neighbours always share a height and baseline */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: 50px;
+  line-height: 1.2;
+  margin: 0;
+  cursor: pointer;
+  vertical-align: middle;
+  appearance: none;
+  -webkit-appearance: none;
   font-family: var(--sans);
   font-size: 12.5px;
   font-weight: 400;
@@ -167,7 +180,34 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
   color: var(--navy);
 }
 
-.btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+/* Button rows: every button in a row is the same size (the widest sets the width) and they sit on one line,
+   left-aligned with the text above them; below 640px they stack full width in the same order. */
+.btn-row,
+.pd__ctas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 14px;
+  align-items: stretch;
+  justify-content: start;
+  width: max-content;
+  max-width: 100%;
+}
+.contact-actions {
+  /* lives in the narrow contact card: two full-width buttons stacked, same size, rather than two cramped ones wrapping their labels */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 360px;
+}
+.contact-actions small { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .btn-row, .pd__ctas { grid-auto-flow: row; grid-auto-columns: auto; width: 100%; }
+  .contact-actions { max-width: none; }
+  .btn-row .btn, .pd__ctas .btn, .contact-actions .btn { width: 100%; }
+}
 
 /* text link with arrow */
 .tlink {
@@ -617,17 +657,28 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 .footer {
   background: var(--cream);
   border-top: 1px solid var(--hairline);
-  padding: clamp(70px, 8vw, 110px) 0 46px;
+  padding: clamp(44px, 5vw, 64px) 0 26px; /* 2026-12-03: shorter footer, five divided columns */
 }
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: clamp(36px, 5vw, 80px);
-  padding-bottom: clamp(48px, 6vw, 72px);
+  grid-template-columns: 1.25fr 1fr 1.05fr 1.05fr 1.25fr;
+  gap: clamp(22px, 3vw, 44px);
+  padding-bottom: clamp(28px, 4vw, 40px);
 }
 
-@media (max-width: 820px) { .footer__grid { grid-template-columns: 1fr; } }
+/* each group of pages stands in its own column, divided by a hairline */
+.footer__col { border-left: 1px solid var(--hairline); padding-left: clamp(18px, 2vw, 28px); }
+
+@media (max-width: 1000px) {
+  .footer__grid { grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
+  .footer__grid > div:first-child { grid-column: 1 / -1; }
+  .footer__col:nth-child(2), .footer__col:nth-child(4) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 560px) {
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__col { border-left: 0; padding-left: 0; border-top: 1px solid var(--hairline); padding-top: 18px; }
+}
 
 .footer .wordmark { font-size: 28.1px; font-weight: 500; margin-bottom: 16px; display: inline-block; }
 
@@ -646,18 +697,18 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 
 .footer h3 {
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--chrome-text);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
-.footer ul { list-style: none; display: grid; gap: 12px; }
+.footer ul { list-style: none; display: grid; gap: 8px; }
 
 .footer ul a {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--navy);
   border-bottom: 1px solid transparent;
   transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
@@ -665,11 +716,11 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 
 .footer ul a:hover { color: var(--terracotta-text); border-bottom-color: var(--terracotta-text); }
 
-.footer__contact { font-size: 15px; color: var(--navy-soft); line-height: 2; }
+.footer__contact { font-size: 14px; color: var(--navy-soft); line-height: 1.8; }
 
 .footer__bottom {
   border-top: 1px solid var(--hairline);
-  padding-top: 26px;
+  padding-top: 18px;
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -712,8 +763,8 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 .ph--photo .ph__art { opacity: 0.38; }
 .ph--photo .ph__art::after { opacity: 0.5; }
 
-/* Flat product photos: opaque files with sun white #FCF8EE already baked in (safe for Google Images) */
-.ph--flat { background: var(--ivory); }
+/* Flat product photos: opaque files with the neutral beige #F1ECE6 already baked in (safe for Google Images); the box is the same beige so contain never shows a seam */
+.ph--flat { background: #F1ECE6; }
 .ph--flat .ph__img { object-fit: contain; padding: 0; } /* file background = box background, so contain never crops handles */
 
 /* homepage hero photo */

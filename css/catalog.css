@@ -198,7 +198,7 @@
   flex-direction: column;
   gap: 3px;
   padding: 10px 8px 24px;
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.9);
   border-radius: 2px;
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
@@ -252,7 +252,7 @@
   font-weight: 300;
   font-size: 15px;
   color: var(--navy, #11224B);
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
   padding: 10px 12px;
@@ -352,18 +352,24 @@
   .pd__grid { grid-template-columns: 1fr; }
 }
 
-.pd__ph {
+.pd__media .pd__ph {
   aspect-ratio: 4 / 4.4;
   border: 1px solid rgba(228, 217, 194, 0.9);
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 24px 50px -36px rgba(17, 34, 75, 0.35);
-  position: sticky;
-  top: 100px;
+  position: relative; /* the sticky behaviour lives on .pd__media (min-width 901px rule below); a top offset on the frame itself once pushed it 100px under the title */
 }
 
 /* Keep the frame positioned: .ph__img is absolute and must stay inside it (390px overlap bug). */
-@media (max-width: 900px) { .pd__ph { position: relative; aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .pd__media .pd__ph { aspect-ratio: 4 / 3; } }
+
+/* Hover loupe (2026-12-03): the product enlarges inside its frame and follows the pointer, so weave, stitching and marks can be inspected without leaving the page. Pointer devices only. */
+@media (hover: hover) and (pointer: fine) {
+  .pd__media .pd__ph { cursor: zoom-in; }
+  .pd__media .pd__ph .ph__img { transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1); transform-origin: 50% 50%; will-change: transform; }
+  .pd__media .pd__ph:hover .ph__img { transform: scale(1.9); }
+}
+@media (prefers-reduced-motion: reduce) { .pd__media .pd__ph .ph__img { transition: none; } }
 
 .pd__info h1 {
   font-family: var(--serif, "Cormorant Garamond", serif);
@@ -393,7 +399,7 @@
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--navy, #11224B);
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
   padding: 12px 14px;
@@ -406,7 +412,7 @@
   box-shadow: 0 0 0 1px var(--green, #1D4E9E);
 }
 
-.pd__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.pd__ctas { margin-bottom: 14px; } /* layout: shared button-row rules in styles.css */
 
 .pd__logonote {
   font-family: var(--sans, "Hanken Grotesk", sans-serif);

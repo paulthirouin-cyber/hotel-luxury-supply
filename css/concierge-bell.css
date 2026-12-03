@@ -296,7 +296,7 @@
   font-weight: 300;
   font-size: 15px;
   color: var(--navy, #11224B);
-  background: #fffdf8; /* white linen */
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
   padding: 13px 14px;
@@ -407,3 +407,17 @@
   }
   .cbell-btn:hover .cbell-icon svg { transform: none; }
 }
+
+/* send failure message in the concierge drawer (mirrors .qerror) */
+.cbell-error {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--terracotta-text, #B5410F);
+  border: 1px solid rgba(238, 94, 34, 0.5);
+  background: rgba(238, 94, 34, 0.07);
+  padding: 12px 14px;
+}
+.cbell-error[hidden] { display: none; }
+.cbell-error a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cbell-submit[disabled] { opacity: 0.7; cursor: progress; }

@@ -25,7 +25,7 @@ Beach club programs run on two tracks. **Issued** pieces come with a cabana or a
 
 - **Totes:** [The Nautical Striped Tote](product:nautical-striped-tote) is the beach club bag, its contrast stripes produced in any custom pairing to match umbrellas and cabanas, tall enough to carry a rolled towel. [The Signature Solid Tote](product:signature-tote) is the issued tote in a solid club color.
 - **Hats:** [The Riviera Bucket Hat](product:riviera-bucket-hat) for full sun protection and a relaxed crown; [The Heritage Dad Hat](product:heritage-dad-hat) for the unstructured cap guests reach for after the pool.
-- **Flip-flops:** [The Essential Flip Flop](product:essential-flip-flop) for issue (slip-resistant, 100% recyclable foam, discreet footbed logo); [The Impression Flip Flop](product:impression-sand-print-flip-flop) for the shop, with a custom-molded outsole that stamps the logo in the sand; [The Signature Flip Flop](product:signature-flip-flop) with the logo on strap and footbed; [The Canvas Flip Flop](product:canvas-flip-flop) for an all-over print that mirrors the club's pattern.
+- **Flip-flops:** [The Essential Flip Flop](product:essential-flip-flop) for issue (slip-resistant high-density foam, discreet footbed logo); [The Impression Flip Flop](product:impression-sand-print-flip-flop) for the shop, with a custom-molded outsole that stamps the logo in the sand; [The Signature Flip Flop](product:signature-flip-flop) with the logo on strap and footbed; [The Canvas Flip Flop](product:canvas-flip-flop) for an all-over print that mirrors the club's pattern.
 - **Sunglasses:** [The Pilot Aviator Sunglasses](product:pilot-aviator-sunglasses) with polarized UV lenses for glare off the water; [The Icon Classic Sunglasses](product:icon-classic-sunglasses) for the classic acetate frame.
 - **Hydration and shade:** [The Marquis Bottle](product:marquis-bottle) with an integrated carry loop; [The Canopy Premium Umbrella](product:canopy-premium-umbrella) for the walk back when the weather turns.
 - **Spa crossover:** [The Lattice Waffle Slipper](product:lattice-waffle-slipper) for clubs with a spa or changing suite.
@@ -40,7 +40,7 @@ The Impression deserves its own paragraph because it is the piece that travels f
 
 ## Logo methods on the deck
 
-Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and the concierge prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
+Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and a project lead prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
 
 ## Quantities and tiers
 
@@ -48,7 +48,7 @@ Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses 
 
 ## Timeline for a season opening
 
-Production runs 4 to 6 weeks after proof approval, plus transit. For a season opening, brief the Impression first (tooling), then the rest of the collection, and share the opening date in the quote notes so the concierge schedules deliveries before the first cabana is booked. Large issued programs can take staged deliveries through the season.
+Production runs 4 to 6 weeks after proof approval, plus transit. For a season opening, brief the Impression first (tooling), then the rest of the collection, and share the opening date in the quote notes so a project lead schedules deliveries before the first cabana is booked. Large issued programs can take staged deliveries through the season.
 
 ## Presentation
 

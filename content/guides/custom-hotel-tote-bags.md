@@ -81,12 +81,12 @@ Plan on **4 to 6 weeks of production after proof approval**, plus transit to the
 
 | Milestone | What happens | Timing |
 | --- | --- | --- |
-| Brief | Styles, colors, quantity, and delivery date shared with the concierge | Week 0 |
+| Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Embroidery digitized, placement and thread colors approved | Confirmed with the quote |
 | Production | Cutting, sewing, embroidery, quality review | 4–6 weeks after proof approval |
 | Delivery | Individually wrapped, with custom gift packaging if specified | Transit quoted per destination |
 
-Share the target date in the quote notes and the concierge builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
+Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
 
 ## Packaging and presentation
 
