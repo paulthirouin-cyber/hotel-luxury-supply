@@ -412,7 +412,7 @@
   box-shadow: 0 0 0 1px var(--green, #1D4E9E);
 }
 
-.pd__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.pd__ctas { margin-bottom: 14px; } /* layout: shared button-row rules in styles.css */
 
 .pd__logonote {
   font-family: var(--sans, "Hanken Grotesk", sans-serif);

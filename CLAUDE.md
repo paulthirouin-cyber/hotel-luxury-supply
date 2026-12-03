@@ -34,7 +34,7 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 
 - URLs: `/`, `/products/`, `/products/:cat/` ×8, `/products/:cat/:slug/` ×45,
   `/collections/` + 5 collections, `/bespoke/`, `/quote/` (noindex),
-  `/about/`, `/process/`, `/contact/`, `/lookbook/`, legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
+  `/about/`, `/process/`, `/contact/`, legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
   `/guides/` + 13 guides (8 buying guides, 5 comparisons),
   `/for/` + 6 program pages (golf-resorts, beach-clubs, spa-wellness,
   hotel-openings, corporate-retreats, incentive-travel), `/glossary/`,
@@ -78,7 +78,8 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   Quote, Instant Quote PDF, Quote Submit, Bespoke Submit, Mockup Request,
   Contact/Concierge Submit, Lookbook Request/Download, Sample Kit Request);
   a no-op unless the analytics snippet is enabled.
-- Lookbook (Phase 9.2): `scripts/lookbook.js` + `scripts/pdf.js` (zero-dep
+- Lookbook (Phase 9.2, PARKED 2026-12-03 via LOOKBOOK_LIVE=false in js/pages.js, build.js and both
+  suites; no page, PDF or links until Paul reopens it): `scripts/lookbook.js` + `scripts/pdf.js` (zero-dep
   PDF writer) build `dist/downloads/hl-supply-lookbook.pdf` from the same
   data (no prices; JPEG cutouts `<slug>-print.jpg` from `npm run images`);
   `/lookbook/` (js/pages.js) gates the download behind an email lead and

@@ -28,7 +28,8 @@ const distExists = (url) => fs.existsSync(distFile(url));
 const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 
 /* ---------- 1. every expected URL exists ---------- */
-const PAGES = ["/about/", "/process/", "/contact/", "/lookbook/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
+const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook parked (no page, no PDF, no links)
+const PAGES = ["/about/", "/process/", "/contact/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
@@ -507,11 +508,11 @@ for (const c of COLS) {
   t.ok(COLS.every((c) => sm.includes("/collections/" + c.slug + "/")), "sitemap lists collections");
   const d = liveDom("/bespoke/", { suffix: "?collection=golf-club" }).window.document;
   t.ok(d.getElementById("bf-category").value === "Multiple Categories" && /Golf & Club/.test(d.getElementById("bf-notes").value), "static bespoke: ?collection prefill");
-  t.ok(staticDom("/products/hats/").window.document.querySelectorAll(".footer .footer__grid > div").length === 4, "footer has exactly four columns (duplicate Resources column removed)");
+  t.ok(staticDom("/products/hats/").window.document.querySelectorAll(".footer .footer__grid > div").length === 5, "footer has exactly five columns (duplicate Resources column removed)");
 }
 
 /* ---------- Phase 9: lookbook, case studies, auto-reply, contact CTA ---------- */
-{
+if (LOOKBOOK_LIVE) {
   const pdfPath = path.join(DIST, "downloads", "hl-supply-lookbook.pdf");
   t.ok(fs.existsSync(pdfPath), "lookbook PDF built into dist/downloads/");
   const pdf = fs.readFileSync(pdfPath);

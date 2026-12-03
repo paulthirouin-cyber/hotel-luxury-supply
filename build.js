@@ -25,6 +25,7 @@ const seo = require("./scripts/seo");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const lookbook = require("./scripts/lookbook");
+const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook PDF and /lookbook/ parked until after launch (see js/pages.js)
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -515,9 +516,11 @@ function build() {
     }
   }), NOT_FOUND_META);
 
-  // lookbook PDF from the same data (gated behind /lookbook/ by email, not by robots alone)
-  fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "downloads", "hl-supply-lookbook.pdf"), lookbook.build({ CATS, PRODS, COLS, root: ROOT }));
+  // lookbook PDF from the same data (gated behind /lookbook/ by email, not by robots alone). Parked 2026-12-03 (LOOKBOOK_LIVE).
+  if (LOOKBOOK_LIVE) {
+    fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
+    fs.writeFileSync(path.join(OUT, "downloads", "hl-supply-lookbook.pdf"), lookbook.build({ CATS, PRODS, COLS, root: ROOT }));
+  }
 
   write("products.html", PRODUCTS_SHIM);
   write("category.html", CATEGORY_SHIM);

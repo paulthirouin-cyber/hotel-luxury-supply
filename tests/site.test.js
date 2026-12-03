@@ -7,7 +7,8 @@ const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
 const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
-const PAGE_SLUGS = ["about", "process", "contact", "lookbook", "privacy", "terms", "cookie-policy", "disclaimers", "accessibility", "refund-return-policy"];
+const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook parked (no page, no PDF, no links)
+const PAGE_SLUGS = ["about", "process", "contact", "privacy", "terms", "cookie-policy", "disclaimers", "accessibility", "refund-return-policy"];
 
 /* ---------- 1. data integrity (catalog as source of truth) ---------- */
 t.ok(ALL_PRODS.length === 45, "45 products in the data");
@@ -441,7 +442,7 @@ for (const slug of PAGE_SLUGS) {
   const html = win.HL_PAGES.contact.render();
   t.ok(/href="https:\/\/cal\.example\.com\/hl-supply\/20min"[^>]*>Book a Call</.test(html) && !/Request a Call Back/.test(html), "contact: configured scheduling URL renders Book a Call");
 }
-{
+if (LOOKBOOK_LIVE) {
   // Phase 9.2: lookbook gate (SPA mode) + 9.3 events
   const dom = catalogDom("#/lookbook"); const win = dom.window, doc = win.document;
   const events = []; win.plausible = (n, o) => events.push([n, o]);

@@ -730,6 +730,11 @@ window.HL_PAGES = (function () {
     }
   };
 
+  // 2026-12-03: the lookbook PDF is parked until after launch. The page, its form and the generator stay in the repo;
+  // flip LOOKBOOK_LIVE (here, in build.js and in the two test suites) to bring it back.
+  var LOOKBOOK_LIVE = false;
+  if (!LOOKBOOK_LIVE) delete PAGES.lookbook;
+
   // Render a page into the shared mount. Static build: skip when pre-rendered.
   function render(slug, mount) {
     var page = PAGES[slug];

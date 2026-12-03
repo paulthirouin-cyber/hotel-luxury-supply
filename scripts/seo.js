@@ -302,7 +302,6 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [Buying guides](${SITE}/guides/)`,
     `- [Glossary of customization terms](${SITE}/glossary/)`,
     `- [Collections](${SITE}/collections/): curated sets by guest moment (poolside, beach club, spa suite, golf and club, sports and wellness)`,
-    `- [Lookbook](${SITE}/lookbook/): the catalog as a PDF, sent by email on request`,
     ...((extra.guides || []).map((g) => `- [${g.title}](${SITE}${g.path}): ${g.summary}`)),
     ""
   ];
