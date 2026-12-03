@@ -414,7 +414,7 @@ for (const slug of USECASES) {
   t.ok(inc.querySelector('a[href="/products/bags/petite-mini-tote/"]') && /room drop/i.test(inc.querySelector(".guide-body").textContent) && inc.querySelector('a[href="/collections/sports-wellness/"]'), "incentive-travel: Petite as room-drop vehicle, links a collection");
   t.ok(/Groups and Retreats/.test(staticDom("/for/corporate-retreats/").window.document.querySelector("h1").textContent), "corporate-retreats retitled toward groups & retreats at the property");
   t.ok(/hotel amenities supplier/.test(fs.readFileSync(path.join(ROOT, "docs", "KEYWORD-MAP.md"), "utf8")) && !/golf-tournaments/.test(fs.readFileSync(path.join(ROOT, "docs", "KEYWORD-MAP.md"), "utf8")), "keyword map tilted to hotel amenities vocabulary");
-  t.ok(COLS.every((c) => home.querySelector('.col-card a[href="/collections/' + c.slug + '/"]')) && home.querySelectorAll(".col-card").length === COLS.length && !home.querySelector('.col-card a[href^="/for/"]'), "home collection cards link the real collection pages (no /for/ stand-ins)");
+  t.ok(home.querySelectorAll(".col-card").length === 0 && home.querySelector('a[href="/collections/"]'), "homepage collections section is parked until after launch (docs/parked); footer still links /collections/");
   t.ok(fs.existsSync(path.join(ROOT, "docs", "KEYWORD-MAP.md")), "keyword map exists");
 }
 
@@ -440,7 +440,7 @@ for (const c of COLS) {
   t.ok(list["@type"] === "ItemList" && list.numberOfItems === c.products.length && list.itemListElement.every((li) => distExists(li.url.replace("https://hotelluxurysupply.com", ""))), c.slug + ": ItemList of its pieces");
   t.ok(graph.find((n) => n["@type"] === "BreadcrumbList").itemListElement[1].item.endsWith("/collections/"), c.slug + ": breadcrumb through /collections/");
   // linked from the homepage and from at least one relevant category page
-  t.ok(staticDom("/").window.document.querySelector('.col-card a[href="' + url + '"]'), c.slug + ": linked from homepage");
+  t.ok(staticDom("/collections/").window.document.querySelector('a[href="' + url + '"]'), c.slug + ": linked from the collections index");
   const cats = new Set(c.products.map((s) => PRODS.find((x) => x.slug === s).category));
   t.ok([...cats].every((cs) => staticDom("/products/" + cs + "/").window.document.querySelector('#categoryGuide a[href="' + url + '"]')), c.slug + ": linked from every category it curates");
   // hydration: collection page is not re-rendered by the client
