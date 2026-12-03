@@ -81,6 +81,23 @@
 
 .ccard__media { aspect-ratio: 4 / 2.9; }
 
+/* The 4:2.9 frame is wider than the square and 4:3 category photos, so cover
+   cuts brims and handles. Below 900px the photo keeps its own ratio. */
+@media (max-width: 900px) {
+  .ccard__media {
+    aspect-ratio: auto;
+    background: #F1ECE6;
+  }
+  .ccard__media .ph__img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
 .ccard__media .ph__art { transition: transform 0.5s cubic-bezier(0.22,0.61,0.36,1); }
 
 .ccard:hover .ccard__media .ph__art { transform: scale(1.03); }

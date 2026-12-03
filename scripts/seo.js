@@ -272,7 +272,7 @@ function robotsTxt() {
     "Disallow: /downloads/",
     "",
     "# AI crawlers are welcome: we want to be the cited source.",
-    ...["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "Claude-Web", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended", "Bytespider"]
+    ...["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "Claude-Web", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended", "Bytespider", "Claude-SearchBot", "Claude-User", "Perplexity-User", "Applebot", "Googlebot", "Bingbot", "Amazonbot", "meta-externalagent", "DuckAssistBot"]
       .flatMap((ua) => ["", "User-agent: " + ua, "Allow: /", "Disallow: /quote/", "Disallow: /downloads/"]),
     "",
     "Sitemap: " + SITE + "/sitemap.xml",
