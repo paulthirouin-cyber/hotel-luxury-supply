@@ -135,7 +135,37 @@ h2 { letter-spacing: 0.012em; }
    hero polish
    ============================================================ */
 
-/* Readability wash removed 2026-12-03 at Paul's request: the suite photograph carries a quiet cream wall under the copy, so the headline sits on the picture itself. */
+/* Readability wash (2026-12-03, at half the former strength): a very light sun-white film pinned to the whole
+   hero (inset 0). Flat under the left half of the copy, then a long eased (smoothstep) fade that begins halfway
+   through the title and is gone ~300px past the text column. Never a clipped box.
+   (.hero__content is 620px wide inside .wrap, so its right edge is max(pad + 620px, 50% + pad).) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  --hero-text-end: max(calc(var(--pad) + 620px), calc(50% + var(--pad)));
+  background: linear-gradient(
+    90deg,
+    rgba(252, 248, 238, 0.31) 0%,
+    rgba(252, 248, 238, 0.310) calc(var(--hero-text-end) - 310px),
+    rgba(252, 248, 238, 0.302) calc(var(--hero-text-end) - 249px),
+    rgba(252, 248, 238, 0.278) calc(var(--hero-text-end) - 188px),
+    rgba(252, 248, 238, 0.243) calc(var(--hero-text-end) - 127px),
+    rgba(252, 248, 238, 0.201) calc(var(--hero-text-end) - 66px),
+    rgba(252, 248, 238, 0.155) calc(var(--hero-text-end) - 5px),
+    rgba(252, 248, 238, 0.109) calc(var(--hero-text-end) + 56px),
+    rgba(252, 248, 238, 0.067) calc(var(--hero-text-end) + 117px),
+    rgba(252, 248, 238, 0.032) calc(var(--hero-text-end) + 178px),
+    rgba(252, 248, 238, 0.008) calc(var(--hero-text-end) + 239px),
+    rgba(252, 248, 238, 0.000) calc(var(--hero-text-end) + 300px)
+  );
+}
+@media (max-width: 900px) {
+  /* copy spans the full width on phones: even, light wash */
+  .hero::before { background: rgba(252, 248, 238, 0.25); }
+}
 .hero__content { position: relative; }
 
 /* label reads as stationery mark rather than a UI chip */
