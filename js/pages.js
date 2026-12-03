@@ -122,7 +122,7 @@ window.HL_PAGES = (function () {
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on four quantity tiers.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
-      "Once the proof is approved, production begins. Each piece is made with a specialist manufacturing partner to the approved specification and inspected before packing.",
+      "Once the proof is approved, production begins. Each piece is made with a specialist manufacturing partner to the approved specification. Every piece is held to our quality standard before it ships.",
       "Your part: proof approval. Ours: production, quality review, and updates from the concierge.",
       "4–6 weeks after proof approval"],
     ["IV", "Deliver", "Arrive at the property",

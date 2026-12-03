@@ -47,7 +47,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit. Working backwar
 | --- | --- | --- |
 | Brief | Kit contents, group size, colorway, both logos in vector form, delivery address | 10–12 weeks |
 | Mockup and proof | Logo hierarchy, placements, and threads approved | Confirmed with the quote |
-| Production | Pieces made and inspected | 4–6 weeks after proof approval |
+| Production | Pieces held to our quality standard before they ship | 4–6 weeks after proof approval |
 | Delivery and assembly | Individually wrapped pieces delivered to the property; kits assembled on site or by request | 1–2 weeks |
 
 For a short lead time, pieces that use the property's existing crest (no new digitizing) proof fastest; a Signature tote and a Lumière bottle in the group color can be the fastest kit in the catalog.

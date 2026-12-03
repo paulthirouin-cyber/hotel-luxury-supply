@@ -159,7 +159,7 @@ function build(data) {
   const steps = [
     ["01  Select", "Choose pieces from the catalog, a collection, or a guide. Add them to a quote on the website with quantities and notes, or send the brief to the concierge."],
     ["02  Customize", "Colors, logo method and placement, trims, packaging. The design studio prepares a mockup, then a proof on the confirmed material; nothing is produced before the proof is approved."],
-    ["03  Produce", "4–6 weeks after proof approval. Every piece is inspected and individually wrapped; custom gift packaging is quoted alongside the goods."],
+    ["03  Produce", "4–6 weeks after proof approval. Every piece is held to our quality standard before it ships and individually wrapped; custom gift packaging is quoted alongside the goods."],
     ["04  Deliver", "Shipped to the property, staged by season or program where needed. The concierge stays on the project through delivery."]
   ];
   for (const [k, v] of steps) {
