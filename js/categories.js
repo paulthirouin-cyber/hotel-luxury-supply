@@ -38,22 +38,22 @@ window.HL_CATEGORIES = [
     slug: "hats",
     guide: "custom-hotel-hats",
     guideTitle: "Custom Hotel & Resort Hats: The Complete Buyer’s Guide",
-    directAnswer: "Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in your property’s colors for clubs, courses, cabanas, and guest retail. HL Supply’s six hat styles start at 100 units, with quantity tiers on each product page and in-house embroidery. Every hat is proofed for placement and thread color before production.",
+    directAnswer: "Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in your property’s colors for clubs, courses, cabanas, and guest retail. HL Supply’s six hat styles start at 100 units, with quantity tiers on each product page and an embroidered mark. Every hat is proofed for placement and thread color before production.",
     faqs: [
       { q: "What is the minimum order for custom resort hats?", a: "Hat styles start at 100 units. The caps are tiered at 100, 250, 500, 1,000, and 2,500 units. The bucket hat has its own ladder on the product page." },
       { q: "Which hat styles can be customized for a hotel or club?", a: "Six silhouettes: a structured classic cap, a bucket hat, a golf cap, a trucker hat with mesh backing, a relaxed dad hat, and a performance sports cap. Each is produced in any custom color with an embroidered logo." },
-      { q: "How is the logo applied?", a: "All hats are embroidered in-house. Front, side, and back placements are available, and thread colors are matched to your artwork and confirmed on the proof." },
-      { q: "Can we match our brand colors exactly?", a: "Yes. Every style is made in any custom color, including two-tone combinations for crowns, brims, and mesh panels on the trucker and sports caps." },
+      { q: "How is the logo applied?", a: "Every hat carries an embroidered logo. Front, side, and back placements are available, and thread colors are matched to your artwork and confirmed on the proof." },
+      { q: "Can we match our brand colors exactly?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Plan on 4–6 weeks after proof approval, plus delivery to the property. Tournament and season dates can be noted in the quote so timing is built into the production plan." }
     ],
     metaTitle: "Custom Hotel & Resort Hats with Logo | HL Supply",
-    metaDescription: "Custom embroidered caps, bucket hats, and trucker hats for hotels, golf clubs, and beach clubs. Any color, in-house embroidery, quote-based pricing.",
+    metaDescription: "Custom embroidered caps, bucket hats, and trucker hats for hotels, golf clubs, and beach clubs. Any color, with an embroidered mark, quote-based pricing.",
     keywords: ["custom resort hats","embroidered hotel caps","golf club hats with logo"],
     tagline: "Bespoke Embroidered Detail",
     image: A("assets/catalog/cat-hats.jpg"),
-    imageSquare: A("assets/catalog/cat-hats-square.jpg"), // near-square crop for the homepage feature/small cards
+    imageSquare: A("assets/catalog/cat-hats-square.jpg"), // 4:3 card crop (1024x768 from the hero, window starts 256px down) so the small card shows the whole cap with stone under the brim
     catalogSubtitle: "Embroidered caps and sun-ready silhouettes for clubs, courses, cabanas, and guest retail.",
-    catalogIntro: "Structured caps and relaxed sun shapes, embroidered in-house. The one piece a guest wears in public, so the crest, the color and the fit are decided together.",
+    catalogIntro: "Structured caps and relaxed sun shapes, with an embroidered mark. The one piece a guest wears in public, so the crest, the color and the fit are decided together.",
     name: "Hats",
     line: "Embroidered caps and sun-ready silhouettes for clubs, courses, and cabanas.",
     imageLabel: "Embroidered resort cap on a travertine pool edge, with the infinity pool and sea beyond.",
@@ -98,7 +98,7 @@ window.HL_CATEGORIES = [
     faqs: [
       { q: "What is the minimum order for custom flip-flops?", a: "Each flip-flop style starts at 500 units, with quantity pricing tiers at 500, 1,000, and 2,500 units. Pricing is confirmed at quote review after artwork and sizing are settled." },
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
-      { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential is 100% recyclable and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
+      { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential uses that foam with a slip-resistant sole and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which the concierge confirms in the quote." }
     ],
@@ -109,7 +109,7 @@ window.HL_CATEGORIES = [
     image: A("assets/catalog/cat-flip-flops.jpg"),
     imageSquare: A("assets/catalog/cat-flip-flops-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Poolside and beach-ready essentials customized for the property.",
-    catalogIntro: "Flip-flops in the property\u2019s colors, from the spa amenity to the pair guests buy at the beach club. One style leaves your mark in the sand with every step.",
+    catalogIntro: "Flip-flops in the property\u2019s colors, from the spa amenity to the beach club shop. One style leaves your mark in the sand with every step.",
     name: "Flip-flops",
     line: "Poolside and beach-ready essentials customized for the property.",
     imageLabel: "Navy flip-flops with white straps resting on rippled ivory sand in soft sunlight.",
@@ -127,7 +127,7 @@ window.HL_CATEGORIES = [
       { q: "What is the minimum order for custom leather goods?", a: "Leather pieces start at 100 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed at quote review once the deboss artwork and color are approved." },
       { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Design Studio." },
       { q: "Is the leather genuine or vegan?", a: "The catalog leather collection uses premium vegan leather with hand-finished edges, structured cores, and soft-touch or plush linings depending on the piece. Alternative materials can be quoted for bespoke projects." },
-      { q: "Can we match a leather color to our interiors?", a: "Yes. Every piece is produced in any custom color, so a tray or tag can match the suite’s palette rather than defaulting to black or tan." },
+      { q: "Can we match a leather color to our interiors?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery to the property. Gift packaging is available and quoted with the pieces." }
     ],
     metaTitle: "Custom Leather Goods for Hotels & Suites | HL Supply",
@@ -150,16 +150,16 @@ window.HL_CATEGORIES = [
     slug: "slippers",
     guide: "custom-hotel-slippers",
     guideTitle: "Custom Hotel Slippers: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle-weave, ribbed knit, or biodegradable fibers, produced in your property’s colors. HL Supply’s four slipper styles start at 1,000 pairs, with quantity tiers on each product page, sized for amenity programs across an entire property. Every pair is proofed for embroidery placement before production.",
+    directAnswer: "Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle-weave, ribbed knit, or a woven natural-fiber sole, produced in your property’s colors. HL Supply’s four slipper styles start at 1,000 pairs, with quantity tiers on each product page, sized for amenity programs across an entire property. Every pair is proofed for embroidery placement before production.",
     faqs: [
-      { q: "What is the minimum order for custom hotel slippers?", a: "Slipper styles start at 1,000 pairs. Quantity tiers differ by style and are listed on each product page. Pricing is confirmed at quote review." },
-      { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a sustainable, biodegradable-fiber eco style. Each can be made in any custom color." },
+      { q: "What is the minimum order for custom hotel slippers?", a: "Slipper styles start at 1,000 pairs, with quantity pricing tiers at 1,000, 2,500, and 5,000 pairs, reflecting their use as a property-wide amenity. Pricing is confirmed at quote review." },
+      { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color." },
       { q: "How is the hotel logo applied?", a: "Embroidery on the vamp is standard, with thread colors matched to your artwork. Tonal embroidery is a popular choice for a quieter, more luxurious finish." },
       { q: "Are the slippers suitable for spa and wellness programs?", a: "Yes. The collection is designed for spa, suite, and wellness use: anti-slip soles, machine-washable terry, lightweight waffle weave, and a cushioned ribbed knit, each embroidered to match the program." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote." }
     ],
     metaTitle: "Custom Hotel Slippers with Logo | HL Supply",
-    metaDescription: "Custom embroidered hotel slippers for spas, suites, and wellness programs: terry, waffle, ribbed, and eco-friendly styles in your colors. Quote-based.",
+    metaDescription: "Custom embroidered hotel slippers for spas, suites, and wellness programs: terry, waffle, ribbed, and natural-fiber styles in your colors. Quote-based.",
     keywords: ["custom hotel slippers","embroidered spa slippers","luxury hotel slippers with logo"],
     tagline: "Plush Terry Cotton Fleece",
     image: A("assets/catalog/cat-slippers.jpg"),

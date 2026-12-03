@@ -148,8 +148,8 @@ window.HLBespokePage = (function () {
     { q: "What does \u201cbespoke\u201d mean at HL Supply?", a: "Bespoke means the catalog is a starting point, not a limit. We adapt an existing piece (dimensions, materials, colors, trims, hardware, packaging, logo method) or develop an entirely new product from a sketch, reference image, or guest moment." },
     { q: "What is the minimum order for a bespoke product?", a: "Minimums follow the closest catalog category: hats and leather goods from 100 units, bags and bottles from 200, flip-flops from 500, slippers from 1,000 pairs. Fully custom developments are quoted individually once the design is defined." },
     { q: "How long does a bespoke project take?", a: "Catalog adaptations typically follow the standard 4\u20136 week production window after proof approval. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
-    { q: "Can you match our property\u2019s Pantone colors and materials?", a: "Yes. Pantone matching, alternate fabrics and leathers, custom hardware, and coordinated packaging are all part of the bespoke process, evaluated against production feasibility and quantity." },
-    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof; logo files are uploaded at quote or mockup submission." },
+    { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware, and coordinated packaging are part of the bespoke process, evaluated against production feasibility and quantity." },
+    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
     { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. The concierge replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
 
@@ -173,7 +173,6 @@ window.HLBespokePage = (function () {
       "    </div>" +
       '    <div class="ph bhero__ph">' +
       '      <div class="ph__art jt-tint-arrival"><span class="ph__line"></span></div>' +
-      '      <span class="ph__cap">Image \u2014 Riviera design studio desk with fabric swatches, embroidered cap, canvas tote, leather tag, Pantone cards, and hotel stationery.</span>' +
       "    </div>" +
       "  </div>" +
       "</section>"
@@ -283,6 +282,7 @@ window.HLBespokePage = (function () {
       inputHTML("packaging", "Packaging Requirements", false) +
       uploadHTML("bfLogo", "Upload Logo / Artwork", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       uploadHTML("bfInspo", "Upload Inspiration / Reference Images", "Pantone references, sketches, inspiration images, or brand standards.") +
+      '      <input type="text" name="website" id="bf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       "    </div>" +
       '    <div class="qerror" id="bfError" role="alert" hidden></div>' +
       '    <button type="button" class="btn btn--solid qaction" id="bfSubmit">Submit Bespoke Request</button>' +
@@ -386,14 +386,28 @@ window.HLBespokePage = (function () {
         inspirationFiles: inspoFiles.map(function (f) { return f.name; })
       }
     );
-    B.save(submission);
-    if (window.HLLeads) window.HLLeads.send("bespoke", submission);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Bespoke Submit", { source: "bespoke-page" });
-    var root = mount();
-    if (root) {
-      root.innerHTML = successHTML(submission.reference);
-      window.scrollTo(0, 0);
-    }
+    submission.website = (document.getElementById("bf-website") || {}).value || "";
+    var HL = window.HLLeads;
+    var btn = document.getElementById("bfSubmit");
+    if (btn && btn.disabled) return;
+    var check = HL.checkFiles(logoFiles.concat(inspoFiles));
+    if (!check.ok) { HL.showFailure(box, check); return; }
+    HL.busy(btn, true);
+    HL.send("bespoke", submission, {
+      reference: submission.reference,
+      subject: "HL Supply \u2014 Bespoke request " + submission.reference + (submission.contact.property ? " \u2014 " + submission.contact.property : ""),
+      files: { logo: logoFiles, inspiration: inspoFiles }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(box, res); return; }
+      B.save(submission);
+      if (HL.track) HL.track("Bespoke Submit", { source: "bespoke-page" });
+      var root = mount();
+      if (root) {
+        root.innerHTML = successHTML(submission.reference);
+        window.scrollTo(0, 0);
+      }
+    });
   }
 
   /* ---------------- events (bound once) ---------------- */
@@ -420,15 +434,26 @@ window.HLBespokePage = (function () {
     });
 
     root.addEventListener("change", function (e) {
-      if (e.target.id === "bfLogo" && e.target.files) {
-        for (var i = 0; i < e.target.files.length; i++) logoFiles.push(e.target.files[i]);
-        fileList("bfLogoList", logoFiles);
-      }
-      if (e.target.id === "bfInspo" && e.target.files) {
-        for (var j = 0; j < e.target.files.length; j++) inspoFiles.push(e.target.files[j]);
-        fileList("bfInspoList", inspoFiles);
-      }
+      if (e.target.id === "bfLogo" && e.target.files) addUpload("logo", e.target.files);
+      if (e.target.id === "bfInspo" && e.target.files) addUpload("inspo", e.target.files);
     });
+  }
+
+  function addUpload(which, incoming) {
+    var HL = window.HLLeads;
+    var mine = which === "logo" ? logoFiles : inspoFiles;
+    var other = which === "logo" ? inspoFiles : logoFiles;
+    var listId = which === "logo" ? "bfLogoList" : "bfInspoList";
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(mine, incoming, other);
+      if (which === "logo") logoFiles = taken.files; else inspoFiles = taken.files;
+      fileList(listId, which === "logo" ? logoFiles : inspoFiles);
+      if (taken.rejected) HL.showFailure(document.getElementById("bfError"), taken.rejected);
+      return;
+    }
+    var bucket = which === "logo" ? logoFiles : inspoFiles;
+    for (var i = 0; i < incoming.length; i++) bucket.push(incoming[i]);
+    fileList(listId, bucket);
   }
 
   function fileList(id, files) {

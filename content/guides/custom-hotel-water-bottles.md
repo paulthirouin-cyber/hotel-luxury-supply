@@ -72,7 +72,7 @@ Bottles ship individually wrapped. For suites, the presentation is usually the b
 
 ## Sustainability
 
-A durable reusable bottle displaces single-use plastic every day it stays in service, and an etched logo keeps it looking new long enough to stay in service for years. The body material is stainless steel, recyclable at end of life. If a property needs documentation for a sustainability standard, raise it in the brief and the concierge will confirm what can be provided for the run.
+A durable reusable bottle displaces single-use plastic every day it stays in service, and an etched logo keeps it looking new long enough to stay in service for years. The body material is stainless steel. If a property needs documentation for a sustainability standard, raise it in the brief and the concierge will confirm what can be provided for the run.
 
 ## Beyond the catalog
 

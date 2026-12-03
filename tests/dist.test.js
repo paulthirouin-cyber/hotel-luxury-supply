@@ -6,9 +6,10 @@
 const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
-const { ROOT, stub, data, harness, click, type } = require("./helpers");
+const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 
 const t = harness("DIST SUITE");
+(async () => {
 const DIST = path.join(ROOT, "dist");
 const { CATS, PRODS, COLS } = data();
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
@@ -288,9 +289,12 @@ function liveDom(url, opts) {
   t.ok(/HLQ-\d{4}-\d{4}/.test(doc.getElementById("hlQuoteDoc").textContent), "static: instant quote generated");
   click(win, doc.getElementById("qdocClose"));
   const fi = doc.getElementById("logoInput");
-  Object.defineProperty(fi, "files", { value: [{ name: "crest.svg" }] });
+  Object.defineProperty(fi, "files", { value: [new win.File(["<svg/>"], "crest.svg", { type: "image/svg+xml" })] });
   fi.dispatchEvent(new win.Event("change", { bubbles: true }));
+  const qsent = spyFormspree(win);
   click(win, doc.getElementById("btnSubmit"));
+  await flush();
+  t.ok(qsent.length === 1 && qsent[0].url === "https://formspree.io/f/xoedgglz" && qsent[0].files.length === 1 && qsent[0].files[0].field === "logo" && qsent[0].files[0].name === "crest.svg", "static: quote uploads the real logo file to Formspree");
   t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "static: submit to concierge");
   t.ok(q.querySelector('a[href="/products/"]') && q.querySelector('a[href="/"]'), "static: success links are clean URLs");
 }
@@ -307,6 +311,7 @@ function liveDom(url, opts) {
   t.ok(doc.querySelector("#bespokeMount h1") === heroBefore, "bespoke page NOT re-rendered by JS");
   click(win, doc.getElementById("bfSubmit"));
   t.ok(!doc.getElementById("bfError").hidden, "static bespoke: validates");
+  spyFormspree(win);
   type(win, doc.getElementById("bf-name"), "Paul");
   type(win, doc.getElementById("bf-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("bf-property"), "Grand Riviera");
@@ -315,6 +320,7 @@ function liveDom(url, opts) {
   type(win, doc.getElementById("bf-quantity"), "500");
   type(win, doc.getElementById("bf-notes"), "Private-label arrival tote.");
   click(win, doc.getElementById("bfSubmit"));
+  await flush();
   t.ok(/HLB-\d{4}-\d{4}/.test(bm.textContent), "static bespoke: success + HLB ref");
 }
 {
@@ -326,17 +332,18 @@ function liveDom(url, opts) {
 }
 
 {
-  // static contact page: hydrated form posts a lead to /api/lead (default static endpoint)
+  // static contact page: hydrated form posts to the Formspree Contact & Concierge form
   let formBefore;
-  const dom = liveDom("/contact/", { before(win) { formBefore = win.document.getElementById("contactForm"); win.fetch = (url, opts) => { win.__posted = { url, body: JSON.parse(opts.body) }; return Promise.resolve({ ok: true, status: 200 }); }; } });
+  const dom = liveDom("/contact/", { before(win) { formBefore = win.document.getElementById("contactForm"); win.__sent = spyFormspree(win); } });
   const win = dom.window, doc = win.document;
   t.ok(doc.getElementById("contactForm") === formBefore, "static contact page NOT re-rendered by JS");
-  t.ok(win.HLLeads.endpoint() === "/api/lead", "static mode lead endpoint is /api/lead");
+  t.ok(win.HLLeads.endpoint("contact") === "https://formspree.io/f/mgakggzj", "static mode contact endpoint is the Formspree Contact & Concierge form");
   type(win, doc.getElementById("cf-name"), "Paul");
   type(win, doc.getElementById("cf-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("cf-message"), "Arrival totes.");
   click(win, doc.getElementById("cfSubmit"));
-  t.ok(!doc.getElementById("contactSuccess").hidden && win.__posted && win.__posted.url === "/api/lead" && win.__posted.body.type === "contact", "static contact submit -> POST /api/lead");
+  await flush();
+  t.ok(!doc.getElementById("contactSuccess").hidden && win.__sent.length === 1 && win.__sent[0].url === "https://formspree.io/f/mgakggzj" && win.__sent[0].type === "contact", "static contact submit -> Formspree POST");
   t.ok(fs.existsSync(path.join(ROOT, "functions", "api", "lead.js")), "Pages Function functions/api/lead.js exists");
 }
 {
@@ -529,17 +536,19 @@ for (const c of COLS) {
   t.ok(staticDom("/").window.document.querySelector('.footer a[href="/lookbook/"]') && staticDom("/products/").window.document.querySelector('.catalog-note a[href="/lookbook/"]'), "lookbook: linked from footer + catalog landing");
   // static lookbook flow: gate, lead POST, download link resolves
   let formBefore;
-  const dom = liveDom("/lookbook/", { before(win) { formBefore = win.document.getElementById("lookbookForm"); win.__posts = []; win.fetch = (url, opts) => { win.__posts.push(JSON.parse(opts.body)); return Promise.resolve({ ok: true, status: 200 }); }; } });
+  const dom = liveDom("/lookbook/", { before(win) { formBefore = win.document.getElementById("lookbookForm"); win.__posts = spyFormspree(win); } });
   const win = dom.window, doc = win.document;
   t.ok(doc.getElementById("lookbookForm") === formBefore, "lookbook page NOT re-rendered by JS");
   type(win, doc.getElementById("lb-name"), "Paul");
   type(win, doc.getElementById("lb-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("lb-property"), "Grand Riviera");
   click(win, doc.getElementById("lbSubmit"));
-  t.ok(!doc.getElementById("lookbookSuccess").hidden && win.__posts.length === 1 && win.__posts[0].type === "lookbook" && win.__posts[0].payload.property === "Grand Riviera", "static lookbook: submit → POST /api/lead (lookbook)");
+  await flush();
+  t.ok(!doc.getElementById("lookbookSuccess").hidden && win.__posts.length === 1 && win.__posts[0].type === "lookbook" && win.__posts[0].fields.Property === "Grand Riviera", "static lookbook: submit → Formspree POST (lookbook)");
   t.ok(doc.getElementById("lbDownload").getAttribute("href") === "/downloads/hl-supply-lookbook.pdf" && fs.existsSync(pdfPath), "static lookbook: download link resolves to the built PDF");
   click(win, doc.getElementById("lbSampleKit"));
-  t.ok(win.__posts.length === 2 && win.__posts[1].type === "sample-kit", "static lookbook: sample kit request → POST /api/lead (sample-kit)");
+  await flush();
+  t.ok(win.__posts.length === 2 && win.__posts[1].type === "sample-kit" && win.__posts[1].url === "https://formspree.io/f/mvkaeeqe", "static lookbook: sample kit request → Formspree POST (sample-kit)");
 }
 {
   // contact CTA (9.5): tel CTA always; call-back fallback until a scheduling URL is configured
@@ -701,7 +710,7 @@ for (const p of PRODS) {
   const { graph, types } = ldOf(url);
   t.ok(types.includes("Product") && types.includes("BreadcrumbList") && types.includes("ItemPage"), p.slug + ": Product + BreadcrumbList + ItemPage");
   const prod = graph.find((n) => n["@type"] === "Product");
-  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand.name === "HL Supply", p.slug + ": product sku/name/brand");
+  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   t.ok(!("offers" in prod), p.slug + ": no offers until pricing exists");
@@ -770,4 +779,4 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   if (hero) t.ok(!hero.hasAttribute("loading") && hero.getAttribute("fetchpriority") === "high", ctx + " LCP image eager + high priority");
 }
 
-t.done();
+})().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

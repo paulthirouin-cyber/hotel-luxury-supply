@@ -25,7 +25,7 @@ The logo method is the decision buyers ask about most and think about least. It 
 
 ## Embroidery
 
-Embroidery is the oldest of the three and the one guests associate most readily with quality: the logo on a cap, the crest on a tote, the monogram on a slipper. The artwork is first digitized, converted into a stitch file that tells the machine the path, density, and order of every stitch, and then sewn through the fabric. The result sits slightly proud of the surface and catches light, which is why an embroidered mark reads as crafted rather than applied.
+Embroidery is the oldest of the three: the logo on a cap, the crest on a tote, the monogram on a slipper. The artwork is first digitized, converted into a stitch file that tells the machine the path, density, and order of every stitch, and then sewn through the fabric. The result sits slightly proud of the surface and catches light, which is why an embroidered mark reads as crafted rather than applied.
 
 **Where it suits.** Any textile with enough body to hold stitches: the cotton canvas of [The Signature Solid Tote](product:signature-tote), the structured twill of [The Regent Classic Cap](product:regent-classic-cap), the terry of [The Cloud Fleece Slipper](product:cloud-fleece-slipper), the plush face of the Solace sleep mask.
 

@@ -52,6 +52,14 @@ const t = harness("LEAD SUITE");
   t.ok(res.status === 400, "unknown lead type rejected");
   res = await post(lead("contact", { name: "No Email" }), ENV);
   t.ok(res.status === 400, "email required");
+  calls.length = 0;
+  res = await post(lead("mockup", { name: "Paul", email: "paul@grandriviera.com", property: "Grand Riviera", targetQuantity: "250" }), ENV);
+  body = await res.json();
+  t.ok(res.status === 200 && body.delivered === true && calls[0].body.text.includes("logoFiles:"), "mockup with no logo is accepted");
+  calls.length = 0;
+  res = await post(lead("quote", { ref: "HLQ-2026-0099", email: "paul@grandriviera.com", details: { name: "Paul", email: "paul@grandriviera.com", property: "Grand Riviera" }, items: [{ ref: "H-005", quantity: 100 }] }), ENV);
+  body = await res.json();
+  t.ok(res.status === 200 && body.delivered === true && calls[0].body.text.includes("fileNames:"), "quote with no logo files is accepted");
 
   global.fetch = realFetch;
   t.done();

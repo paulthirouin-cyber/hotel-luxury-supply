@@ -7,16 +7,16 @@ keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, 
 published: 2026-10-20
 updated: 2026-10-20
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
-answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with in-house embroidery and quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
+answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
 ---
 
 # Custom Hotel & Resort Hats: The Complete Buyer's Guide
 
-A hat is the one branded item a guest wears in public, on the course, at the beach, and in photographs that travel further than any advertisement. It is also the item most often bought rather than gifted, which puts it at the center of a pro shop or boutique. This guide covers the silhouettes, the embroidery decisions, and the practical numbers behind a custom hat program for a hotel, resort, golf property, beach club, or private club.
+A hat is the one branded item a guest wears in public, on the course, at the beach, and in photographs that travel further than any advertisement. Worn away from the property, it sits at the center of a pro shop or boutique. This guide covers the silhouettes, the embroidery decisions, and the practical numbers behind a custom hat program for a hotel, resort, golf property, beach club, or private club.
 
 ## Where hats work on a property
 
-- **Pro shop and golf retail.** A structured golf cap in club colors is the single best-selling branded item at many properties. Tournaments add a second run in the event colorway.
+- **Pro shop and golf retail.** A structured golf cap in club colors carries the crest on the front panel. Tournaments add a second run in the event colorway.
 - **Beach club and pool deck.** Bucket hats and relaxed caps for sun protection, sold at the club or placed in cabanas.
 - **Boutique retail.** A classic cap and a dad hat in a restrained palette, merchandised with totes and sunglasses.
 - **Fitness, marina, and outdoor programs.** Performance caps and trucker hats for guided hikes, tennis, sailing, and mountain properties.
@@ -24,7 +24,7 @@ A hat is the one branded item a guest wears in public, on the course, at the bea
 
 ## The six HL Supply silhouettes
 
-All six are produced in any custom color and embroidered in-house. The choice is about shape, fabric, and the setting the hat is for.
+All six are produced in any custom color, with an embroidered mark. The choice is about shape, fabric, and the setting the hat is for.
 
 | Style | Reference | Build | Signature details | Best for |
 | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ A coastal property typically pairs the Riviera and the Heritage; a golf resort p
 
 ## Embroidery: the decisions that matter
 
-Every hat in the collection is embroidered in-house. Embroidery stitches the logo into the fabric, so it will not crack or peel, and the raised texture is part of why an embroidered cap feels premium. Four points decide how good the result looks.
+Every hat in the collection carries an embroidered mark. Embroidery stitches the logo into the fabric, so it will not crack or peel, and the raised texture is part of why an embroidered cap feels premium. Four points decide how good the result looks.
 
 1. **Vector artwork.** Supply AI, EPS, SVG, or vector PDF files. The logo is digitized into a stitch file, and clean paths produce clean stitches.
 2. **Simplify for scale.** A front-panel mark is small. Fine lines, tiny lettering, and gradients are simplified at digitizing; the mockup shows exactly how.
@@ -79,7 +79,7 @@ Production runs **4 to 6 weeks after proof approval**, plus transit. For a tourn
 
 ## Merchandising a hat program
 
-A hat program sells best as a small, coherent family rather than a wall of options. The pattern that works at most properties is three silhouettes in two colorways: one structured cap, one relaxed style, one seasonal or event style. Display one of each colorway, keep the embroidery consistent across styles, and let sizing be handled by adjustable closures. Sunglasses from the [accessories collection](category:accessories) and a tote from the [bags collection](category:bags) complete the shelf.
+A hat program works as a small, coherent family rather than a wall of options. The pattern that works at most properties is three silhouettes in two colorways: one structured cap, one relaxed style, one seasonal or event style. Display one of each colorway, keep the embroidery consistent across styles, and let sizing be handled by adjustable closures. Sunglasses from the [accessories collection](category:accessories) and a tote from the [bags collection](category:bags) complete the shelf.
 
 ## Beyond the catalog
 
@@ -93,7 +93,7 @@ Two things shorten the proofing cycle. First, decide the thread colors before th
 
 ## Common mistakes, and how to avoid them
 
-- **Too many styles at once.** A wall of six silhouettes in four colors dilutes the program and leaves slow sellers. Start with three silhouettes in two colorways and add a seasonal style later.
+- **Too many styles at once.** A wall of six silhouettes in four colors dilutes the program and leaves styles that sit. Start with three silhouettes in two colorways and add a seasonal style later.
 - **Detail that cannot be stitched.** Gradients, hairline type, and photographic marks lose definition in thread. The mockup will show the simplification; approve it rather than fighting it.
 - **Ignoring climate.** A structured twill cap sells on a golf course and sits unsold on a tropical beach. Match fabric and silhouette to where the hat will be worn.
 - **Ordering below the next tier.** At 240 units a program is priced at the 100 tier; at 250 it reaches the next break. Round up when the difference is a handful of caps.
@@ -115,11 +115,11 @@ The Riviera Bucket Hat for full sun protection and a relaxed coastal look, often
 
 ### How is the logo applied?
 
-All hats are embroidered in-house. Front, side, and back placements are available, thread colors are matched to your artwork, and placement and scale are confirmed on the proof.
+Every hat carries an embroidered logo. Front, side, and back placements are available, thread colors are matched to your artwork, and placement and scale are confirmed on the proof.
 
 ### Can we match our brand colors exactly?
 
-Yes. Every style is made in any custom color, including two-tone combinations for crowns, brims, and mesh panels. Share Pantone references with the brief and the proof confirms the match on the actual fabric.
+We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made.
 
 ### How long does production take?
 

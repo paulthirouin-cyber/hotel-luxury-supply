@@ -82,7 +82,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       "<section class=\"page-section\" id=\"starting-point\">" +
       "<h2>The catalog is a starting point, not a limit</h2>" +
-      "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply has a full design team able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
+      "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply brings a team of designers together for each project, able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
       "<p>If a property has an original concept, a sketch, a reference image, or simply an idea, our team can collaborate to bring it to life from the ground up. Every concept is evaluated with materials, production feasibility, quantities, and commercial requirements in mind.</p>" +
       '<p><a class="tlink" href="' + U("#/bespoke") + '">Visit the Bespoke Design Studio</a></p>' +
       "</section>" +
@@ -122,7 +122,7 @@ window.HL_PAGES = (function () {
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on the quantity tiers for each piece.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
-      "Once the proof is approved, production begins. Each piece is customized in-house to the approved specification and inspected before packing.",
+      "Once the proof is approved, production begins. Each piece is made with a specialist manufacturing partner to the approved specification. Every piece is held to our quality standard before it ships.",
       "Your part: proof approval. Ours: production, quality review, and updates from the concierge.",
       "4–6 weeks after proof approval"],
     ["IV", "Deliver", "Arrive at the property",
@@ -210,12 +210,12 @@ window.HL_PAGES = (function () {
       '      <input type="text" name="website" id="cf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '      <div class="qerror" id="cfError" role="alert" hidden></div>' +
       '      <button type="submit" class="btn btn--solid qaction" id="cfSubmit">Send to Concierge</button>' +
-      '      <p class="qnote">Reviewed by the concierge team. We reply by email, usually with a few questions to shape the direction.</p>' +
+      '      <p class="qnote">Reviewed by the concierge team. We reply the same business day, usually with a few questions to shape the direction.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="contactSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
       "      <h2>The concierge has your request.</h2>" +
-      "      <p>We’ll be in touch shortly. In the meantime, the catalog and the Bespoke Design Studio are open.</p>" +
+      "      <p>We'll reply the same business day. In the meantime, the catalog and the Bespoke Design Studio are open.</p>" +
       '      <div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + HOME() + '">Back to Home</a></div>' +
       "    </div>" +
       "  </section>" +
@@ -242,9 +242,11 @@ window.HL_PAGES = (function () {
     var form = root.querySelector("#contactForm");
     if (!form || form.__bound) return;
     form.__bound = true;
+    var HL = window.HLLeads;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = root.querySelector("#cfError");
+      if (form.querySelector("#cfSubmit").disabled) return;
       var name = form.querySelector("#cf-name"), email = form.querySelector("#cf-email"), msg = form.querySelector("#cf-message");
       var missing = [];
       [name, email, msg].forEach(function (el) {
@@ -258,7 +260,7 @@ window.HL_PAGES = (function () {
         err.hidden = false;
         return;
       }
-      err.hidden = true;
+      HL.clearFailure(err);
       var payload = {
         name: name.value.trim(), email: email.value.trim(),
         phone: (form.querySelector("#cf-phone").value || "").trim(),
@@ -267,13 +269,18 @@ window.HL_PAGES = (function () {
         message: msg.value.trim(),
         website: (form.querySelector("#cf-website") || {}).value || ""
       };
-      if (window.HLLeads) window.HLLeads.send("contact", payload);
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Contact Submit", { projectType: payload.projectType });
-      form.hidden = true;
-      var ok = root.querySelector("#contactSuccess");
-      ok.hidden = false;
-      var h = ok.querySelector("h2");
-      if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      var btn = form.querySelector("#cfSubmit");
+      HL.busy(btn, true);
+      HL.send("contact", payload).then(function (res) {
+        HL.busy(btn, false);
+        if (!res.ok) { HL.showFailure(err, res); return; }
+        if (HL.track) HL.track("Contact Submit", { projectType: payload.projectType });
+        form.hidden = true;
+        var ok = root.querySelector("#contactSuccess");
+        ok.hidden = false;
+        var h = ok.querySelector("h2");
+        if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      });
     });
     form.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
@@ -313,7 +320,7 @@ window.HL_PAGES = (function () {
       '      <input type="text" name="website" id="lb-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '      <div class="qerror" id="lbError" role="alert" hidden></div>' +
       '      <button type="submit" class="btn btn--solid qaction" id="lbSubmit">Send Me the Lookbook</button>' +
-      '      <p class="qnote">PDF, about 1.5 MB. The concierge may follow up by email; no newsletter.</p>' +
+      '      <p class="qnote">Yours to download. No newsletter, and no follow-up unless you ask.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="lookbookSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
@@ -321,7 +328,7 @@ window.HL_PAGES = (function () {
       '      <div class="btn-row"><a class="btn btn--solid" id="lbDownload" href="' + A(LOOKBOOK_PDF) + '" download="HL-Supply-Lookbook.pdf">Download the Lookbook (PDF)</a><a class="btn" href="' + U("#/products") + '">Explore the Catalog</a></div>' +
       '      <div class="lookbook-samples" id="lbSamples">' +
       "        <h3>Prefer to hold the materials?</h3>" +
-      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge confirms by email.</p>" +
+      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge will reply the same business day.</p>" +
       '        <button type="button" class="btn" id="lbSampleKit">Request the Sample Kit</button>' +
       "      </div>" +
       "    </div>" +
@@ -335,9 +342,11 @@ window.HL_PAGES = (function () {
     if (!form || form.__bound) return;
     form.__bound = true;
     var details = null;
+    var HL = window.HLLeads;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = root.querySelector("#lbError");
+      if (form.querySelector("#lbSubmit").disabled) return;
       var name = form.querySelector("#lb-name"), email = form.querySelector("#lb-email");
       var missing = [];
       [name, email].forEach(function (el) {
@@ -347,19 +356,24 @@ window.HL_PAGES = (function () {
         if (bad) missing.push(field ? field.querySelector("label").textContent.replace(/\(optional\)/, "").trim() : el.id);
       });
       if (missing.length) { err.textContent = "Please complete: " + missing.join(", ") + "."; err.hidden = false; return; }
-      err.hidden = true;
+      HL.clearFailure(err);
       details = {
         name: name.value.trim(), email: email.value.trim(),
         property: (form.querySelector("#lb-property").value || "").trim(),
         website: (form.querySelector("#lb-website") || {}).value || ""
       };
-      if (window.HLLeads) window.HLLeads.send("lookbook", details);
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Lookbook Request");
-      form.hidden = true;
-      var ok = root.querySelector("#lookbookSuccess");
-      ok.hidden = false;
-      var h = ok.querySelector("h2");
-      if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      var btn = form.querySelector("#lbSubmit");
+      HL.busy(btn, true);
+      HL.send("lookbook", details).then(function (res) {
+        HL.busy(btn, false);
+        if (!res.ok) { HL.showFailure(err, res); return; }
+        if (HL.track) HL.track("Lookbook Request");
+        form.hidden = true;
+        var ok = root.querySelector("#lookbookSuccess");
+        ok.hidden = false;
+        var h = ok.querySelector("h2");
+        if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      });
     });
     form.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
@@ -371,12 +385,29 @@ window.HL_PAGES = (function () {
     });
     var kit = root.querySelector("#lbSampleKit");
     if (kit) kit.addEventListener("click", function () {
+      if (kit.disabled) return;
       var payload = details || {};
-      payload = { name: payload.name || "", email: payload.email || "", property: payload.property || "", request: "sample kit" };
-      if (window.HLLeads) window.HLLeads.send("sample-kit", payload);
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Sample Kit Request");
+      payload = {
+        name: payload.name || "", email: payload.email || "", property: payload.property || "",
+        request: "sample kit", website: payload.website || ""
+      };
       var box = root.querySelector("#lbSamples");
-      if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will confirm the kit and the delivery address by email.</p>";
+      var kerr = box && box.querySelector(".qerror");
+      if (box && !kerr) {
+        kerr = document.createElement("div");
+        kerr.className = "qerror";
+        kerr.setAttribute("role", "alert");
+        kerr.hidden = true;
+        box.appendChild(kerr);
+      }
+      HL.clearFailure(kerr);
+      HL.busy(kit, true);
+      HL.send("sample-kit", payload).then(function (res) {
+        HL.busy(kit, false);
+        if (!res.ok) { HL.showFailure(kerr, res); return; }
+        if (HL.track) HL.track("Sample Kit Request");
+        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will be in touch the same business day to confirm the kit and the delivery address.</p>";
+      });
     });
   }
 
@@ -390,7 +421,7 @@ window.HL_PAGES = (function () {
       '<p class="page-note">Last updated October 2026. This notice is a plain-language summary; a formal policy prepared with counsel will replace it before launch.</p>' +
       "<h2>What we collect</h2><p>When you build a quote, submit a bespoke or mockup request, or contact the concierge, we collect the details you enter: your name, email, telephone, property or company, project details, quantities, delivery destination, and any artwork or reference files you upload. Quote and project selections are also stored in your browser so you can return to them.</p>" +
       "<h2>How we use it</h2><p>We use this information to prepare quotes, mockups, proofs, and production plans, to reply to your requests, and to coordinate delivery. We do not sell personal information, and we do not use it for advertising.</p>" +
-      "<h2>Who sees it</h2><p>Your request is delivered to the HL Supply concierge team by email. Service providers that host this website and relay form submissions process the data only on our behalf.</p>" +
+      "<h2>Who sees it</h2><p>Your request is delivered to the HL Supply concierge team by email. Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to us by email. The service that hosts this website processes that data only on our behalf.</p>" +
       "<h2>Cookies and analytics</h2><p>This site sets no advertising cookies. Browser storage is used only to keep your quote cart and project details between visits. Privacy-respecting, cookie-free analytics may be used to understand which pages are read.</p>" +
       "<h2>Your choices</h2><p>To review, correct, or delete information you have shared, write to <a href=\"mailto:" + CONTACT.email + "\">" + CONTACT.email + "</a>. Clearing your browser storage removes locally saved quote selections.</p>" +
       "</div>"

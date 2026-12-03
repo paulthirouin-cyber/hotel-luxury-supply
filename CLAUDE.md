@@ -70,10 +70,10 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   deferred JS, image dimensions, eager LCP image). Meta fields: `metaTitle`,
   `metaDescription`, `keywords`, `directAnswer`, `faqs`, `guide` on categories;
   generated defaults on products.
-- Leads: every form calls `HLLeads.send(type, payload)` → POST `/api/lead`
-  (`functions/api/lead.js`, Resend; env vars pending Paul) + local outbox.
-  Types: contact, concierge, quote, bespoke, mockup, lookbook, sample-kit.
-  The function auto-replies to the sender (`LEAD_AUTOREPLY=off` disables).
+- Leads: every form calls `HLLeads.send(type, payload)` → POST to Formspree
+  (`js/leads.js`; form ids live only in `FORM_IDS`). Types: contact, concierge,
+  quote, bespoke, mockup, lookbook, sample-kit. `functions/api/lead.js`
+  (Resend) stays in the repo as an unused rollback and is not the live path.
   `HLLeads.track(name, props)` emits Plausible/GA4 custom events (Add to
   Quote, Instant Quote PDF, Quote Submit, Bespoke Submit, Mockup Request,
   Contact/Concierge Submit, Lookbook Request/Download, Sample Kit Request);
@@ -195,6 +195,6 @@ report the preview URL. Publishing is a separate, explicit instruction.
 
 GitHub repo → Cloudflare Pages (build command `node build.js`, output `dist`,
 production branch `main`, preview branches all). The deployed site is plain
-HTML plus one Pages Function (`functions/api/lead.js`). Claude Code runs the
+HTML. `functions/api/lead.js` ships with the site as an unused Resend rollback; Formspree is the live lead path. Claude Code runs the
 build, tests, commit, and push; "deploy" = `git push`. After a publish to
 `main`: tag the release and run `npm run indexnow`.

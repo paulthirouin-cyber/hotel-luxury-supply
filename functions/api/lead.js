@@ -24,8 +24,8 @@ function autoReply(lead, email) {
   const next = lead.type === "lookbook"
     ? `The lookbook opened on the page you submitted from; if you need it again, write back and we will send the PDF. If a piece caught your eye, build a quote at <a href="${SITE}/products/">${SITE}/products/</a> and the concierge replies with direction.`
     : lead.type === "sample-kit"
-      ? "We will confirm the sample kit and the delivery address by email before it ships."
-      : `The concierge reviews every ${label} personally and replies the same business day (Monday to Friday) with product direction and next steps, usually with a few questions to shape the brief.${refLine}`;
+      ? "The concierge will be in touch the same business day to confirm the kit and the delivery address."
+      : `A member of our team follows up on every ${label} and replies the same business day (Monday to Friday) with product direction and next steps, usually with a few questions to shape the brief.${refLine}`;
   const html = `<div style="font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;color:#11224B;max-width:600px;line-height:1.55">
 <p style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#56617A">HL Supply · Concierge</p>
 <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0 0 16px">Your HL Supply request — next steps</h2>
@@ -96,6 +96,12 @@ export async function onRequestPost({ request, env }) {
 
   const email = String(lead.payload.email || lead.payload.details?.email || "");
   if (!email.includes("@")) return json({ ok: false, error: "email required" }, 400);
+
+  // Logo and artwork are optional. A quote or mockup with no files is a complete submission.
+  if (lead.type === "quote" || lead.type === "mockup") {
+    if (!Array.isArray(lead.payload.fileNames)) lead.payload.fileNames = [];
+    if (!Array.isArray(lead.payload.logoFiles)) lead.payload.logoFiles = [];
+  }
 
   if (!env.RESEND_API_KEY || !env.LEAD_TO) return json({ ok: true, delivered: false, reason: "endpoint not configured" }, 202);
 

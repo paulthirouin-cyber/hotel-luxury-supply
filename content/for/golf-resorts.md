@@ -15,7 +15,7 @@ answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, 
 
 # Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
 
-A golf property has three places where branded goods do real work: the pro shop, where the cap is the best-selling item on the floor; the member program, where a gift at renewal or a welcome at joining carries the club's standing; and the course itself, where the cart bottle, the locker-room amenity, and the umbrella at the first tee are the quiet signs of a property that has thought about its guests. This page covers what golf resorts and private clubs commission from HL Supply for each of the three, how to run them as one collection, and the quantities and timelines that fit a golf season.
+A golf property has three places where branded goods do real work: the pro shop, where a structured cap carries the club crest; the member program, where a gift at renewal or a welcome at joining carries the club's standing; and the course itself, where the cart bottle, the locker-room amenity, and the umbrella at the first tee are the quiet signs of a property that has thought about its guests. This page covers what golf resorts and private clubs commission from HL Supply for each of the three, how to run them as one collection, and the quantities and timelines that fit a golf season.
 
 ## Three surfaces, one collection
 
@@ -41,7 +41,7 @@ The strongest club programs keep the crest and the embroidery standard fixed and
 
 ## Embroidery for the crest
 
-All hats and bags are embroidered in-house. For a club crest, three decisions matter: the crest on the front panel in vector form, any secondary mark on the side (club name, founding year, or an event line), and thread colors chosen against the cap color. Structured caps present the crest crisply, which is why the Fairway and the Regent are the club standards. The [hats buying guide](guide:custom-hotel-hats) and the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) go deeper on digitizing and placement, and the [tote styles comparison](guide:hotel-tote-styles-compared) helps choose the shop tote.
+All hats and bags carry an embroidered mark. For a club crest, three decisions matter: the crest on the front panel in vector form, any secondary mark on the side (club name, founding year, or an event line), and thread colors chosen against the cap color. Structured caps present the crest crisply, which is why the Fairway and the Regent are the club standards. The [hats buying guide](guide:custom-hotel-hats) and the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) go deeper on digitizing and placement, and the [tote styles comparison](guide:hotel-tote-styles-compared) helps choose the shop tote.
 
 ## Quantities and tiers
 
@@ -55,7 +55,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit. Working backwar
 | --- | --- | --- |
 | Brief | Shop range, member gift, amenity list, colorway, crest files | 10–12 weeks out |
 | Mockup and proof | Embroidery digitized, placements and threads approved | Confirmed with the quote |
-| Production | Caps, totes, bottles, leather pieces made and inspected | 4–6 weeks after proof approval |
+| Production | Caps, totes, bottles, and leather pieces held to our quality standard before they ship | 4–6 weeks after proof approval |
 | Delivery | Individually wrapped; member gifts boxed on request; cart and locker stock staged | 1–2 weeks before the season |
 
 Share the opening date or renewal date in the quote notes and the concierge plans the schedule to it. For a late brief, the Signature tote and the Fairway cap are the fastest to proof because both use the club's existing crest.
@@ -78,7 +78,7 @@ Hats and leather goods start at 100 units, bags and bottles at 200. A club's sho
 
 Brief 10 to 12 weeks before opening day or the member renewal date. Production takes 4 to 6 weeks after proof approval, and artwork and proofing come before that.
 
-### Which cap sells best in a pro shop?
+### Which cap fits a pro shop?
 
 The Fairway Golf Cap: performance twill, structured front panels for a crisp crest, and a stay-dry headband. The Regent Classic Cap is the dressier alternative and the usual member-gift cap.
 
@@ -88,4 +88,4 @@ Yes. Side or back embroidery carries the event name and year alongside the club 
 
 ### Can we match the club's colors?
 
-Yes. Every piece is produced in any custom color, including two-tone caps. Share Pantone references with the brief.
+We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made.

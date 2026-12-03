@@ -31,28 +31,24 @@ the live site. Nothing reaches `main` until you say "publish to live".
 Optional, recommended: **Settings → General → Access policy → Enable** to
 password-protect the preview URLs so only you see work in progress.
 
-## 2. Lead emails (Resend, free tier, ~10 min)
+## 2. Lead emails (Formspree)
 
-Forms already post to `/api/lead` (a Cloudflare Pages Function). To make it
-email you:
+Forms post from the browser to Formspree (`js/leads.js`). No Pages environment
+variables are required for delivery. The three forms notify
+info@hotelluxurysupply.com:
 
-1. https://resend.com → sign up (free: 3,000 emails/month).
-2. **Domains → Add domain** → `hotelluxurysupply.com` → add the DNS records it
-   shows (in Cloudflare DNS once the domain is there, or at your current
-   registrar). Until the domain is verified you can still test with the
-   default `onboarding@resend.dev` sender.
-3. **API Keys → Create** → copy the key.
-4. Cloudflare → your Pages project → **Settings → Environment variables →
-   Production** (and **Preview**): add
-   - `RESEND_API_KEY` = the key
-   - `LEAD_TO` = `info@hotelluxurysupply.com` (or any inbox; comma-separate for several)
-   - `LEAD_FROM` = `HL Supply Concierge <concierge@hotelluxurysupply.com>` (after domain verification; before that leave unset)
-   - `LEAD_AUTOREPLY` = leave unset. Every sender automatically receives "Your HL Supply request — next steps" (same-business-day promise). Set it to `off` to switch the courtesy reply off.
-   - Optional: paste a Calendly/Cal.com link into `config/site.json` → `contact.schedulingUrl` and the contact page's "Request a Call Back" button becomes "Book a Call" (tell Claude Code: "set the scheduling link to <url>").
-5. Redeploy (Deployments → ⋯ → Retry) and send a test from `/contact/`.
+- Quote, bespoke, and mockup → `xoedgglz` (HLS Quote & Bespoke)
+- Contact and concierge → `mgakggzj` (HLS Contact & Concierge)
+- Lookbook and sample kit → `mvkaeeqe` (HLS Lookbook & Samples)
 
-**Decision needed from you:** which inbox should receive leads? Default is
-info@hotelluxurysupply.com.
+In the Formspree project, allow every host that will submit:
+`dev.hotel-luxury-supply.pages.dev`, `hotelluxurysupply.com`, and
+`www.hotelluxurysupply.com`. `functions/api/lead.js` is an unused Resend
+rollback. It does not send these forms.
+
+Optional: paste a Calendly/Cal.com link into `config/site.json` →
+`contact.schedulingUrl` and the contact page's "Request a Call Back" button
+becomes "Book a Call".
 
 ## 3. Domain cutover (Phase 6.1, only when you say "go live")
 
