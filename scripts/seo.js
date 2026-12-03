@@ -297,7 +297,7 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [Bespoke Design Studio](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
     `- [About HL Supply](${SITE}/about/)`,
     `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,
-    `- [Contact the concierge](${SITE}/contact/)`,
+    `- [Talk to a project lead](${SITE}/contact/)`,
     `- [Buying guides](${SITE}/guides/)`,
     `- [Glossary of customization terms](${SITE}/glossary/)`,
     `- [Collections](${SITE}/collections/): curated sets by guest moment (poolside, beach club, spa suite, golf and club, sports and wellness)`,

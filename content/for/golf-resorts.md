@@ -58,7 +58,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit. Working backwar
 | Production | Caps, totes, bottles, and leather pieces held to our quality standard before they ship | 4–6 weeks after proof approval |
 | Delivery | Individually wrapped; member gifts boxed on request; cart and locker stock staged | 1–2 weeks before the season |
 
-Share the opening date or renewal date in the quote notes and the concierge plans the schedule to it. For a late brief, the Signature tote and the Fairway cap are the fastest to proof because both use the club's existing crest.
+Share the opening date or renewal date in the quote notes and a project lead plans the schedule to it. For a late brief, the Signature tote and the Fairway cap are the fastest to proof because both use the club's existing crest.
 
 ## Presentation
 

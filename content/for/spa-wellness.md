@@ -41,7 +41,7 @@ A bottle in the treatment suite is usually 350 ml, slim and carafe-like; a bottl
 
 ## Quantities and tiers
 
-The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Quantity tiers are on each product page and confirmed at quote review. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; the concierge shows the tiers side by side before anything is confirmed.
+The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Quantity tiers are on each product page and confirmed at quote review. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; a project lead shows the tiers side by side before anything is confirmed.
 
 ## Timeline
 

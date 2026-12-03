@@ -81,7 +81,7 @@ const BESPOKE_META = {
 };
 const QUOTE_META = {
   title: "Quote Cart | HL Supply",
-  description: "Review your project selections and submit them to the HL Supply concierge for a formal quote and proof.",
+  description: "Review your project selections and submit them to a project lead for a formal quote and proof.",
   path: "/quote/",
   noindex: true
 };

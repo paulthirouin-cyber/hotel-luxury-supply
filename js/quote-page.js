@@ -215,7 +215,7 @@ window.HLQuotePage = (function () {
       '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded artwork files"></ul>' +
       '  <input type="text" name="website" id="q-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '  <div class="qerror" id="upError" role="alert" hidden></div>' +
-      '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to Concierge</button>' +
+      '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to a project lead</button>' +
       '  <p class="qnote">Our team reviews artwork, customization, quantities, and production requirements, then follows up with a formal quote and proof.</p>' +
       "</section>"
     );
@@ -239,7 +239,7 @@ window.HLQuotePage = (function () {
     return (
       '<div class="qsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <h1>Your selections have been sent to the concierge.</h1>" +
+      "  <h1>Your selections have been sent to your project lead.</h1>" +
       "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
@@ -379,7 +379,7 @@ window.HLQuotePage = (function () {
     if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Instant Quote PDF", { ref: data.ref, lines: data.lines ? data.lines.length : 0 });
     Q.setLead(Q.buildLead(data.lines, data.summary));
     if (window.HLCatalog && window.HLCatalog.toast) {
-      window.HLCatalog.toast("Your instant quote has been generated. Submit to Concierge when you\u2019re ready for formal review.");
+      window.HLCatalog.toast("Your instant quote has been generated. Submit to a project lead when you\u2019re ready for formal review.");
     }
   }
 
@@ -394,7 +394,7 @@ window.HLQuotePage = (function () {
     }
     var missing = missingDetails();
     if (missing.length) {
-      showError("pdError", "Please complete your project details before submitting to the concierge.", missing);
+      showError("pdError", "Please complete your project details before submitting to a project lead.", missing);
       return;
     }
     if (quantityMissing()) {
@@ -684,7 +684,7 @@ window.HLQuotePage = (function () {
     root.innerHTML =
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
-      "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to the HL Supply concierge team.</p>" +
+      "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
       '  <p class="qhead__note">Instant quotes are preliminary. Final pricing is confirmed after artwork, customization, shipping, and production review.</p>' +
       "</header>" +
       '<div class="qgrid">' +

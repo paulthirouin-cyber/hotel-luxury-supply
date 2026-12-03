@@ -32,7 +32,7 @@ window.HLLeads = (function () {
 
   var SUBJECT_LABEL = {
     quote: "Quote", bespoke: "Bespoke request", mockup: "Mockup request", contact: "Contact message",
-    concierge: "Concierge request", lookbook: "Lookbook request", "sample-kit": "Sample kit request"
+    concierge: "Project lead request", lookbook: "Lookbook request", "sample-kit": "Sample kit request"
   };
 
   var CONTACT_EMAIL = "info@hotelluxurysupply.com";

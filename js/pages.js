@@ -51,7 +51,7 @@ window.HL_PAGES = (function () {
       "  <h2>" + esc(title) + "</h2>" +
       "  <p>" + esc(copy) + "</p>" +
       '  <div class="btn-row">' +
-      '    <a class="btn btn--solid" href="' + U("#/contact") + '">Speak with the Concierge</a>' +
+      '    <a class="btn btn--solid" href="' + U("#/contact") + '">Talk to a project lead</a>' +
       '    <a class="btn" href="' + U("#/products") + '">Explore Products</a>' +
       "  </div>" +
       "</section>"
@@ -123,7 +123,7 @@ window.HL_PAGES = (function () {
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
       "Once the proof is approved, production begins. Each piece is made with a specialist manufacturing partner to the approved specification. Every piece is held to our quality standard before it ships.",
-      "Your part: proof approval. Ours: production, quality review, and updates from the concierge.",
+      "Your part: proof approval. Ours: production, quality review, and updates from your project lead.",
       "4–6 weeks after proof approval"],
     ["IV", "Deliver", "Arrive at the property",
       "Goods are packed individually, with custom gift packaging where specified, and shipped to the destination named in your quote. Staged deliveries can be planned for large amenity programs.",
@@ -149,28 +149,28 @@ window.HL_PAGES = (function () {
     return (
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
-        "Four steps, one concierge. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
+        "Four steps, one project lead. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
       '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
       '<table class="ptable">' +
       "<thead><tr><th scope=\"col\">Milestone</th><th scope=\"col\">What happens</th><th scope=\"col\">Typical timing</th></tr></thead>" +
       "<tbody>" +
-      "<tr><th scope=\"row\">Brief</th><td>Direction, quantity, and artwork shared with the concierge</td><td>Day one</td></tr>" +
+      "<tr><th scope=\"row\">Brief</th><td>Direction, quantity, and artwork shared with a project lead</td><td>Day one</td></tr>" +
       "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, materials, and packaging confirmed</td><td>Confirmed with your quote</td></tr>" +
       "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>4–6 weeks after proof approval</td></tr>" +
       "<tr><th scope=\"row\">Delivery</th><td>Shipping to the destination in your quote</td><td>Quoted per destination</td></tr>" +
       "</tbody></table>" +
-      "<p class=\"page-note\">For an opening, a tournament, or a seasonal launch, share the date in your quote or bespoke request and the concierge will build the schedule backwards from it.</p>" +
+      "<p class=\"page-note\">For an opening, a tournament, or a seasonal launch, share the date in your quote or bespoke request and your project lead will build the schedule backwards from it.</p>" +
       "</section>" +
       '<section class="page-section">' +
       "<h2>Minimums and quantity tiers</h2>" +
       "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
-      conciergeCTA("Start with a conversation.", "Send the brief, the date, and the quantity you have in mind. The concierge replies with product direction and next steps.")
+      conciergeCTA("Start with a conversation.", "Send the brief, the date, and the quantity you have in mind. A project lead replies with product direction and next steps.")
     );
   }
 
@@ -182,8 +182,8 @@ window.HL_PAGES = (function () {
     var options = PROJECT_TYPES.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("");
     return (
       crumbs("Contact") +
-      hero("HL Supply / Concierge", "Speak with the concierge.",
-        "Tell us about the property and the moment you have in mind. The concierge replies with a direction, the questions that shape it, and what it would take to make.") +
+      hero("HL Supply / Project lead", "Talk to a project lead.",
+        "Tell us about the property and the moment you have in mind. A project lead replies with a direction, the questions that shape it, and what it would take to make.") +
       '<div class="contact-grid">' +
       '  <aside class="contact-card">' +
       "    <h2>HL Supply</h2>" +
@@ -209,12 +209,12 @@ window.HL_PAGES = (function () {
       '      <div class="qd-field qd-field--wide" data-field="message"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required placeholder="The property, the guest moment, the products you have in mind, quantity, and timing."></textarea></div>' +
       '      <input type="text" name="website" id="cf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '      <div class="qerror" id="cfError" role="alert" hidden></div>' +
-      '      <button type="submit" class="btn btn--solid qaction" id="cfSubmit">Send to Concierge</button>' +
-      '      <p class="qnote">Reviewed by the concierge team. We reply the same business day, usually with a few questions to shape the direction.</p>' +
+      '      <button type="submit" class="btn btn--solid qaction" id="cfSubmit">Send to a project lead</button>' +
+      '      <p class="qnote">Reviewed by a project lead. We reply the same business day, usually with a few questions to shape the direction.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="contactSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "      <h2>The concierge has your request.</h2>" +
+      "      <h2>Your project lead has your request.</h2>" +
       "      <p>We'll reply the same business day. In the meantime, the catalog and the Bespoke Design Studio are open.</p>" +
       '      <div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + HOME() + '">Back to Home</a></div>' +
       "    </div>" +
@@ -229,7 +229,7 @@ window.HL_PAGES = (function () {
     var sched = CFG.contact && CFG.contact.schedulingUrl;
     return (
       '<div class="contact-actions">' +
-      '  <a class="btn btn--solid" href="tel:' + CONTACT.phoneHref + '">Call the Concierge</a>' +
+      '  <a class="btn btn--solid" href="tel:' + CONTACT.phoneHref + '">Call a project lead</a>' +
       (sched
         ? '  <a class="btn" href="' + esc(sched) + '" target="_blank" rel="noopener">Book a Call</a>'
         : '  <a class="btn" href="mailto:' + CONTACT.email + '?subject=' + encodeURIComponent("Call request from hotelluxurysupply.com") + '">Request a Call Back</a>') +
@@ -328,7 +328,7 @@ window.HL_PAGES = (function () {
       '      <div class="btn-row"><a class="btn btn--solid" id="lbDownload" href="' + A(LOOKBOOK_PDF) + '" download="HL-Supply-Lookbook.pdf">Download the Lookbook (PDF)</a><a class="btn" href="' + U("#/products") + '">Explore the Catalog</a></div>' +
       '      <div class="lookbook-samples" id="lbSamples">' +
       "        <h3>Prefer to hold the materials?</h3>" +
-      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and the concierge will reply the same business day.</p>" +
+      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and your project lead will reply the same business day.</p>" +
       '        <button type="button" class="btn" id="lbSampleKit">Request the Sample Kit</button>' +
       "      </div>" +
       "    </div>" +
@@ -406,7 +406,7 @@ window.HL_PAGES = (function () {
         HL.busy(kit, false);
         if (!res.ok) { HL.showFailure(kerr, res); return; }
         if (HL.track) HL.track("Sample Kit Request");
-        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will be in touch the same business day to confirm the kit and the delivery address.</p>";
+        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>Your project lead will be in touch the same business day to confirm the kit and the delivery address.</p>";
       });
     });
   }
@@ -419,9 +419,9 @@ window.HL_PAGES = (function () {
       hero("HL Supply / Legal", "Privacy notice", "How HL Supply handles the information you share when you request a quote, a mockup, or a conversation.") +
       '<div class="page-body page-body--legal">' +
       '<p class="page-note">Last updated October 2026. This notice is a plain-language summary; a formal policy prepared with counsel will replace it before launch.</p>' +
-      "<h2>What we collect</h2><p>When you build a quote, submit a bespoke or mockup request, or contact the concierge, we collect the details you enter: your name, email, telephone, property or company, project details, quantities, delivery destination, and any artwork or reference files you upload. Quote and project selections are also stored in your browser so you can return to them.</p>" +
+      "<h2>What we collect</h2><p>When you build a quote, submit a bespoke or mockup request, or contact a project lead, we collect the details you enter: your name, email, telephone, property or company, project details, quantities, delivery destination, and any artwork or reference files you upload. Quote and project selections are also stored in your browser so you can return to them.</p>" +
       "<h2>How we use it</h2><p>We use this information to prepare quotes, mockups, proofs, and production plans, to reply to your requests, and to coordinate delivery. We do not sell personal information, and we do not use it for advertising.</p>" +
-      "<h2>Who sees it</h2><p>Your request is delivered to the HL Supply concierge team by email. Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to us by email. The service that hosts this website processes that data only on our behalf.</p>" +
+      "<h2>Who sees it</h2><p>Your request is delivered to a project lead by email. Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to us by email. The service that hosts this website processes that data only on our behalf.</p>" +
       "<h2>Cookies and analytics</h2><p>This site sets no advertising cookies. Browser storage is used only to keep your quote cart and project details between visits. Privacy-respecting, cookie-free analytics may be used to understand which pages are read.</p>" +
       "<h2>Your choices</h2><p>To review, correct, or delete information you have shared, write to <a href=\"mailto:" + CONTACT.email + "\">" + CONTACT.email + "</a>. Clearing your browser storage removes locally saved quote selections.</p>" +
       "</div>"
@@ -466,8 +466,8 @@ window.HL_PAGES = (function () {
     },
     contact: {
       path: "/contact/",
-      title: "Contact the Concierge | HL Supply",
-      description: "Contact HL Supply for custom branded guest goods: info@hotelluxurysupply.com, +1 (347) 669-4417. Send a request and the concierge replies with product direction.",
+      title: "Talk to a Project Lead | HL Supply",
+      description: "Contact HL Supply for custom branded guest goods: info@hotelluxurysupply.com, +1 (347) 669-4417. Send a request and a project lead replies with product direction.",
       keywords: ["contact HL Supply", "hotel luxury supply contact"],
       schemaType: "ContactPage",
       crumb: "Contact",
@@ -487,7 +487,7 @@ window.HL_PAGES = (function () {
     privacy: {
       path: "/privacy/",
       title: "Privacy Notice | HL Supply",
-      description: "How HL Supply handles the information shared through quotes, bespoke requests, and concierge messages.",
+      description: "How HL Supply handles the information shared through quotes, bespoke requests, and project lead messages.",
       schemaType: "WebPage",
       crumb: "Privacy",
       noindex: true,
@@ -531,7 +531,7 @@ window.HL_PAGES = (function () {
       hero("HL Supply / " + label,
         isGlossary ? "Hospitality customization glossary" : (seg[0] === "for" ? "Custom goods by property and event" : "Buying guides"),
         "This content is generated for the published site. Open the preview deployment to read it, or continue to the catalog.") +
-      '<div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + U("#/contact") + '">Speak with the Concierge</a></div>';
+      '<div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + U("#/contact") + '">Talk to a project lead</a></div>';
     mount.setAttribute("data-page", seg.join("/"));
   }
 
