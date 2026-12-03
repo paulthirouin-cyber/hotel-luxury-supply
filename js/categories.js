@@ -51,7 +51,7 @@ window.HL_CATEGORIES = [
     keywords: ["custom resort hats","embroidered hotel caps","golf club hats with logo"],
     tagline: "Bespoke Embroidered Detail",
     image: A("assets/catalog/cat-hats.jpg"),
-    imageSquare: A("assets/catalog/cat-hats-square.jpg"), // near-square crop for the homepage feature/small cards
+    imageSquare: A("assets/catalog/cat-hats-square.jpg"), // 4:3 card crop (1024x768 from the hero, window starts 256px down) so the small card shows the whole cap with stone under the brim
     catalogSubtitle: "Embroidered caps and sun-ready silhouettes for clubs, courses, cabanas, and guest retail.",
     catalogIntro: "Structured caps and relaxed sun shapes, with an embroidered mark. The one piece a guest wears in public, so the crest, the color and the fit are decided together.",
     name: "Hats",
