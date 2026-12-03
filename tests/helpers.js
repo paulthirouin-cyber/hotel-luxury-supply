@@ -85,4 +85,23 @@ function harness(name) {
 const click = (win, el) => el.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
 const type = (win, el, v) => { el.value = v; el.dispatchEvent(new win.Event("input", { bubbles: true })); };
 
-module.exports = { ROOT, read, exists, stub, catalogDom, homeDom, previewDom, data, harness, click, type };
+/** Stub window.fetch as Formspree: records every POST (FormData parsed), answers 200 (or fails on request). */
+function spyFormspree(win) {
+  const sent = [];
+  sent.mode = "ok"; // "ok" | "500" | "network"
+  win.fetch = (url, opts) => {
+    const fields = {}, files = [];
+    for (const [k, v] of opts.body.entries()) {
+      if (typeof v === "object" && v && v.name !== undefined && v.size !== undefined) files.push({ field: k, name: v.name, size: v.size });
+      else fields[k] = k in fields ? fields[k] + "\n" + v : v;
+    }
+    sent.push({ url, accept: opts.headers && opts.headers.Accept, fields, files, type: fields.form_type, isFormData: opts.body instanceof win.FormData });
+    if (sent.mode === "network") return Promise.reject(new Error("offline"));
+    if (sent.mode === "500") return Promise.resolve({ ok: false, status: 500 });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
+  return sent;
+}
+const flush = () => new Promise((r) => setTimeout(r, 25));
+
+module.exports = { spyFormspree, flush, ROOT, read, exists, stub, catalogDom, homeDom, previewDom, data, harness, click, type };

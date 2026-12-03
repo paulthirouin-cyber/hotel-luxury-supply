@@ -61,6 +61,7 @@
     '        <label for="cbellMessage">Message</label>' +
     '        <textarea id="cbellMessage" name="message"></textarea>' +
     "      </div>" +
+    '      <div class="cbell-error" id="cbellError" role="alert" hidden></div>' +
     '      <button type="submit" class="cbell-submit">Send Request</button>' +
     "    </form>" +
     '    <div class="cbell-success" role="status">' +
@@ -211,20 +212,27 @@
       return;
     }
 
-    if (window.HLLeads) {
-      window.HLLeads.send("concierge", {
-        name: name.value.trim(), email: email.value.trim(),
-        property: (document.getElementById("cbellProperty") || {}).value || "",
-        projectType: (document.getElementById("cbellType") || {}).value || "",
-        message: (document.getElementById("cbellMessage") || {}).value || ""
-      });
-    }
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Concierge Submit");
-    drawer.classList.add("is-sent");
-    var status = drawer.querySelector(".cbell-success p");
-    if (status) status.setAttribute("tabindex", "-1");
-    window.setTimeout(function () {
-      if (status) status.focus();
-    }, 60);
+    var HL = window.HLLeads;
+    var submitBtn = form.querySelector(".cbell-submit");
+    var errBox = document.getElementById("cbellError");
+    if (submitBtn.disabled) return;
+    HL.clearFailure(errBox);
+    HL.busy(submitBtn, true);
+    HL.send("concierge", {
+      name: name.value.trim(), email: email.value.trim(),
+      property: (document.getElementById("cbellProperty") || {}).value || "",
+      projectType: (document.getElementById("cbellType") || {}).value || "",
+      message: (document.getElementById("cbellMessage") || {}).value || ""
+    }).then(function (res) {
+      HL.busy(submitBtn, false);
+      if (!res.ok) { HL.showFailure(errBox, res); return; }
+      if (HL.track) HL.track("Concierge Submit");
+      drawer.classList.add("is-sent");
+      var status = drawer.querySelector(".cbell-success p");
+      if (status) status.setAttribute("tabindex", "-1");
+      window.setTimeout(function () {
+        if (status) status.focus();
+      }, 60);
+    });
   });
 })();

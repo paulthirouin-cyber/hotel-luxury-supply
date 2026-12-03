@@ -337,23 +337,41 @@ window.HLQuotePage = (function () {
       showError("pdError", "Please add an approximate quantity for each piece.", []);
       return;
     }
+    var HL = window.HLLeads;
+    var btn = document.getElementById("btnSubmit");
+    if (btn && btn.disabled) return;
+    var files = sessionFiles.slice();
+    var check = HL.checkFiles(files);
+    if (!check.ok) { HL.showFailure(document.getElementById("upError"), check); return; }
     var sub = {
       ref: Q.ensureRef(),
       email: (Q.details().email || "").trim(),
-      fileNames: sessionFiles.map(function (f) { return f.name; }),
+      fileNames: files.map(function (f) { return f.name; }),
       submittedAt: new Date().toISOString()
     };
-    Q.setSubmission(sub);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Quote Submit", { ref: sub.ref, lines: sub.items ? sub.items.length : 0 });
-    if (window.HLLeads) {
-      window.HLLeads.send("quote", {
-        ref: sub.ref, email: sub.email, fileNames: sub.fileNames, submittedAt: sub.submittedAt,
-        details: Q.details(), lead: Q.lead ? Q.lead() : null,
-        items: Q.items().map(function (it) { var p = prod(it.slug); return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" }; })
-      });
-    }
-    render();
-    window.scrollTo(0, 0);
+    var d = Q.details();
+    var payload = {
+      ref: sub.ref, email: sub.email, submittedAt: sub.submittedAt,
+      details: d,
+      items: Q.items().map(function (it) {
+        var p = prod(it.slug);
+        return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" };
+      }),
+      attachedFiles: sub.fileNames
+    };
+    HL.busy(btn, true);
+    HL.send("quote", payload, {
+      reference: sub.ref,
+      subject: "HL Supply \u2014 Quote " + sub.ref + (d.property ? " \u2014 " + d.property : ""),
+      files: { logo: files }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(document.getElementById("upError"), res); return; }
+      Q.setSubmission(sub);
+      if (HL.track) HL.track("Quote Submit", { ref: sub.ref, lines: payload.items.length });
+      render();
+      window.scrollTo(0, 0);
+    });
   }
 
   function renderFileList() {
@@ -365,9 +383,15 @@ window.HLQuotePage = (function () {
   }
 
   function addFiles(fileList) {
-    for (var i = 0; i < fileList.length; i++) sessionFiles.push(fileList[i]);
+    var rejected = null;
+    for (var i = 0; i < fileList.length; i++) {
+      var chk = window.HLLeads ? window.HLLeads.checkFiles([fileList[i]]) : { ok: true };
+      if (!chk.ok && chk.reason === "file-too-large") { rejected = chk; continue; } // never queued, so it cannot block the submit
+      sessionFiles.push(fileList[i]);
+    }
     renderFileList();
     clearError("upError");
+    if (rejected) window.HLLeads.showFailure(document.getElementById("upError"), rejected);
   }
 
   /* ---------------- events (bound once) ---------------- */

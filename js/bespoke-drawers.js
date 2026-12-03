@@ -347,21 +347,37 @@ window.HLBespokeDrawers = (function () {
         inspirationFiles: state.inspo.map(function (f) { return f.name; })
       }
     );
-    B.save(submission);
-    if (window.HLLeads) window.HLLeads.send(state.mode === "mockup" ? "mockup" : "bespoke", submission);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track(state.mode === "mockup" ? "Mockup Request" : "Bespoke Submit", { source: "drawer", product: p.slug });
+    var HL = window.HLLeads;
+    var btn = document.getElementById("bdSubmit");
+    if (btn && btn.disabled) return;
+    var errBox = document.getElementById("bdError");
+    var check = HL.checkFiles(state.files.concat(state.inspo));
+    if (!check.ok) { HL.showFailure(errBox, check); return; }
+    var kind = state.mode === "mockup" ? "mockup" : "bespoke";
+    HL.busy(btn, true);
+    HL.send(kind, submission, {
+      reference: submission.reference,
+      subject: "HL Supply \u2014 " + (kind === "mockup" ? "Mockup request " : "Bespoke request ") + submission.reference +
+        " \u2014 " + p.name + (submission.contact.property ? " \u2014 " + submission.contact.property : ""),
+      files: { logo: state.files, inspiration: state.inspo }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(errBox, res); return; }
+      B.save(submission);
+      if (HL.track) HL.track(state.mode === "mockup" ? "Mockup Request" : "Bespoke Submit", { source: "drawer", product: p.slug });
 
-    var body = document.getElementById("bdrBody");
-    var msg = state.mode === "mockup"
-      ? "Your mockup request for " + p.name + " has been sent."
-      : "Your bespoke inquiry for " + p.name + " has been sent to the concierge.";
-    body.innerHTML =
-      '<div class="bdr__success">' +
-      '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <p>" + esc(msg) + "</p>" +
-      '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(submission.reference) + "</dd></div></dl>" +
-      '  <button type="button" class="btn btn--solid" id="bdrDone">Done</button>' +
-      "</div>";
+      var body = document.getElementById("bdrBody");
+      var msg = state.mode === "mockup"
+        ? "Your mockup request for " + p.name + " has been sent."
+        : "Your bespoke inquiry for " + p.name + " has been sent to the concierge.";
+      body.innerHTML =
+        '<div class="bdr__success">' +
+        '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
+        "  <p>" + esc(msg) + "</p>" +
+        '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(submission.reference) + "</dd></div></dl>" +
+        '  <button type="button" class="btn btn--solid" id="bdrDone">Done</button>' +
+        "</div>";
+    });
   }
 
   /* ---------------- trigger delegation ---------------- */

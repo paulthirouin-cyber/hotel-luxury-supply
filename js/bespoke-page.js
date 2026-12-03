@@ -385,14 +385,27 @@ window.HLBespokePage = (function () {
         inspirationFiles: inspoFiles.map(function (f) { return f.name; })
       }
     );
-    B.save(submission);
-    if (window.HLLeads) window.HLLeads.send("bespoke", submission);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Bespoke Submit", { source: "bespoke-page" });
-    var root = mount();
-    if (root) {
-      root.innerHTML = successHTML(submission.reference);
-      window.scrollTo(0, 0);
-    }
+    var HL = window.HLLeads;
+    var btn = document.getElementById("bfSubmit");
+    if (btn && btn.disabled) return;
+    var check = HL.checkFiles(logoFiles.concat(inspoFiles));
+    if (!check.ok) { HL.showFailure(box, check); return; }
+    HL.busy(btn, true);
+    HL.send("bespoke", submission, {
+      reference: submission.reference,
+      subject: "HL Supply \u2014 Bespoke request " + submission.reference + (submission.contact.property ? " \u2014 " + submission.contact.property : ""),
+      files: { logo: logoFiles, inspiration: inspoFiles }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(box, res); return; }
+      B.save(submission);
+      if (HL.track) HL.track("Bespoke Submit", { source: "bespoke-page" });
+      var root = mount();
+      if (root) {
+        root.innerHTML = successHTML(submission.reference);
+        window.scrollTo(0, 0);
+      }
+    });
   }
 
   /* ---------------- events (bound once) ---------------- */

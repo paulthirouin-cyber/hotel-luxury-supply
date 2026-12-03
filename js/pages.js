@@ -242,9 +242,11 @@ window.HL_PAGES = (function () {
     var form = root.querySelector("#contactForm");
     if (!form || form.__bound) return;
     form.__bound = true;
+    var HL = window.HLLeads;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = root.querySelector("#cfError");
+      if (form.querySelector("#cfSubmit").disabled) return;
       var name = form.querySelector("#cf-name"), email = form.querySelector("#cf-email"), msg = form.querySelector("#cf-message");
       var missing = [];
       [name, email, msg].forEach(function (el) {
@@ -258,7 +260,7 @@ window.HL_PAGES = (function () {
         err.hidden = false;
         return;
       }
-      err.hidden = true;
+      HL.clearFailure(err);
       var payload = {
         name: name.value.trim(), email: email.value.trim(),
         phone: (form.querySelector("#cf-phone").value || "").trim(),
@@ -267,13 +269,18 @@ window.HL_PAGES = (function () {
         message: msg.value.trim(),
         website: (form.querySelector("#cf-website") || {}).value || ""
       };
-      if (window.HLLeads) window.HLLeads.send("contact", payload);
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Contact Submit", { projectType: payload.projectType });
-      form.hidden = true;
-      var ok = root.querySelector("#contactSuccess");
-      ok.hidden = false;
-      var h = ok.querySelector("h2");
-      if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      var btn = form.querySelector("#cfSubmit");
+      HL.busy(btn, true);
+      HL.send("contact", payload).then(function (res) {
+        HL.busy(btn, false);
+        if (!res.ok) { HL.showFailure(err, res); return; }
+        if (HL.track) HL.track("Contact Submit", { projectType: payload.projectType });
+        form.hidden = true;
+        var ok = root.querySelector("#contactSuccess");
+        ok.hidden = false;
+        var h = ok.querySelector("h2");
+        if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      });
     });
     form.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
@@ -335,9 +342,11 @@ window.HL_PAGES = (function () {
     if (!form || form.__bound) return;
     form.__bound = true;
     var details = null;
+    var HL = window.HLLeads;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = root.querySelector("#lbError");
+      if (form.querySelector("#lbSubmit").disabled) return;
       var name = form.querySelector("#lb-name"), email = form.querySelector("#lb-email");
       var missing = [];
       [name, email].forEach(function (el) {
@@ -347,19 +356,24 @@ window.HL_PAGES = (function () {
         if (bad) missing.push(field ? field.querySelector("label").textContent.replace(/\(optional\)/, "").trim() : el.id);
       });
       if (missing.length) { err.textContent = "Please complete: " + missing.join(", ") + "."; err.hidden = false; return; }
-      err.hidden = true;
+      HL.clearFailure(err);
       details = {
         name: name.value.trim(), email: email.value.trim(),
         property: (form.querySelector("#lb-property").value || "").trim(),
         website: (form.querySelector("#lb-website") || {}).value || ""
       };
-      if (window.HLLeads) window.HLLeads.send("lookbook", details);
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Lookbook Request");
-      form.hidden = true;
-      var ok = root.querySelector("#lookbookSuccess");
-      ok.hidden = false;
-      var h = ok.querySelector("h2");
-      if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      var btn = form.querySelector("#lbSubmit");
+      HL.busy(btn, true);
+      HL.send("lookbook", details).then(function (res) {
+        HL.busy(btn, false);
+        if (!res.ok) { HL.showFailure(err, res); return; }
+        if (HL.track) HL.track("Lookbook Request");
+        form.hidden = true;
+        var ok = root.querySelector("#lookbookSuccess");
+        ok.hidden = false;
+        var h = ok.querySelector("h2");
+        if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+      });
     });
     form.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
@@ -373,10 +387,23 @@ window.HL_PAGES = (function () {
     if (kit) kit.addEventListener("click", function () {
       var payload = details || {};
       payload = { name: payload.name || "", email: payload.email || "", property: payload.property || "", request: "sample kit" };
-      if (window.HLLeads) window.HLLeads.send("sample-kit", payload);
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Sample Kit Request");
       var box = root.querySelector("#lbSamples");
-      if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will confirm the kit and the delivery address by email.</p>";
+      var kerr = box && box.querySelector(".qerror");
+      if (box && !kerr) {
+        kerr = document.createElement("div");
+        kerr.className = "qerror";
+        kerr.setAttribute("role", "alert");
+        kerr.hidden = true;
+        box.appendChild(kerr);
+      }
+      HL.clearFailure(kerr);
+      HL.busy(kit, true);
+      HL.send("sample-kit", payload).then(function (res) {
+        HL.busy(kit, false);
+        if (!res.ok) { HL.showFailure(kerr, res); return; }
+        if (HL.track) HL.track("Sample Kit Request");
+        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>The concierge will confirm the kit and the delivery address by email.</p>";
+      });
     });
   }
 
