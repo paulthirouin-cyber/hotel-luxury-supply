@@ -190,9 +190,28 @@
     );
   }
 
+  // First tier is the "From" line. A later tier adds the smaller "As low as" line.
+  // No ladder (or a null first price) stays the generic quote fallback.
+  // The MOQ row above is unchanged; this block does not repeat it.
+  function cardPriceHTML(product) {
+    var tiers = product.tiers || [];
+    var first = tiers[0];
+    if (!first || typeof first.price !== "number") {
+      return '<p class="pcard__pricing-note">Request a quote</p>';
+    }
+    var unit = esc(product.unitLabel || "units");
+    var html =
+      '<p class="pcard__pricing-note">' +
+      '<span class="pcard__from">From ' + P.formatUnit(first.price) + " at " + P.formatQty(first.qty) + " " + unit + "</span>";
+    var last = tiers[tiers.length - 1];
+    if (tiers.length > 1 && last && typeof last.price === "number") {
+      html += '<span class="pcard__low">As low as ' + P.formatUnit(last.price) + " at " + P.formatQty(last.qty) + "+</span>";
+    }
+    return html + "</p>";
+  }
+
   function cardHTML(product) {
     var moq = product.moq;
-    var res = P.resolve(product, moq);
     var cat = catBySlug(product.category);
     return (
       '<article class="pcard" data-product="' + product.slug + '">' +
@@ -207,7 +226,7 @@
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(moq) + " " + esc(product.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(product.customization.join(", ")) + "</dd></div>" +
       "    </dl>" +
-      '    <p class="pcard__pricing-note">' + (hasListPrice(product) ? "Quantity pricing shown on the product page." : "Request a quote") + "</p>" +
+      cardPriceHTML(product) +
       '    <div class="pcard__ctas pcard__ctas--single">' +
       '      <a class="tlink" href="' + U("#/products/" + product.category + "/" + product.slug) + '">View Details</a>' +
       "    </div>" +
@@ -295,10 +314,6 @@
     var summary = scope.querySelector('[data-summary="' + slug + '"]');
     if (summary) summary.innerHTML = summaryHTML(product, res, qty, summary.hasAttribute("data-detail"));
     if (input) syncQtyStep(input, product);
-  }
-
-  function hasListPrice(product) {
-    return (product.tiers || []).some(function (t) { return typeof t.price === "number"; });
   }
 
   function tierPriceText(price) {
