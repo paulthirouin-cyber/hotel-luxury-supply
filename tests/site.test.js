@@ -210,9 +210,9 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(prodBy["zenith-yoga-mat"].tiers.length === 1 && prodBy["zenith-yoga-mat"].tiers[0].price === 18.99, "yoga mat is a single published tier");
   t.ok(prodBy["fairway-golf-cap"].tiers[0].price === 25 && prodBy["aero-sports-cap"].tiers[0].price === 23.5 && prodBy["regent-classic-cap"].tiers[0].price === 22 && prodBy["heritage-dad-hat"].tiers[0].price === 20.5 && prodBy["summit-trucker-hat"].tiers[0].price === 19 && prodBy["fairway-golf-cap"].moq === 100, "caps ranked Fairway, Aero, Regent, Heritage, Summit from a 100 minimum");
   t.ok(prodBy["marquis-bottle"].tiers[0].price === 17.99 && prodBy["marquis-bottle"].moq === 200 && prodBy["lumiere-bottle"].tiers[2].price === 15.49, "bottles open at 200 for $17.99");
-  t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers[0].price === 14.5 && prodBy["concierge-valet-tray"].tiers[1].price === 13.75, "valet tray has a 100 tier at $14.50");
+  t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers.map((tier) => tier.price).join() === "14.5,13.25,12.25,11.25,10.49", "valet tray ladder");
   t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
-  t.ok(prodBy["hideaway-tissue-box-cover"].tiers.map((tier) => tier.price).join() === "59,52,45,39" && prodBy["vanity-bathroom-box"].tiers[0].price === 89 && prodBy["vanity-bathroom-box"].tiers[3].price === 59, "tissue cover revised, bathroom box unchanged");
+  t.ok(prodBy["hideaway-tissue-box-cover"].tiers.map((tier) => tier.price).join() === "59,52,45,39" && prodBy["vanity-bathroom-box"].tiers.map((tier) => tier.price).join() === "65,57,49,43", "tissue cover and vanity box ladders");
   t.ok(prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella has a 200 tier at $23.75");
   const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
   t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
