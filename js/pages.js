@@ -82,7 +82,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       "<section class=\"page-section\" id=\"starting-point\">" +
       "<h2>The catalog is a starting point, not a limit</h2>" +
-      "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply has a full design team able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
+      "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply brings a team of designers together for each project, able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
       "<p>If a property has an original concept, a sketch, a reference image, or simply an idea, our team can collaborate to bring it to life from the ground up. Every concept is evaluated with materials, production feasibility, quantities, and commercial requirements in mind.</p>" +
       '<p><a class="tlink" href="' + U("#/bespoke") + '">Visit the Bespoke Design Studio</a></p>' +
       "</section>" +
