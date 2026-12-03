@@ -14,12 +14,12 @@ const ORG = {
   url: SITE + "/",
   description: "Bespoke product design, development, and supply for luxury hospitality: guest goods designed around the identity of hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
-  telephone: "+1-347-669-4417",
+  telephone: "+1-302-203-9882",
   contactPoint: [{
     "@type": "ContactPoint",
     contactType: "sales",
     email: "info@hotelluxurysupply.com",
-    telephone: "+1-347-669-4417",
+    telephone: "+1-302-203-9882",
     availableLanguage: ["English"]
   }],
   knowsAbout: ["custom hotel amenities", "branded resort merchandise", "bespoke hospitality products", "hotel pet amenities", "embroidery", "debossing", "laser etching"]
@@ -288,7 +288,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
     "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
     "- Lead time: 4–6 weeks after proof approval, plus delivery.",
-    "- Contact: info@hotelluxurysupply.com · +1 (347) 669-4417",
+    "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882",
     "",
     "## Pages",
     "",

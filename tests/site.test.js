@@ -431,7 +431,7 @@ for (const slug of PAGE_SLUGS) {
   t.ok(!doc.getElementById("contactSuccess").hidden && doc.getElementById("contactForm").hidden, "contact: success state");
   t.ok(sent.length === 1 && sent[0].url === "/api/lead" && sent[0].body.type === "contact" && sent[0].body.payload.email === "paul@grandriviera.com", "contact: lead POSTed");
   t.ok(win.HLLeads.outbox().length === 1 && win.HLLeads.outbox()[0].type === "contact", "contact: lead mirrored to local outbox");
-  t.ok(doc.querySelector('.contact-actions a[href="tel:+13476694417"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
+  t.ok(doc.querySelector('.contact-actions a[href="tel:+13022039882"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
 }
 {
   // Phase 9.5: scheduling link is config-driven

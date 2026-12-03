@@ -179,7 +179,7 @@ for (const url of PAGES) {
 }
 {
   const doc = staticDom("/contact/").window.document;
-  t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13476694417"]'), "contact: form + NAP in source");
+  t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13022039882"]'), "contact: form + NAP in source");
 }
 {
   const doc = staticDom("/").window.document;
@@ -546,7 +546,7 @@ for (const c of COLS) {
   const doc = staticDom("/contact/").window.document;
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
   const sched = cfg.contact && cfg.contact.schedulingUrl;
-  t.ok(doc.querySelector('.contact-actions a.btn--solid[href="tel:+13476694417"]'), "contact: call CTA in source");
+  t.ok(doc.querySelector('.contact-actions a.btn--solid[href="tel:+13022039882"]'), "contact: call CTA in source");
   if (sched) t.ok(doc.querySelector('.contact-actions a[href="' + sched + '"]'), "contact: scheduling link in source");
   else t.ok(doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]') && !doc.querySelector('.contact-actions a[target="_blank"]'), "contact: call-back fallback until scheduling URL is set");
 }
@@ -662,7 +662,7 @@ function ldOf(url) {
   const types = graph.map((n) => n["@type"]);
   t.ok(types.includes("Organization") && types.includes("WebSite"), "[" + url + "] Organization + WebSite present");
   const org = graph.find((n) => n["@type"] === "Organization");
-  t.ok(org && org.telephone === "+1-347-669-4417" && org.email === "info@hotelluxurysupply.com", "[" + url + "] organization NAP");
+  t.ok(org && org.telephone === "+1-302-203-9882" && org.email === "info@hotelluxurysupply.com", "[" + url + "] organization NAP");
   const crumbs = graph.find((n) => n["@type"] === "BreadcrumbList");
   if (crumbs) crumbs.itemListElement.forEach((li) => {
     const p = li.item.replace("https://hotelluxurysupply.com", "");

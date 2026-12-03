@@ -24,7 +24,7 @@ const C = {
 };
 const SITE = "hotelluxurysupply.com";
 const EMAIL = "info@hotelluxurysupply.com";
-const PHONE = "+1 (347) 669-4417";
+const PHONE = "+1 (302) 203-9882";
 const ESSENCE = "We don’t simply put hotel names on products. We help hotels create products worthy of carrying their names.";
 
 function build(data) {

@@ -22,8 +22,8 @@ window.HL_PAGES = (function () {
 
   var CONTACT = {
     email: "info@hotelluxurysupply.com",
-    phone: "+1 (347) 669-4417",
-    phoneHref: "+13476694417",
+    phone: "+1 (302) 203-9882",
+    phoneHref: "+13022039882",
     domain: "hotelluxurysupply.com"
   };
 
@@ -436,7 +436,7 @@ window.HL_PAGES = (function () {
     contact: {
       path: "/contact/",
       title: "Contact the Concierge | HL Supply",
-      description: "Contact HL Supply for custom branded guest goods: info@hotelluxurysupply.com, +1 (347) 669-4417. Send a request and the concierge replies with product direction.",
+      description: "Contact HL Supply for custom branded guest goods: info@hotelluxurysupply.com, +1 (302) 203-9882. Send a request and the concierge replies with product direction.",
       keywords: ["contact HL Supply", "hotel luxury supply contact"],
       schemaType: "ContactPage",
       crumb: "Contact",
