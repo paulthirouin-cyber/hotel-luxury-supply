@@ -118,9 +118,17 @@
 .page-body--legal a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
 
 /* ---- footer additions ---- */
-.footer__legal { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--chrome-text); margin-top: 14px; }
-.footer__legal a { color: var(--chrome-text); border-bottom: 1px solid transparent; }
-.footer__legal a:hover { color: var(--navy); border-color: var(--navy); }
+/* legal row (2026-12-03): centred links, then the copyright line and a fine-print line, as on the sister site */
+.footer__bottom--legal { flex-direction: column; align-items: center; text-align: center; gap: 14px; letter-spacing: 0; text-transform: none; }
+.footer__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin: 0; font-size: 14px; font-weight: 400; letter-spacing: 0.01em; }
+.footer__legal a { color: var(--navy, #11224B); border-bottom: 1px solid transparent; }
+.footer__legal a:hover { border-color: currentColor; color: var(--terracotta-text, #B5410F); }
+.footer__copy { font-size: 12.5px; letter-spacing: 0.02em; color: var(--chrome-text, #56617A); margin-top: 6px; }
+.footer__fine { font-size: 12px; letter-spacing: 0.02em; color: var(--chrome-text, #56617A); opacity: 0.85; }
+.page-body--legal ul { max-width: 70ch; margin: 0 0 14px 20px; padding: 0; }
+.page-body--legal li { font-size: 15.5px; line-height: 1.7; color: var(--navy-soft); margin: 0 0 8px; }
+.page-body--legal li strong { font-weight: 500; color: var(--navy); }
+.page-body--legal .page-note { margin-bottom: 22px; }
 .footer__bottom { flex-wrap: wrap; gap: 10px 24px; }
 
 

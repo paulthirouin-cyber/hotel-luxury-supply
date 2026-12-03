@@ -7,7 +7,7 @@ const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
 const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
-const PAGE_SLUGS = ["about", "process", "contact", "lookbook", "privacy", "terms"];
+const PAGE_SLUGS = ["about", "process", "contact", "lookbook", "privacy", "terms", "cookie-policy", "disclaimers", "accessibility", "refund-return-policy"];
 
 /* ---------- 1. data integrity (catalog as source of truth) ---------- */
 t.ok(ALL_PRODS.length === 45, "45 products in the data");

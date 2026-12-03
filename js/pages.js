@@ -1,5 +1,5 @@
 // HL Supply — Phase 3: trust & entity pages.
-// /about/, /process/, /contact/, /privacy/, /terms/ — content lives here
+// /about/, /process/, /contact/, /lookbook/ and the legal pages (/privacy/, /terms/, /cookie-policy/, /disclaimers/, /accessibility/, /refund-return-policy/) — content lives here
 // (brand voice from docs/BRAND-BRIEF.md), rendered by the catalog router in
 // SPA mode and pre-rendered by build.js in static mode. Each page declares
 // its own SEO meta so the build and sitemap stay generic.
@@ -385,32 +385,250 @@ window.HL_PAGES = (function () {
 
   /* ================= LEGAL (placeholders until counsel supplies final text) ================= */
 
-  function privacyHTML() {
-    return (
-      crumbs("Privacy") +
-      hero("HL Supply / Legal", "Privacy notice", "How HL Supply handles the information you share when you request a quote, a mockup, or a conversation.") +
-      '<div class="page-body page-body--legal">' +
-      '<p class="page-note">Last updated October 2026. This notice is a plain-language summary; a formal policy prepared with counsel will replace it before launch.</p>' +
-      "<h2>What we collect</h2><p>When you build a quote, submit a bespoke or mockup request, or contact the concierge, we collect the details you enter: your name, email, telephone, property or company, project details, quantities, delivery destination, and any artwork or reference files you upload. Quote and project selections are also stored in your browser so you can return to them.</p>" +
-      "<h2>How we use it</h2><p>We use this information to prepare quotes, mockups, proofs, and production plans, to reply to your requests, and to coordinate delivery. We do not sell personal information, and we do not use it for advertising.</p>" +
-      "<h2>Who sees it</h2><p>Your request is delivered to the HL Supply concierge team by email. Service providers that host this website and relay form submissions process the data only on our behalf.</p>" +
-      "<h2>Cookies and analytics</h2><p>This site sets no advertising cookies. Browser storage is used only to keep your quote cart and project details between visits. Privacy-respecting, cookie-free analytics may be used to understand which pages are read.</p>" +
-      "<h2>Your choices</h2><p>To review, correct, or delete information you have shared, write to <a href=\"mailto:" + CONTACT.email + "\">" + CONTACT.email + "</a>. Clearing your browser storage removes locally saved quote selections.</p>" +
-      "</div>"
-    );
-  }
+  /* ================= legal (ported 2026-12-03 from customhotelslippers.com, same company, same terms) ================= */
 
-  function termsHTML() {
+  // Every legal page is rendered from this table so the six documents share one layout. Effective date and the
+  // company block are identical across the HL Supply sites; product wording covers the full guest-goods range.
+  var LEGAL_EFFECTIVE = "Effective January 2026";
+  var LEGAL = {
+    "privacy": {
+      "h1": "Privacy Policy",
+      "lede": "How HL Supply LLC collects, uses, and protects the information you share with us.",
+      "intro": "",
+      "sections": [
+        [
+          "Introduction and Scope",
+          "<p>This Privacy Policy describes how HL Supply LLC (\"we,\" \"us,\" or \"our\") collects, uses, and discloses your personal information. This policy applies to all visitors of hotelluxurysupply.com, customers who submit quote, mockup, or order requests, and individuals who communicate with us via email or phone.</p><p>As a Delaware-registered Limited Liability Company with operations in New York and New Jersey, we comply with the Delaware Personal Data Privacy Act (DPDPA) and the New Jersey Data Privacy Act (NJDPA). By using our services, you consent to the data practices described in this policy.</p>"
+        ],
+        [
+          "Information We Collect",
+          "<p>We collect several categories of information to facilitate your custom orders:</p><ul><li><strong>Identifiers:</strong> Name, shipping address, billing address, email address, and phone number.</li><li><strong>Commercial Information:</strong> Custom logos, brand assets, and design files provided via our request forms or email. We also track purchase history and transaction details.</li><li><strong>Logistics Data:</strong> Information required for shipping and, where applicable, international customs clearance.</li><li><strong>Technical Data:</strong> IP addresses, browser types, and interaction data collected via cookies or analytics tools to improve our website performance.</li><li><strong>Communication Records:</strong> An archive of email correspondence at <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>, including approvals for digital mockups and physical samples.</li></ul>"
+        ],
+        [
+          "Purpose of Processing",
+          "<p>We process your data exclusively for the following business purposes:</p><ul><li><strong>Order Fulfillment:</strong> Designing, proofing, and manufacturing custom branded guest goods.</li><li><strong>Logistics:</strong> Coordinating production and shipping to your destination.</li><li><strong>Quality Control:</strong> Verifying sample photos against your approved logo artwork.</li><li><strong>Legal Compliance:</strong> Satisfying tax, import, and trade regulations in the applicable jurisdictions.</li></ul>"
+        ],
+        [
+          "International Data Transfers",
+          "<p>To provide our custom manufacturing, your data may be transferred across international borders.</p><ul><li><strong>International Manufacturing:</strong> Your design files and shipping information are shared with our international manufacturing partners for production and packaging.</li><li><strong>Shipping:</strong> Shipping and any applicable duties are quoted separately and confirmed with your final quote. We share your contact and shipping data with logistics providers as needed to deliver your order.</li><li><strong>Data Protection:</strong> We ensure our international partners adhere to strict confidentiality standards regarding your intellectual property (logos) and personal data.</li></ul>"
+        ],
+        [
+          "Sharing With Third Parties",
+          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
+        ],
+        [
+          "Data Retention and Security",
+          "<p>We retain your design files and contact history to facilitate future re-orders and to maintain an audit trail of your email approvals.</p><ul><li><strong>Security:</strong> We implement administrative and technical safeguards to protect your data. However, as communications occur primarily via email, you acknowledge that no digital transmission is 100% secure.</li><li><strong>Intellectual Property:</strong> You retain ownership of your logos. We act as a temporary custodian of these assets for the duration of the manufacturing process and for archival purposes.</li></ul>"
+        ],
+        [
+          "Your Rights (Delaware, New York, and New Jersey)",
+          "<p>Under applicable state privacy laws, you have the following rights:</p><ul><li><strong>Right to Access and Portability:</strong> You may request a copy of the data we hold about you.</li><li><strong>Right to Correction:</strong> You may request that we fix inaccuracies in your contact info or order details.</li><li><strong>Right to Deletion:</strong> You may request that we delete your data, provided there are no active orders or outstanding legal/tax requirements to retain it.</li><li><strong>Right to Opt-Out:</strong> You may opt out of any non-essential data processing.</li></ul><p>To exercise these rights, email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>.</p>"
+        ],
+        [
+          "Adults-Only Policy (18+)",
+          "<p>Our products are sold to businesses and adults. We do not knowingly collect information from individuals under the age of 18. If we discover we have inadvertently collected information from a minor, we will delete it immediately.</p>"
+        ],
+        [
+          "Brand Origin and Transparency (EO 14392)",
+          "<p>In accordance with Executive Order 14392 (March 2026) regarding truth in advertising: HL Supply LLC is an American-owned and operated business. While design, customer service, and management are based in the United States, our products are manufactured and fulfilled by our international partners.</p>"
+        ],
+        [
+          "Contact Information",
+          "<p>For all privacy inquiries, legal notices, or data requests, please contact:<br />HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+        ]
+      ]
+    },
+    "terms": {
+      "h1": "Terms of Service",
+      "lede": "The terms that govern quotes, approvals, deposits, production, and delivery of custom guest goods from HL Supply LLC.",
+      "intro": "<p>Welcome to HL Supply LLC. By placing an order, submitting a logo, or approving a design, you agree to be bound by the following Terms of Service. These terms protect both the integrity of your custom products and the operations of our Delaware-registered business.</p>",
+      "sections": [
+        [
+          "Binding Agreement and Email Approvals",
+          "<p>We use a high-touch, manual approval process. You agree that:</p><ul><li><strong>Digital Signatures:</strong> Any affirmative response via email (e.g., \"Approved,\" \"Looks good,\" \"Proceed\") sent to <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> regarding a digital mockup or a physical sample constitutes a legally binding digital signature.</li><li><strong>Deposit and Production Commitment:</strong> Your order proceeds through mockup, physical sample, and your approval. Approval confirms acceptance of the design, colors, dimensions, materials, and other specifications shown. We then invoice you, and you pay a 50% deposit. <strong>Payment of the deposit commits the order to production.</strong> Once production has begun, changes may no longer be possible, and cancellation is handled under the deposit and cancellation terms below.</li></ul>"
+        ],
+        [
+          "Custom Goods, Cancellations, and Quality Claims",
+          "<p>All products sold by HL Supply LLC are custom-manufactured to your specific brand requirements.</p><ul><li><strong>No Returns of Correctly Produced Goods:</strong> Because these items cannot be resold, we do not offer returns or exchanges for change of mind, subjective dissatisfaction, or errors in the artwork you approved.</li><li><strong>Cancellation Before Commitment:</strong> Before materials are ordered or production is scheduled, your deposit may be cancelled and refunded in full.</li><li><strong>Cancellation After Commitment:</strong> Once materials have been ordered or production has begun, the deposit becomes non-refundable only to the extent necessary to cover completed work, committed materials, supplier charges, and other costs already incurred for the order. Any remaining unused portion will be refunded or, at your option, applied as a credit toward a future order.</li><li><strong>Reporting Quality Concerns:</strong> Visible shortages, shipping damage, incorrect customization, or apparent manufacturing defects should be reported within fourteen (14) calendar days of delivery. Defects that could not reasonably have been identified during the initial inspection may be reported within thirty (30) calendar days of delivery.</li><li><strong>Definition of a Defect:</strong> A material difference from the approved proof, sample, or written order specifications that affects the product's appearance, branding, construction, safety, or intended use. Minor variations that remain within the tolerances disclosed before approval are not defects.</li><li><strong>Defect Resolution:</strong> Email your order number, high-resolution photographs, and the number of affected units to <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>. For a confirmed defect, we will normally repair or remake the affected units at no additional product cost and cover reasonable shipping costs associated with correcting a confirmed manufacturing error. Where a repair or remake is not practical, cannot be completed within a reasonable timeframe, or would no longer meet your documented business need, we may provide a proportional refund, a credit toward the outstanding balance, a replacement with an agreed alternative, or a full refund for the affected portion of the order. No physical returns are required unless specified by us.</li><li><strong>Full Terms:</strong> Our <a href=\"" + U("#/refund-return-policy") + "\">Refund &amp; Return Policy</a> sets out these provisions in full and forms part of these Terms.</li></ul>"
+        ],
+        [
+          "Color and Decoration Standards",
+          "<ul><li><strong>Color Matching:</strong> We match your logo colors to embroidery thread, print inks, and finishes as closely as possible. If you do not specify colors, we select the closest match based on your digital file.</li><li><strong>Variance:</strong> You acknowledge that digital screens display color in RGB/HEX, while embroidery, printing, debossing, and etching use physical materials. A reasonable variance between the digital mockup and the finished piece is an accepted industry standard and not a defect. The physical sample is your opportunity to confirm the exact result before production.</li></ul>"
+        ],
+        [
+          "Intellectual Property and Indemnity",
+          "<ul><li><strong>Your Assets:</strong> You retain all rights to the logos and trademarks you provide.</li><li><strong>Ownership Warranty:</strong> By submitting an order, you warrant that you own the logo or have explicit permission to use it.</li><li><strong>Indemnity:</strong> You agree to indemnify and hold HL Supply LLC harmless from any claims, damages, or legal fees arising from a third-party claim that your provided logo infringes on their trademark or copyright.</li></ul>"
+        ],
+        [
+          "Shipping",
+          "<ul><li><strong>Origin Disclosure:</strong> Our products are designed in the USA and fulfilled through our international manufacturing partners.</li><li><strong>Shipping Quoted Separately:</strong> Shipping is not included in the per-unit price. Freight, and any applicable duties or customs charges, depend on your destination and order size and are quoted separately and confirmed with your final quote.</li><li><strong>Title and Risk:</strong> Risk of loss passes to you once the carrier provides a \"Delivered\" scan. We are not responsible for theft after a successful delivery scan.</li></ul>"
+        ],
+        [
+          "Timelines and Force Majeure",
+          "<ul><li><strong>Standard Lead Time:</strong> Our estimated production timeline is approximately 4 to 6 weeks after you approve your sample and pay your deposit. This is a good-faith estimate, not a guarantee.</li><li><strong>Rush Orders:</strong> If a guaranteed date is agreed upon in writing, it is subject to your timely email approvals. Every 24-hour delay in your response may add 24 hours to the guarantee.</li><li><strong>Uncontrollable Events:</strong> We are not liable for delays caused by customs inspections, international holidays, or global logistics disruptions.</li></ul>"
+        ],
+        [
+          "Governing Law and Jurisdiction",
+          "<p>HL Supply LLC is a Delaware entity with operations in New York and New Jersey. This agreement is governed by the laws of the State of Delaware. You agree that any legal dispute arising from your purchase will be resolved in the appropriate courts of Delaware.</p>"
+        ],
+        [
+          "Contact Information",
+          "<p>HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+        ]
+      ]
+    },
+    "cookie-policy": {
+      "h1": "Cookie Policy",
+      "lede": "What this site stores on your device, why, and the controls you have.",
+      "intro": "",
+      "sections": [
+        [
+          "What Are Cookies?",
+          "<p>Cookies are small text files placed on your device to help our website function properly and to provide us with information about how you interact with the site.</p>"
+        ],
+        [
+          "How We Use Cookies",
+          "<ul><li><strong>Necessary Cookies:</strong> Vital for the site to function, navigating the site, using the quote and request forms, and keeping your quote selections in your session.</li><li><strong>Functional Cookies:</strong> Remember your preferences for a more personalized experience.</li><li><strong>Analytics Cookies:</strong> Help us understand how visitors find us (e.g., via search or social media), so we can improve the site and manage production capacity.</li><li><strong>Marketing/Targeting Cookies:</strong> May show you relevant advertisements after you leave our site. We do not sell your cookie data to third-party data brokers.</li></ul>"
+        ],
+        [
+          "International Data Flow",
+          "<p>Because HL Supply LLC uses international manufacturing and logistics partners, some technical data collected via cookies may be processed outside the United States to facilitate order tracking and fulfillment.</p>"
+        ],
+        [
+          "Your Choices and Control",
+          "<ul><li><strong>Browser Settings:</strong> You can set your browser to accept or refuse cookies. Refusing essential cookies may restrict some functionality (like the artwork uploader and the quote cart).</li><li><strong>Global Privacy Control (GPC):</strong> Our website recognizes GPC signals. If your browser sends a GPC signal, we will automatically opt you out of non-essential tracking.</li></ul>"
+        ],
+        [
+          "State Disclosures (Delaware, New York, New Jersey)",
+          "<p>Under applicable state privacy laws, we disclose that we do not \"sell\" your personal data for money. The use of third-party analytics or advertising cookies may be considered a \"share\" under certain broad legal definitions. You may opt out at any time by contacting us.</p>"
+        ],
+        [
+          "Updates to This Policy",
+          "<p>We may update this Cookie Policy periodically to reflect changes in technology or to comply with new privacy regulations.</p>"
+        ],
+        [
+          "Contact Us",
+          "<p>HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+        ]
+      ]
+    },
+    "disclaimers": {
+      "h1": "Legal Disclaimers",
+      "lede": "What you acknowledge when you use this website and work with HL Supply LLC.",
+      "intro": "<p>By accessing this website and engaging in a business relationship with HL Supply LLC, you acknowledge and agree to the following disclaimers.</p>",
+      "sections": [
+        [
+          "Manufacturing and Origin Disclosure (EO 14392)",
+          "<p>In accordance with Executive Order 14392 (March 2026) regarding truth in advertising and origin transparency:</p><ul><li><strong>Brand Identity:</strong> HL Supply LLC is an American-owned entity registered in Delaware, with operations in New York and New Jersey.</li><li><strong>International Fulfillment:</strong> While design, customer service, and management are performed within the United States, physical products are manufactured and fulfilled by our international manufacturing partners.</li><li><strong>Country of Origin:</strong> We do not represent our products as \"Made in the USA.\" Customers should expect international origin markings on products and packaging in compliance with US Customs and Border Protection (CBP) regulations.</li></ul>"
+        ],
+        [
+          "Pricing and Shipping",
+          "<ul><li><strong>Per-Unit Pricing:</strong> Prices shown are per unit and depend on style and quantity, plus a one-time $95 logo setup fee per logo.</li><li><strong>Shipping Quoted Separately:</strong> Shipping and any applicable duties or customs charges are not included in the per-unit price; they are quoted separately and confirmed with your final quote.</li><li><strong>Regulatory Changes:</strong> We reserve the right to adjust website pricing at any time to reflect changes in material costs or trade policy.</li></ul>"
+        ],
+        [
+          "Product Variance and Color Accuracy",
+          "<p>Custom decoration involves physical materials and manual processes that differ from digital displays.</p><ul><li><strong>Color Matching:</strong> Because digital screens use RGB/HEX light and embroidery, printing, debossing, and etching use physical materials, a reasonable variance in color is an industry-standard tolerance and does not constitute a defect. Your approved sample, together with your written order specifications, is the definitive reference.</li><li><strong>Placement Tolerances:</strong> Minor variances in logo placement (a few millimeters) are within acceptable manufacturing standards.</li></ul>"
+        ],
+        [
+          "Timeline and Estimated Delivery",
+          "<ul><li><strong>4 to 6 Week Window:</strong> Our stated production time of approximately 4 to 6 weeks is a good-faith estimate, not a contractual guarantee.</li><li><strong>Force Majeure:</strong> We are not liable for delays caused by customs inspections, international holidays, flight cancellations, or global logistics disruptions.</li></ul>"
+        ],
+        [
+          "Product Classification",
+          "<ul><li><strong>Intended Use:</strong> Our products are hospitality amenities and retail goods intended for use by hotels, resorts, clubs, spas, and similar businesses and their guests.</li><li><strong>Non-Medical Disclaimer:</strong> Our slippers, sleep masks, yoga mats, and similar pieces are comfort amenities, not medical devices, and are not intended to treat, prevent, or mitigate any medical condition.</li></ul>"
+        ],
+        [
+          "Intellectual Property of Customers",
+          "<ul><li><strong>Logo Rights:</strong> HL Supply LLC acts solely as a manufacturer of the designs provided by the customer. We do not vet logos for trademark or copyright compliance.</li><li><strong>Assumption of Risk:</strong> The customer assumes all legal and financial liability for any trademark or copyright infringement claims arising from the production of their provided designs.</li></ul>"
+        ],
+        [
+          "Limitation of Liability",
+          "<p>To the maximum extent permitted by the laws of the State of Delaware, HL Supply LLC shall not be liable for any indirect, punitive, or consequential damages (including lost profits) arising from the use of our products or delays in our estimated production window. Our total liability in any dispute is strictly limited to the purchase price paid for the specific order in question.</p>"
+        ],
+        [
+          "Errors and Omissions",
+          "<p>While we strive for accuracy, we are not responsible for typographical errors regarding pricing or lead times listed on this website. We reserve the right to correct errors and cancel or adjust orders if necessary.</p>"
+        ]
+      ]
+    },
+    "accessibility": {
+      "h1": "Accessibility Statement",
+      "lede": "Our commitment to a website every guest-experience team can use.",
+      "intro": "",
+      "sections": [
+        [
+          "Our Commitment to Accessibility",
+          "<p>HL Supply LLC is committed to ensuring digital accessibility for all visitors, including people with disabilities. We continually improve the user experience and apply relevant accessibility standards to hotelluxurysupply.com.</p>"
+        ],
+        [
+          "Conformance Status",
+          "<p>The Web Content Accessibility Guidelines (WCAG) define requirements for improving accessibility. HL Supply LLC strives to conform to WCAG 2.1 Level AA standards and monitors updates to WCAG 2.2.</p>"
+        ],
+        [
+          "Accessibility Measures",
+          "<ul><li><strong>Alternative Text:</strong> We aim to provide alt text for all functional images.</li><li><strong>Keyboard Navigation:</strong> We work to ensure our site is navigable using a keyboard alone.</li><li><strong>Contrast and Readability:</strong> We prioritize legible typography and readable color schemes.</li><li><strong>Consistent Structure:</strong> We use standard HTML headings and landmarks to help screen-reader users navigate.</li></ul>"
+        ],
+        [
+          "Known Limitations and Alternatives",
+          "<p>Despite our efforts, some limitations may exist.</p><ul><li><strong>Artwork Upload Forms:</strong> Some users on older screen readers may encounter difficulty with the drag-and-drop artwork upload.</li><li><strong>Our Solution:</strong> If you encounter any issue uploading a logo or reviewing a proof, please call us at <a href=\"tel:+13022039882\">(302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>, and our team will manually process your assets and describe all design proofs.</li></ul>"
+        ],
+        [
+          "Feedback",
+          "<p>We welcome your feedback on the accessibility of our website. If you encounter barriers, please contact us:<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a><br />We aim to respond to accessibility feedback within two (2) business days.</p>"
+        ],
+        [
+          "Assessment Approach",
+          "<p>We assess accessibility through self-evaluation using automated tools, manual testing of critical request-path pages, and review of user feedback.</p>"
+        ]
+      ]
+    },
+    "refund-return-policy": {
+      "h1": "Refund &amp; Return Policy",
+      "lede": "How deposits, cancellations, and quality claims are handled on custom orders.",
+      "intro": "<p>We understand that custom orders require a significant commitment from both our customers and our production team. Our goal is to protect the work and materials invested in each order while treating customers fairly when circumstances change or a product does not meet the approved specifications. Because every piece is manufactured with your logo and cannot be resold, we do not accept returns or exchanges of correctly produced goods. The sections below set out how deposits, cancellations, and quality claims are handled.</p>",
+      "sections": [
+        [
+          "The Approval-Then-Deposit Standard",
+          "<p>Our process is designed so you approve exactly what you're getting before you commit:</p><ul><li>We create a <strong>digital mockup</strong> of your logo on your chosen piece.</li><li>We produce a <strong>physical sample</strong> for your approval.</li><li>Once you approve the sample, we <strong>invoice</strong> you.</li><li>You pay a <strong>50% deposit</strong>.</li><li><strong>Production begins.</strong></li></ul><p>Approval confirms acceptance of the design, colors, dimensions, materials, and other specifications shown. Where an order proceeds without a physical sample, the approved digital proof and your written order specifications are the reference for the finished goods.</p>"
+        ],
+        [
+          "Deposits and Cancellations",
+          "<p>A 50% deposit is required before production begins.</p><ul><li><strong>Before materials are ordered or production is scheduled:</strong> The deposit may be cancelled and refunded in full.</li><li><strong>After materials have been ordered or production has begun:</strong> The deposit becomes non-refundable only to the extent necessary to cover completed work, committed materials, supplier charges, and other costs already incurred for the order. Any remaining unused portion will be refunded or, at your option, applied as a credit toward a future order.</li></ul><p>The same principle applies to any other amount paid toward the order. On request, we will provide a plain summary of the costs already committed at the time of cancellation.</p>"
+        ],
+        [
+          "Reporting Quality Concerns",
+          "<p>Please inspect your order promptly after delivery.</p><ul><li><strong>Within 14 calendar days of delivery:</strong> Report visible shortages, shipping damage, incorrect customization, or apparent manufacturing defects.</li><li><strong>Within 30 calendar days of delivery:</strong> Report defects that could not reasonably have been identified during the initial inspection.</li><li><strong>Filing a claim:</strong> Email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> with your order number, high-resolution photographs of the issue, the number of affected units, and a brief description.</li></ul><p>We will not deny a valid claim solely because you opened your cartons gradually, provided the issue is reported within the applicable period.</p>"
+        ],
+        [
+          "What Qualifies as a Defect",
+          "<p>A defect is a material difference from the approved proof, sample, or written order specifications that affects the product's appearance, branding, construction, safety, or intended use.</p><p>Minor variations that are normal in textile, leather, and custom manufacturing are not considered defects when they remain within the tolerances disclosed before approval. These include:</p><ul><li><strong>Color variance:</strong> A reasonable variance between your screen's display (RGB) and physical thread, ink, or finish, which is why we provide a sample for approval first.</li><li><strong>Placement variance:</strong> Minor shifts in logo placement of up to a few millimeters.</li><li><strong>Measurement and packaging variance:</strong> Slight differences in dimensions or packaging that do not affect branding or intended use.</li></ul><p>Issues resulting from customer-approved artwork or specifications, improper storage, misuse, normal wear, or alterations made after delivery are not covered.</p>"
+        ],
+        [
+          "How We Resolve Valid Claims",
+          "<p>For a confirmed defect, our first remedy will normally be to repair or remake the affected units at no additional product cost. We also cover reasonable shipping costs associated with correcting a confirmed manufacturing error.</p><ul><li><strong>Physical returns are usually unnecessary:</strong> We do not normally require you to ship products back, as clear photographs are sufficient. If a physical inspection is needed, we will arrange it and cover the shipping cost.</li><li><strong>When a repair or remake is not the right answer:</strong> If it is not practical, cannot be completed within a reasonable timeframe, or would no longer meet your documented business need, we may provide a proportional refund for the affected units, a credit toward the outstanding balance, a replacement with an agreed alternative, or a full refund for the affected portion of the order.</li><li><strong>Outstanding balance:</strong> You will not be required to pay the remaining balance for confirmed defective units while a claim is being reviewed.</li><li><strong>If a replacement does not resolve the issue:</strong> Where a replacement attempt does not correct the same confirmed issue, you may request a refund or credit for the affected units.</li></ul>"
+        ],
+        [
+          "Our Commitment",
+          "<p>We review claims in good faith, communicate clearly, and work toward a practical resolution. In return, we ask that customers provide reasonable documentation and an opportunity for us to inspect, repair, or replace affected products before initiating a chargeback or third-party dispute.</p>"
+        ],
+        [
+          "Contact Information",
+          "<p>HL Supply LLC · 24A Trolley Sq, Unit #4143, Wilmington, DE 19806<br />Phone: <a href=\"tel:+13022039882\">(302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a></p>"
+        ]
+      ]
+    }
+  };
+
+  function legalHTML(key) {
+    var pg = LEGAL[key];
+    var body = pg.sections.map(function (s) { return "<h2>" + s[0] + "</h2>" + s[1]; }).join("");
     return (
-      crumbs("Terms") +
-      hero("HL Supply / Legal", "Terms of use", "The basics of how this website and its quote tools work.") +
+      crumbs(PAGES[key].crumb) +
+      hero("HL Supply / Legal", pg.h1, pg.lede) +
       '<div class="page-body page-body--legal">' +
-      '<p class="page-note">Last updated October 2026. This is a plain-language summary; formal terms of sale accompany every quote, and a counsel-reviewed version will replace this page before launch.</p>' +
-      "<h2>Quotes, not orders</h2><p>This website does not sell products online. Instant quotes, quote references (HLQ-), bespoke references (HLB-), and mockup requests are preliminary and non-binding. Final pricing, quantities, specifications, lead times, and delivery terms are confirmed in writing by HL Supply after artwork, customization, and production review.</p>" +
-      "<h2>Artwork and trademarks</h2><p>You confirm that you hold the rights to any logos, artwork, and brand assets you upload, and you authorize HL Supply to use them solely to prepare mockups, proofs, and production for your project.</p>" +
-      "<h2>Catalog information</h2><p>Product descriptions, dimensions, materials, and minimum order quantities are provided as a starting point and may be refined during proofing. Images are representative; custom colors and finishes are confirmed on the proof.</p>" +
-      "<h2>Website content</h2><p>Text, photography, and design on this site belong to HL Supply or its licensors and may not be reproduced without permission.</p>" +
-      "<h2>Contact</h2><p>Questions about these terms: <a href=\"mailto:" + CONTACT.email + "\">" + CONTACT.email + "</a>.</p>" +
+      '<p class="page-note">' + LEGAL_EFFECTIVE + "</p>" +
+      (pg.intro || "") +
+      body +
       "</div>"
     );
   }
@@ -458,21 +676,57 @@ window.HL_PAGES = (function () {
     },
     privacy: {
       path: "/privacy/",
-      title: "Privacy Notice | HL Supply",
-      description: "How HL Supply handles the information shared through quotes, bespoke requests, and concierge messages.",
+      title: "Privacy Policy | HL Supply",
+      description: "How HL Supply LLC collects, uses, and protects your personal information when you request quotes, mockups, and custom guest goods through hotelluxurysupply.com.",
       schemaType: "WebPage",
-      crumb: "Privacy",
+      crumb: "Privacy Policy",
       noindex: true,
-      render: privacyHTML
+      render: function () { return legalHTML("privacy"); }
     },
     terms: {
       path: "/terms/",
-      title: "Terms of Use | HL Supply",
-      description: "Terms of use for the HL Supply website and its quote tools. Quotes are preliminary; final terms accompany every confirmed project.",
+      title: "Terms of Service | HL Supply",
+      description: "The terms governing custom guest-goods orders from HL Supply LLC: approvals, deposits, cancellations, quality claims, color standards, shipping, and governing law.",
       schemaType: "WebPage",
-      crumb: "Terms",
+      crumb: "Terms of Service",
       noindex: true,
-      render: termsHTML
+      render: function () { return legalHTML("terms"); }
+    },
+    "cookie-policy": {
+      path: "/cookie-policy/",
+      title: "Cookie Policy | HL Supply",
+      description: "How hotelluxurysupply.com uses cookies and browser storage, the choices and controls available to you, and how we honor Global Privacy Control signals.",
+      schemaType: "WebPage",
+      crumb: "Cookie Policy",
+      noindex: true,
+      render: function () { return legalHTML("cookie-policy"); }
+    },
+    disclaimers: {
+      path: "/disclaimers/",
+      title: "Legal Disclaimers | HL Supply",
+      description: "Legal disclaimers for HL Supply LLC: origin transparency, pricing and shipping, color and placement variance, timelines, product classification, and liability.",
+      schemaType: "WebPage",
+      crumb: "Disclaimers",
+      noindex: true,
+      render: function () { return legalHTML("disclaimers"); }
+    },
+    accessibility: {
+      path: "/accessibility/",
+      title: "Accessibility Statement | HL Supply",
+      description: "HL Supply LLC's commitment to digital accessibility for hotelluxurysupply.com: WCAG 2.1 AA conformance goals, measures taken, known limitations, and how to reach us.",
+      schemaType: "WebPage",
+      crumb: "Accessibility",
+      noindex: true,
+      render: function () { return legalHTML("accessibility"); }
+    },
+    "refund-return-policy": {
+      path: "/refund-return-policy/",
+      title: "Refund & Return Policy | HL Supply",
+      description: "How HL Supply LLC handles deposits, cancellations, and quality claims on custom guest goods: approval before deposit, reporting windows, defects, and remedies.",
+      schemaType: "WebPage",
+      crumb: "Refund & Return Policy",
+      noindex: true,
+      render: function () { return legalHTML("refund-return-policy"); }
     }
   };
 

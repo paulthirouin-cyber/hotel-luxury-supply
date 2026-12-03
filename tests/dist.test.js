@@ -28,7 +28,8 @@ const distExists = (url) => fs.existsSync(distFile(url));
 const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 
 /* ---------- 1. every expected URL exists ---------- */
-const PAGES = ["/about/", "/process/", "/contact/", "/lookbook/", "/privacy/", "/terms/"];
+const PAGES = ["/about/", "/process/", "/contact/", "/lookbook/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
+const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
@@ -68,12 +69,13 @@ function auditPage(url) {
   const icon = doc.querySelector('link[rel="icon"]');
   t.ok(icon && icon.getAttribute("href") === "/favicon.svg" && fs.existsSync(path.join(DIST, "favicon.svg")), ctx + " favicon");
   const robots = doc.querySelector('meta[name="robots"]');
-  if (url === "/quote/" || url === "/404.html" || url === "/privacy/" || url === "/terms/") t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
+  if (url === "/quote/" || url === "/404.html" || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
   else t.ok(!robots, ctx + " indexable");
   t.ok(doc.querySelectorAll("h1").length === 1, ctx + " exactly one h1 (" + doc.querySelectorAll("h1").length + ")");
   t.ok(!/products\.html#|index\.html#|"index\.html"|data-pv=/.test(html), ctx + " no legacy SPA hrefs or preview markup");
   t.ok(!/\$--|Estimate pending/.test(url === "/" ? doc.body.textContent : ""), ctx + " homepage pricing-free");
-  t.ok(!/Buy Now|Add to Cart|Proceed to Checkout|Payment/i.test(doc.body.textContent), ctx + " quote language only");
+  // legal pages may say "payment" (deposits, payment processors); the ecommerce phrases stay banned everywhere
+  t.ok(!(LEGAL_PAGES.includes(url) ? /Buy Now|Add to Cart|Proceed to Checkout/i : /Buy Now|Add to Cart|Proceed to Checkout|Payment/i).test(doc.body.textContent), ctx + " quote language only");
 
   const ids = new Set([...doc.querySelectorAll("[id]")].map((e) => e.id));
   doc.querySelectorAll("a[href]").forEach((a) => {
@@ -722,7 +724,7 @@ for (const p of PRODS) {
 {
   const sm = readDist("sitemap.xml");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace("https://hotelluxurysupply.com", ""));
-  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/", "/privacy/", "/terms/"].includes(u));
+  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/"].concat(LEGAL_PAGES).includes(u));
   t.ok(locs.length === indexable.length && indexable.every((u) => locs.includes(u)), "sitemap lists every indexable URL (" + locs.length + ")");
   t.ok(!locs.includes("/quote/") && !locs.some((l) => l.endsWith(".html")), "sitemap excludes /quote/ and .html shims");
   t.ok(locs.every((u) => distExists(u)), "sitemap URLs all exist");

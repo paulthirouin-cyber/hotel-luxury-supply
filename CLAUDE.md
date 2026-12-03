@@ -34,8 +34,8 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
 
 - URLs: `/`, `/products/`, `/products/:cat/` ×8, `/products/:cat/:slug/` ×45,
   `/collections/` + 5 collections, `/bespoke/`, `/quote/` (noindex),
-  `/about/`, `/process/`, `/contact/`, `/lookbook/`, `/privacy/` + `/terms/` (noindex
-  placeholders), `/guides/` + 13 guides (8 buying guides, 5 comparisons),
+  `/about/`, `/process/`, `/contact/`, `/lookbook/`, legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
+  `/guides/` + 13 guides (8 buying guides, 5 comparisons),
   `/for/` + 6 program pages (golf-resorts, beach-clubs, spa-wellness,
   hotel-openings, corporate-retreats, incentive-travel), `/glossary/`,
   `/404.html`, legacy `.html` shims, `sitemap.xml`, `robots.txt`, `llms.txt`,
