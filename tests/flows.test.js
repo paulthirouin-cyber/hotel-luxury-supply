@@ -53,7 +53,7 @@ function leadSpy(win) { return spyFormspree(win); }
   t.ok(q.textContent.includes("Add your logo now or send it later"), "logo upload is optional");
   click(win, doc.getElementById("btnSubmit"));
   await flush();
-  t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "quote success without a logo");
+  t.ok(q.textContent.includes("Your selections have been sent to your project lead."), "quote success without a logo");
   t.ok(/HLQ-\d{4}-\d{4}/.test(q.textContent) && q.textContent.includes("To be sent later"), "success ref, logo can follow");
   t.ok(!/Checkout|Payment|Buy Now/i.test(q.textContent), "no checkout language");
   t.ok(leads.length === 1 && leads[0].type === "quote" && leads[0].url === "https://formspree.io/f/xoedgglz" && /^HLQ-/.test(leads[0].fields.reference) && /H-005/.test(leads[0].fields.Items) && /quantity: 600/i.test(leads[0].fields.Items) && /^HL Supply \u2014 Quote HLQ-/.test(leads[0].fields.subject), "quote submit -> Formspree POST with ref, subject + readable cart lines");

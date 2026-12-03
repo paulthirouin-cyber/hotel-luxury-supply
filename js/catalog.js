@@ -345,7 +345,7 @@
       var mockBtn = e.target.closest ? e.target.closest(".js-mockup-note") : null;
       if (mockBtn) {
         e.preventDefault();
-        toast("Mockup request noted. The concierge will confirm details at quote review.");
+        toast("Mockup request noted. Your project lead will confirm details at quote review.");
         return;
       }
 

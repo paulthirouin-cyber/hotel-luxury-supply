@@ -274,8 +274,8 @@ function renderGlossary(data) {
         '<div class="glossary-term" id="' + esc(t.slug) + '"><dt>' + esc(t.term) + "</dt><dd><p>" + esc(t.definition) + "</p>" +
         (t.related && relLinks(t) ? '<p class="glossary-related"><span>See</span>' + relLinks(t) + "</p>" : "") + "</dd></div>").join("") +
       "</dl></section>").join("") +
-    '<section class="page-cta"><h2>Need a term defined for your project?</h2><p>The concierge answers specification questions before a quote is ever built. Send the brief and we’ll translate it into product terms.</p>' +
-    '<div class="btn-row"><a class="btn btn--solid" href="/contact/">Speak with the Concierge</a><a class="btn" href="/guides/">Read the guides</a></div></section>';
+    '<section class="page-cta"><h2>Need a term defined for your project?</h2><p>A project lead answers specification questions before a quote is ever built. Send the brief and we’ll translate it into product terms.</p>' +
+    '<div class="btn-row"><a class="btn btn--solid" href="/contact/">Talk to a project lead</a><a class="btn" href="/guides/">Read the guides</a></div></section>';
 }
 
 function renderUseCasesIndex(data) {
@@ -293,7 +293,7 @@ function renderWorkIndex(data) {
     '<header class="page-intro"><span class="eyebrow">HL Supply / Work</span><h1>Projects from the design studio</h1>' +
     '<p class="page-intro__lede">Programs and collections produced for properties, written up with the brief, the pieces, and what the property learned. Each is a real project; names appear only with the property\u2019s permission.</p></header>' +
     '<div class="gcards gcards--index">' + WORK.map(guideCard).join("") + "</div>" +
-    '<section class="page-section page-section--tint"><h2>Start your own</h2><p>Every project begins with a brief: the guest moment, the pieces, the colors, the quantity, the date.</p><p><a class="tlink" href="/contact/">Speak with the concierge</a></p></section>';
+    '<section class="page-section page-section--tint"><h2>Start your own</h2><p>Every project begins with a brief: the guest moment, the pieces, the colors, the quantity, the date.</p><p><a class="tlink" href="/contact/">Talk to a project lead</a></p></section>';
 }
 
 module.exports = { loadGuides, loadUseCases, loadWork, loadCollection, loadGlossary, makeResolver, renderGuide, renderGuidesIndex, renderUseCasesIndex, renderWorkIndex, renderGlossary, relatedWorkHTML, readingTime };

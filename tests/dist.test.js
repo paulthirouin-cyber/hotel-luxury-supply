@@ -255,7 +255,7 @@ function liveDom(url, opts) {
   click(win, doc.getElementById("btnSubmit"));
   await flush();
   t.ok(qsent.length === 1 && qsent[0].url === "https://formspree.io/f/xoedgglz" && qsent[0].files.length === 1 && qsent[0].files[0].field === "logo" && qsent[0].files[0].name === "crest.svg", "static: quote uploads the real logo file to Formspree");
-  t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "static: submit to concierge");
+  t.ok(q.textContent.includes("Your selections have been sent to your project lead."), "static: submit to a project lead");
   t.ok(q.querySelector('a[href="/products/"]') && q.querySelector('a[href="/"]'), "static: success links are clean URLs");
 }
 {
