@@ -33,7 +33,7 @@ Wellness collections work best in a single calm color drawn from the spa's inter
 
 ## Slippers: the program's center
 
-Slippers are the wellness amenity used most and remembered longest. Two operating models decide the specification. A **replace-per-stay** program issues a fresh pair and lets the guest keep it, which favors the lighter Lattice or the eco Verdant and sizes the order to treatments and occupancy. A **launder-and-reissue** program needs the machine-washable Cloud with its anti-slip sole and sizes the order to the laundry cycle. Slippers start at 1,000 pairs with tiers at 1,000, 2,500, 5,000, and 10,000, and staged deliveries spread stock across a season. The [slippers buying guide](guide:custom-hotel-slippers) sizes a first order from key count, occupancy, and average stay.
+Slippers are the wellness amenity used most and remembered longest. Two operating models decide the specification. A **replace-per-stay** program issues a fresh pair and lets the guest keep it, which favors the lighter Lattice or the eco Verdant and sizes the order to treatments and occupancy. A **launder-and-reissue** program needs the machine-washable Cloud with its anti-slip sole and sizes the order to the laundry cycle. Slippers start at 1,000 pairs, with quantity tiers on each product page, and staged deliveries spread stock across a season. The [slippers buying guide](guide:custom-hotel-slippers) sizes a first order from key count, occupancy, and average stay.
 
 ## Hydration and the studio
 
@@ -41,7 +41,7 @@ A bottle in the treatment suite is usually 350 ml, slim and carafe-like; a bottl
 
 ## Quantities and tiers
 
-The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask, lens cloth, and bathroom box at 250 and 100 respectively; slippers at 1,000 pairs. Each has four quantity tiers confirmed at quote review. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; the concierge shows the tiers side by side before anything is confirmed.
+The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Quantity tiers are on each product page and confirmed at quote review. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; the concierge shows the tiers side by side before anything is confirmed.
 
 ## Timeline
 
@@ -63,7 +63,7 @@ The Lattice Waffle Slipper for warm, poolside, and treatment use; the Cloud Flee
 
 ### What is the minimum order for spa amenities?
 
-The yoga mat from 100 units; bottles and the drawstring tote from 200; the sleep mask and lens cloth from 250; slippers from 1,000 pairs. Each has four quantity tiers.
+The yoga mat from 100 units; bottles and the drawstring tote from 200; the sleep mask and lens cloth from 250; slippers from 1,000 pairs. Quantity tiers are on each product page.
 
 ### Can the whole collection be one color?
 

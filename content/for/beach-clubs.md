@@ -10,7 +10,7 @@ categories: bags, hats, flip-flops, accessories, bottles
 published: 2026-10-20
 updated: 2026-10-20
 summary: The pool deck collection: what to issue at the cabana, what to sell at the club, and how to match it all to the stripes.
-answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. HL Supply's flip-flops, bags, and bottles start at 200 units, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing in 4 to 6 weeks after proof approval. The Impression flip-flop even stamps the club's logo into the sand.
+answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. HL Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing in 4 to 6 weeks after proof approval. The Impression flip-flop even stamps the club's logo into the sand.
 ---
 
 # Custom Beach Club Merchandise and Pool Deck Amenities
@@ -44,7 +44,7 @@ Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, 
 
 ## Quantities and tiers
 
-Flip-flops, bags, and bottles start at 200 units with tiers at 200, 500, 1,000, and 2,500; hats at 100 with tiers at 100, 250, 500, and 1,000; sunglasses at 250 with tiers at 250, 500, 1,000, and 2,500; the umbrella at 200. Issued programs are sized to cabana count and season length (flip-flops restock fastest); retail runs are sized per colorway. Quoting issue and retail together often moves a style into the next tier, and pricing is confirmed at quote review once colors, artwork, and sizes are set.
+Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses at 250, and the umbrella at 200. Quantity tiers are on each product page. Issued programs are sized to cabana count and season length (flip-flops restock fastest); retail runs are sized per colorway. Quoting issue and retail together often moves a style into the next tier, and pricing is confirmed at quote review once colors, artwork, and sizes are set.
 
 ## Timeline for a season opening
 
@@ -74,7 +74,7 @@ The Impression Flip Flop has a custom-molded outsole with a reversed logo that s
 
 ### What are the minimum orders?
 
-Flip-flops, bags, and bottles from 200 units; hats from 100; sunglasses from 250; the umbrella from 200. Each has four quantity tiers confirmed at quote review.
+Bags and bottles from 200 units; flip-flops from 500; hats from 100; sunglasses from 250; the umbrella from 200. Quantity tiers are on each product page and confirmed at quote review.
 
 ### How long before the season should we order?
 

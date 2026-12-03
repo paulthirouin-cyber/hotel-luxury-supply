@@ -6,25 +6,37 @@ window.HLPricing = (function () {
   "use strict";
 
   /**
+   * Minimum order. Explicit product.moq wins, so the first priced tier
+   * can sit above the minimum. Otherwise the first tier quantity is the MOQ.
+   */
+  function moqOf(product) {
+    if (product && typeof product.moq === "number") return product.moq;
+    var tiers = (product && product.tiers) || [];
+    return tiers.length ? tiers[0].qty : 0;
+  }
+
+  /**
    * Resolve the active pricing tier for a product and quantity.
    *
    * Rule: a quantity between two tiers uses the lower qualifying tier.
    * e.g. tiers 200 / 500 / 1000 / 2500 → qty 200–499 uses the 200 tier.
+   * A quantity at or above the MOQ but below the first tier has no list
+   * price (the order is allowed; the unit price is confirmed on the quote).
    *
-   * @param {Object} product  product record with tiers[{qty, price}]
+   * @param {Object} product  product record with moq and tiers[{qty, price}]
    * @param {number} quantity requested quantity
    * @returns {{
    *   belowMOQ: boolean,
    *   moq: number,
    *   tier: Object|null,
-   *   tierIndex: number,      // -1 when below MOQ
-   *   unitPrice: number|null, // null while pricing is placeholder
+   *   tierIndex: number,      // -1 when below MOQ or below the first tier
+   *   unitPrice: number|null, // null while pricing is placeholder or untiered
    *   total: number|null
    * }}
    */
   function resolve(product, quantity) {
-    var tiers = product.tiers || [];
-    var moq = tiers.length ? tiers[0].qty : 0;
+    var tiers = (product && product.tiers) || [];
+    var moq = moqOf(product);
     var qty = Math.floor(Number(quantity) || 0);
 
     if (!tiers.length || qty < moq) {
@@ -38,14 +50,26 @@ window.HLPricing = (function () {
       };
     }
 
-    var idx = 0;
+    var idx = -1;
     for (var i = 0; i < tiers.length; i++) {
       if (qty >= tiers[i].qty) idx = i;
       else break;
     }
 
+    if (idx < 0) {
+      return {
+        belowMOQ: false,
+        moq: moq,
+        tier: null,
+        tierIndex: -1,
+        unitPrice: null,
+        total: null
+      };
+    }
+
     var tier = tiers[idx];
     var unitPrice = typeof tier.price === "number" ? tier.price : null;
+    var total = unitPrice === null ? null : Math.round(unitPrice * 100) * qty / 100;
 
     return {
       belowMOQ: false,
@@ -53,13 +77,98 @@ window.HLPricing = (function () {
       tier: tier,
       tierIndex: idx,
       unitPrice: unitPrice,
-      total: unitPrice === null ? null : unitPrice * qty
+      total: total
     };
   }
 
-  /** Format a unit price; placeholder prices render as "$--". */
+  var QTY_MAX = 1000000;
+
+  /**
+   * Integer quantity from a field or a stored value.
+   * Digit strings past the maximum are flagged rather than parsed as a float.
+   */
+  function integerQty(raw) {
+    if (typeof raw === "number" && isFinite(raw)) {
+      var n = Math.floor(raw);
+      if (n < 0) return { qty: 0, above: false };
+      return { qty: n > QTY_MAX ? QTY_MAX : n, above: n > QTY_MAX };
+    }
+    var text = String(raw == null ? "" : raw).trim();
+    if (text === "" || !/^\d+(\.\d+)?$/.test(text)) return null;
+    var whole = text.split(".")[0].replace(/^0+(?=\d)/, "");
+    if (!whole) whole = "0";
+    if (whole.length > 7 || (whole.length === 7 && whole > "1000000")) {
+      return { qty: QTY_MAX, above: true };
+    }
+    return { qty: Math.floor(Number(whole)), above: false };
+  }
+
+  /**
+   * Raise a stored or committed quantity to the site minimum and cap it.
+   * A product with no minimum (moq 0) keeps the floored quantity, still capped.
+   */
+  function clampQty(product, quantity) {
+    var parsed = integerQty(quantity);
+    var qty = parsed ? parsed.qty : 0;
+    if (qty < 0 || !isFinite(qty)) qty = 0;
+    if (qty > QTY_MAX) qty = QTY_MAX;
+    var min = moqOf(product);
+    if (min > 0 && qty < min) qty = min;
+    return qty;
+  }
+
+  /**
+   * Read a quantity field.
+   * While the user is typing (no commit, no delta) the digits are left alone.
+   * opts.commit snaps an empty or out-of-range value on blur, change, Enter, or paste.
+   * opts.delta applies a stepper change, then the same bounds.
+   */
+  function readQty(product, raw, opts) {
+    opts = opts || {};
+    var min = moqOf(product);
+    if (!(min > 0)) min = 0;
+    var parsed = integerQty(raw);
+    var qty = parsed ? parsed.qty : null;
+    var above = parsed ? parsed.above : false;
+
+    if (opts.delta) {
+      var base = parsed ? parsed.qty : (min > 0 ? min : 0);
+      qty = base + Number(opts.delta);
+      if (!isFinite(qty) || qty < 0) qty = 0;
+      above = qty > QTY_MAX;
+      parsed = { qty: qty, above: above };
+    }
+
+    if (!parsed) {
+      if (opts.commit && min > 0) return { value: min, clamped: true, reason: "min", below: true, above: false };
+      return { value: null, clamped: false, below: false, above: false };
+    }
+
+    var below = min > 0 && qty < min;
+    if (!opts.commit && !opts.delta) {
+      return { value: qty, clamped: false, below: below, above: above };
+    }
+    if (below) return { value: min, clamped: true, reason: "min", below: true, above: false };
+    if (above || qty > QTY_MAX) return { value: QTY_MAX, clamped: true, reason: "max", below: false, above: true };
+    return { value: qty, clamped: false, below: false, above: false };
+  }
+
+  /** Short inline note shown when a quantity is under the minimum. */
+  function minimumNote(product) {
+    var min = moqOf(product);
+    if (!(min > 0)) return "";
+    var unit = (product && product.unitLabel) || "units";
+    return "Minimum order is " + formatQty(min) + " " + unit + ".";
+  }
+
+  function maximumNote(product) {
+    var unit = (product && product.unitLabel) || "units";
+    return "Maximum order is " + formatQty(QTY_MAX) + " " + unit + ".";
+  }
+
+  /** Format a unit price. Unpublished prices say "Request a quote". */
   function formatUnit(price) {
-    if (typeof price !== "number") return "$--";
+    if (typeof price !== "number") return "Request a quote";
     return "$" + price.toFixed(2);
   }
 
@@ -75,7 +184,13 @@ window.HLPricing = (function () {
   }
 
   return {
+    moq: moqOf,
     resolve: resolve,
+    maxQty: function () { return QTY_MAX; },
+    clampQty: clampQty,
+    readQty: readQty,
+    minimumNote: minimumNote,
+    maximumNote: maximumNote,
     formatUnit: formatUnit,
     formatTotal: formatTotal,
     formatQty: formatQty

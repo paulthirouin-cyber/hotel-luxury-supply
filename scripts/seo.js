@@ -121,7 +121,7 @@ function categoryLd(meta, cat, prods) {
 
 function productLd(meta, p, cat) {
   const spec = (label) => { const s = (p.specifications || []).find((x) => x.label === label); return s ? s.value : null; };
-  const moq = p.tiers && p.tiers[0] ? p.tiers[0].qty : null;
+  const moq = p.moq != null ? p.moq : (p.tiers && p.tiers[0] ? p.tiers[0].qty : null);
   const product = {
     "@type": "Product",
     "@id": SITE + meta.path + "#product",
@@ -285,8 +285,8 @@ function llmsTxt(CATS, PRODS, extra) {
     "## Key facts",
     "",
     "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), custom packaging, bespoke dimensions and materials.",
-    "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 200, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
-    "- Every product has four quantity pricing tiers; pricing is confirmed by the design studio at quote review.",
+    "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
+    "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
     "- Lead time: 4–6 weeks after proof approval, plus delivery.",
     "- Contact: info@hotelluxurysupply.com · +1 (347) 669-4417",
     "",
@@ -316,7 +316,7 @@ function llmsTxt(CATS, PRODS, extra) {
   for (const c of CATS) {
     lines.push(`## ${c.name}`, "", `- [${c.name} category](${SITE}/products/${c.slug}/): ${c.catalogSubtitle || c.line}`);
     for (const p of byCat(c.slug)) {
-      const moq = p.tiers[0].qty;
+      const moq = p.moq != null ? p.moq : p.tiers[0].qty;
       lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}`);
     }
     lines.push("");

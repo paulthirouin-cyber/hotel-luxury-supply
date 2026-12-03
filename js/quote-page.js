@@ -49,8 +49,32 @@ window.HLQuotePage = (function () {
       res: res,
       unitPrice: res.belowMOQ ? "\u2014" : P.formatUnit(res.unitPrice),
       lineTotal: res.belowMOQ ? "\u2014" :
-        (typeof res.total === "number" ? P.formatTotal(res.total) : "Estimate pending final pricing review")
+        (typeof res.total === "number" ? P.formatTotal(res.total) : "Request a quote")
     };
+  }
+
+  // A line with no published price makes the summary "Request a quote".
+  // When every line has a number, the summary is that total.
+  function summaryText() {
+    var items = Q.items();
+    if (!items.length) return "Estimate pending";
+    var sum = 0;
+    for (var i = 0; i < items.length; i++) {
+      var L = lineData(items[i]);
+      if (!L) return "Estimate pending";
+      if (!L.res.belowMOQ && typeof L.res.unitPrice !== "number") return "Request a quote";
+      if (typeof L.res.total !== "number") return "Estimate pending";
+      sum += L.res.total;
+    }
+    return P.formatTotal(sum);
+  }
+
+  function paintSummary() {
+    var text = summaryText();
+    var sub = document.getElementById("qsumSubtotal");
+    var total = document.getElementById("qsumTotal");
+    if (sub) sub.textContent = text;
+    if (total) total.textContent = text;
   }
 
   /* ---------------- fragments ---------------- */
@@ -76,21 +100,31 @@ window.HLQuotePage = (function () {
       '      <button type="button" class="qline__remove" data-qline-remove="' + p.slug + '" aria-label="Remove ' + esc(p.name) + ' from quote">Remove</button>' +
       "    </div>" +
       '    <dl class="qline__meta">' +
-      "      <div><dt>MOQ</dt><dd>" + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + "</dd></div>" +
+      "      <div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
-      (res.belowMOQ ? "" :
+      (res.belowMOQ || !res.tier ? "" :
       "      <div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
       "      <div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>") +
       "    </dl>" +
       '    <div class="qline__edit">' +
       '      <label for="qline-qty-' + p.slug + '">Quantity</label>' +
-      '      <span class="qline__qty"><input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="0" step="1"' +
-      '        value="' + item.quantity + '" data-qline-qty="' + p.slug + '" /><span class="qline__unit">' + esc(p.unitLabel) + "</span></span>" +
+      '      <span class="qline__qty">' +
+      '        <span class="qty-stepper">' +
+      '          <button type="button" class="qty-step" data-qty-step="-1" aria-label="Decrease quantity"' + (p.moq > 0 && item.quantity <= p.moq ? " disabled" : "") + ">&minus;</button>" +
+      '          <input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="' + p.moq + '" max="' + P.maxQty() + '" step="1"' +
+      '            value="' + item.quantity + '" data-qline-qty="' + p.slug + '" />' +
+      '          <button type="button" class="qty-step" data-qty-step="1" aria-label="Increase quantity"' + (item.quantity >= P.maxQty() ? " disabled" : "") + ">+</button>" +
+      "        </span>" +
+      '        <span class="qline__unit">' + esc(p.unitLabel) + "</span>" +
+      "      </span>" +
       "    </div>" +
+      '    <p class="qty-clamp" data-qty-note="' + p.slug + '" aria-live="polite" hidden></p>' +
       '    <p class="qline__total" data-qline-total="' + p.slug + '">' +
       (res.belowMOQ
         ? '<span class="qline__moq">Minimum order for this item is ' + P.formatQty(res.moq) + " " + esc(p.unitLabel) + ".</span>"
-        : "<span>Line total</span><strong>" + L.lineTotal + "</strong>") +
+        : (!res.tier
+          ? '<span class="qline__moq">Unit price for this quantity is confirmed with the quote. Published pricing starts at ' + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + ".</span>"
+          : "<span>Line total</span><strong>" + L.lineTotal + "</strong>")) +
       "    </p>" +
       '    <div class="qline__notes">' +
       '      <label for="qline-notes-' + p.slug + '">Product notes</label>' +
@@ -107,11 +141,11 @@ window.HLQuotePage = (function () {
       '<section class="qcard" aria-labelledby="qsumTitle">' +
       '  <h2 id="qsumTitle">Quote Summary</h2>' +
       '  <dl class="qsum">' +
-      '    <div><dt>Product subtotal</dt><dd id="qsumSubtotal">Estimate pending</dd></div>' +
+      '    <div><dt>Product subtotal</dt><dd id="qsumSubtotal">' + summaryText() + "</dd></div>" +
       "    <div><dt>Customization review</dt><dd>Pending</dd></div>" +
       "    <div><dt>Setup fees</dt><dd>Pending review</dd></div>" +
       "    <div><dt>Shipping</dt><dd>Calculated after review</dd></div>" +
-      '    <div class="qsum__total"><dt>Estimated total</dt><dd id="qsumTotal">Estimate pending</dd></div>' +
+      '    <div class="qsum__total"><dt>Estimated total</dt><dd id="qsumTotal">' + summaryText() + "</dd></div>" +
       "  </dl>" +
       '  <p class="qnote">Final quote is confirmed after artwork, customization, shipping, and production review.</p>' +
       "</section>"
@@ -274,23 +308,14 @@ window.HLQuotePage = (function () {
         category: catName(p.category),
         quantity: P.formatQty(item.quantity),
         unitLabel: p.unitLabel,
-        tierQty: res.belowMOQ ? P.formatQty(res.moq) : P.formatQty(res.tier.qty),
-        unitPrice: L.unitPrice === "\u2014" ? "$--" : L.unitPrice,
-        lineTotal: typeof res.total === "number" ? P.formatTotal(res.total) : "Estimate pending",
+        tierQty: res.tier ? P.formatQty(res.tier.qty) : P.formatQty(res.moq),
+        unitPrice: L.unitPrice,
+        lineTotal: L.lineTotal,
         customization: p.customization.join(", "),
         notes: item.notes || ""
       };
     });
-    var numeric = Q.items().every(function (item) {
-      var L = lineData(item);
-      return typeof L.res.total === "number";
-    });
-    var subtotal = "Estimate pending";
-    if (numeric && Q.items().length) {
-      var sum = 0;
-      Q.items().forEach(function (item) { sum += lineData(item).res.total; });
-      subtotal = P.formatTotal(sum);
-    }
+    var subtotal = summaryText();
     return {
       ref: Q.ensureRef(),
       date: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
@@ -302,9 +327,42 @@ window.HLQuotePage = (function () {
 
   /* ---------------- actions ---------------- */
 
+  function anyBelowMinimum() {
+    return Q.items().some(function (item) {
+      var p = prod(item.slug);
+      if (!p) return false;
+      var min = P.moq(p);
+      if (!(min > 0)) return false;
+      if (Math.floor(Number(item.quantity) || 0) < min) return true;
+      var input = document.getElementById("qline-qty-" + item.slug);
+      if (!input) return false;
+      var raw = String(input.value).trim();
+      if (raw === "") return false;
+      var typed = Math.floor(Number(raw));
+      return isFinite(typed) && typed < min;
+    });
+  }
+
+  function syncActions() {
+    var blocked = anyBelowMinimum();
+    ["btnPdf", "btnSubmit", "btnPdfLate"].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (!btn) return;
+      btn.disabled = blocked;
+      btn.title = blocked ? "Each line must meet its minimum order." : "";
+    });
+    var gate = document.getElementById("qtyGate");
+    if (gate) gate.hidden = !blocked;
+  }
+
   function onPdfClick() {
     clearError("pdError");
     if (!Q.count()) return;
+    if (anyBelowMinimum()) {
+      showError("pdError", "Each line must meet its minimum order.");
+      syncActions();
+      return;
+    }
     var missing = missingDetails();
     if (missing.length) {
       showError("pdError", "Please complete your project details before downloading your instant quote.", missing);
@@ -328,6 +386,11 @@ window.HLQuotePage = (function () {
     clearError("upError");
     clearError("pdError");
     if (!Q.count()) return;
+    if (anyBelowMinimum()) {
+      showError("upError", "Each line must meet its minimum order.");
+      syncActions();
+      return;
+    }
     var missing = missingDetails();
     if (missing.length) {
       showError("pdError", "Please complete your project details before submitting to the concierge.", missing);
@@ -370,6 +433,72 @@ window.HLQuotePage = (function () {
     clearError("upError");
   }
 
+  /* ---------------- quantity field ---------------- */
+
+  function quoteQtyInput(t) {
+    return !!(t && t.hasAttribute && t.hasAttribute("data-qline-qty"));
+  }
+
+  function syncQuoteStep(input, product) {
+    if (!input || !product) return;
+    var stepper = input.closest ? input.closest(".qty-stepper") : null;
+    if (!stepper) return;
+    var dec = stepper.querySelector('[data-qty-step="-1"]');
+    var inc = stepper.querySelector('[data-qty-step="1"]');
+    var min = P.moq(product);
+    var max = P.maxQty();
+    var raw = String(input.value).trim();
+    var qty = Math.floor(Number(raw));
+    var parsed = raw !== "" && isFinite(qty);
+    if (dec) dec.disabled = min > 0 ? (!parsed || qty <= min) : (parsed && qty <= 0);
+    if (inc) inc.disabled = parsed && qty >= max;
+  }
+
+  function setQuoteNote(slug, result, product) {
+    var note = document.querySelector('[data-qline="' + slug + '"] [data-qty-note="' + slug + '"]');
+    if (!note || !result) return;
+    if (result.below || result.reason === "min") {
+      note.textContent = P.minimumNote(product);
+      note.hidden = false;
+      return;
+    }
+    if (result.above || result.reason === "max") {
+      note.textContent = P.maximumNote(product);
+      note.hidden = false;
+      return;
+    }
+    var min = product ? P.moq(product) : 0;
+    if (result.value != null && (!(min > 0) || result.value > min)) {
+      note.textContent = "";
+      note.hidden = true;
+    }
+  }
+
+  function applyQuoteQty(input, opts) {
+    var slug = input.getAttribute("data-qline-qty");
+    var product = prod(slug);
+    if (!product) return;
+    opts = opts || {};
+    var result = P.readQty(product, input.value, opts.live ? {} : opts);
+    if (opts.live) {
+      setQuoteNote(slug, result, product);
+      if (result.value != null) refreshLine(slug, result.above ? P.maxQty() : result.value);
+      syncQuoteStep(input, product);
+      syncActions();
+      return;
+    }
+    if (result.value != null) {
+      input.value = String(result.value);
+      Q.updateQty(slug, result.value);
+      refreshLine(slug);
+    }
+    setQuoteNote(slug, result, product);
+    syncQuoteStep(input, product);
+    syncActions();
+    paintSummary();
+    if (window.HLCatalog) window.HLCatalog.refreshCount();
+  }
+
   /* ---------------- events (bound once) ---------------- */
 
   var bound = false;
@@ -387,11 +516,8 @@ window.HLQuotePage = (function () {
         if (field) { field.classList.remove("is-invalid"); t.removeAttribute("aria-invalid"); }
         return;
       }
-      if (t.hasAttribute("data-qline-qty")) {
-        var slug = t.getAttribute("data-qline-qty");
-        Q.updateQty(slug, t.value);
-        refreshLine(slug);
-        if (window.HLCatalog) window.HLCatalog.refreshCount();
+      if (quoteQtyInput(t)) {
+        applyQuoteQty(t, { live: true });
         return;
       }
       if (t.hasAttribute("data-qline-notes")) {
@@ -399,14 +525,49 @@ window.HLQuotePage = (function () {
       }
     });
 
+    root.addEventListener("paste", function (e) {
+      if (!quoteQtyInput(e.target)) return;
+      var text = "";
+      try { text = e.clipboardData ? e.clipboardData.getData("text") : ""; } catch (err) { text = ""; }
+      if (!text) return;
+      e.preventDefault();
+      e.target.value = text;
+      applyQuoteQty(e.target, { commit: true });
+    });
+
+    root.addEventListener("focusout", function (e) {
+      if (quoteQtyInput(e.target)) applyQuoteQty(e.target, { commit: true });
+    });
+
+    root.addEventListener("keydown", function (e) {
+      if (!quoteQtyInput(e.target)) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyQuoteQty(e.target, { commit: true });
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        applyQuoteQty(e.target, { delta: e.key === "ArrowDown" ? -1 : 1 });
+      }
+    });
+
     root.addEventListener("change", function (e) {
       if (e.target.id === "logoInput" && e.target.files) addFiles(e.target.files);
+      if (quoteQtyInput(e.target)) applyQuoteQty(e.target, { commit: true });
       if (e.target.hasAttribute && e.target.hasAttribute("data-pd")) {
         Q.setDetail(e.target.getAttribute("data-pd"), e.target.value);
       }
     });
 
     root.addEventListener("click", function (e) {
+      var stepBtn = e.target.closest ? e.target.closest("[data-qty-step]") : null;
+      if (stepBtn) {
+        var stepper = stepBtn.closest(".qty-stepper");
+        var stepInput = stepper && stepper.querySelector("[data-qline-qty]");
+        if (stepInput) {
+          if (!stepBtn.disabled) applyQuoteQty(stepInput, { delta: Number(stepBtn.getAttribute("data-qty-step")) });
+          return;
+        }
+      }
       var rm = e.target.closest("[data-qline-remove]");
       if (rm) {
         Q.remove(rm.getAttribute("data-qline-remove"));
@@ -446,22 +607,28 @@ window.HLQuotePage = (function () {
 
   /* ---------------- partial refresh ---------------- */
 
-  function refreshLine(slug) {
+  function refreshLine(slug, qtyOverride) {
     var item = Q.items().filter(function (i) { return i.slug === slug; })[0];
     var box = document.querySelector('[data-qline-total="' + slug + '"]');
     if (!item || !box) return;
-    var L = lineData(item);
+    var display = item;
+    if (qtyOverride != null) {
+      display = { slug: item.slug, quantity: qtyOverride, notes: item.notes };
+    }
+    var L = lineData(display);
     var p = L.product, res = L.res;
     box.innerHTML = res.belowMOQ
       ? '<span class="qline__moq">Minimum order for this item is ' + P.formatQty(res.moq) + " " + esc(p.unitLabel) + ".</span>"
-      : "<span>Line total</span><strong>" + L.lineTotal + "</strong>";
+      : (!res.tier
+        ? '<span class="qline__moq">Unit price for this quantity is confirmed with the quote. Published pricing starts at ' + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + ".</span>"
+        : "<span>Line total</span><strong>" + L.lineTotal + "</strong>");
     // refresh tier/unit meta rows
     var line = document.querySelector('[data-qline="' + slug + '"] .qline__meta');
     if (line) {
       line.innerHTML =
-        "<div><dt>MOQ</dt><dd>" + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + "</dd></div>" +
+        "<div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
         "<div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
-        (res.belowMOQ ? "" :
+        (res.belowMOQ || !res.tier ? "" :
         "<div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
         "<div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>");
     }
@@ -494,6 +661,7 @@ window.HLQuotePage = (function () {
       '<div class="qgrid">' +
       '  <div class="qgrid__lines" aria-label="Project Selections">' +
       '    <h2 class="qgrid__lines-title">Project Selections</h2>' +
+      '    <p class="qty-clamp" id="qtyGate" hidden>Each line must meet its minimum order.</p>' +
       Q.items().map(lineHTML).join("") +
       "  </div>" +
       '  <aside class="qgrid__side">' +
@@ -505,6 +673,8 @@ window.HLQuotePage = (function () {
       '<p class="qnote qnote--foot">Final pricing is confirmed after artwork and production review.</p>';
 
     renderFileList();
+    paintSummary();
+    syncActions();
   }
 
   return { render: render };

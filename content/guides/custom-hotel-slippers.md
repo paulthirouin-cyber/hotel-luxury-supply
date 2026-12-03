@@ -7,7 +7,7 @@ keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers
 published: 2026-10-20
 updated: 2026-10-20
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
-answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. HL Supply offers four styles from 1,000 pairs with four quantity tiers, produced in 4 to 6 weeks after proof approval. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
+answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. HL Supply offers four styles from 1,000 pairs with three quantity tiers, produced in 4 to 6 weeks after proof approval. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
 
 # Custom Hotel Slippers: The Complete Buyer's Guide
@@ -58,7 +58,7 @@ Every style is produced in any custom color. White and ivory read as clean and m
 
 ## Minimums, tiers, and sizing a program
 
-Slipper styles start at **1,000 pairs**, with quantity pricing tiers at 1,000, 2,500, 5,000, and 10,000 pairs. The minimum reflects how slippers are used: as a property-wide amenity replaced each stay. A simple way to size the first order is keys multiplied by expected stays over the restocking period, plus spa issuance. A 150-key resort at 70% occupancy with three-night average stays replaces roughly 1,000 pairs a month in suites alone, which is why most programs order at the 2,500 or 5,000 tier and schedule staged deliveries. Pricing is confirmed at quote review once texture, color, and embroidery are set.
+Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are listed on each product page. The minimum reflects how slippers are used: as a property-wide amenity replaced each stay. A simple way to size the first order is keys multiplied by expected stays over the restocking period, plus spa issuance. A 150-key resort at 70% occupancy with three-night average stays replaces roughly 1,000 pairs a month in suites alone, which is why most programs order above the minimum and schedule staged deliveries. Pricing is confirmed at quote review once texture, color, and embroidery are set.
 
 ## Timelines and staged deliveries
 
@@ -98,7 +98,7 @@ Slippers rarely stand alone. The strongest turndown presentations pair them with
 
 ### What is the minimum order for custom hotel slippers?
 
-Slipper styles start at 1,000 pairs, with quantity pricing tiers at 1,000, 2,500, 5,000, and 10,000 pairs, reflecting their use as a property-wide amenity. Pricing is confirmed at quote review.
+Slipper styles start at 1,000 pairs. Quantity tiers differ by style and are listed on each product page, reflecting their use as a property-wide amenity. Pricing is confirmed at quote review.
 
 ### Which slipper materials are available?
 
@@ -110,7 +110,7 @@ Embroidery on the vamp is standard, with thread colors matched to your artwork. 
 
 ### How many pairs should a property order?
 
-Estimate keys multiplied by expected stays over the restocking period, plus spa issuance. Most programs order at the 2,500 or 5,000 tier and take staged deliveries; the concierge can help size the first order from occupancy and average stay.
+Estimate keys multiplied by expected stays over the restocking period, plus spa issuance. Most programs order above the 1,000-pair minimum and take staged deliveries; the concierge can help size the first order from occupancy and average stay.
 
 ### Are the slippers suitable for spa and wellness programs?
 

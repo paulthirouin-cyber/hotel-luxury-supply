@@ -46,7 +46,7 @@ Two marks on one object need a hierarchy, and incentive programs usually have th
 
 ## Quantities and tiers
 
-Incentive groups typically run 50 to 250 qualifiers plus partners and staff, which sits at or near the catalog's lowest minimums: hats and leather goods start at 100 units with tiers at 100, 250, 500, and 1,000; bags and bottles at 200 with tiers at 200, 500, 1,000, and 2,500; the sleep mask and lens cloth at 250. For a group below a minimum, the property's standard collection is the answer: the property orders at the minimum, the program uses what it needs, and the property keeps the remainder for the boutique or the next group. Agencies running several programs a year at the same property often order the shared pieces at the next tier and personalize each program with the card and the color. Pricing is confirmed at quote review once artwork and colors are set.
+Incentive groups typically run 50 to 250 qualifiers plus partners and staff, which sits at or near the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For a group below a minimum, the property's standard collection is the answer: the property orders at the minimum, the program uses what it needs, and the property keeps the remainder for the boutique or the next group. Agencies running several programs a year at the same property often order the shared pieces at the next tier and personalize each program with the card and the color. Pricing is confirmed at quote review once artwork and colors are set.
 
 ## Timeline for a program date
 

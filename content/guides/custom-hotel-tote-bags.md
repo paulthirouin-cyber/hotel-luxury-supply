@@ -7,7 +7,7 @@ keywords: custom hotel tote bags, branded resort totes, custom beach bags for re
 published: 2026-10-20
 updated: 2026-10-20
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
-answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. HL Supply offers eight tote styles from 200 units, each with four quantity tiers, produced in 4 to 6 weeks after proof approval. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
+answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. HL Supply offers eight tote styles from 200 units, each with quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---
 
 # Custom Hotel Tote Bags: The Complete Buyer's Guide
@@ -73,7 +73,7 @@ For a different logo treatment, such as a woven label, a leather patch, or a pri
 
 ## Minimums, tiers, and how pricing works
 
-Every tote style starts at **200 units**, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. The unit price applies to the highest tier an order qualifies for, so 480 bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+Every tote style starts at **200 units**. Quantity tiers and unit prices are on each product page; canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the woven Atelier has its own ladder beginning at 250. The unit price applies to the highest tier an order qualifies for, so 480 canvas bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
 
 ## Timelines
 
@@ -108,7 +108,7 @@ The catalog is a starting point, not a limit. Most tote projects begin with one 
 
 ### What is the minimum order for custom hotel tote bags?
 
-Every HL Supply tote style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
+Every HL Supply tote style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
 
 ### How long do custom totes take to produce?
 
