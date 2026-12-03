@@ -661,7 +661,7 @@ for (const p of PRODS) {
   const { graph, types } = ldOf(url);
   t.ok(types.includes("Product") && types.includes("BreadcrumbList") && types.includes("ItemPage"), p.slug + ": Product + BreadcrumbList + ItemPage");
   const prod = graph.find((n) => n["@type"] === "Product");
-  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand.name === "HL Supply", p.slug + ": product sku/name/brand");
+  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   t.ok(!("offers" in prod), p.slug + ": no offers until pricing exists");

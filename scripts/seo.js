@@ -132,7 +132,6 @@ function productLd(meta, p, cat) {
     image: p.image ? abs(p.image) : undefined,
     description: p.description,
     brand: { "@type": "Brand", name: "HL Supply" },
-    manufacturer: { "@id": ORG_ID },
     category: cat ? cat.name : p.category,
     material: spec("Material") || undefined,
     audience: { "@type": "BusinessAudience", audienceType: "Luxury hotels, resorts, private clubs, spas, and destination events" },
