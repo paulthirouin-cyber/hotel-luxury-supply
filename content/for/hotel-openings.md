@@ -33,7 +33,7 @@ The single most valuable thing an opening team can do is put the goods brief on 
 
 ## Quantities from the room count
 
-An opening order is sized from keys, room types, and spares rather than guesses. Leather goods and hats start at 100 units with tiers at 100, 250, 500, and 1,000; bags, bottles, and flip-flops at 200 with tiers at 200, 500, 1,000, and 2,500; the sleep mask at 250; slippers at 1,000 pairs with tiers at 1,000, 2,500, 5,000, and 10,000. A 120-key property typically orders suite leather at the 100 or 250 tier per piece with 10 to 15 percent spares, slippers at the 2,500 tier with staged deliveries, bottles at 200 to 500, and the first boutique pieces at the lowest tier per style. Quote the collection as one project so tiers and colors are reviewed together; pricing is confirmed at quote review.
+An opening order is sized from keys, room types, and spares rather than guesses. Leather goods and hats start at 100 units; bags and bottles at 200; flip-flops at 500; the sleep mask at 250; slippers at 1,000 pairs. Quantity tiers are on each product page. A 120-key property typically orders suite leather at the 100 or 250 tier per piece with 10 to 15 percent spares, slippers above the 1,000-pair minimum with staged deliveries, bottles at 200 to 500, and the first boutique pieces at the lowest tier per style. Quote the collection as one project so tiers and colors are reviewed together; pricing is confirmed at quote review.
 
 ## The pre-opening timeline
 

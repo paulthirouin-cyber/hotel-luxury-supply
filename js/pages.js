@@ -119,7 +119,7 @@ window.HL_PAGES = (function () {
       "Day one"],
     ["II", "Design", "Design the piece",
       "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware, and packaging are refined. The design studio prepares mockups and a proof for approval.",
-      "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on four quantity tiers.",
+      "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on the quantity tiers for each piece.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
       "Once the proof is approved, production begins. Each piece is customized in-house to the approved specification and inspected before packing.",
@@ -150,8 +150,8 @@ window.HL_PAGES = (function () {
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one concierge. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
-      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>4 per piece</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on four quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags, bottles, and flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
+      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with the concierge. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -167,7 +167,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       '<section class="page-section">' +
       "<h2>Minimums and quantity tiers</h2>" +
-      "<p>Every product carries four quantity pricing tiers. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 200, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
+      "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
       conciergeCTA("Start with a conversation.", "Send the brief, the date, and the quantity you have in mind. The concierge replies with product direction and next steps.")

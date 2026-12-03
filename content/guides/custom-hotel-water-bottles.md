@@ -7,7 +7,7 @@ keywords: custom hotel water bottles, branded insulated bottles for resorts, las
 published: 2026-10-20
 updated: 2026-10-20
 summary: Sizes, insulation, laser etching, and the programs (suite, spa, fitness, retail) that make a custom bottle worth its place on the nightstand.
-answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. HL Supply offers four bottle styles from 200 units with four quantity tiers, produced in 4 to 6 weeks after proof approval. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
+answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. HL Supply offers four bottle styles from 200 units, with quantity tiers from that minimum, produced in 4 to 6 weeks after proof approval. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
 ---
 
 # Custom Hotel Water Bottles: The Complete Buyer's Guide
@@ -60,7 +60,7 @@ Every style is produced in any custom color: a matte neutral that recedes into a
 
 ## Minimums, tiers, and pricing
 
-Every bottle style starts at **200 units**, with quantity pricing tiers at 200, 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for, so it is often worth rounding a 450-unit suite program up to 500. Pricing is confirmed by the design studio at quote review once size, color, etch artwork, and any packaging requirements are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
+Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for, so it is often worth rounding a 450-unit suite program up to 500. Pricing is confirmed by the design studio at quote review once size, color, etch artwork, and any packaging requirements are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
 
 ## Timelines
 
@@ -96,7 +96,7 @@ The mockup stage is where a bottle program either looks like an object or like a
 
 ### What is the minimum order for custom hotel water bottles?
 
-Every bottle style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review.
+Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review.
 
 ### What sizes are available?
 

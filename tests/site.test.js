@@ -20,7 +20,9 @@ for (const [slug, n] of Object.entries(COUNTS)) {
   t.ok(ALL_PRODS.filter((p) => p.category === slug).length === n, `${slug} has ${n} products`);
 }
 for (const p of ALL_PRODS) {
-  t.ok(p.tiers.length === 4, `${p.slug}: 4 tiers`);
+  t.ok(typeof p.moq === "number" && p.tiers.length >= 1, `${p.slug}: moq and at least one tier`);
+  t.ok(p.tiers.every((tier) => tier.qty >= p.moq), `${p.slug}: no tier below MOQ`);
+  t.ok(p.tiers.every((tier, i) => i === 0 || tier.qty > p.tiers[i - 1].qty), `${p.slug}: tiers ascend`);
   t.ok(p.ref && p.type && p.description && p.customization.length && p.features && p.features.length, `${p.slug}: catalog copy complete`);
   t.ok(p.image ? exists(p.image) : DRAFT_CATS.has(p.category), `${p.slug}: image file exists or draft placeholder (${p.image})`);
   t.ok(p.imageLabel && p.imageLabel.length > 10, `${p.slug}: alt text present`);
@@ -158,8 +160,9 @@ for (const p of PRODS) {
   t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === p.name, p.slug + " name renders");
   t.ok(p.image ? pd.querySelector(".pd__ph img.ph__img") : pd.querySelector(".pd__ph .ph__cap"), p.slug + " main catalog photo (or draft placeholder)");
   t.ok(pd.textContent.includes(p.description.slice(0, 40)), p.slug + " catalog description");
-  t.ok(pd.querySelectorAll(".pt-tier").length === 4, p.slug + " 4 tiers");
-  t.ok(pd.querySelector('[data-qty-for="' + p.slug + '"]'), p.slug + " quantity input");
+  t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
+  const qtyInput = pd.querySelector('[data-qty-for="' + p.slug + '"]');
+  t.ok(qtyInput && qtyInput.getAttribute("min") === String(p.moq) && qtyInput.value === String(p.moq), p.slug + " quantity input min is MOQ");
   t.ok(pd.querySelector('[data-add="' + p.slug + '"]') && pd.querySelector('[data-mockup="' + p.slug + '"]') && pd.querySelector('[data-bespoke="' + p.slug + '"]'), p.slug + " CTAs");
   t.ok(pd.textContent.includes("Product Specifications") && pd.textContent.includes(p.ref), p.slug + " specifications + ref");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + " 3 related");
@@ -173,13 +176,13 @@ console.log("links audited:", linkCount);
   const win = dom.window, doc = win.document;
   const input = doc.querySelector('[data-qty-for="fairway-golf-cap"]');
   const active = () => { const e = doc.querySelector('.pt-tier.is-active .pt-tier__qty'); return e && e.textContent; };
-  type(win, input, "249"); t.ok(active() === "100", "qty 249 -> 100 tier (lower qualifying)");
+  type(win, input, "249"); t.ok(active() === "100", "qty 249 uses the 100 tier");
   type(win, input, "250"); t.ok(active() === "250", "qty 250 -> 250 tier");
   type(win, input, "999"); t.ok(active() === "500", "qty 999 -> 500 tier");
   type(win, input, "40");
   t.ok(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent.includes("Minimum order for this item is 100 units."), "MOQ warning");
-  doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[2].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
-  t.ok(input.value === "500", "tier click sets quantity");
+  doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+  t.ok(input.value === "250", "tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
   t.ok(doc.getElementById("hlToast").textContent.indexOf("Added to quote selections.") === 0, "add toast");
   t.ok(doc.getElementById("quoteCount").textContent === "1", "quote chip increments");
@@ -190,6 +193,30 @@ console.log("links audited:", linkCount);
   t.ok(!doc.getElementById("viewLanding").hidden, "hashchange -> landing");
 }
 t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero").textContent.includes("Category not found"), "category not-found");
+
+/* ---------- 4b. published ladders ---------- */
+{
+  const P = catalogDom().window.HLPricing;
+  const sig = P.resolve(prodBy["signature-tote"], 500);
+  t.ok(sig.unitPrice === 11.99 && sig.total === 5995, "signature tote 500 uses $11.99");
+  const atMoq = P.resolve(prodBy["atelier-woven-tote"], 200);
+  t.ok(atMoq.unitPrice === 69.99 && atMoq.total === 13998, "atelier minimum tier is $69.99");
+  const at = P.resolve(prodBy["atelier-woven-tote"], 250);
+  t.ok(at.unitPrice === 69.99 && at.tier.qty === 200, "atelier 250 still uses the 200 tier");
+  t.ok(prodBy["essential-flip-flop"].moq === 500 && prodBy["essential-flip-flop"].tiers[0].price === 5.39, "essential flip-flop opens at $5.39");
+  t.ok(P.resolve(prodBy["essential-flip-flop"], 499).belowMOQ === true, "flip-flop quantity 499 is below MOQ");
+  const flopPrices = ["essential-flip-flop", "signature-flip-flop", "canvas-flip-flop", "impression-sand-print-flip-flop"].map((slug) => prodBy[slug].tiers[0].price);
+  t.ok(flopPrices[0] < flopPrices[1] && flopPrices[1] < flopPrices[2] && flopPrices[2] < flopPrices[3], "flip-flop prices rise in catalog order");
+  t.ok(prodBy["zenith-yoga-mat"].tiers.length === 1 && prodBy["zenith-yoga-mat"].tiers[0].price === 18.99, "yoga mat is a single published tier");
+  t.ok(prodBy["fairway-golf-cap"].tiers[0].price === 25 && prodBy["aero-sports-cap"].tiers[0].price === 23.5 && prodBy["regent-classic-cap"].tiers[0].price === 22 && prodBy["heritage-dad-hat"].tiers[0].price === 20.5 && prodBy["summit-trucker-hat"].tiers[0].price === 19 && prodBy["fairway-golf-cap"].moq === 100, "caps ranked Fairway, Aero, Regent, Heritage, Summit from a 100 minimum");
+  t.ok(prodBy["marquis-bottle"].tiers.map((tier) => tier.qty).join() === "200,500,1000,2500" && prodBy["marquis-bottle"].tiers[0].price === 17.99 && prodBy["lumiere-bottle"].tiers[1].price === 15.49, "bottles go 200 then 500 at $17.99 / $15.49");
+  t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers.map((tier) => tier.qty + ":" + tier.price).join() === "100:14.5,250:13.25,500:12.25,1000:11.25", "valet tray stops at 1,000");
+  t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
+  t.ok(prodBy["hideaway-tissue-box-cover"].tiers.map((tier) => tier.price).join() === "59,52,45,39" && prodBy["vanity-bathroom-box"].tiers.map((tier) => tier.price).join() === "65,57,49,43", "tissue cover and vanity box ladders");
+  t.ok(prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella has a 200 tier at $23.75");
+  const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
+  t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
+}
 
 /* ---------- 5. info pages (about / process / contact / legal) ---------- */
 for (const slug of PAGE_SLUGS) {

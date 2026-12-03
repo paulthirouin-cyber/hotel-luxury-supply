@@ -69,7 +69,7 @@ function build(data) {
   y = doc.paragraph("HL Supply is a bespoke product design studio for hotels, resorts, private clubs, beach clubs, golf properties, and spas. Every piece in this lookbook is produced in your property’s colors with your mark applied by embroidery, debossing, laser etching, or print. Dimensions, materials, trims, and packaging can be adapted; the catalog is where a project starts, not where it ends.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
   y -= 10;
   const facts = [
-    ["Minimums", "Hats and leather goods from 100 units; bags, bottles, and flip-flops from 200; slippers from 1,000 pairs; accessories 100–250; pet pieces 100–200. Four quantity tiers per piece."],
+    ["Minimums", "Hats and leather goods from 100 units; bags and bottles from 200; flip-flops from 500; slippers from 1,000 pairs; accessories 100–250; pet pieces 100–200. Quantity tiers are on each piece."],
     ["Pricing", "Confirmed by the design studio at quote review, after artwork and customization are settled. Build a quote on the website and the concierge replies with direction."],
     ["Lead time", "4–6 weeks after proof approval, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
     ["Logo methods", "Embroidery (textiles), debossing (leather), laser etching (steel, acetate, wood), print and woven labels. Placement and scale are confirmed on the proof."],
@@ -144,7 +144,9 @@ function build(data) {
         const mat = (p.specifications.find((s) => s.label === "Material") || {}).value || "";
         ty = doc.paragraph(mat, x, ty, CELL_W, { size: 8.5, color: C.navySoft, leading: 11.5 });
         ty = doc.paragraph("Customization: " + p.customization.join(", "), x, ty, CELL_W, { size: 8.5, color: C.navySoft, leading: 11.5 });
-        doc.text(`MOQ ${p.tiers[0].qty.toLocaleString("en-US")} ${p.unitLabel}  ·  4 quantity tiers  ·  any custom color`, x, ty, { size: 8, color: C.green });
+        const moq = p.moq != null ? p.moq : p.tiers[0].qty;
+        const tierWord = p.tiers.length === 1 ? "quantity tier" : "quantity tiers";
+        doc.text(`MOQ ${moq.toLocaleString("en-US")} ${p.unitLabel}  ·  ${p.tiers.length} ${tierWord}  ·  any custom color`, x, ty, { size: 8, color: C.green });
       });
       chrome(cat.name + (prods.length > perPage ? `  ·  ${part + 1}` : ""));
       i += perPage; part++;

@@ -57,7 +57,7 @@ The pieces are designed to be specified together. A standard suite set is the Co
 
 ## Minimums, tiers, and pricing
 
-Leather pieces start at **100 units**, with quantity pricing tiers at 100, 250, 500, and 1,000 units. That low minimum is deliberate: a suite program is sized to a room count, and a boutique property with 60 keys can specify a full set without over-ordering. The unit price follows the highest tier an order qualifies for, and pricing is confirmed at quote review once the deboss artwork and color are approved. A 120-key property typically orders at the 100 or 250 tier per piece with spares for replacement.
+Leather pieces start at **100 units**. Quantity tiers and unit prices are on each product page, beginning at that minimum. That low minimum is deliberate: a suite program is sized to a room count, and a boutique property with 60 keys can specify a full set without over-ordering. The unit price follows the highest tier an order qualifies for, and pricing is confirmed at quote review once the deboss artwork and color are approved. A 120-key property typically orders at the 100 or 250 tier per piece with spares for replacement.
 
 ## Timelines
 
@@ -93,7 +93,7 @@ Color is the decision most worth taking slowly. Share a Pantone reference or, be
 
 ### What is the minimum order for custom leather goods?
 
-Leather pieces start at 100 units, with quantity pricing tiers at 100, 250, 500, and 1,000 units. Pricing is confirmed at quote review once the deboss artwork and color are approved.
+Leather pieces start at 100 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed at quote review once the deboss artwork and color are approved.
 
 ### How is the logo applied to leather?
 

@@ -140,7 +140,7 @@ for (const p of PRODS) {
   const doc = auditPage(url);
   const pd = doc.getElementById("productDetail");
   t.ok(pd.querySelector("h1").textContent === p.name, p.slug + ": h1 in source");
-  t.ok(pd.querySelectorAll(".pt-tier").length === 4 && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
+  t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
   t.ok(doc.title === p.metaTitle, p.slug + ": title from metaTitle");
@@ -199,7 +199,7 @@ function liveDom(url, opts) {
   const win = dom.window, doc = win.document;
   t.ok(win.HLRoutes.isStatic && win.HLCatalog.isStatic, "static mode detected");
   t.ok(doc.querySelector("#productDetail h1") === h1Before, "product page NOT re-rendered by JS (same h1 node)");
-  t.ok(doc.querySelectorAll("#productDetail h1").length === 1 && doc.querySelectorAll(".pt-tier").length === 4, "no duplicate markup after hydration");
+  t.ok(doc.querySelectorAll("#productDetail h1").length === 1 && doc.querySelectorAll(".pt-tier").length === 5, "no duplicate markup after hydration");
   t.ok(doc.title === "Custom Fairway Golf Cap for Hotels | HL Supply", "JS leaves the SEO title alone");
   const input = doc.querySelector('[data-qty-for="fairway-golf-cap"]');
   const active = () => { const e = doc.querySelector(".pt-tier.is-active .pt-tier__qty"); return e && e.textContent; };
@@ -665,7 +665,7 @@ for (const p of PRODS) {
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   t.ok(!("offers" in prod), p.slug + ": no offers until pricing exists");
-  t.ok(prod.additionalProperty.some((a) => a.name === "Minimum order quantity" && a.value === p.tiers[0].qty), p.slug + ": MOQ property");
+  t.ok(prod.additionalProperty.some((a) => a.name === "Minimum order quantity" && a.value === p.moq), p.slug + ": MOQ property");
 }
 {
   const { graph, types, doc } = ldOf("/bespoke/");

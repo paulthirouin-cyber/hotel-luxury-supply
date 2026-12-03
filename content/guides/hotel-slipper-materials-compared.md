@@ -69,7 +69,7 @@ Every texture is produced in any custom color. White and ivory remain the most s
 
 ## Minimums, laundering, and deliveries
 
-Every slipper style starts at 1,000 pairs with quantity pricing tiers at 1,000, 2,500, 5,000, and 10,000, reflecting their use as a property-wide amenity. Whether a property launders and reissues or replaces per stay changes both the texture choice (terry reissues; the others are typically replaced) and the quantity, so state the operating model in the brief. Large programs take staged deliveries scheduled to the restocking rhythm, and production runs 4 to 6 weeks after proof approval.
+Every slipper style starts at 1,000 pairs, with quantity tiers on each product page, reflecting their use as a property-wide amenity. Whether a property launders and reissues or replaces per stay changes both the texture choice (terry reissues; the others are typically replaced) and the quantity, so state the operating model in the brief. Large programs take staged deliveries scheduled to the restocking rhythm, and production runs 4 to 6 weeks after proof approval.
 
 ## Frequently asked questions
 

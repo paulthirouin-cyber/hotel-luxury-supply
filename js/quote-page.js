@@ -80,21 +80,23 @@ window.HLQuotePage = (function () {
       '      <button type="button" class="qline__remove" data-qline-remove="' + p.slug + '" aria-label="Remove ' + esc(p.name) + ' from quote">Remove</button>' +
       "    </div>" +
       '    <dl class="qline__meta">' +
-      "      <div><dt>MOQ</dt><dd>" + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + "</dd></div>" +
+      "      <div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
-      (res.belowMOQ ? "" :
+      (res.belowMOQ || !res.tier ? "" :
       "      <div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
       "      <div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>") +
       "    </dl>" +
       '    <div class="qline__edit">' +
       '      <label for="qline-qty-' + p.slug + '">Quantity</label>' +
-      '      <span class="qline__qty"><input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="0" step="1"' +
+      '      <span class="qline__qty"><input id="qline-qty-' + p.slug + '" type="number" inputmode="numeric" min="' + p.moq + '" step="1"' +
       '        value="' + item.quantity + '" data-qline-qty="' + p.slug + '" /><span class="qline__unit">' + esc(p.unitLabel) + "</span></span>" +
       "    </div>" +
       '    <p class="qline__total" data-qline-total="' + p.slug + '">' +
       (res.belowMOQ
         ? '<span class="qline__moq">Minimum order for this item is ' + P.formatQty(res.moq) + " " + esc(p.unitLabel) + ".</span>"
-        : "<span>Line total</span><strong>" + L.lineTotal + "</strong>") +
+        : (!res.tier
+          ? '<span class="qline__moq">Unit price for this quantity is confirmed with the quote. Published pricing starts at ' + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + ".</span>"
+          : "<span>Line total</span><strong>" + L.lineTotal + "</strong>")) +
       "    </p>" +
       '    <div class="qline__notes">' +
       '      <label for="qline-notes-' + p.slug + '">Product notes</label>' +
@@ -268,7 +270,7 @@ window.HLQuotePage = (function () {
         category: catName(p.category),
         quantity: P.formatQty(item.quantity),
         unitLabel: p.unitLabel,
-        tierQty: res.belowMOQ ? P.formatQty(res.moq) : P.formatQty(res.tier.qty),
+        tierQty: res.tier ? P.formatQty(res.tier.qty) : P.formatQty(res.moq),
         unitPrice: L.unitPrice === "\u2014" ? "$--" : L.unitPrice,
         lineTotal: typeof res.total === "number" ? P.formatTotal(res.total) : "Estimate pending",
         customization: p.customization.join(", "),
@@ -444,14 +446,16 @@ window.HLQuotePage = (function () {
     var p = L.product, res = L.res;
     box.innerHTML = res.belowMOQ
       ? '<span class="qline__moq">Minimum order for this item is ' + P.formatQty(res.moq) + " " + esc(p.unitLabel) + ".</span>"
-      : "<span>Line total</span><strong>" + L.lineTotal + "</strong>";
+      : (!res.tier
+        ? '<span class="qline__moq">Unit price for this quantity is confirmed with the quote. Published pricing starts at ' + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + ".</span>"
+        : "<span>Line total</span><strong>" + L.lineTotal + "</strong>");
     // refresh tier/unit meta rows
     var line = document.querySelector('[data-qline="' + slug + '"] .qline__meta');
     if (line) {
       line.innerHTML =
-        "<div><dt>MOQ</dt><dd>" + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + "</dd></div>" +
+        "<div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
         "<div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
-        (res.belowMOQ ? "" :
+        (res.belowMOQ || !res.tier ? "" :
         "<div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
         "<div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>");
     }

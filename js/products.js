@@ -4,7 +4,13 @@
 // plus the Pet Collection P-001..P-006 (DRAFT, see below).
 // Names, descriptions, features, dimensions, and MOQs are the catalog's own.
 // Images: assets/catalog/<slug>.webp (extracted from the catalog, alpha-trimmed).
-// Pricing tiers remain null -> "$--" until real pricing is supplied.
+// Published unit prices. Name-matched rows use the numeric tier columns.
+// Caps, bottles, flip-flops, the valet tray, slippers, the tissue cover,
+// and the bathroom box follow later direction from the owner. Research
+// notes are not stored here. A null price still renders as "$--".
+// Tiers below a product's MOQ are omitted. Where the first published tier
+// sits above the MOQ, moq stays on the product and quantities in between
+// are quoted rather than given a list price.
 
 (function () {
   "use strict";
@@ -16,10 +22,52 @@
     t1000: [1000, 2500, 5000, 10000]
   };
 
+  // qty, then USD unit price. moq is set only when it is not the first tier.
+  var PUBLISHED = {
+    "signature-tote": { tiers: [[200, 14.99], [500, 11.99], [1000, 9.99], [2500, 8.2], [5000, 7.5]] },
+    "atelier-woven-tote": { moq: 200, tiers: [[200, 69.99], [500, 60.99], [1000, 58.99]] },
+    "nautical-striped-tote": { tiers: [[200, 19.99], [500, 15.99], [1000, 12.99], [2500, 10.99], [5000, 9.5]] },
+    "sovereign-leather-strap-tote": { tiers: [[200, 26.99], [500, 21.99], [1000, 17.99]] },
+    "pavilion-squared-tote": { tiers: [[200, 14.99], [500, 11.99], [1000, 9.99], [2500, 8.2], [5000, 7.5]] },
+    "envoy-accent-tote": { tiers: [[200, 22.99], [500, 17.99], [1000, 14.99], [2500, 12.5], [5000, 10.99]] },
+    "petite-mini-tote": { tiers: [[200, 17.99], [500, 14.99], [1000, 11.99], [2500, 9.99], [5000, 8.5]] },
+    "nomad-drawstring-tote": { tiers: [[200, 13.99], [500, 10.99], [1000, 9.5], [2500, 8.2], [5000, 7.5]] },
+    "riviera-bucket-hat": { tiers: [[100, 21.75], [250, 17.75], [500, 15.25], [1000, 12.99], [2500, 11.25]] },
+    "fairway-golf-cap": { moq: 100, tiers: [[100, 25], [250, 20.49], [500, 17.49], [1000, 14.99], [2500, 12.99]] },
+    "aero-sports-cap": { moq: 100, tiers: [[100, 23.5], [250, 19.25], [500, 16.49], [1000, 13.99], [2500, 12.25]] },
+    "regent-classic-cap": { moq: 100, tiers: [[100, 22], [250, 17.99], [500, 15.49], [1000, 13.25], [2500, 11.49]] },
+    "heritage-dad-hat": { moq: 100, tiers: [[100, 20.5], [250, 16.75], [500, 14.25], [1000, 12.25], [2500, 10.75]] },
+    "summit-trucker-hat": { moq: 100, tiers: [[100, 19], [250, 15.49], [500, 13.25], [1000, 11.49], [2500, 9.99]] },
+    "marquis-bottle": { moq: 200, tiers: [[200, 17.99], [500, 15.49], [1000, 14.25], [2500, 12.99]] },
+    "aura-bottle": { moq: 200, tiers: [[200, 17.99], [500, 15.49], [1000, 14.25], [2500, 12.99]] },
+    "vanguard-bottle": { moq: 200, tiers: [[200, 17.99], [500, 15.49], [1000, 14.25], [2500, 12.99]] },
+    "lumiere-bottle": { moq: 200, tiers: [[200, 17.99], [500, 15.49], [1000, 14.25], [2500, 12.99]] },
+    "essential-flip-flop": { moq: 500, tiers: [[500, 5.39], [1000, 3.29], [2500, 3.09]] },
+    "signature-flip-flop": { moq: 500, tiers: [[500, 5.75], [1000, 3.55], [2500, 3.29]] },
+    "canvas-flip-flop": { moq: 500, tiers: [[500, 6.99], [1000, 4.29], [2500, 3.79]] },
+    "impression-sand-print-flip-flop": { moq: 500, tiers: [[500, 8.49], [1000, 4.99], [2500, 4.49]] },
+    "cloud-fleece-slipper": { tiers: [[1000, 2.65], [2500, 2.15], [5000, 1.95]] },
+    "linear-ribbed-slipper": { tiers: [[1000, 2.8], [2500, 2.3], [5000, 2.1]] },
+    "lattice-waffle-slipper": { tiers: [[1000, 2.95], [2500, 2.45], [5000, 2.25]] },
+    "verdant-eco-friendly-slipper": { tiers: [[1000, 3.1], [2500, 2.6], [5000, 2.4]] },
+    "concierge-valet-tray": { moq: 100, tiers: [[100, 14.5], [250, 13.25], [500, 12.25], [1000, 11.25]] },
+    "hideaway-tissue-box-cover": { tiers: [[100, 59], [250, 52], [500, 45], [1000, 39]] },
+    "vanity-bathroom-box": { tiers: [[100, 65], [250, 57], [500, 49], [1000, 43]] },
+    "canopy-premium-umbrella": { moq: 200, tiers: [[200, 23.75], [500, 18.49], [1000, 16.99]] },
+    "clarity-lens-cloth": { tiers: [[250, 1.15], [500, 1.06], [1000, 0.89], [2500, 0.69]] },
+    "solace-sleeping-mask": { tiers: [[250, 12.95], [500, 9.95], [1000, 9.25], [2000, 8.65]] },
+    "zenith-yoga-mat": { tiers: [[100, 18.99]] }
+  };
+
   function asset(p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; }
 
   function make(o) {
-    var qtys = TIER_PATTERNS[o.tierPattern || "t200"];
+    var pub = PUBLISHED[o.slug] || null;
+    var tiers = pub && pub.tiers
+      ? pub.tiers.map(function (pair) { return { qty: pair[0], price: pair[1] }; })
+      : TIER_PATTERNS[o.tierPattern || "t200"].map(function (q) { return { qty: q, price: null }; });
+    var moq = pub && typeof pub.moq === "number" ? pub.moq : tiers[0].qty;
+    tiers = tiers.filter(function (t) { return t.qty >= moq; });
     var specs = [
       { label: "Reference", value: o.ref },
       { label: "Material", value: o.material },
@@ -39,7 +87,8 @@
       unitLabel: o.unitLabel || "units",
       customization: o.customization,
       features: o.features,
-      tiers: qtys.map(function (q) { return { qty: q, price: null }; }),
+      moq: moq,
+      tiers: tiers,
       specifications: specs,
       image: o.noImage ? null : asset("assets/catalog/" + o.slug + ".webp"),
       imageLabel: o.alt,
