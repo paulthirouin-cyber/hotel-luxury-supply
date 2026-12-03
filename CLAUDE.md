@@ -101,10 +101,11 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   hotels create products worthy of carrying their names.").
 - **Homepage is lifestyle-only: no pricing, MOQs, SKUs, or quote UI. Ever.**
 - Published tier prices live in `js/products.js` and calculate on the product
-  page and in the quote. A null price (the three sunglasses, the Wayfarer
-  luggage tag, the Estate leather tray, the Link cable snap, and any other
-  unpublished ladder) shows "Request a quote". Schema has no `offers`; the
-  number on the page is a preliminary tier, confirmed on the quote.
+  page, the catalog card, the quote line, and the quote summary. Every live
+  product has a ladder, including the three sunglasses and the Wayfarer tag,
+  Estate tray, and Link cable snap. A null price, if a future product has
+  one, shows "Request a quote". Schema has no `offers`; the number on the
+  page is a preliminary tier, confirmed on the quote.
 
 ## Brand system (non-negotiable)
 
@@ -130,7 +131,7 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   Request Mockup, Bespoke. **Never:** Buy Now, Add to Cart, Checkout, Payment,
   sale/discount language, swag, merch, fake reviews, fake client names.
 - Published numbers in `js/products.js` calculate automatically. A null price
-  shows "Request a quote", not a dollar placeholder.
+  on a future product shows "Request a quote", not a dollar placeholder.
 
 ## Hard-won engineering rules (bugs we already paid for)
 

@@ -270,7 +270,8 @@
     if (!product) return;
     scope = scope || document;
     var input = scope.querySelector('[data-qty-for="' + slug + '"]');
-    var qty = input ? Math.floor(Number(input.value) || 0) : 0;
+    var preview = input ? P.readQty(product, input.value, {}) : { value: 0, above: false };
+    var qty = preview.value == null ? 0 : (preview.above ? P.maxQty() : preview.value);
     var res = P.resolve(product, qty);
 
     // tiers
@@ -314,26 +315,33 @@
     var stepper = input.closest ? input.closest(".qty-stepper") : null;
     if (!stepper) return;
     var dec = stepper.querySelector('[data-qty-step="-1"]');
-    if (!dec) return;
+    var inc = stepper.querySelector('[data-qty-step="1"]');
     var min = P.moq(product);
+    var max = P.maxQty();
     var raw = String(input.value).trim();
     var qty = Math.floor(Number(raw));
     var parsed = raw !== "" && isFinite(qty);
-    dec.disabled = min > 0 ? (!parsed || qty <= min) : (parsed && qty <= 0);
+    if (dec) dec.disabled = min > 0 ? (!parsed || qty <= min) : (parsed && qty <= 0);
+    if (inc) inc.disabled = parsed && qty >= max;
   }
 
-  function setClampNote(scope, slug, clamped, product, value) {
+  function setClampNote(scope, slug, result, product) {
     var note = scope.querySelector('[data-qty-note="' + slug + '"]');
-    if (!note) return;
-    var min = product ? P.moq(product) : 0;
-    if (clamped && min > 0) {
+    if (!note || !result) return;
+    if (result.below || result.reason === "min") {
       note.textContent = P.minimumNote(product);
       note.hidden = false;
       return;
     }
+    if (result.above || result.reason === "max") {
+      note.textContent = P.maximumNote(product);
+      note.hidden = false;
+      return;
+    }
+    var min = product ? P.moq(product) : 0;
     // Leave the note up at the minimum so a blur right after a clamp
-    // doesn't hide the explanation. A higher quantity clears it.
-    if (!clamped && value != null && (!(min > 0) || value > min)) {
+    // doesn't hide the explanation. A higher in-range quantity clears it.
+    if (result.value != null && (!(min > 0) || result.value > min)) {
       note.textContent = "";
       note.hidden = true;
     }
@@ -343,11 +351,13 @@
     var slug = input.getAttribute("data-qty-for");
     var product = prodBySlug(slug);
     if (!product) return;
-    var result = P.readQty(product, input.value, opts || {});
+    opts = opts || {};
+    var result = P.readQty(product, input.value, opts.live ? {} : opts);
     var scope = scopeFor(input);
-    if (result.value != null) input.value = String(result.value);
-    if (result.clamped || result.value != null) setClampNote(scope, slug, result.clamped, product, result.value);
-    if (result.value != null) updateProductUI(slug, scope);
+    // Typing must not rewrite the field. Clamp only when the value is committed.
+    if (!opts.live && result.value != null) input.value = String(result.value);
+    setClampNote(scope, slug, result, product);
+    if (result.value != null || opts.live) updateProductUI(slug, scope);
     else syncQtyStep(input, product);
   }
 
@@ -356,7 +366,7 @@
     bindGlobalHandlers.done = true;
 
     document.addEventListener("input", function (e) {
-      if (isProductQty(e.target)) commitQtyField(e.target, {});
+      if (isProductQty(e.target)) commitQtyField(e.target, { live: true });
     });
 
     document.addEventListener("paste", function (e) {
@@ -366,10 +376,14 @@
       if (!text) return;
       e.preventDefault();
       e.target.value = text;
-      commitQtyField(e.target, {});
+      commitQtyField(e.target, { commit: true });
     });
 
     document.addEventListener("focusout", function (e) {
+      if (isProductQty(e.target)) commitQtyField(e.target, { commit: true });
+    });
+
+    document.addEventListener("change", function (e) {
       if (isProductQty(e.target)) commitQtyField(e.target, { commit: true });
     });
 
@@ -637,7 +651,7 @@
       '      <span class="qty-stepper">' +
       '        <button type="button" class="qty-step" data-qty-step="-1" aria-label="Decrease quantity"' + (moq > 0 ? " disabled" : "") + ">&minus;</button>" +
       '        <input id="qty-' + product.slug + '" class="pcard__qty" type="number" inputmode="numeric"' +
-      '          min="' + moq + '" step="1" value="' + moq + '" data-qty-for="' + product.slug + '" />' +
+      '          min="' + moq + '" max="' + P.maxQty() + '" step="1" value="' + moq + '" data-qty-for="' + product.slug + '" />' +
       '        <button type="button" class="qty-step" data-qty-step="1" aria-label="Increase quantity">+</button>' +
       "      </span>" +
       "    </div>" +

@@ -81,51 +81,89 @@ window.HLPricing = (function () {
     };
   }
 
+  var QTY_MAX = 1000000;
+
   /**
-   * Raise a stored or committed quantity to the site minimum.
-   * A product with no minimum (moq 0) keeps the floored quantity.
+   * Integer quantity from a field or a stored value.
+   * Digit strings past the maximum are flagged rather than parsed as a float.
+   */
+  function integerQty(raw) {
+    if (typeof raw === "number" && isFinite(raw)) {
+      var n = Math.floor(raw);
+      if (n < 0) return { qty: 0, above: false };
+      return { qty: n > QTY_MAX ? QTY_MAX : n, above: n > QTY_MAX };
+    }
+    var text = String(raw == null ? "" : raw).trim();
+    if (text === "" || !/^\d+(\.\d+)?$/.test(text)) return null;
+    var whole = text.split(".")[0].replace(/^0+(?=\d)/, "");
+    if (!whole) whole = "0";
+    if (whole.length > 7 || (whole.length === 7 && whole > "1000000")) {
+      return { qty: QTY_MAX, above: true };
+    }
+    return { qty: Math.floor(Number(whole)), above: false };
+  }
+
+  /**
+   * Raise a stored or committed quantity to the site minimum and cap it.
+   * A product with no minimum (moq 0) keeps the floored quantity, still capped.
    */
   function clampQty(product, quantity) {
-    var qty = Math.floor(Number(quantity) || 0);
-    if (qty < 0) qty = 0;
+    var parsed = integerQty(quantity);
+    var qty = parsed ? parsed.qty : 0;
+    if (qty < 0 || !isFinite(qty)) qty = 0;
+    if (qty > QTY_MAX) qty = QTY_MAX;
     var min = moqOf(product);
-    if (min > 0 && qty < min) return min;
+    if (min > 0 && qty < min) qty = min;
     return qty;
   }
 
   /**
    * Read a quantity field.
-   * opts.commit snaps an empty value up to the minimum (blur, Enter).
-   * opts.delta applies a stepper change before the floor.
-   * A product with no minimum is not raised.
+   * While the user is typing (no commit, no delta) the digits are left alone.
+   * opts.commit snaps an empty or out-of-range value on blur, change, Enter, or paste.
+   * opts.delta applies a stepper change, then the same bounds.
    */
   function readQty(product, raw, opts) {
     opts = opts || {};
     var min = moqOf(product);
     if (!(min > 0)) min = 0;
-    var text = String(raw == null ? "" : raw).trim();
-    var qty = Math.floor(Number(text));
-    var parsed = text !== "" && isFinite(Number(text));
+    var parsed = integerQty(raw);
+    var qty = parsed ? parsed.qty : null;
+    var above = parsed ? parsed.above : false;
+
     if (opts.delta) {
-      var base = parsed ? qty : (min > 0 ? min : 0);
+      var base = parsed ? parsed.qty : (min > 0 ? min : 0);
       qty = base + Number(opts.delta);
-      parsed = true;
+      if (!isFinite(qty) || qty < 0) qty = 0;
+      above = qty > QTY_MAX;
+      parsed = { qty: qty, above: above };
     }
+
     if (!parsed) {
-      if (opts.commit && min > 0) return { value: min, clamped: true };
-      return { value: null, clamped: false };
+      if (opts.commit && min > 0) return { value: min, clamped: true, reason: "min", below: true, above: false };
+      return { value: null, clamped: false, below: false, above: false };
     }
-    if (qty < 0) qty = 0;
-    if (min > 0 && qty < min) return { value: min, clamped: true };
-    return { value: qty, clamped: false };
+
+    var below = min > 0 && qty < min;
+    if (!opts.commit && !opts.delta) {
+      return { value: qty, clamped: false, below: below, above: above };
+    }
+    if (below) return { value: min, clamped: true, reason: "min", below: true, above: false };
+    if (above || qty > QTY_MAX) return { value: QTY_MAX, clamped: true, reason: "max", below: false, above: true };
+    return { value: qty, clamped: false, below: false, above: false };
   }
 
-  /** Short inline note shown when a quantity is raised to the minimum. */
+  /** Short inline note shown when a quantity is under the minimum. */
   function minimumNote(product) {
     var min = moqOf(product);
     if (!(min > 0)) return "";
     var unit = (product && product.unitLabel) || "units";
     return "Minimum order is " + formatQty(min) + " " + unit + ".";
+  }
+
+  function maximumNote(product) {
+    var unit = (product && product.unitLabel) || "units";
+    return "Maximum order is " + formatQty(QTY_MAX) + " " + unit + ".";
   }
 
   /** Format a unit price. Unpublished prices say "Request a quote". */
@@ -148,9 +186,11 @@ window.HLPricing = (function () {
   return {
     moq: moqOf,
     resolve: resolve,
+    maxQty: function () { return QTY_MAX; },
     clampQty: clampQty,
     readQty: readQty,
     minimumNote: minimumNote,
+    maximumNote: maximumNote,
     formatUnit: formatUnit,
     formatTotal: formatTotal,
     formatQty: formatQty

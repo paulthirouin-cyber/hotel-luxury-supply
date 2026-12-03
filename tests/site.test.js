@@ -163,7 +163,7 @@ for (const p of PRODS) {
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
   const qtyInput = pd.querySelector('[data-qty-for="' + p.slug + '"]');
   const dec = pd.querySelector('.qty-stepper [data-qty-step="-1"]');
-  t.ok(qtyInput && qtyInput.getAttribute("min") === String(p.moq) && qtyInput.getAttribute("step") === "1" && qtyInput.value === String(p.moq), p.slug + " quantity input min is MOQ");
+  t.ok(qtyInput && qtyInput.getAttribute("min") === String(p.moq) && qtyInput.getAttribute("max") === "1000000" && qtyInput.getAttribute("step") === "1" && qtyInput.value === String(p.moq), p.slug + " quantity input min is MOQ");
   t.ok(dec && dec.disabled, p.slug + " decrement disabled at the minimum");
   const unpriced = p.tiers.every((tier) => typeof tier.price !== "number");
   if (unpriced) t.ok(pd.textContent.includes("Request a quote") && !/\$--/.test(pd.textContent), p.slug + " unpriced shows Request a quote");
@@ -185,9 +185,11 @@ console.log("links audited:", linkCount);
   type(win, input, "250"); t.ok(active() === "250", "qty 250 -> 250 tier");
   type(win, input, "999"); t.ok(active() === "500", "qty 999 -> 500 tier");
   type(win, input, "40");
-  t.ok(input.value === "100", "qty 40 clamps to the 100 minimum");
+  t.ok(input.value === "40", "typing 40 does not rewrite the quantity");
   t.ok(doc.querySelector('[data-qty-note="fairway-golf-cap"]').textContent === "Minimum order is 100 units.", "clamp note");
   t.ok(doc.querySelector('#productDetail [data-qty-step="-1"]').disabled, "decrement stays disabled at the minimum");
+  input.dispatchEvent(new win.Event("focusout", { bubbles: true }));
+  t.ok(input.value === "100", "blur clamps 40 to the 100 minimum");
   doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
   t.ok(input.value === "250", "tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
@@ -212,7 +214,7 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(input.getAttribute("min") === "500" && input.getAttribute("step") === "1" && dec().disabled, "flip-flop field min 500, decrement disabled");
   input.value = "499";
   input.dispatchEvent(new win.Event("input", { bubbles: true }));
-  t.ok(input.value === "500" && note().textContent === "Minimum order is 500 units.", "flip-flop 499 clamps to 500");
+  t.ok(input.value === "499" && note().textContent === "Minimum order is 500 units.", "typing 499 leaves the digits and shows the minimum");
   input.value = "150";
   input.dispatchEvent(new win.FocusEvent("focusout", { bubbles: true }));
   t.ok(input.value === "500" && !note().hidden, "blur clamps a below-minimum quantity");
@@ -231,14 +233,72 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(input.value === "500" && dec().disabled, "ArrowDown stops at the minimum and disables decrement");
 }
 {
+  function pasteQty(win, el, text) {
+    const paste = new win.Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", { value: { getData: () => text } });
+    el.dispatchEvent(paste);
+  }
   const bottle = catalogDom("#/products/bottles/marquis-bottle");
   const bIn = bottle.window.document.querySelector('[data-qty-for="marquis-bottle"]');
-  type(bottle.window, bIn, "150");
-  t.ok(bIn.value === "200" && bottle.window.document.querySelector('[data-qty-note="marquis-bottle"]').textContent === "Minimum order is 200 units.", "bottle 150 clamps to 200");
+  pasteQty(bottle.window, bIn, "150");
+  t.ok(bIn.value === "200" && bottle.window.document.querySelector('[data-qty-note="marquis-bottle"]').textContent === "Minimum order is 200 units.", "paste 150 clamps to 200");
   const cap = catalogDom("#/products/hats/fairway-golf-cap");
   const cIn = cap.window.document.querySelector('[data-qty-for="fairway-golf-cap"]');
-  type(cap.window, cIn, "1");
-  t.ok(cIn.value === "100" && cap.window.document.querySelector('[data-qty-note="fairway-golf-cap"]').textContent === "Minimum order is 100 units.", "cap 1 clamps to 100");
+  pasteQty(cap.window, cIn, "1");
+  t.ok(cIn.value === "100" && cap.window.document.querySelector('[data-qty-note="fairway-golf-cap"]').textContent === "Minimum order is 100 units.", "paste 1 clamps to 100");
+}
+{
+  // Digit by digit: the field must not snap to the minimum and then append.
+  function digits(win, el, text) {
+    el.value = "";
+    el.dispatchEvent(new win.Event("input", { bubbles: true }));
+    let acc = "";
+    String(text).split("").forEach((ch) => {
+      acc += ch;
+      el.value = acc;
+      el.dispatchEvent(new win.Event("input", { bubbles: true }));
+      if (el.value !== acc) acc = el.value;
+    });
+    return el.value;
+  }
+  const capDom = catalogDom("#/products/hats/fairway-golf-cap");
+  const capIn = capDom.window.document.querySelector('[data-qty-for="fairway-golf-cap"]');
+  t.ok(digits(capDom.window, capIn, "250") === "250", "typing 250 on a cap stays 250");
+  capIn.value = "40";
+  capIn.dispatchEvent(new capDom.window.Event("input", { bubbles: true }));
+  t.ok(capIn.value === "40", "a below-minimum cap quantity is kept while typing");
+  capIn.dispatchEvent(new capDom.window.Event("focusout", { bubbles: true }));
+  t.ok(capIn.value === "100", "blurring a below-minimum cap quantity clamps to 100");
+
+  const flopDom = catalogDom("#/products/flip-flops/essential-flip-flop");
+  const flopIn = flopDom.window.document.querySelector('[data-qty-for="essential-flip-flop"]');
+  t.ok(digits(flopDom.window, flopIn, "1500") === "1500", "typing 1500 on a flip-flop stays 1500");
+
+  const bottleDom = catalogDom("#/products/bottles/marquis-bottle");
+  const bottleIn = bottleDom.window.document.querySelector('[data-qty-for="marquis-bottle"]');
+  t.ok(digits(bottleDom.window, bottleIn, "600") === "600", "typing 600 on a bottle stays 600");
+  bottleIn.value = "99999999999999999999";
+  bottleIn.dispatchEvent(new bottleDom.window.Event("input", { bubbles: true }));
+  t.ok(bottleIn.value === "99999999999999999999", "a huge quantity is not rewritten while typing");
+  bottleIn.dispatchEvent(new bottleDom.window.Event("change", { bubbles: true }));
+  t.ok(bottleIn.value === "1000000", "change clamps a huge quantity to 1,000,000");
+  t.ok(bottleDom.window.HLPricing.clampQty(bottleDom.window.HL_PRODUCTS.find((p) => p.slug === "marquis-bottle"), "99999999999999999999") === 1000000, "stored quantities clamp to 1,000,000");
+
+  const quoteDom = catalogDom("#/quote");
+  const qWin = quoteDom.window, qDoc = quoteDom.window.document;
+  qWin.HLQuote.add("fairway-golf-cap", 100);
+  qWin.HLQuotePage.render();
+  const qIn = qDoc.getElementById("qline-qty-fairway-golf-cap");
+  t.ok(digits(qWin, qIn, "750") === "750", "typing 750 on a quote line stays 750");
+  t.ok(qWin.HLQuote.items()[0].quantity === 100, "an in-progress quote quantity is not saved");
+  qIn.dispatchEvent(new qWin.Event("focusout", { bubbles: true }));
+  t.ok(qIn.value === "750" && qWin.HLQuote.items()[0].quantity === 750 && Number.isInteger(qWin.HLQuote.items()[0].quantity), "blurring the quote line saves 750");
+  qWin.HLQuote.updateQty("fairway-golf-cap", "99999999999999999999");
+  t.ok(qWin.HLQuote.items()[0].quantity === 1000000 && Number.isInteger(qWin.HLQuote.items()[0].quantity), "quote store saves the maximum as an integer");
+  qWin.HLQuote.add("pilot-aviator-sunglasses", 500);
+  qWin.HLQuotePage.render();
+  t.ok(qDoc.getElementById("qsumSubtotal").textContent === qDoc.getElementById("qsumTotal").textContent && /^\$[\d,]+\.\d{2}$/.test(qDoc.getElementById("qsumTotal").textContent), "sidebar total is the priced sum");
+  t.ok(!qDoc.getElementById("quoteMount").textContent.includes("Request a quote") && !/\$--/.test(qDoc.getElementById("quoteMount").textContent), "a priced quote does not fall back to Request a quote");
 }
 {
   const P = catalogDom().window.HLPricing;
@@ -248,18 +308,20 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   const acc = catalogDom("#/products/accessories").window.document;
   const sunCard = acc.querySelector('[data-product="pilot-aviator-sunglasses"]');
   const clothCard = acc.querySelector('[data-product="clarity-lens-cloth"]');
-  t.ok(sunCard.querySelector(".pcard__pricing-note").textContent === "Request a quote" && !/\$--/.test(sunCard.textContent), "unpriced catalog card says Request a quote");
+  t.ok(sunCard.querySelector(".pcard__pricing-note").textContent === "Quantity pricing shown on the product page." && !/\$--/.test(sunCard.textContent) && !sunCard.textContent.includes("Request a quote"), "pilot card shows pricing, not a quote placeholder");
   t.ok(clothCard.querySelector(".pcard__pricing-note").textContent === "Quantity pricing shown on the product page.", "priced catalog card keeps its pricing note");
   const sun = catalogDom("#/products/accessories/pilot-aviator-sunglasses");
   const sdoc = sun.window.document;
-  t.ok([...sdoc.querySelectorAll(".pt-tier__price")].every((el) => el.textContent === "Request a quote"), "sunglasses tiers say Request a quote");
-  t.ok(sdoc.querySelector('[data-summary="pilot-aviator-sunglasses"]').textContent.includes("Request a quote"), "sunglasses total says Request a quote");
+  const sunPrices = [...sdoc.querySelectorAll(".pt-tier__price")].map((el) => el.textContent);
+  t.ok(sunPrices.join("|") === "$29.99 / unit|$23.99 / unit|$21.49 / unit|$19.49 / unit", "pilot tiers are the published ladder");
+  t.ok(!sdoc.getElementById("productDetail").textContent.includes("Request a quote") && !/\$--/.test(sdoc.getElementById("productDetail").textContent), "pilot page has no quote placeholder");
   click(sun.window, sdoc.querySelector('[data-add="pilot-aviator-sunglasses"]'));
-  t.ok(sdoc.getElementById("quoteCount").textContent === "1", "unpriced product still adds to the quote");
+  t.ok(sdoc.getElementById("quoteCount").textContent === "1", "priced sunglasses still add to the quote");
   sun.window.location.hash = "#/quote";
   sun.window.dispatchEvent(new sun.window.Event("hashchange"));
   const q = sdoc.getElementById("quoteMount");
-  t.ok(q.textContent.includes("Request a quote") && !/\$--/.test(q.textContent), "quote line for sunglasses says Request a quote");
+  t.ok(q.textContent.includes("$29.99") && q.querySelector("#qsumTotal").textContent === "$7,497.50", "pilot quote line and sidebar use the 250 tier");
+  t.ok(!q.textContent.includes("Request a quote") && !/\$--/.test(q.textContent), "pilot quote has no placeholder");
   t.ok(!q.querySelector("#btnPdf").disabled && !q.querySelector("#btnSubmit").disabled, "a line at its minimum leaves PDF and submit enabled");
 }
 {
@@ -318,6 +380,22 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella has a 200 tier at $23.75");
   const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
   t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
+  const ladders = {
+    "link-cable-snap": { moq: 100, tiers: [[100, 6.25], [250, 4.99], [500, 4.49], [1000, 4.15]] },
+    "wayfarer-luggage-tag": { moq: 100, tiers: [[100, 19.99], [250, 15.99], [500, 14.49], [1000, 13.25]] },
+    "estate-leather-tray": { moq: 100, tiers: [[100, 57], [250, 45.99], [500, 41.99], [1000, 37.99]] },
+    "icon-classic-sunglasses": { moq: 250, tiers: [[250, 27.99], [500, 21.99], [1000, 19.99], [2500, 17.99]] },
+    "avant-modern-sunglasses": { moq: 250, tiers: [[250, 28.99], [500, 22.99], [1000, 20.75], [2500, 18.75]] },
+    "pilot-aviator-sunglasses": { moq: 250, tiers: [[250, 29.99], [500, 23.99], [1000, 21.49], [2500, 19.49]] }
+  };
+  Object.keys(ladders).forEach((slug) => {
+    const want = ladders[slug];
+    const got = prodBy[slug].tiers.map((tier) => tier.qty + ":" + tier.price).join();
+    t.ok(prodBy[slug].moq === want.moq && got === want.tiers.map((tier) => tier[0] + ":" + tier[1]).join(), slug + " ladder is exact");
+  });
+  t.ok(P.resolve(prodBy["pilot-aviator-sunglasses"], 500).unitPrice === 23.99, "pilot at 500 is $23.99");
+  t.ok(P.resolve(prodBy["estate-leather-tray"], 250).unitPrice === 45.99, "estate tray at 250 is $45.99");
+  t.ok(PRODS.every((p) => p.tiers.every((tier) => typeof tier.price === "number")), "every live product has a published price");
 }
 
 /* ---------- 5. info pages (about / process / contact / legal) ---------- */

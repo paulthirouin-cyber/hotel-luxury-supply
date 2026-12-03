@@ -30,12 +30,16 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   t.ok(q.textContent.includes("Club logo left panel"), "notes carried");
   t.ok(q.textContent.includes("250+ units"), "active tier for qty 300");
   // edit + MOQ
-  type(win, doc.getElementById("qline-qty-fairway-golf-cap"), "40");
-  t.ok(doc.getElementById("qline-qty-fairway-golf-cap").value === "100", "quote qty clamps up to the minimum");
+  const qQty = doc.getElementById("qline-qty-fairway-golf-cap");
+  type(win, qQty, "40");
+  t.ok(qQty.value === "40", "typing 40 does not rewrite the quote quantity");
   t.ok(q.querySelector('[data-qty-note="fairway-golf-cap"]').textContent === "Minimum order is 100 units.", "clamp note in cart");
   t.ok(q.querySelector('[data-qty-step="-1"]').disabled, "quote decrement disabled at the minimum");
-  type(win, doc.getElementById("qline-qty-fairway-golf-cap"), "600");
+  qQty.dispatchEvent(new win.Event("focusout", { bubbles: true }));
+  t.ok(qQty.value === "100", "blur clamps the quote quantity to the minimum");
+  type(win, qQty, "600");
   t.ok(q.querySelector('[data-qty-note="fairway-golf-cap"]').hidden, "clamp note clears above the minimum");
+  qQty.dispatchEvent(new win.Event("focusout", { bubbles: true }));
   // PDF gated
   click(win, doc.getElementById("btnPdf"));
   t.ok(!doc.getElementById("pdError").hidden, "PDF blocked without details");
