@@ -380,11 +380,17 @@
   position: relative;
   opacity: 1;
   pointer-events: auto;
-  aspect-ratio: 4 / 3.4;
+  /* Scene files are portrait 1122×1402. A 4:3.4 stage with cover cut the product. */
+  aspect-ratio: 4 / 5;
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid rgba(228, 217, 194, 0.9);
   box-shadow: 0 18px 40px -30px rgba(17, 34, 75, 0.3);
+}
+
+.journey__panel .journey__slide .ph__img {
+  object-fit: contain;
+  object-position: center center;
 }
 
 .journey__panel .journey__slide .ph__art { transform: none; }

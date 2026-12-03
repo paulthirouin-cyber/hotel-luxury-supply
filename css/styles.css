@@ -468,8 +468,9 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 
 .statement .ph { aspect-ratio: 4 / 4.6; }
 
-@media (max-width: 900px) {
-  .statement .ph { aspect-ratio: 4 / 3; order: -1; }
+@media (max-width: 899px) {
+  /* The suite photo is 1619×971. 4:3 cover cut the tray off the sides. */
+  .statement .ph { aspect-ratio: 5 / 3; order: -1; }
 }
 
 .statement h2 { margin-bottom: 26px; max-width: 15ch; }
@@ -796,6 +797,14 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) {
   .ph__img { transition-duration: 0.01ms !important; }
+  .at-card:hover .at-card__media .ph__img,
+  .ccard:hover .ccard__media .ph__img,
+  .pcard__media-link:hover .ph__img,
+  .rel-card:hover .rel-card__media .ph__img { transform: none; }
+}
+
+/* A stuck :hover on a phone scales the photo inside overflow:hidden and clips the edges. */
+@media (hover: none), (pointer: coarse) {
   .at-card:hover .at-card__media .ph__img,
   .ccard:hover .ccard__media .ph__img,
   .pcard__media-link:hover .ph__img,
