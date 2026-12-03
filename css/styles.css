@@ -6,6 +6,7 @@
    ============================================================ */
 
 :root {
+  --field-bg: #FFFFFF; /* form fields: a touch lighter than the sun-white page/panels so the fillable area reads at a glance (2026-12-03) */
   /* Brand palette (2026-11-23). Variable names are historical; roles are in the comments. */
   --ivory: #FCF8EE;           /* Sun white — main page background */
   --cream: #FFFDF8;           /* Chalk — brighter sections and cards */

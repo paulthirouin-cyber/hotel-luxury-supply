@@ -198,7 +198,7 @@
   flex-direction: column;
   gap: 3px;
   padding: 10px 8px 24px;
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.9);
   border-radius: 2px;
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
@@ -252,7 +252,7 @@
   font-weight: 300;
   font-size: 15px;
   color: var(--navy, #11224B);
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
   padding: 10px 12px;
@@ -399,7 +399,7 @@
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--navy, #11224B);
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
   padding: 12px 14px;

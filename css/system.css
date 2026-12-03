@@ -286,7 +286,7 @@ html { overflow-x: clip; }
   padding: 0;
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   color: var(--navy, #11224B);
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
   font-size: 18px;
