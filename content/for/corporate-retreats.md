@@ -37,7 +37,7 @@ The same kits serve destination weddings, milestone celebrations, and family gat
 
 ## Quantities and tiers
 
-Retreat and event groups typically run 50 to 300 people, which sits at or just above the catalog's lowest minimums: hats and leather goods start at 100 units with tiers at 100, 250, 500, and 1,000; bags and bottles at 200 with tiers at 200, 500, 1,000, and 2,500; the sleep mask and lens cloth at 250. For groups below a minimum, the property's standard collection is the answer: order the pieces at the minimum, use what the event needs, and keep the rest for the boutique or the next group. Properties hosting several events a season often order at the next tier and personalize each kit with a card. Pricing is confirmed at quote review once artwork and colors are set.
+Retreat and event groups typically run 50 to 300 people, which sits at or just above the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For groups below a minimum, the property's standard collection is the answer: order the pieces at the minimum, use what the event needs, and keep the rest for the boutique or the next group. Properties hosting several events a season often order at the next tier and personalize each kit with a card. Pricing is confirmed at quote review once artwork and colors are set.
 
 ## Timeline for an event date
 

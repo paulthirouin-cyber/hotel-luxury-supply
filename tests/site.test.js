@@ -20,7 +20,9 @@ for (const [slug, n] of Object.entries(COUNTS)) {
   t.ok(ALL_PRODS.filter((p) => p.category === slug).length === n, `${slug} has ${n} products`);
 }
 for (const p of ALL_PRODS) {
-  t.ok(p.tiers.length === 4, `${p.slug}: 4 tiers`);
+  t.ok(typeof p.moq === "number" && p.tiers.length >= 1, `${p.slug}: moq and at least one tier`);
+  t.ok(p.tiers.every((tier) => tier.qty >= p.moq), `${p.slug}: no tier below MOQ`);
+  t.ok(p.tiers.every((tier, i) => i === 0 || tier.qty > p.tiers[i - 1].qty), `${p.slug}: tiers ascend`);
   t.ok(p.ref && p.type && p.description && p.customization.length && p.features && p.features.length, `${p.slug}: catalog copy complete`);
   t.ok(p.image ? exists(p.image) : DRAFT_CATS.has(p.category), `${p.slug}: image file exists or draft placeholder (${p.image})`);
   t.ok(p.imageLabel && p.imageLabel.length > 10, `${p.slug}: alt text present`);
@@ -158,8 +160,9 @@ for (const p of PRODS) {
   t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === p.name, p.slug + " name renders");
   t.ok(p.image ? pd.querySelector(".pd__ph img.ph__img") : pd.querySelector(".pd__ph .ph__cap"), p.slug + " main catalog photo (or draft placeholder)");
   t.ok(pd.textContent.includes(p.description.slice(0, 40)), p.slug + " catalog description");
-  t.ok(pd.querySelectorAll(".pt-tier").length === 4, p.slug + " 4 tiers");
-  t.ok(pd.querySelector('[data-qty-for="' + p.slug + '"]'), p.slug + " quantity input");
+  t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
+  const qtyInput = pd.querySelector('[data-qty-for="' + p.slug + '"]');
+  t.ok(qtyInput && qtyInput.getAttribute("min") === String(p.moq) && qtyInput.value === String(p.moq), p.slug + " quantity input min is MOQ");
   t.ok(pd.querySelector('[data-add="' + p.slug + '"]') && pd.querySelector('[data-mockup="' + p.slug + '"]') && pd.querySelector('[data-bespoke="' + p.slug + '"]'), p.slug + " CTAs");
   t.ok(pd.textContent.includes("Product Specifications") && pd.textContent.includes(p.ref), p.slug + " specifications + ref");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + " 3 related");
@@ -190,6 +193,24 @@ console.log("links audited:", linkCount);
   t.ok(!doc.getElementById("viewLanding").hidden, "hashchange -> landing");
 }
 t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero").textContent.includes("Category not found"), "category not-found");
+
+/* ---------- 4b. published ladders ---------- */
+{
+  const P = catalogDom().window.HLPricing;
+  const sig = P.resolve(prodBy["signature-tote"], 500);
+  t.ok(sig.unitPrice === 11.99 && sig.total === 5995, "signature tote 500 uses $11.99");
+  const gap = P.resolve(prodBy["atelier-woven-tote"], 200);
+  t.ok(gap.belowMOQ === false && gap.tier === null && gap.unitPrice === null, "atelier at MOQ 200 has no list price below 250");
+  const at = P.resolve(prodBy["atelier-woven-tote"], 250);
+  t.ok(at.unitPrice === 64.99 && at.total === 16247.5, "atelier 250 uses $64.99");
+  t.ok(prodBy["essential-flip-flop"].moq === 500 && prodBy["essential-flip-flop"].tiers[0].qty === 500 && prodBy["essential-flip-flop"].tiers.every((tier) => tier.price === null), "flip-flops: MOQ 500, prices unchanged");
+  t.ok(P.resolve(prodBy["essential-flip-flop"], 499).belowMOQ === true, "flip-flop quantity 499 is below MOQ");
+  t.ok(prodBy["zenith-yoga-mat"].tiers.length === 1 && prodBy["zenith-yoga-mat"].tiers[0].price === 18.99, "yoga mat is a single published tier");
+  t.ok(prodBy["fairway-golf-cap"].tiers.length === 4 && prodBy["fairway-golf-cap"].tiers.every((tier) => tier.price === null), "unmatched cap ladder unchanged");
+  t.ok(prodBy["marquis-bottle"].tiers.every((tier) => tier.price === null) && prodBy["concierge-valet-tray"].tiers.every((tier) => tier.price === null), "uncertain bottle and valet prices unchanged");
+  const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
+  t.ok(cloud.unitPrice === 1.85 && cloud.total === 1850, "fleece slipper 1,000 uses $1.85");
+}
 
 /* ---------- 5. info pages (about / process / contact / legal) ---------- */
 for (const slug of PAGE_SLUGS) {

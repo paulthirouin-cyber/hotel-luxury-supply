@@ -140,7 +140,7 @@ for (const p of PRODS) {
   const doc = auditPage(url);
   const pd = doc.getElementById("productDetail");
   t.ok(pd.querySelector("h1").textContent === p.name, p.slug + ": h1 in source");
-  t.ok(pd.querySelectorAll(".pt-tier").length === 4 && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
+  t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
   t.ok(doc.title === p.metaTitle, p.slug + ": title from metaTitle");
@@ -665,7 +665,7 @@ for (const p of PRODS) {
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   t.ok(!("offers" in prod), p.slug + ": no offers until pricing exists");
-  t.ok(prod.additionalProperty.some((a) => a.name === "Minimum order quantity" && a.value === p.tiers[0].qty), p.slug + ": MOQ property");
+  t.ok(prod.additionalProperty.some((a) => a.name === "Minimum order quantity" && a.value === p.moq), p.slug + ": MOQ property");
 }
 {
   const { graph, types, doc } = ldOf("/bespoke/");

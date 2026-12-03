@@ -122,7 +122,7 @@ function gridClass(n) { return n === 5 ? " gcards--five" : n === 6 ? " gcards--s
 function factsHTML(prods, cat) {
   if (!prods || !prods.length) return "";
   const fmt = (n) => n.toLocaleString("en-US");
-  const moqs = prods.map((p) => p.tiers[0].qty);
+  const moqs = prods.map((p) => (p.moq != null ? p.moq : p.tiers[0].qty));
   const lo = Math.min(...moqs), hi = Math.max(...moqs);
   const units = [...new Set(prods.map((p) => p.unitLabel))];
   const unit = units.length === 1 ? units[0] : "units";
@@ -130,7 +130,9 @@ function factsHTML(prods, cat) {
   const METHODS = [[/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
   const methods = [];
   prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
-  const cells = [["Minimum", minimum], ["Quantity tiers", "4 per piece"], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Production", "4\u20136 weeks after proof"]];
+  const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
+  const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
+  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Production", "4\u20136 weeks after proof"]];
   return '<dl class="facts" aria-label="At a glance">' + cells.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
 }
 

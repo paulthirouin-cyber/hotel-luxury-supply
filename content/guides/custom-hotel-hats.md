@@ -7,7 +7,7 @@ keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, 
 published: 2026-10-20
 updated: 2026-10-20
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
-answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with in-house embroidery and four quantity tiers, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
+answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with in-house embroidery and quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
 ---
 
 # Custom Hotel & Resort Hats: The Complete Buyer's Guide
@@ -71,7 +71,7 @@ Every style is offered in any custom color, including two-tone combinations: a c
 
 ## Minimums, tiers, and pricing
 
-Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods, with quantity pricing tiers at 100, 250, 500, and 1,000 units. The unit price follows the highest tier an order qualifies for, so a 240-unit run is priced at the 100 tier and 250 units at the 250 tier. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
+Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods. The caps are tiered at 100, 250, 500, and 1,000 units; the bucket hat has its own ladder on the product page. The unit price follows the highest tier an order qualifies for, so a 240-unit cap run is priced at the 100 tier and 250 caps at the 250 tier. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
 
 ## Timelines
 
@@ -103,7 +103,7 @@ Two things shorten the proofing cycle. First, decide the thread colors before th
 
 ### What is the minimum order for custom resort hats?
 
-Hat styles start at 100 units, with quantity pricing tiers at 100, 250, 500, and 1,000 units. Pricing is confirmed at quote review once the embroidery and color details are set.
+Hat styles start at 100 units. The caps are tiered at 100, 250, 500, and 1,000 units; the bucket hat has its own ladder on the product page. Pricing is confirmed at quote review once the embroidery and color details are set.
 
 ### Which cap is best for a golf pro shop?
 

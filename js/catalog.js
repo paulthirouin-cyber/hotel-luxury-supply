@@ -159,10 +159,12 @@
         );
       })
       .join("");
+    var n = product.tiers.length;
+    var cols = n <= 5 ? n : (n % 3 === 0 ? 3 : 4);
     return (
       '<div class="pt" data-tiers="' + product.slug + '">' +
       '  <span class="pt__label">Quantity Pricing</span>' +
-      '  <div class="pt__rows">' + rows + "</div>" +
+      '  <div class="pt__rows pt__rows--' + cols + '">' + rows + "</div>" +
       "</div>"
     );
   }
@@ -172,6 +174,12 @@
       return (
         '<p class="pcard__moqwarn">Minimum order for this item is ' +
         P.formatQty(res.moq) + " " + esc(product.unitLabel) + ".</p>"
+      );
+    }
+    if (!res.tier && product.tiers && product.tiers.length) {
+      return (
+        '<p class="pcard__moqwarn">Unit price for this quantity is confirmed with the quote. Published pricing starts at ' +
+        P.formatQty(product.tiers[0].qty) + " " + esc(product.unitLabel) + ".</p>"
       );
     }
     var totalText =
@@ -188,7 +196,7 @@
   }
 
   function cardHTML(product) {
-    var moq = product.tiers[0].qty;
+    var moq = product.moq;
     var res = P.resolve(product, moq);
     var cat = catBySlug(product.category);
     return (
@@ -501,7 +509,7 @@
       return;
     }
     var cat = catBySlug(product.category);
-    var moq = product.tiers[0].qty;
+    var moq = product.moq;
     var res = P.resolve(product, moq);
 
     if (!STATIC) document.title = product.name + " \u2014 HL Supply";
@@ -540,7 +548,7 @@
       '    <div class="pcard__qtyrow">' +
       '      <label for="qty-' + product.slug + '">Quantity (' + esc(product.unitLabel) + ")</label>" +
       '      <input id="qty-' + product.slug + '" class="pcard__qty" type="number" inputmode="numeric"' +
-      '        min="0" step="1" value="' + moq + '" data-qty-for="' + product.slug + '" />' +
+      '        min="' + moq + '" step="1" value="' + moq + '" data-qty-for="' + product.slug + '" />' +
       "    </div>" +
       '    <div class="pcard__summary" data-summary="' + product.slug + '" data-detail="1">' + summaryHTML(product, res, moq, true) + "</div>" +
       '    <div class="pd__specs">' +

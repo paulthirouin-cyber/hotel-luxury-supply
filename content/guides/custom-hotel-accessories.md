@@ -7,7 +7,7 @@ keywords: custom hotel accessories, branded resort accessories, hotel guest amen
 published: 2026-10-20
 updated: 2026-10-20
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
-answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. HL Supply offers seven pieces from 100 to 250 units depending on the item, each with four quantity tiers, produced in 4 to 6 weeks after proof approval. They work best specified as sets: a suite set, a pool set, and a wellness set.
+answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. HL Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page, produced in 4 to 6 weeks after proof approval. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
 
 # Custom Hotel Guest Accessories: The Complete Buyer's Guide
@@ -71,7 +71,7 @@ Specifying a set in one quote keeps colors, logos, and delivery aligned; the [qu
 
 ## Minimums, tiers, and pricing
 
-Minimums depend on the item: the yoga mat starts at **100** units, the umbrella at **200**, and the sunglasses, lens cloth, and sleep mask at **250**. Each has four quantity pricing tiers (for example 250, 500, 1,000, and 2,500 for the sunglasses), and the unit price follows the highest tier an order qualifies for. Pricing is confirmed at quote review once colors, artwork, and packaging are set. A coordinated set is quoted as one project so tiers are easy to compare across pieces.
+Minimums depend on the item: the yoga mat starts at **100** units, the umbrella at **200**, and the sunglasses, lens cloth, and sleep mask at **250**. Quantity tiers are on each product page (the sunglasses, for example, at 250, 500, 1,000, and 2,500), and the unit price follows the highest tier an order qualifies for. The umbrella’s published prices start at 250, above its 200-unit minimum; quantities in between are confirmed with the quote. Pricing is confirmed at quote review once colors, artwork, and packaging are set. A coordinated set is quoted as one project so tiers are easy to compare across pieces.
 
 ## Timelines
 
@@ -103,7 +103,7 @@ Because minimums differ by item, the quote is where a set is balanced. The yoga 
 
 ### What is the minimum order for custom hotel accessories?
 
-Minimums depend on the item: the yoga mat starts at 100 units, the umbrella at 200, and sunglasses, lens cloths, and sleep masks at 250. Each has four quantity pricing tiers, confirmed at quote review.
+Minimums depend on the item: the yoga mat starts at 100 units, the umbrella at 200, and sunglasses, lens cloths, and sleep masks at 250. Quantity tiers are on each product page, confirmed at quote review.
 
 ### How are logos applied across the accessories?
 
