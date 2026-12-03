@@ -149,7 +149,7 @@ window.HLBespokePage = (function () {
     { q: "What is the minimum order for a bespoke product?", a: "Minimums follow the closest catalog category: hats and leather goods from 100 units, bags, bottles, and flip-flops from 200, slippers from 1,000 pairs. Fully custom developments are quoted individually once the design is defined." },
     { q: "How long does a bespoke project take?", a: "Catalog adaptations typically follow the standard 4\u20136 week production window after proof approval. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "Yes. Pantone matching, alternate fabrics and leathers, custom hardware, and coordinated packaging are all part of the bespoke process, evaluated against production feasibility and quantity." },
-    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof; logo files are uploaded at quote or mockup submission." },
+    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
     { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. The concierge replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
 

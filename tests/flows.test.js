@@ -49,15 +49,10 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   t.ok(qdoc && /HLQ-\d{4}-\d{4}/.test(qdoc.textContent), "quote doc + HLQ ref");
   t.ok(qdoc.textContent.includes("The Fairway Golf Cap") && qdoc.textContent.includes("hotelluxurysupply.com"), "doc content + real contact");
   click(win, doc.getElementById("qdocClose"));
-  // submit gated by logo
+  t.ok(q.textContent.includes("Add your logo now or send it later"), "logo upload is optional");
   click(win, doc.getElementById("btnSubmit"));
-  t.ok(!doc.getElementById("upError").hidden, "submit blocked without artwork");
-  const fi = doc.getElementById("logoInput");
-  Object.defineProperty(fi, "files", { value: [{ name: "crest.svg" }] });
-  fi.dispatchEvent(new win.Event("change", { bubbles: true }));
-  click(win, doc.getElementById("btnSubmit"));
-  t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "quote success");
-  t.ok(/HLQ-\d{4}-\d{4}/.test(q.textContent) && q.textContent.includes("crest.svg"), "success ref + files");
+  t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "quote success without a logo");
+  t.ok(/HLQ-\d{4}-\d{4}/.test(q.textContent) && q.textContent.includes("To be sent later"), "success ref, logo can follow");
   t.ok(!/Checkout|Payment|Buy Now/i.test(q.textContent), "no checkout language");
   t.ok(leads.length === 1 && leads[0].type === "quote" && /^HLQ-/.test(leads[0].payload.ref) && leads[0].payload.items[0].ref === "H-005" && leads[0].payload.items[0].quantity === 600, "quote submit -> lead POST with ref + items");
   const names = events.map((e) => e[0]);
@@ -114,13 +109,9 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   type(win, doc.getElementById("bd-property"), "GR");
   type(win, doc.getElementById("bd-quantity"), "250");
   type(win, doc.getElementById("bd-notes"), "Left panel.");
+  t.ok(drawer.textContent.includes("Add your logo now or send it later"), "mockup logo is optional");
   click(win, doc.getElementById("bdSubmit"));
-  t.ok(doc.getElementById("bdError").textContent.includes("upload your logo"), "mockup logo-gated");
-  const mf = doc.getElementById("bdLogo");
-  Object.defineProperty(mf, "files", { value: [{ name: "crest.eps" }] });
-  mf.dispatchEvent(new win.Event("change", { bubbles: true }));
-  click(win, doc.getElementById("bdSubmit"));
-  t.ok(drawer.textContent.includes("Your mockup request for The Fairway Golf Cap has been sent."), "mockup success");
+  t.ok(drawer.textContent.includes("Your mockup request for The Fairway Golf Cap has been sent."), "mockup success without a logo");
   t.ok(leads.length === 2 && leads[0].type === "bespoke" && leads[1].type === "mockup", "drawer submits -> bespoke + mockup lead POSTs");
 }
 

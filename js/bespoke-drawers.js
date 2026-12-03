@@ -49,10 +49,10 @@ window.HLBespokeDrawers = (function () {
     );
   }
 
-  function upload(id, helper) {
+  function upload(id, helper, optional) {
     return (
       '<div class="qd-field" data-field="' + id + '">' +
-      '  <label for="' + id + '">Upload Logo / Artwork</label>' +
+      '  <label for="' + id + '">Upload Logo / Artwork' + (optional ? ' <span class="qd-optional">(optional)</span>' : "") + "</label>" +
       '  <label class="qdrop qdrop--slim" for="' + id + '">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">' + esc(helper) + "</span>" +
@@ -126,12 +126,12 @@ window.HLBespokeDrawers = (function () {
       field("name", "Name", true) +
       field("email", "Email", true, "email") +
       field("property", "Property / Company", true) +
-      field("quantity", "Estimated Quantity", true, "number") +
+      field("quantity", "Approximate Quantity", true, "number") +
       field("deliveryDate", "Desired Delivery Date", false, "date") +
       field("color", "Preferred Color", false) +
       field("placement", "Logo Placement Notes", false) +
-      upload("bdLogo", "Vector artwork is preferred for embroidery, etching, debossing, or production-ready review.") +
-      area("notes", "Notes", true, "Placement, colors, event date, or anything the design studio should know.") +
+      upload("bdLogo", "Add your logo now or send it later. Vector artwork is preferred.", true) +
+      area("notes", "Notes", false, "Placement, colors, event date, or anything the design studio should know.") +
       "</div>" +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Request Mockup</button>'
@@ -233,7 +233,7 @@ window.HLBespokeDrawers = (function () {
       body.innerHTML = bespokeFormHTML(p);
     } else {
       title.textContent = "Request a Mockup";
-      sub.textContent = "Send your artwork and the direction you have in mind. The design studio returns a mockup of the piece in your colors.";
+      sub.textContent = "Add your logo now or send it later. The design studio returns a mockup of the piece in your colors.";
       body.innerHTML = mockupFormHTML(p);
     }
 
@@ -305,7 +305,7 @@ window.HLBespokeDrawers = (function () {
     clearError();
     var p = state.product;
     var required = state.mode === "mockup"
-      ? [["name"], ["email"], ["property"], ["quantity"], ["notes"]]
+      ? [["name"], ["email"], ["property"], ["quantity"]]
       : [["name"], ["email"], ["property"]];
 
     var miss = required.filter(function (f) {
@@ -316,11 +316,6 @@ window.HLBespokeDrawers = (function () {
 
     if (miss.length) {
       showError("Please complete the required fields before sending.", miss);
-      return;
-    }
-
-    if (state.mode === "mockup" && !state.files.length) {
-      showError("Please upload your logo or artwork to request a mockup.", ["bdLogo"]);
       return;
     }
 

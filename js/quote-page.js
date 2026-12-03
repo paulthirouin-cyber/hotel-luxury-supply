@@ -16,11 +16,7 @@ window.HLQuotePage = (function () {
   var REQUIRED = [
     ["name", "Name"],
     ["email", "Email"],
-    ["phone", "Phone"],
-    ["property", "Property / Company / Event Name"],
-    ["propertyType", "Property Type"],
-    ["destination", "Shipping Destination"],
-    ["deliveryDate", "Desired Delivery Date"]
+    ["property", "Property / Company / Event Name"]
   ];
 
   var PROPERTY_TYPES = ["Hotel / Resort", "Private Club", "Golf Property", "Beach Club",
@@ -122,7 +118,9 @@ window.HLQuotePage = (function () {
     );
   }
 
-  function fieldHTML(key, label, value, type) {
+  function fieldHTML(key, label, value, type, optional) {
+    var opt = optional ? ' <span class="qd-optional">(optional)</span>' : "";
+    var req = optional ? "" : " required";
     if (key === "propertyType") {
       var opts = ['<option value="">Select property type</option>'].concat(
         PROPERTY_TYPES.map(function (t) {
@@ -131,15 +129,15 @@ window.HLQuotePage = (function () {
       ).join("");
       return (
         '<div class="qd-field" data-field="' + key + '">' +
-        '  <label for="pd-' + key + '">' + esc(label) + "</label>" +
-        '  <select id="pd-' + key + '" data-pd="' + key + '" required>' + opts + "</select>" +
+        '  <label for="pd-' + key + '">' + esc(label) + opt + "</label>" +
+        '  <select id="pd-' + key + '" data-pd="' + key + '"' + req + ">" + opts + "</select>" +
         "</div>"
       );
     }
     return (
       '<div class="qd-field" data-field="' + key + '">' +
-      '  <label for="pd-' + key + '">' + esc(label) + "</label>" +
-      '  <input id="pd-' + key + '" type="' + (type || "text") + '" data-pd="' + key + '" value="' + esc(value) + '" required />' +
+      '  <label for="pd-' + key + '">' + esc(label) + opt + "</label>" +
+      '  <input id="pd-' + key + '" type="' + (type || "text") + '" data-pd="' + key + '" value="' + esc(value) + '"' + req + " />" +
       "</div>"
     );
   }
@@ -153,11 +151,11 @@ window.HLQuotePage = (function () {
       '  <div class="qd-form">' +
       fieldHTML("name", "Name", d.name) +
       fieldHTML("email", "Email", d.email, "email") +
-      fieldHTML("phone", "Phone", d.phone, "tel") +
+      fieldHTML("phone", "Phone", d.phone, "tel", true) +
       fieldHTML("property", "Property / Company / Event Name", d.property) +
-      fieldHTML("propertyType", "Property Type", d.propertyType) +
-      fieldHTML("destination", "Shipping Destination", d.destination) +
-      fieldHTML("deliveryDate", "Desired Delivery Date", d.deliveryDate, "date") +
+      fieldHTML("propertyType", "Property Type", d.propertyType, null, true) +
+      fieldHTML("destination", "Shipping Destination", d.destination, null, true) +
+      fieldHTML("deliveryDate", "Desired Delivery Date", d.deliveryDate, "date", true) +
       '    <div class="qd-field qd-field--wide">' +
       '      <label for="pd-notes">Project Notes <span class="qd-optional">(optional)</span></label>' +
       '      <textarea id="pd-notes" rows="3" data-pd="notes" placeholder="Tell us anything important about your property, event, timeline, brand standards, packaging, or customization needs.">' + esc(d.notes) + "</textarea>" +
@@ -173,8 +171,8 @@ window.HLQuotePage = (function () {
   function uploadHTML() {
     return (
       '<section class="qcard" aria-labelledby="qupTitle">' +
-      '  <h2 id="qupTitle">Upload your logo or artwork</h2>' +
-      '  <p class="qcard__intro">Please upload your logo before submitting your project to the concierge team. Vector files are preferred for embroidery, etching, debossing, printing, and production review.</p>' +
+      '  <h2 id="qupTitle">Add your logo</h2>' +
+      '  <p class="qcard__intro">Add your logo now or send it later. Vector files are preferred for embroidery, etching, debossing, printing, and production review.</p>' +
       '  <label class="qdrop" id="logoDrop" for="logoInput">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">Vector artwork is preferred. AI, EPS, SVG, PDF, PNG, JPG.</span>' +
@@ -202,6 +200,7 @@ window.HLQuotePage = (function () {
 
   function successHTML(sub) {
     var files = (sub.fileNames || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+    var artwork = files ? "<ul>" + files + "</ul>" : "To be sent later";
     return (
       '<div class="qsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
@@ -210,7 +209,7 @@ window.HLQuotePage = (function () {
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
       "    <div><dt>Confirmation sent to</dt><dd>" + esc(sub.email) + "</dd></div>" +
-      "    <div><dt>Artwork received</dt><dd><ul>" + files + "</ul></dd></div>" +
+      "    <div><dt>Artwork received</dt><dd>" + artwork + "</dd></div>" +
       "  </dl>" +
       '  <div class="btn-row">' +
       '    <a class="btn btn--solid" href="' + U("#/products") + '">Explore More Products</a>' +
@@ -230,6 +229,13 @@ window.HLQuotePage = (function () {
       var v = (d[f[0]] || "").trim();
       if (f[0] === "email") return !v || v.indexOf("@") === -1;
       return !v;
+    });
+  }
+
+  function quantityMissing() {
+    return Q.items().some(function (item) {
+      var n = Number(item.quantity);
+      return !isFinite(n) || n < 1;
     });
   }
 
@@ -304,6 +310,10 @@ window.HLQuotePage = (function () {
       showError("pdError", "Please complete your project details before downloading your instant quote.", missing);
       return;
     }
+    if (quantityMissing()) {
+      showError("pdError", "Please add an approximate quantity for each piece.", []);
+      return;
+    }
     var data = buildDocData();
     window.HLQuotePDF.open(data);
     Q.markPdfDownloaded();
@@ -323,8 +333,8 @@ window.HLQuotePage = (function () {
       showError("pdError", "Please complete your project details before submitting to the concierge.", missing);
       return;
     }
-    if (!sessionFiles.length) {
-      showError("upError", "Please upload your logo or artwork before submitting your project for review.");
+    if (quantityMissing()) {
+      showError("pdError", "Please add an approximate quantity for each piece.", []);
       return;
     }
     var sub = {

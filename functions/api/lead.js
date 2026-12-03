@@ -97,6 +97,12 @@ export async function onRequestPost({ request, env }) {
   const email = String(lead.payload.email || lead.payload.details?.email || "");
   if (!email.includes("@")) return json({ ok: false, error: "email required" }, 400);
 
+  // Logo and artwork are optional. A quote or mockup with no files is a complete submission.
+  if (lead.type === "quote" || lead.type === "mockup") {
+    if (!Array.isArray(lead.payload.fileNames)) lead.payload.fileNames = [];
+    if (!Array.isArray(lead.payload.logoFiles)) lead.payload.logoFiles = [];
+  }
+
   if (!env.RESEND_API_KEY || !env.LEAD_TO) return json({ ok: true, delivered: false, reason: "endpoint not configured" }, 202);
 
   const mail = render(lead);
