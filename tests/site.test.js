@@ -210,11 +210,11 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   const flopPrices = ["essential-flip-flop", "signature-flip-flop", "canvas-flip-flop", "impression-sand-print-flip-flop"].map((slug) => prodBy[slug].tiers[0].price);
   t.ok(flopPrices[0] < flopPrices[1] && flopPrices[1] < flopPrices[2] && flopPrices[2] < flopPrices[3], "flip-flop prices rise in catalog order");
   t.ok(prodBy["zenith-yoga-mat"].tiers.length === 1 && prodBy["zenith-yoga-mat"].tiers[0].price === 18.99, "yoga mat is a single published tier");
-  t.ok(prodBy["summit-trucker-hat"].tiers[0].price === 14.99 && prodBy["fairway-golf-cap"].tiers[0].price === 19.99 && prodBy["fairway-golf-cap"].moq === 100, "caps sit on or above the $14.99 baseline, minimum stays 100");
+  t.ok(prodBy["summit-trucker-hat"].tiers[0].price === 14.99 && prodBy["fairway-golf-cap"].tiers[0].price === 39.5 && prodBy["fairway-golf-cap"].moq === 100 && prodBy["aero-sports-cap"].tiers[2].price === 33.5, "caps stay on or above the embroidered baseline and the US performance price");
   t.ok(prodBy["marquis-bottle"].tiers[0].price === 12.15 && prodBy["marquis-bottle"].moq === 200 && prodBy["lumiere-bottle"].tiers[1].price === 11.49, "bottles use the 500 ml ladder above a 200 minimum");
   t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers[0].price === 9.89, "valet tray keeps MOQ 100 and the vegan-leather ladder from 250");
   t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
-  t.ok(prodBy["hideaway-tissue-box-cover"].tiers[0].price === 8.99 && prodBy["vanity-bathroom-box"].tiers[0].price === 16.99, "tissue cover and bathroom box have premium ladders");
+  t.ok(prodBy["hideaway-tissue-box-cover"].tiers[0].price === 59 && prodBy["hideaway-tissue-box-cover"].tiers[3].price === 34.5 && prodBy["vanity-bathroom-box"].tiers[0].price === 89 && prodBy["vanity-bathroom-box"].tiers[3].price === 59, "tissue cover and bathroom box sit in the US premium range");
   const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
   t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
 }
