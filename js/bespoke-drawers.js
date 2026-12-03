@@ -381,7 +381,7 @@ window.HLBespokeDrawers = (function () {
       var body = document.getElementById("bdrBody");
       var msg = state.mode === "mockup"
         ? "Your mockup request for " + p.name + " has been sent."
-        : "Your bespoke inquiry for " + p.name + " has been sent to the concierge.";
+        : "Your bespoke inquiry for " + p.name + " has been sent to your project lead.";
       body.innerHTML =
         '<div class="bdr__success">' +
         '  <div class="qsuccess__rule" aria-hidden="true"></div>' +

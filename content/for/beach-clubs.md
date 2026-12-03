@@ -40,7 +40,7 @@ The Impression deserves its own paragraph because it is the piece that travels f
 
 ## Logo methods on the deck
 
-Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and the concierge prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
+Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and a project lead prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
 
 ## Quantities and tiers
 
@@ -48,7 +48,7 @@ Flip-flops, bags, and bottles start at 200 units with tiers at 200, 500, 1,000, 
 
 ## Timeline for a season opening
 
-Production runs 4 to 6 weeks after proof approval, plus transit. For a season opening, brief the Impression first (tooling), then the rest of the collection, and share the opening date in the quote notes so the concierge schedules deliveries before the first cabana is booked. Large issued programs can take staged deliveries through the season.
+Production runs 4 to 6 weeks after proof approval, plus transit. For a season opening, brief the Impression first (tooling), then the rest of the collection, and share the opening date in the quote notes so a project lead schedules deliveries before the first cabana is booked. Large issued programs can take staged deliveries through the season.
 
 ## Presentation
 

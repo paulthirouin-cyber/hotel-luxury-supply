@@ -150,7 +150,7 @@ window.HLBespokePage = (function () {
     { q: "How long does a bespoke project take?", a: "Catalog adaptations typically follow the standard 4\u20136 week production window after proof approval. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware, and coordinated packaging are part of the bespoke process, evaluated against production feasibility and quantity." },
     { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
-    { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. The concierge replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
+    { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. A project lead replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
 
   function faqHTML() {
@@ -286,7 +286,7 @@ window.HLBespokePage = (function () {
       "    </div>" +
       '    <div class="qerror" id="bfError" role="alert" hidden></div>' +
       '    <button type="button" class="btn btn--solid qaction" id="bfSubmit">Submit Bespoke Request</button>' +
-      '    <p class="qnote">Reviewed by the concierge team. Final direction, pricing, and production path are confirmed after review.</p>' +
+      '    <p class="qnote">Reviewed by a project lead. Final direction, pricing, and production path are confirmed after review.</p>' +
       "  </div>" +
       "</section>"
     );
@@ -296,7 +296,7 @@ window.HLBespokePage = (function () {
     return (
       '<div class="qsuccess bsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <h1>Your bespoke request has been sent to the concierge.</h1>" +
+      "  <h1>Your bespoke request has been sent to your project lead.</h1>" +
       "  <p>Our team will review your product direction, customization details, artwork, quantity, and timeline before preparing next steps.</p>" +
       '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(ref) + "</dd></div></dl>" +
       '  <div class="btn-row">' +
@@ -311,13 +311,13 @@ window.HLBespokePage = (function () {
     return (
       '<section class="bsection bsection--tint">' +
       '  <div class="section-head">' +
-      '    <span class="eyebrow">Concierge</span>' +
+      '    <span class="eyebrow">Project lead</span>' +
       "    <h2>Not sure where to begin?</h2>" +
-      "    <p>Send the guest moment you have in mind and the concierge team will suggest the right product direction.</p>" +
+      "    <p>Send the guest moment you have in mind and a project lead will suggest the right product direction.</p>" +
       "  </div>" +
       '  <div class="btn-row">' +
       '    <a class="btn btn--solid" href="#bespokeForm">Start Bespoke Project</a>' +
-      '    <a class="btn" href="' + HOME("concierge") + '">Speak with the Concierge</a>' +
+      '    <a class="btn" href="' + HOME("concierge") + '">Talk to a project lead</a>' +
       "  </div>" +
       "</section>"
     );

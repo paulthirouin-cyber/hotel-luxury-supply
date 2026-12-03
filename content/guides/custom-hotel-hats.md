@@ -75,7 +75,7 @@ Hat styles start at **100 units**, the lowest minimum in the catalog alongside l
 
 ## Timelines
 
-Production runs **4 to 6 weeks after proof approval**, plus transit. For a tournament or a season opening, work backwards from the date: the brief and artwork first, the mockup and proof next, then production. The [process page](page:process) lays out each milestone. Share the event date in the quote notes so the concierge can plan around it.
+Production runs **4 to 6 weeks after proof approval**, plus transit. For a tournament or a season opening, work backwards from the date: the brief and artwork first, the mockup and proof next, then production. The [process page](page:process) lays out each milestone. Share the event date in the quote notes so a project lead can plan around it.
 
 ## Merchandising a hat program
 
@@ -87,7 +87,7 @@ If the program needs a specific fabric, a woven label inside the crown, a leathe
 
 ## Writing the brief
 
-A hat brief is short, but the details decide the result. The concierge needs the silhouettes (usually two or three), the colorways with Pantone references, the logo files in vector format, the placements (front, side, back), the quantity per style and colorway, and the date the hats need to be on the shelf or at the first tee. If the program is for a tournament, add the event name and whether a date or a year should be embroidered on the side; if it is retail, add how the hats will be displayed so brim shape and crown height suit the fixture.
+A hat brief is short, but the details decide the result. A project lead needs the silhouettes (usually two or three), the colorways with Pantone references, the logo files in vector format, the placements (front, side, back), the quantity per style and colorway, and the date the hats need to be on the shelf or at the first tee. If the program is for a tournament, add the event name and whether a date or a year should be embroidered on the side; if it is retail, add how the hats will be displayed so brim shape and crown height suit the fixture.
 
 Two things shorten the proofing cycle. First, decide the thread colors before the mockup rather than after: tone-on-tone or contrast is a brand decision, not a production one. Second, send the logo as it should appear on a cap, not the full master lockup; a crest or wordmark reads better at front-panel scale than a logo with a tagline beneath it.
 

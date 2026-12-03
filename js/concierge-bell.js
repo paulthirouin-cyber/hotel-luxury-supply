@@ -16,21 +16,21 @@
 
   var root = document.createElement("div");
   root.innerHTML =
-    '<button type="button" class="cbell-btn" id="cbellBtn" aria-label="Ring the Concierge" aria-haspopup="dialog" aria-expanded="false">' +
+    '<button type="button" class="cbell-btn" id="cbellBtn" aria-label="Talk to a project lead" aria-haspopup="dialog" aria-expanded="false">' +
     '  <span class="cbell-icon"><span class="cbell-rings" aria-hidden="true"></span>' + bellSVG + "</span>" +
-    '  <span class="cbell-label">Ring the Concierge</span>' +
+    '  <span class="cbell-label">Talk to a project lead</span>' +
     "</button>" +
     '<div class="cbell-overlay" id="cbellOverlay" hidden></div>' +
     '<aside class="cbell-drawer" id="cbellDrawer" role="dialog" aria-modal="true" aria-labelledby="cbellTitle" hidden>' +
     '  <div class="cbell-drawer__inner">' +
     '    <div class="cbell-drawer__top">' +
     "      <div>" +
-    '        <span class="cbell-drawer__eyebrow">HL Supply / Concierge</span>' +
-    '        <h2 id="cbellTitle">Ring the Concierge</h2>' +
+    '        <span class="cbell-drawer__eyebrow">HL Supply / Project lead</span>' +
+    '        <h2 id="cbellTitle">Talk to a project lead</h2>' +
     "      </div>" +
-    '      <button type="button" class="cbell-close" id="cbellClose" aria-label="Close concierge drawer">&times;</button>' +
+    '      <button type="button" class="cbell-close" id="cbellClose" aria-label="Close">&times;</button>' +
     "    </div>" +
-    '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. The concierge replies with a direction and the questions that shape it.</p>' +
+    '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. A project lead replies with a direction and the questions that shape it.</p>' +
     '    <div class="cbell-divider" aria-hidden="true"></div>' +
     '    <form class="cbell-form" id="cbellForm" novalidate>' +
     '      <div class="cbell-field">' +
@@ -67,7 +67,7 @@
     "    </form>" +
     '    <div class="cbell-success" role="status">' +
     '      <div class="cbell-success__rule" aria-hidden="true"></div>' +
-    "      <p>The concierge has your request. We'll reply the same business day.</p>" +
+    "      <p>Your project lead has your request. We'll reply the same business day.</p>" +
     "    </div>" +
     "  </div>" +
     "</aside>";

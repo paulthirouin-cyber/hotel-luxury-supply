@@ -62,7 +62,7 @@ Slipper styles start at **1,000 pairs**, with quantity pricing tiers at 1,000, 2
 
 ## Timelines and staged deliveries
 
-Production takes **4 to 6 weeks after proof approval**, plus transit. Because volumes are large, the concierge can plan staged deliveries so the property receives stock as it is needed rather than warehousing a season at once; note the preference and the restocking rhythm in the quote. The [process page](page:process) lays out each milestone.
+Production takes **4 to 6 weeks after proof approval**, plus transit. Because volumes are large, a project lead can plan staged deliveries so the property receives stock as it is needed rather than warehousing a season at once; note the preference and the restocking rhythm in the quote. The [process page](page:process) lays out each milestone.
 
 ## Packaging and presentation
 
@@ -80,7 +80,7 @@ An open-toe version, a specific sole, a woven label, a different weight of terry
 
 A slipper brief covers the texture (or textures) per program, the slipper color and thread color with Pantone references, the logo in vector format with a preferred size on the vamp, the size run and expected mix, the quantity per program with a restocking rhythm, and the date the first delivery is needed. State whether pairs are single-use or laundered and reissued, because that decides the texture (the machine-washable Cloud suits reissue) and the packaging (a simple wrap for turndown, a pouch for VIP suites).
 
-If the program is property-wide, give the concierge the key count, occupancy, and average length of stay. Those three numbers size the first order and the staged deliveries far more reliably than a guess, and they determine which quantity tier the program should be quoted at. A spa issuance estimate (treatments per day, pairs per treatment) is added on top.
+If the program is property-wide, give a project lead the key count, occupancy, and average length of stay. Those three numbers size the first order and the staged deliveries far more reliably than a guess, and they determine which quantity tier the program should be quoted at. A spa issuance estimate (treatments per day, pairs per treatment) is added on top.
 
 ## Common mistakes, and how to avoid them
 
@@ -92,7 +92,7 @@ If the program is property-wide, give the concierge the key count, occupancy, an
 
 ## Pairing slippers with the rest of the suite
 
-Slippers rarely stand alone. The strongest turndown presentations pair them with a sleep mask from the accessories collection in the same color and thread, placed together on the bed or in a valet tray from the leather goods collection. Spa programs pair the Lattice with a robe and a bottle at the treatment lounge; beach properties pair a suite slipper with a flip-flop in the same shade so the guest walks from the room to the deck in one identity. Quoting the set together keeps colors, embroidery, and delivery dates aligned, and it usually moves at least one piece into a better tier. The concierge can build the set in a single project from the quote cart.
+Slippers rarely stand alone. The strongest turndown presentations pair them with a sleep mask from the accessories collection in the same color and thread, placed together on the bed or in a valet tray from the leather goods collection. Spa programs pair the Lattice with a robe and a bottle at the treatment lounge; beach properties pair a suite slipper with a flip-flop in the same shade so the guest walks from the room to the deck in one identity. Quoting the set together keeps colors, embroidery, and delivery dates aligned, and it usually moves at least one piece into a better tier. A project lead can build the set in a single project from the quote cart.
 
 ## Frequently asked questions
 
@@ -110,7 +110,7 @@ Embroidery on the vamp is standard, with thread colors matched to your artwork. 
 
 ### How many pairs should a property order?
 
-Estimate keys multiplied by expected stays over the restocking period, plus spa issuance. Most programs order at the 2,500 or 5,000 tier and take staged deliveries; the concierge can help size the first order from occupancy and average stay.
+Estimate keys multiplied by expected stays over the restocking period, plus spa issuance. Most programs order at the 2,500 or 5,000 tier and take staged deliveries; a project lead can help size the first order from occupancy and average stay.
 
 ### Are the slippers suitable for spa and wellness programs?
 

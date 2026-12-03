@@ -80,7 +80,7 @@ function fillContact(win, doc) {
     sent.mode = "ok";
     click(win, doc.getElementById("btnSubmit")); await flush();
     const s = sent[1];
-    t.ok(q.textContent.includes("Your selections have been sent to the concierge.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items) && /Notes: Left panel embroidery/.test(s.fields.Items) && s.fields["Details notes"] === "Spring opening, tone on tone", "quote success: logo uploaded, and line notes plus project notes are in the payload");
+    t.ok(q.textContent.includes("Your selections have been sent to your project lead.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items) && /Notes: Left panel embroidery/.test(s.fields.Items) && s.fields["Details notes"] === "Spring opening, tone on tone", "quote success: logo uploaded, and line notes plus project notes are in the payload");
     t.ok(!/Confirmation sent/i.test(q.textContent) && !/Project email/.test(q.textContent) && q.textContent.includes("We'll reply to") && q.textContent.includes("paul@grandriviera.com"), "quote success says we'll reply to the email and does not claim a confirmation was sent");
   }
   /* limits: never queue a file that would make the submission fail */
@@ -106,10 +106,10 @@ function fillContact(win, doc) {
     doc.getElementById("lb-website").value = "http://spam.example";
     click(win, doc.getElementById("lbSubmit"));
     await flush();
-    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and the concierge will reply the same business day.") && doc.body.textContent.includes("Yours to download. No newsletter, and no follow-up unless you ask."), "lookbook honeypot: success shown, nothing sent");
+    t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and your project lead will reply the same business day.") && doc.body.textContent.includes("Yours to download. No newsletter, and no follow-up unless you ask."), "lookbook honeypot: success shown, nothing sent");
     click(win, doc.getElementById("lbSampleKit"));
     await flush();
-    t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("The concierge will be in touch the same business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a same-day reply, not a confirmation email");
+    t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("Your project lead will be in touch the same business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a same-day reply, not a confirmation email");
   }
   {
     const win = catalogDom("#/contact").window, doc = win.document;
@@ -128,7 +128,7 @@ function fillContact(win, doc) {
     await win.HLLeads.send("contact", { name: "Jane\r\nDoe", email: "jane@grandriviera.com", message: "Hello" });
     t.ok(sent[0].fields.subject === "HL Supply \u2014 Contact message from Jane Doe" && !/[\r\n]/.test(sent[0].fields.subject), "contact subject includes the sender name, with line breaks stripped");
     await win.HLLeads.send("concierge", { name: "Jane Doe", email: "jane@grandriviera.com", message: "Hello" });
-    t.ok(sent[1].fields.subject === "HL Supply \u2014 Concierge request from Jane Doe", "concierge subject includes the sender name");
+    t.ok(sent[1].fields.subject === "HL Supply \u2014 Project lead request from Jane Doe", "project lead subject includes the sender name");
   }
   {
     const win = catalogDom("#/products/hats/fairway-golf-cap").window, doc = win.document;

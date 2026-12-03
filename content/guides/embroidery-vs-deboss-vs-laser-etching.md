@@ -63,7 +63,7 @@ In practice the material chooses. Textiles are embroidered, leather is debossed,
 
 ## Artwork that works for all three
 
-Supply vector files (AI, EPS, SVG, or vector PDF). Vector paths digitize for embroidery, cut for a deboss die, and trace for an etch without redrawing. Share Pantone references for thread and body colors. Expect the mockup to show one simplified version for stitched products and the full version for etched ones, and approve placement and scale on the proof, where the mark is confirmed on the actual material. For a coordinated set across methods, a suite set with an embroidered sleep mask, a debossed tray, and an etched bottle, the concierge keeps scale and placement consistent so the three marks read as one identity.
+Supply vector files (AI, EPS, SVG, or vector PDF). Vector paths digitize for embroidery, cut for a deboss die, and trace for an etch without redrawing. Share Pantone references for thread and body colors. Expect the mockup to show one simplified version for stitched products and the full version for etched ones, and approve placement and scale on the proof, where the mark is confirmed on the actual material. For a coordinated set across methods, a suite set with an embroidered sleep mask, a debossed tray, and an etched bottle, a project lead keeps scale and placement consistent so the three marks read as one identity.
 
 ## Frequently asked questions
 
