@@ -515,6 +515,7 @@ for (const slug of USECASES) {
   t.ok(first("/product/eyeglasses-cloth/").dest === "/products/accessories/clarity-lens-cloth/" && first("/product/eyeglasses-cloth").dest === "/products/accessories/clarity-lens-cloth/", "eyeglasses-cloth wins over the product catch-all");
   t.ok(first("/product/unknown-old-page/").dest === "/products/" && first("/product-category/unknown/").dest === "/products/", "unknown product and category URLs use the catch-alls");
   t.ok(first("/product/valet-tray/feed/").dest === "/products/leather-goods/concierge-valet-tray/", "valet-tray feed is specific, not the catch-all");
+  t.ok(first("/product/valet-tray/").dest === "/products/leather-goods/concierge-valet-tray/" && first("/product/valet-tray").dest === "/products/leather-goods/concierge-valet-tray/", "valet-tray, with and without a slash, wins over the product catch-all");
 }
 
 /* ---------- Phase 8.4: collections layer ---------- */

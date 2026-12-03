@@ -14,6 +14,7 @@ const PAIRS = [
   ["/product/hotel-slippers-eco-friendly-jute/", "/products/slippers/verdant-eco-friendly-slipper/"],
   ["/product/leather-tray/", "/products/leather-goods/estate-leather-tray/"],
   ["/product/valet-tray/feed/", "/products/leather-goods/concierge-valet-tray/"],
+  ["/product/valet-tray/", "/products/leather-goods/concierge-valet-tray/"],
   ["/product/flat-top-luggage-rack/", "/products/"],
   ["/product/steel-luggage-rack/", "/products/"],
   ["/product/steel-luggage-rack-2/", "/products/"],
