@@ -202,15 +202,15 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   const atMoq = P.resolve(prodBy["atelier-woven-tote"], 200);
   t.ok(atMoq.unitPrice === 69.99 && atMoq.total === 13998, "atelier minimum tier is $69.99");
   const at = P.resolve(prodBy["atelier-woven-tote"], 250);
-  t.ok(at.unitPrice === 64.99 && at.total === 16247.5, "atelier 250 uses $64.99");
+  t.ok(at.unitPrice === 69.99 && at.tier.qty === 200, "atelier 250 still uses the 200 tier");
   t.ok(prodBy["essential-flip-flop"].moq === 500 && prodBy["essential-flip-flop"].tiers[0].price === 5.39, "essential flip-flop opens at $5.39");
   t.ok(P.resolve(prodBy["essential-flip-flop"], 499).belowMOQ === true, "flip-flop quantity 499 is below MOQ");
   const flopPrices = ["essential-flip-flop", "signature-flip-flop", "canvas-flip-flop", "impression-sand-print-flip-flop"].map((slug) => prodBy[slug].tiers[0].price);
   t.ok(flopPrices[0] < flopPrices[1] && flopPrices[1] < flopPrices[2] && flopPrices[2] < flopPrices[3], "flip-flop prices rise in catalog order");
   t.ok(prodBy["zenith-yoga-mat"].tiers.length === 1 && prodBy["zenith-yoga-mat"].tiers[0].price === 18.99, "yoga mat is a single published tier");
   t.ok(prodBy["fairway-golf-cap"].tiers[0].price === 25 && prodBy["aero-sports-cap"].tiers[0].price === 23.5 && prodBy["regent-classic-cap"].tiers[0].price === 22 && prodBy["heritage-dad-hat"].tiers[0].price === 20.5 && prodBy["summit-trucker-hat"].tiers[0].price === 19 && prodBy["fairway-golf-cap"].moq === 100, "caps ranked Fairway, Aero, Regent, Heritage, Summit from a 100 minimum");
-  t.ok(prodBy["marquis-bottle"].tiers[0].price === 17.99 && prodBy["marquis-bottle"].moq === 200 && prodBy["lumiere-bottle"].tiers[2].price === 15.49, "bottles open at 200 for $17.99");
-  t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers.map((tier) => tier.price).join() === "14.5,13.25,12.25,11.25,10.49", "valet tray ladder");
+  t.ok(prodBy["marquis-bottle"].tiers.map((tier) => tier.qty).join() === "200,500,1000,2500" && prodBy["marquis-bottle"].tiers[0].price === 17.99 && prodBy["lumiere-bottle"].tiers[1].price === 15.49, "bottles go 200 then 500 at $17.99 / $15.49");
+  t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers.map((tier) => tier.qty + ":" + tier.price).join() === "100:14.5,250:13.25,500:12.25,1000:11.25", "valet tray stops at 1,000");
   t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
   t.ok(prodBy["hideaway-tissue-box-cover"].tiers.map((tier) => tier.price).join() === "59,52,45,39" && prodBy["vanity-bathroom-box"].tiers.map((tier) => tier.price).join() === "65,57,49,43", "tissue cover and vanity box ladders");
   t.ok(prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella has a 200 tier at $23.75");

@@ -60,7 +60,7 @@ Every style is produced in any custom color: a matte neutral that recedes into a
 
 ## Minimums, tiers, and pricing
 
-Every bottle style starts at **200 units**, with quantity tiers at 200, 250, 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for, so it is often worth rounding a 450-unit suite program up to 500. Pricing is confirmed by the design studio at quote review once size, color, etch artwork, and any packaging requirements are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
+Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for, so it is often worth rounding a 450-unit suite program up to 500. Pricing is confirmed by the design studio at quote review once size, color, etch artwork, and any packaging requirements are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
 
 ## Timelines
 
@@ -96,7 +96,7 @@ The mockup stage is where a bottle program either looks like an object or like a
 
 ### What is the minimum order for custom hotel water bottles?
 
-Every bottle style starts at 200 units, with quantity tiers at 200, 250, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review.
+Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review.
 
 ### What sizes are available?
 

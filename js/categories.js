@@ -68,7 +68,7 @@ window.HL_CATEGORIES = [
     guideTitle: "Custom Hotel Water Bottles: The Complete Buyer’s Guide",
     directAnswer: "Custom hotel water bottles are triple-wall vacuum-insulated stainless steel bottles in 350ml or 500ml, finished in your property’s colors with a laser-etched logo. HL Supply’s four bottle styles start at 200 units, with quantity tiers from that minimum. They are built for suites, spa bars, fitness programs, and days on the property.",
     faqs: [
-      { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units, with quantity tiers at 200, 250, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review." },
+      { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review." },
       { q: "What sizes and materials are the bottles?", a: "Each style is offered in 350ml or 500ml, made from vacuum-insulated stainless steel with triple-wall construction for hot and cold drinks." },
       { q: "How is the hotel logo applied to a bottle?", a: "Logos are laser-etched into the finish for a permanent, dishwasher-safe mark with no printed layer to wear away. Etch placement and scale are confirmed on the proof." },
       { q: "Can bottles be made in our property’s colors?", a: "Yes. Bottles are produced in any custom color, from matte neutrals to a signature accent shade, so the piece reads as part of the suite or spa rather than a generic giveaway." },
