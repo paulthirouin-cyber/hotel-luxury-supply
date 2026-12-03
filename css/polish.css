@@ -135,37 +135,36 @@ h2 { letter-spacing: 0.012em; }
    hero polish
    ============================================================ */
 
-/* Readability wash: one full-bleed layer pinned to the whole hero (inset 0), so it always
-   covers the photograph edge to edge and moves with it. Strongest behind the copy on the
-   left, fading to clear over the terrace. Never a clipped box. */
+/* Readability wash (2026-12-03): a sun-white film pinned to the whole hero (inset 0) that pulls the photographed wall under the
+   copy toward the page beige (wall ~#EBD8C5 -> ~#F5EBDE at 60%), then a long eased (smoothstep) fade that begins halfway through the
+   title and is gone ~300px past the text column, so the bed and lamp keep their full depth. Never a clipped box.
+   (.hero__content is 620px wide inside .wrap, so its right edge is max(pad + 620px, 50% + pad).) */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  /* Even wash under the copy, then a long eased (smoothstep) fade that starts ~560px inside the text column and is gone ~440px past it
-     (.hero__content is 620px wide inside .wrap, so its right edge is max(pad + 620px, 50% + pad)). */
   --hero-text-end: max(calc(var(--pad) + 620px), calc(50% + var(--pad)));
   background: linear-gradient(
     90deg,
-    rgba(252, 248, 238, 0.62) 0%,
-    rgba(252, 248, 238, 0.620) calc(var(--hero-text-end) - 560px),
-    rgba(252, 248, 238, 0.603) calc(var(--hero-text-end) - 460px),
-    rgba(252, 248, 238, 0.556) calc(var(--hero-text-end) - 360px),
-    rgba(252, 248, 238, 0.486) calc(var(--hero-text-end) - 260px),
-    rgba(252, 248, 238, 0.402) calc(var(--hero-text-end) - 160px),
-    rgba(252, 248, 238, 0.310) calc(var(--hero-text-end) - 60px),
-    rgba(252, 248, 238, 0.218) calc(var(--hero-text-end) + 40px),
-    rgba(252, 248, 238, 0.134) calc(var(--hero-text-end) + 140px),
-    rgba(252, 248, 238, 0.064) calc(var(--hero-text-end) + 240px),
-    rgba(252, 248, 238, 0.017) calc(var(--hero-text-end) + 340px),
-    rgba(252, 248, 238, 0.000) calc(var(--hero-text-end) + 440px)
+    rgba(252, 248, 238, 0.60) 0%,
+    rgba(252, 248, 238, 0.600) calc(var(--hero-text-end) - 310px),
+    rgba(252, 248, 238, 0.583) calc(var(--hero-text-end) - 249px),
+    rgba(252, 248, 238, 0.538) calc(var(--hero-text-end) - 188px),
+    rgba(252, 248, 238, 0.470) calc(var(--hero-text-end) - 127px),
+    rgba(252, 248, 238, 0.389) calc(var(--hero-text-end) - 66px),
+    rgba(252, 248, 238, 0.300) calc(var(--hero-text-end) - 5px),
+    rgba(252, 248, 238, 0.211) calc(var(--hero-text-end) + 56px),
+    rgba(252, 248, 238, 0.130) calc(var(--hero-text-end) + 117px),
+    rgba(252, 248, 238, 0.062) calc(var(--hero-text-end) + 178px),
+    rgba(252, 248, 238, 0.017) calc(var(--hero-text-end) + 239px),
+    rgba(252, 248, 238, 0.000) calc(var(--hero-text-end) + 300px)
   );
 }
 @media (max-width: 900px) {
-  /* copy spans the full width on phones: even wash */
-  .hero::before { background: rgba(252, 248, 238, 0.5); }
+  /* copy spans the full width on phones: even film */
+  .hero::before { background: rgba(252, 248, 238, 0.42); }
 }
 .hero__content { position: relative; }
 

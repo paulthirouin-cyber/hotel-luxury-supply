@@ -28,7 +28,7 @@ Every style is produced in any custom color. The differences are the foam, the s
 
 | Style | Reference | Build | Logo method | Best for |
 | --- | --- | --- | --- | --- |
-| [The Essential Flip Flop](product:essential-flip-flop) | F-001 | Premium high-density foam, slip-resistant sole, 100% recyclable | Printed footbed logo | Spa amenity, poolside, minimalist programs |
+| [The Essential Flip Flop](product:essential-flip-flop) | F-001 | Premium high-density foam, slip-resistant sole | Printed footbed logo | Spa amenity, poolside, minimalist programs |
 | [The Signature Flip Flop](product:signature-flip-flop) | F-002 | High-density foam, soft-touch strap, enhanced arch support | Dual logo placement (strap and footbed) | High-visibility resort branding, retail |
 | [The Canvas Flip Flop](product:canvas-flip-flop) | F-003 | Printed canvas footbed on premium foam, fade-resistant finish | All-over custom print | Pattern-led identities, beach club retail |
 | [The Impression Flip Flop](product:impression-sand-print-flip-flop) | F-004 | High-rebound foam, custom-molded outsole | Sand-print outsole, custom molded logo | Beach properties, playful brand moments |
@@ -41,15 +41,15 @@ Every style is produced in any custom color. The differences are the foam, the s
 
 **All-over custom print (Canvas).** The printed canvas footbed carries a full-surface design: a repeating pattern, an illustration, a stripe that matches the cabanas, or a map of the property. High-definition printing with a fade-resistant finish keeps the artwork sharp through sun and salt. This is the style for properties with a strong visual identity beyond the logo.
 
-**Sand-print outsole (Impression).** A reversed logo molded into the outsole stamps the property's mark into the sand with every step. It is playful, highly photographed, and the kind of detail guests post. Because a custom mold is tooled for the artwork, this option carries extra set-up time that the concierge confirms in the quote.
+**Sand-print outsole (Impression).** A reversed logo molded into the outsole stamps the property's mark into the sand with every step. The molded mark is reversed so it reads in the sand. Because a custom mold is tooled for the artwork, this option carries extra set-up time that a project lead confirms in the quote.
 
 ## Foam and comfort
 
-All four styles are built on premium foam, and the grade is part of the choice. The Essential uses a premium high-density foam that is 100% recyclable, with a slip-resistant sole for wet spa floors and pool decks. The Signature adds enhanced arch support and a soft-touch strap for long days. The Canvas places a printed canvas footbed on premium foam for a fabric feel underfoot. The Impression uses high-rebound foam that springs back under a molded outsole built for the beach.
+All four styles are built on premium foam, and the grade is part of the choice. The Essential uses a premium high-density foam, with a slip-resistant sole for wet spa floors and pool decks. The Signature adds enhanced arch support and a soft-touch strap for long days. The Canvas places a printed canvas footbed on premium foam for a fabric feel underfoot. The Impression uses high-rebound foam that springs back under a molded outsole built for the beach.
 
 ## Sizing and size runs
 
-Footwear needs a size run, and the run is set in the quote. Share the expected mix (for example, a spread weighted toward mid sizes for a spa program, or an even spread for retail) in the product notes, and the concierge will confirm the sizes available for the style. Amenity programs often standardize on fewer sizes than retail; retail programs carry the full run in each colorway.
+Footwear needs a size run, and the run is set in the quote. Share the expected mix (for example, a spread weighted toward mid sizes for a spa program, or an even spread for retail) in the product notes, and your project lead will confirm the sizes available for the style. Amenity programs often standardize on fewer sizes than retail; retail programs carry the full run in each colorway.
 
 ## Color and artwork
 
@@ -69,7 +69,7 @@ A spa amenity pair is issued, worn for a day, and often taken home; it should be
 
 ## Sustainability
 
-The Essential is produced in 100% recyclable high-density foam, which makes it the right base for a program that will be restocked season after season. Packaging is individual wrap with custom gift packaging available; a simple paper band often suits an amenity pair better than a box.
+The Essential is produced in premium high-density foam, which makes it the right base for a program that will be restocked season after season. Packaging is individual wrap with custom gift packaging available; a simple paper band often suits an amenity pair better than a box.
 
 ## Beyond the catalog
 
@@ -101,7 +101,7 @@ Printed footbed logos, dual logo placement on strap and footbed, all-over custom
 
 ### Which flip-flop is best for a spa amenity program?
 
-The Essential Flip Flop: a premium high-density foam that is 100% recyclable, a slip-resistant sole for wet floors, and a discreet printed footbed logo.
+The Essential Flip Flop: a premium high-density foam, a slip-resistant sole for wet floors, and a discreet printed footbed logo.
 
 ### Which flip-flop is best for a beach club?
 
@@ -113,4 +113,4 @@ Yes. Size runs are set in the quote so a spa amenity or retail program can carry
 
 ### How long does production take?
 
-Allow 4 to 6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which the concierge confirms in the quote.
+Allow 4 to 6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which a project lead confirms in the quote.

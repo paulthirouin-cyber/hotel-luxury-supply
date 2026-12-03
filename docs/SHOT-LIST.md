@@ -58,33 +58,33 @@ blurred beyond, wide cinematic composition with the left third kept calm.
 
 ## C. Category cards — 4:3 landscape → assets/catalog/cat-<slug>.jpg
 
-**cat-bags.jpg** — DELIVERED 2026-11-24 (woven tote on a sage door, poolside; square crop `cat-bags-square.jpg`). Original brief: In a boutique niche, three structured totes in
+**custom-hotel-tote-bags-woven-resort.jpg** — DELIVERED 2026-11-24 (woven tote on a sage door, poolside; square crop `custom-hotel-tote-bags-woven-resort-square.jpg`). Original brief: In a boutique niche, three structured totes in
 heavyweight canvas — ivory, navy, resort green — lined on a walnut shelf,
 one casting a long soft shadow, folded linen beside them.
 
-**cat-hats.jpg** — _Delivered 2026-11-23 (poolside Regent cap, landscape + square crop)._ Original brief: On a tennis-court bench, a structured cotton-twill cap
+**custom-embroidered-resort-caps-poolside.jpg** — _Delivered 2026-11-23 (poolside Regent cap, landscape + square crop)._ Original brief: On a tennis-court bench, a structured cotton-twill cap
 and a relaxed bucket hat resting brim-to-brim, clay court blurred behind,
 afternoon light.
 
-**cat-bottles.jpg** — DELIVERED 2026-11-24 (green bottle on a travertine terrace table by the sea; square crop `cat-bottles-square.jpg`). Original brief: On a marble spa counter, two matte brushed
+**custom-branded-hotel-water-bottles-terrace.jpg** — DELIVERED 2026-11-24 (green bottle on a travertine terrace table by the sea; square crop `custom-branded-hotel-water-bottles-terrace-square.jpg`). Original brief: On a marble spa counter, two matte brushed
 stainless-steel bottles with machined caps — one deep navy, one cream —
 beside a rolled towel, soft light from a high window.
 
-**cat-flip-flops.jpg** — DELIVERED 2026-12-01 (navy flip-flops with white straps on rippled ivory sand; square crop `cat-flip-flops-square.jpg`). Original brief: At the tiled edge of the pool, a pair of minimal
+**custom-logo-resort-flip-flops-beach-sand.jpg** — DELIVERED 2026-12-01 (navy flip-flops with white straps on rippled ivory sand; square crop `custom-logo-resort-flip-flops-beach-sand-square.jpg`). Original brief: At the tiled edge of the pool, a pair of minimal
 flip-flops, one askew, water reflections dancing on terracotta tile.
 
-**cat-leather-goods.jpg** — On a suite writing desk, a full-grain navy
+**custom-leather-hotel-suite-amenities.jpg** — On a suite writing desk, a full-grain navy
 leather valet tray with painted edges, a leather luggage tag, and a leather
 cable snap arranged on hotel stationery, warm lamp glow.
 
-**cat-slippers.jpg** — On a marble bathroom floor, white waffle-weave
+**custom-hotel-slippers-spa-suite.jpg** — On a marble bathroom floor, white waffle-weave
 slippers side by side, the hem of a robe and a towel stack blurred above.
 
-**cat-accessories.jpg** — On a linen tray in a suite, acetate aviator
+**custom-hotel-accessories-umbrella-resort.jpg** — On a linen tray in a suite, acetate aviator
 sunglasses, a charcoal fabric sleep mask, and a folded microfiber lens
 cloth composed with an olive sprig.
 
-**cat-pets.jpg** — On a stone terrace, a matte brushed stainless-steel pet
+**custom-hotel-pet-amenities-dog-toy.jpg** — On a stone terrace, a matte brushed stainless-steel pet
 bowl beside a neatly coiled woven leash with a leather handle and a folded
 cotton bandana, dappled parasol shade, pool in the far blur. (Pets —
 Phase 8.)

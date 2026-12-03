@@ -3,12 +3,13 @@
 // frozen-location sandbox (artifact-viewer conditions) when it exists.
 const fs = require("fs");
 const path = require("path");
-const { catalogDom, previewDom, harness, click, type } = require("./helpers");
+const { catalogDom, previewDom, harness, click, type, spyFormspree, flush } = require("./helpers");
 
 const t = harness("FLOWS SUITE");
+(async () => {
 
 // capture every lead POST made during the flows
-function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win.fetch = (url, opts) => { sent.push(JSON.parse(opts.body)); return Promise.resolve({ ok: true, status: 200 }); }; return sent; }
+function leadSpy(win) { return spyFormspree(win); }
 
 /* ================= Quote Cart E2E ================= */
 {
@@ -26,7 +27,7 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   t.ok(!doc.getElementById("viewQuote").hidden && q.textContent.includes("Quote Cart"), "quote cart opens");
   t.ok(q.querySelector(".qline img.ph__img"), "line item shows catalog photo");
   const qm = q.querySelector(".qline__media");
-  t.ok(qm.classList.contains("ph--flat") && !qm.querySelector(".ph__art"), "flat cutout keeps its sun-white box in the quote line (no tinted frame)");
+  t.ok(qm.classList.contains("ph--flat") && !qm.querySelector(".ph__art"), "flat cutout keeps its grey box in the quote line (no tinted frame)");
   t.ok(q.textContent.includes("Club logo left panel"), "notes carried");
   t.ok(q.textContent.includes("250+ units"), "active tier for qty 300");
   // edit + MOQ
@@ -56,17 +57,13 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   t.ok(qdoc && /HLQ-\d{4}-\d{4}/.test(qdoc.textContent), "quote doc + HLQ ref");
   t.ok(qdoc.textContent.includes("The Fairway Golf Cap") && qdoc.textContent.includes("hotelluxurysupply.com"), "doc content + real contact");
   click(win, doc.getElementById("qdocClose"));
-  // submit gated by logo
+  t.ok(q.textContent.includes("Add your logo now or send it later"), "logo upload is optional");
   click(win, doc.getElementById("btnSubmit"));
-  t.ok(!doc.getElementById("upError").hidden, "submit blocked without artwork");
-  const fi = doc.getElementById("logoInput");
-  Object.defineProperty(fi, "files", { value: [{ name: "crest.svg" }] });
-  fi.dispatchEvent(new win.Event("change", { bubbles: true }));
-  click(win, doc.getElementById("btnSubmit"));
-  t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "quote success");
-  t.ok(/HLQ-\d{4}-\d{4}/.test(q.textContent) && q.textContent.includes("crest.svg"), "success ref + files");
+  await flush();
+  t.ok(q.textContent.includes("Your selections have been sent to your project lead."), "quote success without a logo");
+  t.ok(/HLQ-\d{4}-\d{4}/.test(q.textContent) && q.textContent.includes("To be sent later"), "success ref, logo can follow");
   t.ok(!/Checkout|Payment|Buy Now/i.test(q.textContent), "no checkout language");
-  t.ok(leads.length === 1 && leads[0].type === "quote" && /^HLQ-/.test(leads[0].payload.ref) && leads[0].payload.items[0].ref === "H-005" && leads[0].payload.items[0].quantity === 600, "quote submit -> lead POST with ref + items");
+  t.ok(leads.length === 1 && leads[0].type === "quote" && leads[0].url === "https://formspree.io/f/xoedgglz" && /^HLQ-/.test(leads[0].fields.reference) && /H-005/.test(leads[0].fields.Items) && /quantity: 600/i.test(leads[0].fields.Items) && /^HL Supply \u2014 Quote HLQ-/.test(leads[0].fields.subject), "quote submit -> Formspree POST with ref, subject + readable cart lines");
   const names = events.map((e) => e[0]);
   t.ok(names[0] === "Add to Quote" && events[0][1].props.product === "fairway-golf-cap" && names.includes("Instant Quote PDF") && names.includes("Quote Submit"), "analytics: Add to Quote → Instant Quote PDF → Quote Submit events (" + names.join(",") + ")");
 }
@@ -119,8 +116,9 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   type(win, doc.getElementById("bf-quantity"), "500");
   type(win, doc.getElementById("bf-notes"), "Private-label arrival tote.");
   click(win, doc.getElementById("bfSubmit"));
+  await flush();
   t.ok(/HLB-\d{4}-\d{4}/.test(bm.textContent), "bespoke success + HLB ref");
-  t.ok(leads.length === 1 && leads[0].type === "bespoke" && /^HLB-/.test(leads[0].payload.reference), "bespoke submit -> lead POST");
+  t.ok(leads.length === 1 && leads[0].type === "bespoke" && leads[0].url === "https://formspree.io/f/xoedgglz" && /^HLB-/.test(leads[0].fields.reference), "bespoke submit -> Formspree POST");
   t.ok(events.length === 1 && events[0][0] === "Bespoke Submit", "analytics: Bespoke Submit event");
 }
 {
@@ -136,6 +134,7 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   type(win, doc.getElementById("bd-email"), "p@g.com");
   type(win, doc.getElementById("bd-property"), "GR");
   click(win, doc.getElementById("bdSubmit"));
+  await flush();
   t.ok(drawer.textContent.includes("Your bespoke inquiry for The Fairway Golf Cap"), "bespoke drawer success");
   click(win, doc.getElementById("bdrDone"));
   click(win, doc.querySelector('[data-mockup="fairway-golf-cap"]'));
@@ -144,14 +143,11 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   type(win, doc.getElementById("bd-property"), "GR");
   type(win, doc.getElementById("bd-quantity"), "250");
   type(win, doc.getElementById("bd-notes"), "Left panel.");
+  t.ok(drawer.textContent.includes("Add your logo now or send it later"), "mockup logo is optional");
   click(win, doc.getElementById("bdSubmit"));
-  t.ok(doc.getElementById("bdError").textContent.includes("upload your logo"), "mockup logo-gated");
-  const mf = doc.getElementById("bdLogo");
-  Object.defineProperty(mf, "files", { value: [{ name: "crest.eps" }] });
-  mf.dispatchEvent(new win.Event("change", { bubbles: true }));
-  click(win, doc.getElementById("bdSubmit"));
-  t.ok(drawer.textContent.includes("Your mockup request for The Fairway Golf Cap has been sent."), "mockup success");
-  t.ok(leads.length === 2 && leads[0].type === "bespoke" && leads[1].type === "mockup", "drawer submits -> bespoke + mockup lead POSTs");
+  await flush();
+  t.ok(drawer.textContent.includes("Your mockup request for The Fairway Golf Cap has been sent."), "mockup success without a logo");
+  t.ok(leads.length === 2 && leads[0].type === "bespoke" && leads[1].type === "mockup" && leads.every((l) => l.url === "https://formspree.io/f/xoedgglz"), "drawer submits -> bespoke + mockup Formspree POSTs");
 }
 
 /* ================= Preview click-through (frozen hash) ================= */
@@ -182,4 +178,4 @@ function leadSpy(win) { const sent = []; win.HL_LEAD_ENDPOINT = "/api/lead"; win
   }
 }
 
-t.done();
+})().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

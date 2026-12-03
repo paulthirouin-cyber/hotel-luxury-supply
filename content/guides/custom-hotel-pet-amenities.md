@@ -47,13 +47,13 @@ A property rarely needs to choose only one. The strongest programs put the etche
 
 [The Companion Bowl](product:companion-bowl) is the anchor of an in-room program. It is food-grade stainless steel with a non-slip base that protects stone and timber floors, finished in any custom color and marked with a laser-etched logo that survives the dishwasher indefinitely. Because the finish is the same family as the [bottles collection](category:bottles), the bowl can be produced in the same shade as the suite bottle, and the two read as one set on the floor and the nightstand. With a minimum of 100 units it is also the easiest piece to specify for a single property or a pilot program on one floor.
 
-## Debossed leather: the pieces guests buy
+## Debossed leather: the take-home pieces
 
 [The Promenade Leash](product:promenade-leash) and [The Beacon Waste-Bag Pouch](product:beacon-waste-bag-pouch) belong to the same material language as the valet tray and luggage tag in the [leather goods collection](category:leather-goods): vegan leather, a debossed mark, metal hardware. They are the pieces a guest buys at the boutique because they look like the property's leather set rather than like pet equipment. The leash pairs woven webbing in any custom color with a debossed handle wrap; the pouch clips to the lead or a belt and holds a standard bag roll. Both start at 100 units, which suits a boutique that wants to test the category before committing to a floor-wide program.
 
 ## Textile: the take-home and the photograph
 
-[The Scout Bandana](product:scout-bandana) is the piece that leaves the property. One-size, tie-style, soft cotton twill in any custom color with a printed or embroidered logo, it goes on at check-in and stays on for the morning walk, the beach, and the photograph that gets posted. [The Voyager Travel Bowl](product:voyager-travel-bowl) folds flat with a printed logo and a carabiner clip, light enough to add to a welcome kit and useful on every trip after. [The Harbor Rope Toy](product:harbor-rope-toy) is woven cotton rope in custom color strands with a woven label carrying the property's mark; it is the object waiting on the pet bed at arrival and the one most often bought again at the boutique. All three start at 200 units.
+[The Scout Bandana](product:scout-bandana) is the piece that leaves the property. One-size, tie-style, soft cotton twill in any custom color with a printed or embroidered logo, it goes on at check-in and stays on for the morning walk and the beach. [The Voyager Travel Bowl](product:voyager-travel-bowl) folds flat with a printed logo and a carabiner clip, light enough to add to a welcome kit and useful on every trip after. [The Harbor Rope Toy](product:harbor-rope-toy) is woven cotton rope in custom color strands with a woven label carrying the property's mark; it is the object waiting on the pet bed at arrival. All three start at 200 units.
 
 ## In-room program versus boutique retail
 
@@ -79,7 +79,7 @@ A complete brief for a pet program covers seven things, and a brief that covers 
 6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
 7. **The date.** A season launch, an opening, or a boutique reset. Production is 4 to 6 weeks after proof approval, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 
-Put the pieces in the [quote cart](quote) with notes on each, and the concierge replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
+Put the pieces in the [quote cart](quote) with notes on each, and a project lead replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
 
 ## Common mistakes
 
@@ -87,7 +87,7 @@ Put the pieces in the [quote cart](quote) with notes on each, and the concierge 
 - **Choosing a bowl by look alone.** A polished bowl without a non-slip base slides on stone and marks timber; housekeeping notices before the guest does.
 - **Mixing colorways between room and shop.** The guest who met a navy bowl in the suite does not connect it to a terracotta lead in the boutique.
 - **Skipping the proof on textile.** A print that is not colorfast fades on the first wash; approve the finish on the proof, not the mockup.
-- **Under-ordering the take-home piece.** The bandana is consumed per pet stay and is the piece guests ask to buy; brief it at the higher end.
+- **Under-ordering the take-home piece.** The bandana is one per pet stay; brief it at the higher end of the quantity.
 
 ## Frequently asked questions
 

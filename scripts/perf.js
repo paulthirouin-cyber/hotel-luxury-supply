@@ -115,7 +115,7 @@ function imageDims(doc, distDir) {
 
 // The largest above-the-fold image must not be lazy-loaded (LCP).
 function eagerHero(doc) {
-  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img");
+  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img");
   if (!hero) return;
   hero.removeAttribute("loading");
   hero.setAttribute("fetchpriority", "high");
@@ -123,7 +123,7 @@ function eagerHero(doc) {
 }
 
 // Responsive sources: use generated variants (scripts/images.js) when present.
-//   /assets/catalog/cat-x.jpg  → src = largest cat-x-<w>.webp present, srcset of every width present (hero, full-bleed)
+//   /assets/catalog/x.jpg      → src = largest x-<w>.webp present, srcset of every width present (hero, full-bleed)
 //   /assets/catalog/x.webp     → srcset x-480.webp 480w, x.webp <orig>w (cards, contained)
 // The slot each lifestyle image renders into (so the browser picks a file near 1:1 and leaves the
 // downscale to the pipeline's resampler: browser downscaling of fine textures produces moiré).
@@ -137,7 +137,7 @@ function sizesFor(img) {
 function responsiveImages(doc, distDir) {
   doc.querySelectorAll("img[src^='/assets/catalog/']").forEach((img) => {
     const src = img.getAttribute("src");
-    const m = src.match(/^\/assets\/catalog\/(cat-[a-z-]+)\.(jpg|jpeg|png)$/);
+    const m = src.match(/^\/assets\/catalog\/([a-z0-9-]+)\.(jpg|jpeg|png)$/); // lifestyle photography (JPEG masters with -<w>.webp variants)
     if (m) {
       const variants = [2600, 1600, 1200, 960, 640, 480, 320]
         .map((w) => ({ w, url: "/assets/catalog/" + m[1] + "-" + w + ".webp" }))
@@ -164,7 +164,7 @@ function responsiveImages(doc, distDir) {
       const mid = "/assets/catalog/" + p[1] + "-720.webp";
       img.setAttribute("srcset", small + " 480w, " + (fs.existsSync(path.join(distDir, mid)) ? mid + " 720w, " : "") + src + " " + w + "w");
       const main = img.closest(".pd__ph");
-      img.setAttribute("sizes", main ? "(max-width: 900px) 100vw, 34vw" : "(max-width: 600px) 90vw, 400px"); // the product hero column is ~1/3 of the viewport at desktop
+      img.setAttribute("sizes", main ? "(max-width: 900px) 200vw, 70vw" : "(max-width: 600px) 90vw, 400px"); // product hero: the column is ~1/3 of the viewport, but the hover loupe shows it at 1.9x, so ask for roughly twice the slot and the browser takes the full-size file
     }
   });
 }

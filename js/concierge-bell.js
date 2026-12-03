@@ -16,21 +16,21 @@
 
   var root = document.createElement("div");
   root.innerHTML =
-    '<button type="button" class="cbell-btn" id="cbellBtn" aria-label="Ring the Concierge" aria-haspopup="dialog" aria-expanded="false">' +
+    '<button type="button" class="cbell-btn" id="cbellBtn" aria-label="Talk to a project lead" aria-haspopup="dialog" aria-expanded="false">' +
     '  <span class="cbell-icon"><span class="cbell-rings" aria-hidden="true"></span>' + bellSVG + "</span>" +
-    '  <span class="cbell-label">Ring the Concierge</span>' +
+    '  <span class="cbell-label">Talk to a project lead</span>' +
     "</button>" +
     '<div class="cbell-overlay" id="cbellOverlay" hidden></div>' +
     '<aside class="cbell-drawer" id="cbellDrawer" role="dialog" aria-modal="true" aria-labelledby="cbellTitle" hidden>' +
     '  <div class="cbell-drawer__inner">' +
     '    <div class="cbell-drawer__top">' +
     "      <div>" +
-    '        <span class="cbell-drawer__eyebrow">HL Supply / Concierge</span>' +
-    '        <h2 id="cbellTitle">Ring the Concierge</h2>' +
+    '        <span class="cbell-drawer__eyebrow">HL Supply / Project lead</span>' +
+    '        <h2 id="cbellTitle">Talk to a project lead</h2>' +
     "      </div>" +
-    '      <button type="button" class="cbell-close" id="cbellClose" aria-label="Close concierge drawer">&times;</button>' +
+    '      <button type="button" class="cbell-close" id="cbellClose" aria-label="Close">&times;</button>' +
     "    </div>" +
-    '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. The concierge replies with a direction and the questions that shape it.</p>' +
+    '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. A project lead replies with a direction and the questions that shape it.</p>' +
     '    <div class="cbell-divider" aria-hidden="true"></div>' +
     '    <form class="cbell-form" id="cbellForm" novalidate>' +
     '      <div class="cbell-field">' +
@@ -61,11 +61,13 @@
     '        <label for="cbellMessage">Message</label>' +
     '        <textarea id="cbellMessage" name="message"></textarea>' +
     "      </div>" +
+    '      <input type="text" name="website" id="cbellWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
+    '      <div class="cbell-error" id="cbellError" role="alert" hidden></div>' +
     '      <button type="submit" class="cbell-submit">Send Request</button>' +
     "    </form>" +
     '    <div class="cbell-success" role="status">' +
     '      <div class="cbell-success__rule" aria-hidden="true"></div>' +
-    "      <p>The concierge has your request. We\u2019ll be in touch shortly.</p>" +
+    "      <p>Your project lead has your request. We'll reply the same business day.</p>" +
     "    </div>" +
     "  </div>" +
     "</aside>";
@@ -211,20 +213,28 @@
       return;
     }
 
-    if (window.HLLeads) {
-      window.HLLeads.send("concierge", {
-        name: name.value.trim(), email: email.value.trim(),
-        property: (document.getElementById("cbellProperty") || {}).value || "",
-        projectType: (document.getElementById("cbellType") || {}).value || "",
-        message: (document.getElementById("cbellMessage") || {}).value || ""
-      });
-    }
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Concierge Submit");
-    drawer.classList.add("is-sent");
-    var status = drawer.querySelector(".cbell-success p");
-    if (status) status.setAttribute("tabindex", "-1");
-    window.setTimeout(function () {
-      if (status) status.focus();
-    }, 60);
+    var HL = window.HLLeads;
+    var submitBtn = form.querySelector(".cbell-submit");
+    var errBox = document.getElementById("cbellError");
+    if (submitBtn.disabled) return;
+    HL.clearFailure(errBox);
+    HL.busy(submitBtn, true);
+    HL.send("concierge", {
+      name: name.value.trim(), email: email.value.trim(),
+      property: (document.getElementById("cbellProperty") || {}).value || "",
+      projectType: (document.getElementById("cbellType") || {}).value || "",
+      message: (document.getElementById("cbellMessage") || {}).value || "",
+      website: (document.getElementById("cbellWebsite") || {}).value || ""
+    }).then(function (res) {
+      HL.busy(submitBtn, false);
+      if (!res.ok) { HL.showFailure(errBox, res); return; }
+      if (HL.track) HL.track("Concierge Submit");
+      drawer.classList.add("is-sent");
+      var status = drawer.querySelector(".cbell-success p");
+      if (status) status.setAttribute("tabindex", "-1");
+      window.setTimeout(function () {
+        if (status) status.focus();
+      }, 60);
+    });
   });
 })();

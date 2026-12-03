@@ -286,7 +286,7 @@ html { overflow-x: clip; }
   padding: 0;
   border: 1px solid rgba(228, 217, 194, 0.95);
   border-radius: 2px;
-  background: #fffdf8;
+  background: var(--field-bg, #FFFFFF);
   color: var(--navy, #11224B);
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
   font-size: 18px;
@@ -321,4 +321,4 @@ html { overflow-x: clip; }
 
 /* Product page hero: flat cutouts are baked 4:3 with equal margins, so the frame takes the same ratio
    (a 4:4.4 frame left a wide tray floating in empty sun white). Photographed cutouts keep the tall frame. */
-.pd__ph.ph--flat { aspect-ratio: 4 / 3; }
+.pd__media .pd__ph.ph--flat { aspect-ratio: 4 / 3; }

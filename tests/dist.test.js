@@ -6,9 +6,10 @@
 const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
-const { ROOT, stub, data, harness, click, type } = require("./helpers");
+const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 
 const t = harness("DIST SUITE");
+(async () => {
 const DIST = path.join(ROOT, "dist");
 const { CATS, PRODS, COLS } = data();
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
@@ -28,7 +29,9 @@ const distExists = (url) => fs.existsSync(distFile(url));
 const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 
 /* ---------- 1. every expected URL exists ---------- */
-const PAGES = ["/about/", "/process/", "/contact/", "/lookbook/", "/privacy/", "/terms/"];
+const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook parked (no page, no PDF, no links)
+const PAGES = ["/about/", "/process/", "/contact/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
+const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
@@ -38,7 +41,7 @@ expected.push("/collections/", ...COLS.map((c) => "/collections/" + c.slug + "/"
 CATS.forEach((c) => expected.push("/products/" + c.slug + "/"));
 PRODS.forEach((p) => expected.push("/products/" + p.category + "/" + p.slug + "/"));
 expected.forEach((u) => t.ok(distExists(u), "exists: " + u));
-["css/styles.css", "js/catalog.js", "js/routes.js", "assets/catalog/riviera-bucket-hat.webp"].forEach((f) =>
+["css/styles.css", "js/catalog.js", "js/routes.js", "assets/catalog/custom-embroidered-resort-bucket-hat.webp"].forEach((f) =>
   t.ok(fs.existsSync(path.join(DIST, f)), "static copied: " + f));
 
 /* ---------- 2. static DOM audit of every page (no scripts) ---------- */
@@ -68,12 +71,13 @@ function auditPage(url) {
   const icon = doc.querySelector('link[rel="icon"]');
   t.ok(icon && icon.getAttribute("href") === "/favicon.svg" && fs.existsSync(path.join(DIST, "favicon.svg")), ctx + " favicon");
   const robots = doc.querySelector('meta[name="robots"]');
-  if (url === "/quote/" || url === "/404.html" || url === "/privacy/" || url === "/terms/") t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
+  if (url === "/quote/" || url === "/404.html" || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
   else t.ok(!robots, ctx + " indexable");
   t.ok(doc.querySelectorAll("h1").length === 1, ctx + " exactly one h1 (" + doc.querySelectorAll("h1").length + ")");
   t.ok(!/products\.html#|index\.html#|"index\.html"|data-pv=/.test(html), ctx + " no legacy SPA hrefs or preview markup");
   t.ok(!/\$--|Estimate pending/.test(url === "/" ? doc.body.textContent : ""), ctx + " homepage pricing-free");
-  t.ok(!/Buy Now|Add to Cart|Proceed to Checkout|Payment/i.test(doc.body.textContent), ctx + " quote language only");
+  // legal pages may say "payment" (deposits, payment processors); the ecommerce phrases stay banned everywhere
+  t.ok(!(LEGAL_PAGES.includes(url) ? /Buy Now|Add to Cart|Proceed to Checkout/i : /Buy Now|Add to Cart|Proceed to Checkout|Payment/i).test(doc.body.textContent), ctx + " quote language only");
 
   const ids = new Set([...doc.querySelectorAll("[id]")].map((e) => e.id));
   doc.querySelectorAll("a[href]").forEach((a) => {
@@ -179,7 +183,7 @@ for (const url of PAGES) {
 }
 {
   const doc = staticDom("/contact/").window.document;
-  t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13476694417"]'), "contact: form + NAP in source");
+  t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13022039882"]'), "contact: form + NAP in source");
 }
 {
   const doc = staticDom("/").window.document;
@@ -273,7 +277,7 @@ function liveDom(url, opts) {
   });
   const win = dom.window, doc = win.document, q = doc.getElementById("quoteMount");
   t.ok(q.textContent.includes("Quote Cart") && q.textContent.includes("The Fairway Golf Cap") && q.textContent.includes("Club logo"), "static quote cart renders persisted line");
-  t.ok(q.querySelector(".qline img.ph__img").getAttribute("src") === "/assets/catalog/fairway-golf-cap.webp", "static quote cart uses absolute image path");
+  t.ok(q.querySelector(".qline img.ph__img").getAttribute("src") === "/assets/catalog/custom-embroidered-golf-club-cap.webp", "static quote cart uses absolute image path");
   t.ok(q.querySelector('a[href="/products/"]') || true, "quote links clean");
   click(win, doc.getElementById("btnPdf"));
   t.ok(!doc.getElementById("pdError").hidden, "static: PDF gated by project details");
@@ -288,10 +292,13 @@ function liveDom(url, opts) {
   t.ok(/HLQ-\d{4}-\d{4}/.test(doc.getElementById("hlQuoteDoc").textContent), "static: instant quote generated");
   click(win, doc.getElementById("qdocClose"));
   const fi = doc.getElementById("logoInput");
-  Object.defineProperty(fi, "files", { value: [{ name: "crest.svg" }] });
+  Object.defineProperty(fi, "files", { value: [new win.File(["<svg/>"], "crest.svg", { type: "image/svg+xml" })] });
   fi.dispatchEvent(new win.Event("change", { bubbles: true }));
+  const qsent = spyFormspree(win);
   click(win, doc.getElementById("btnSubmit"));
-  t.ok(q.textContent.includes("Your selections have been sent to the concierge."), "static: submit to concierge");
+  await flush();
+  t.ok(qsent.length === 1 && qsent[0].url === "https://formspree.io/f/xoedgglz" && qsent[0].files.length === 1 && qsent[0].files[0].field === "logo" && qsent[0].files[0].name === "crest.svg", "static: quote uploads the real logo file to Formspree");
+  t.ok(q.textContent.includes("Your selections have been sent to your project lead."), "static: submit to a project lead");
   t.ok(q.querySelector('a[href="/products/"]') && q.querySelector('a[href="/"]'), "static: success links are clean URLs");
 }
 {
@@ -307,6 +314,7 @@ function liveDom(url, opts) {
   t.ok(doc.querySelector("#bespokeMount h1") === heroBefore, "bespoke page NOT re-rendered by JS");
   click(win, doc.getElementById("bfSubmit"));
   t.ok(!doc.getElementById("bfError").hidden, "static bespoke: validates");
+  spyFormspree(win);
   type(win, doc.getElementById("bf-name"), "Paul");
   type(win, doc.getElementById("bf-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("bf-property"), "Grand Riviera");
@@ -315,6 +323,7 @@ function liveDom(url, opts) {
   type(win, doc.getElementById("bf-quantity"), "500");
   type(win, doc.getElementById("bf-notes"), "Private-label arrival tote.");
   click(win, doc.getElementById("bfSubmit"));
+  await flush();
   t.ok(/HLB-\d{4}-\d{4}/.test(bm.textContent), "static bespoke: success + HLB ref");
 }
 {
@@ -326,17 +335,18 @@ function liveDom(url, opts) {
 }
 
 {
-  // static contact page: hydrated form posts a lead to /api/lead (default static endpoint)
+  // static contact page: hydrated form posts to the Formspree Contact & Concierge form
   let formBefore;
-  const dom = liveDom("/contact/", { before(win) { formBefore = win.document.getElementById("contactForm"); win.fetch = (url, opts) => { win.__posted = { url, body: JSON.parse(opts.body) }; return Promise.resolve({ ok: true, status: 200 }); }; } });
+  const dom = liveDom("/contact/", { before(win) { formBefore = win.document.getElementById("contactForm"); win.__sent = spyFormspree(win); } });
   const win = dom.window, doc = win.document;
   t.ok(doc.getElementById("contactForm") === formBefore, "static contact page NOT re-rendered by JS");
-  t.ok(win.HLLeads.endpoint() === "/api/lead", "static mode lead endpoint is /api/lead");
+  t.ok(win.HLLeads.endpoint("contact") === "https://formspree.io/f/mgakggzj", "static mode contact endpoint is the Formspree Contact & Concierge form");
   type(win, doc.getElementById("cf-name"), "Paul");
   type(win, doc.getElementById("cf-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("cf-message"), "Arrival totes.");
   click(win, doc.getElementById("cfSubmit"));
-  t.ok(!doc.getElementById("contactSuccess").hidden && win.__posted && win.__posted.url === "/api/lead" && win.__posted.body.type === "contact", "static contact submit -> POST /api/lead");
+  await flush();
+  t.ok(!doc.getElementById("contactSuccess").hidden && win.__sent.length === 1 && win.__sent[0].url === "https://formspree.io/f/mgakggzj" && win.__sent[0].type === "contact", "static contact submit -> Formspree POST");
   t.ok(fs.existsSync(path.join(ROOT, "functions", "api", "lead.js")), "Pages Function functions/api/lead.js exists");
 }
 {
@@ -408,6 +418,12 @@ for (const c of CATS) {
   t.ok(pd.querySelector('.pd__guide a[href="/guides/custom-hotel-hats/"]'), "product page links its category guide");
   const sm = readDist("sitemap.xml");
   t.ok(sm.includes("/guides/custom-hotel-hats/") && sm.includes("/glossary/"), "sitemap includes guides + glossary");
+  { // image sitemap: every listed image exists in dist and carries a descriptive filename (no cat- prefixes, no bare slugs)
+    const imgs = [...sm.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ""));
+    t.ok(sm.includes("xmlns:image=") && imgs.length >= CATS.length + PRODS.length, "sitemap carries image entries for categories and products (" + imgs.length + ")");
+    t.ok(imgs.every((u) => distExists(u)), "sitemap image URLs resolve in dist");
+    t.ok(imgs.every((u) => /\/assets\/catalog\/[a-z0-9]+(-[a-z0-9]+){2,}\.(jpg|webp)$/.test(u) && !/\/cat-/.test(u)), "sitemap image filenames are descriptive (3+ words, no cat- prefix)");
+  }
   t.ok(/\/guides\/custom-hotel-slippers\//.test(readDist("llms.txt")), "llms.txt lists guides");
 }
 
@@ -505,11 +521,11 @@ for (const c of COLS) {
   t.ok(COLS.every((c) => sm.includes("/collections/" + c.slug + "/")), "sitemap lists collections");
   const d = liveDom("/bespoke/", { suffix: "?collection=golf-club" }).window.document;
   t.ok(d.getElementById("bf-category").value === "Multiple Categories" && /Golf & Club/.test(d.getElementById("bf-notes").value), "static bespoke: ?collection prefill");
-  t.ok(staticDom("/products/hats/").window.document.querySelectorAll(".footer .footer__grid > div").length === 4, "footer has exactly four columns (duplicate Resources column removed)");
+  t.ok(staticDom("/products/hats/").window.document.querySelectorAll(".footer .footer__grid > div").length === 5, "footer has exactly five columns (duplicate Resources column removed)");
 }
 
 /* ---------- Phase 9: lookbook, case studies, auto-reply, contact CTA ---------- */
-{
+if (LOOKBOOK_LIVE) {
   const pdfPath = path.join(DIST, "downloads", "hl-supply-lookbook.pdf");
   t.ok(fs.existsSync(pdfPath), "lookbook PDF built into dist/downloads/");
   const pdf = fs.readFileSync(pdfPath);
@@ -529,24 +545,26 @@ for (const c of COLS) {
   t.ok(staticDom("/").window.document.querySelector('.footer a[href="/lookbook/"]') && staticDom("/products/").window.document.querySelector('.catalog-note a[href="/lookbook/"]'), "lookbook: linked from footer + catalog landing");
   // static lookbook flow: gate, lead POST, download link resolves
   let formBefore;
-  const dom = liveDom("/lookbook/", { before(win) { formBefore = win.document.getElementById("lookbookForm"); win.__posts = []; win.fetch = (url, opts) => { win.__posts.push(JSON.parse(opts.body)); return Promise.resolve({ ok: true, status: 200 }); }; } });
+  const dom = liveDom("/lookbook/", { before(win) { formBefore = win.document.getElementById("lookbookForm"); win.__posts = spyFormspree(win); } });
   const win = dom.window, doc = win.document;
   t.ok(doc.getElementById("lookbookForm") === formBefore, "lookbook page NOT re-rendered by JS");
   type(win, doc.getElementById("lb-name"), "Paul");
   type(win, doc.getElementById("lb-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("lb-property"), "Grand Riviera");
   click(win, doc.getElementById("lbSubmit"));
-  t.ok(!doc.getElementById("lookbookSuccess").hidden && win.__posts.length === 1 && win.__posts[0].type === "lookbook" && win.__posts[0].payload.property === "Grand Riviera", "static lookbook: submit → POST /api/lead (lookbook)");
+  await flush();
+  t.ok(!doc.getElementById("lookbookSuccess").hidden && win.__posts.length === 1 && win.__posts[0].type === "lookbook" && win.__posts[0].fields.Property === "Grand Riviera", "static lookbook: submit → Formspree POST (lookbook)");
   t.ok(doc.getElementById("lbDownload").getAttribute("href") === "/downloads/hl-supply-lookbook.pdf" && fs.existsSync(pdfPath), "static lookbook: download link resolves to the built PDF");
   click(win, doc.getElementById("lbSampleKit"));
-  t.ok(win.__posts.length === 2 && win.__posts[1].type === "sample-kit", "static lookbook: sample kit request → POST /api/lead (sample-kit)");
+  await flush();
+  t.ok(win.__posts.length === 2 && win.__posts[1].type === "sample-kit" && win.__posts[1].url === "https://formspree.io/f/mvkaeeqe", "static lookbook: sample kit request → Formspree POST (sample-kit)");
 }
 {
   // contact CTA (9.5): tel CTA always; call-back fallback until a scheduling URL is configured
   const doc = staticDom("/contact/").window.document;
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
   const sched = cfg.contact && cfg.contact.schedulingUrl;
-  t.ok(doc.querySelector('.contact-actions a.btn--solid[href="tel:+13476694417"]'), "contact: call CTA in source");
+  t.ok(doc.querySelector('.contact-actions a.btn--solid[href="tel:+13022039882"]'), "contact: call CTA in source");
   if (sched) t.ok(doc.querySelector('.contact-actions a[href="' + sched + '"]'), "contact: scheduling link in source");
   else t.ok(doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]') && !doc.querySelector('.contact-actions a[target="_blank"]'), "contact: call-back fallback until scheduling URL is set");
 }
@@ -667,7 +685,7 @@ function ldOf(url) {
   const types = graph.map((n) => n["@type"]);
   t.ok(types.includes("Organization") && types.includes("WebSite"), "[" + url + "] Organization + WebSite present");
   const org = graph.find((n) => n["@type"] === "Organization");
-  t.ok(org && org.telephone === "+1-347-669-4417" && org.email === "info@hotelluxurysupply.com", "[" + url + "] organization NAP");
+  t.ok(org && org.telephone === "+1-302-203-9882" && org.email === "info@hotelluxurysupply.com" && org.address && org.address.postalCode === "19806" && org.address.addressLocality === "Wilmington", "[" + url + "] organization NAP incl. postal address");
   const crumbs = graph.find((n) => n["@type"] === "BreadcrumbList");
   if (crumbs) crumbs.itemListElement.forEach((li) => {
     const p = li.item.replace("https://hotelluxurysupply.com", "");
@@ -706,7 +724,7 @@ for (const p of PRODS) {
   const { graph, types } = ldOf(url);
   t.ok(types.includes("Product") && types.includes("BreadcrumbList") && types.includes("ItemPage"), p.slug + ": Product + BreadcrumbList + ItemPage");
   const prod = graph.find((n) => n["@type"] === "Product");
-  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand.name === "HL Supply", p.slug + ": product sku/name/brand");
+  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   t.ok(!("offers" in prod), p.slug + ": no offers until pricing exists");
@@ -727,7 +745,7 @@ for (const p of PRODS) {
 {
   const sm = readDist("sitemap.xml");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace("https://hotelluxurysupply.com", ""));
-  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/", "/privacy/", "/terms/"].includes(u));
+  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/"].concat(LEGAL_PAGES).includes(u));
   t.ok(locs.length === indexable.length && indexable.every((u) => locs.includes(u)), "sitemap lists every indexable URL (" + locs.length + ")");
   t.ok(!locs.includes("/quote/") && !locs.some((l) => l.endsWith(".html")), "sitemap excludes /quote/ and .html shims");
   t.ok(locs.every((u) => distExists(u)), "sitemap URLs all exist");
@@ -775,4 +793,4 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   if (hero) t.ok(!hero.hasAttribute("loading") && hero.getAttribute("fetchpriority") === "high", ctx + " LCP image eager + high priority");
 }
 
-t.done();
+})().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

@@ -64,7 +64,7 @@ Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,0
 
 ## Timelines
 
-Production takes **4 to 6 weeks after proof approval**, plus transit to the property. Share the opening or event date with the quote and the concierge builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
+Production takes **4 to 6 weeks after proof approval**, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
 
 ## Packaging and the suite presentation
 
@@ -72,7 +72,7 @@ Bottles ship individually wrapped. For suites, the presentation is usually the b
 
 ## Sustainability
 
-A durable reusable bottle displaces single-use plastic every day it stays in service, and an etched logo keeps it looking new long enough to stay in service for years. The body material is stainless steel, recyclable at end of life. If a property needs documentation for a sustainability standard, raise it in the brief and the concierge will confirm what can be provided for the run.
+A durable reusable bottle displaces single-use plastic every day it stays in service, and an etched logo keeps it looking new long enough to stay in service for years. The body material is stainless steel. If a property needs documentation for a sustainability standard, raise it in the brief and your project lead will confirm what can be provided for the run.
 
 ## Beyond the catalog
 
