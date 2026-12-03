@@ -82,7 +82,7 @@ const BESPOKE_META = {
 };
 const QUOTE_META = {
   title: "Quote Cart | HL Supply",
-  description: "Review your project selections and submit them to the HL Supply concierge for a formal quote and proof.",
+  description: "Review your project selections and submit them to a project lead for a formal quote and proof.",
   path: "/quote/",
   noindex: true
 };
@@ -531,6 +531,10 @@ function build() {
     "/for/golf-tournaments /for/golf-resorts/ 301",
     ""
   ].join("\n"));
+  // IndexNow ownership file: config/indexnow.key → /<key>.txt (key only, no trailing newline)
+  const keyFile = path.join(ROOT, "config", "indexnow.key");
+  const indexNowKey = fs.existsSync(keyFile) ? fs.readFileSync(keyFile, "utf8").trim() : "";
+  const indexNowOk = /^[a-f0-9]{32}$/.test(indexNowKey);
   write("_headers", [
     "/*",
     "  X-Content-Type-Options: nosniff",
@@ -549,14 +553,10 @@ function build() {
     "/downloads/*",
     "  Cache-Control: public, max-age=86400",
     "  X-Robots-Tag: noindex",
-    ""
+    "",
+    ...(indexNowOk ? ["/" + indexNowKey + ".txt", "  Content-Type: text/plain; charset=utf-8", ""] : [])
   ].join("\n"));
-  // IndexNow ownership file (config/indexnow.key → /<key>.txt)
-  const keyFile = path.join(ROOT, "config", "indexnow.key");
-  if (fs.existsSync(keyFile)) {
-    const key = fs.readFileSync(keyFile, "utf8").trim();
-    if (/^[a-f0-9]{32}$/.test(key)) write(key + ".txt", key + "\n");
-  }
+  if (indexNowOk) write(indexNowKey + ".txt", indexNowKey);
   const today = new Date().toISOString().slice(0, 10);
   write("sitemap.xml", seo.sitemapXml(routes, today));
   write("robots.txt", seo.robotsTxt());

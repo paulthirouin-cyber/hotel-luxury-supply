@@ -89,7 +89,7 @@ A different frame shape, a compact umbrella, a printed mat, a robe to pair with 
 
 An accessories brief works best organized by set rather than by item: which pieces go in the suite set, the pool set, and the wellness set, in which colors, with which logo treatment, for which room count or program size. Add the logo in vector format, Pantone references for each color, the quantity per piece, and the date the first delivery is needed. If pieces are gifts, say where they are presented (the valet tray, the pillow, the mini tote at arrival) so packaging can be specified to match; if they are retail, add how they will be displayed.
 
-Because minimums differ by item, the quote is where a set is balanced. The yoga mat reaches its minimum at 100 units, the umbrella at 200, and the sunglasses, lens cloth, and sleep mask at 250. A suite set for a 120-key property might pair 250 sleep masks and 250 lens cloths with 100 yoga mats for the studio, and the concierge can show the tiers side by side before anything is confirmed.
+Because minimums differ by item, the quote is where a set is balanced. The yoga mat reaches its minimum at 100 units, the umbrella at 200, and the sunglasses, lens cloth, and sleep mask at 250. A suite set for a 120-key property might pair 250 sleep masks and 250 lens cloths with 100 yoga mats for the studio, and a project lead can show the tiers side by side before anything is confirmed.
 
 ## Common mistakes, and how to avoid them
 
@@ -115,7 +115,7 @@ The Pilot aviator for pool decks and coastlines (polarized UV lenses), the Icon 
 
 ### Can accessories be coordinated as a guest collection?
 
-Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. The concierge can quote a coordinated set in one project.
+Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. A project lead can quote a coordinated set in one project.
 
 ### Are the accessories suitable as arrival gifts?
 

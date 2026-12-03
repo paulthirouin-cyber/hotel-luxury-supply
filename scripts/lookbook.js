@@ -71,7 +71,7 @@ function build(data) {
   y -= 10;
   const facts = [
     ["Minimums", "Hats and leather goods from 100 units; bags and bottles from 200; flip-flops from 500; slippers from 1,000 pairs; accessories 100–250; pet pieces 100–200. Quantity tiers are on each piece."],
-    ["Pricing", "Confirmed by the design studio at quote review, after artwork and customization are settled. Build a quote on the website and the concierge replies with direction."],
+    ["Pricing", "Confirmed by the design studio at quote review, after artwork and customization are settled. Build a quote on the website and a project lead replies with direction."],
     ["Lead time", "4–6 weeks after proof approval, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
     ["Logo methods", "Embroidery (textiles), debossing (leather), laser etching (steel, acetate, wood), print and woven labels. Placement and scale are confirmed on the proof."],
     ["Bespoke", "Adapt any piece or develop a new one: dimensions, materials, colors, trims, packaging. Start at " + SITE + "/bespoke/."]
@@ -160,10 +160,10 @@ function build(data) {
   doc.text("How a project runs", M, H - 104, { size: 22, bold: true, color: C.navy });
   y = H - 136;
   const steps = [
-    ["01  Select", "Choose pieces from the catalog, a collection, or a guide. Add them to a quote on the website with quantities and notes, or send the brief to the concierge."],
+    ["01  Select", "Choose pieces from the catalog, a collection, or a guide. Add them to a quote on the website with quantities and notes, or send the brief to a project lead."],
     ["02  Customize", "Colors, logo method and placement, trims, packaging. The design studio prepares a mockup, then a proof on the confirmed material; nothing is produced before the proof is approved."],
     ["03  Produce", "4–6 weeks after proof approval. Every piece is held to our quality standard before it ships and individually wrapped; custom gift packaging is quoted alongside the goods."],
-    ["04  Deliver", "Shipped to the property, staged by season or program where needed. The concierge stays on the project through delivery."]
+    ["04  Deliver", "Shipped to the property, staged by season or program where needed. Your project lead stays on the project through delivery."]
   ];
   for (const [k, v] of steps) {
     doc.text(k, M, y, { size: 11, bold: true, color: C.navy });
@@ -174,10 +174,10 @@ function build(data) {
   y -= 10;
   doc.text("BESPOKE", M, y, { size: 9, color: C.terracotta, letterSpacing: 3 });
   y -= 20;
-  y = doc.paragraph("Beyond the catalog, the design studio designs and develops products from a brief: a tote with a property-specific pocket, a slipper in a new texture, a pet program, a tennis or padel kit, a room-drop vehicle for an incentive group. Send the guest moment, the materials you have in mind, the artwork, and the quantity, and the concierge replies with direction, a mockup, and a quote.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
+  y = doc.paragraph("Beyond the catalog, the design studio designs and develops products from a brief: a tote with a property-specific pocket, a slipper in a new texture, a pet program, a tennis or padel kit, a room-drop vehicle for an incentive group. Send the guest moment, the materials you have in mind, the artwork, and the quantity, and a project lead replies with direction, a mockup, and a quote.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
   y -= 24;
   doc.rect(M, y - 92, W - 2 * M, 96, C.ivory);
-  doc.text("Speak with the concierge", M + 20, y - 24, { size: 14, bold: true, color: C.navy });
+  doc.text("Talk to a project lead", M + 20, y - 24, { size: 14, bold: true, color: C.navy });
   doc.text(`${EMAIL}   ·   ${PHONE}   ·   ${SITE}`, M + 20, y - 46, { size: 10, color: C.navy });
   doc.text(ADDRESS, M + 20, y - 30, { size: 9, color: C.navySoft });
   doc.text("Pricing is confirmed by the design studio at quote review. This lookbook carries no prices; quantity tiers are shown on every product page.", M + 20, y - 66, { size: 8.5, color: C.chrome });

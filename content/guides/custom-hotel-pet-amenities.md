@@ -79,7 +79,7 @@ A complete brief for a pet program covers seven things, and a brief that covers 
 6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
 7. **The date.** A season launch, an opening, or a boutique reset. Production is 4 to 6 weeks after proof approval, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 
-Put the pieces in the [quote cart](quote) with notes on each, and the concierge replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
+Put the pieces in the [quote cart](quote) with notes on each, and a project lead replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
 
 ## Common mistakes
 

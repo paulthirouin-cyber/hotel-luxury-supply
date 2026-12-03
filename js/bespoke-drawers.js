@@ -100,6 +100,7 @@ window.HLBespokeDrawers = (function () {
       upload2() +
       area("notes", "Notes", false, "Anything else the design studio should know.") +
       "</div>" +
+      '<input type="text" name="website" id="bd-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Send Bespoke Inquiry</button>'
     );
@@ -133,6 +134,7 @@ window.HLBespokeDrawers = (function () {
       upload("bdLogo", "Add your logo now or send it later. Vector artwork is preferred.", true) +
       area("notes", "Notes", false, "Placement, colors, event date, or anything the design studio should know.") +
       "</div>" +
+      '<input type="text" name="website" id="bd-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<div class="qerror" id="bdError" role="alert" hidden></div>' +
       '<button type="button" class="btn btn--solid qaction" id="bdSubmit">Request Mockup</button>'
     );
@@ -166,15 +168,8 @@ window.HLBespokeDrawers = (function () {
     var body = document.getElementById("bdrBody");
 
     body.addEventListener("change", function (e) {
-      if (e.target.id === "bdLogo" && e.target.files) {
-        for (var i = 0; i < e.target.files.length; i++) state.files.push(e.target.files[i]);
-        renderFiles("bdLogoList", state.files);
-        clearError();
-      }
-      if (e.target.id === "bdInspo" && e.target.files) {
-        for (var j = 0; j < e.target.files.length; j++) state.inspo.push(e.target.files[j]);
-        renderFiles("bdInspoList", state.inspo);
-      }
+      if (e.target.id === "bdLogo" && e.target.files) addDrawerFiles("files", "bdLogoList", e.target.files);
+      if (e.target.id === "bdInspo" && e.target.files) addDrawerFiles("inspo", "bdInspoList", e.target.files);
     });
 
     body.addEventListener("input", function (e) {
@@ -186,6 +181,22 @@ window.HLBespokeDrawers = (function () {
       if (e.target.id === "bdSubmit") submit();
       if (e.target.id === "bdrDone") close();
     });
+  }
+
+  function addDrawerFiles(key, listId, incoming) {
+    var HL = window.HLLeads;
+    var also = key === "files" ? state.inspo : state.files;
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(state[key], incoming, also);
+      state[key] = taken.files;
+      renderFiles(listId, state[key]);
+      if (taken.rejected) HL.showFailure(document.getElementById("bdError"), taken.rejected);
+      else clearError();
+      return;
+    }
+    for (var i = 0; i < incoming.length; i++) state[key].push(incoming[i]);
+    renderFiles(listId, state[key]);
+    clearError();
   }
 
   function renderFiles(id, files) {
@@ -347,21 +358,38 @@ window.HLBespokeDrawers = (function () {
         inspirationFiles: state.inspo.map(function (f) { return f.name; })
       }
     );
-    B.save(submission);
-    if (window.HLLeads) window.HLLeads.send(state.mode === "mockup" ? "mockup" : "bespoke", submission);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track(state.mode === "mockup" ? "Mockup Request" : "Bespoke Submit", { source: "drawer", product: p.slug });
+    submission.website = (document.getElementById("bd-website") || {}).value || "";
+    var HL = window.HLLeads;
+    var btn = document.getElementById("bdSubmit");
+    if (btn && btn.disabled) return;
+    var errBox = document.getElementById("bdError");
+    var check = HL.checkFiles(state.files.concat(state.inspo));
+    if (!check.ok) { HL.showFailure(errBox, check); return; }
+    var kind = state.mode === "mockup" ? "mockup" : "bespoke";
+    HL.busy(btn, true);
+    HL.send(kind, submission, {
+      reference: submission.reference,
+      subject: "HL Supply \u2014 " + (kind === "mockup" ? "Mockup request " : "Bespoke request ") + submission.reference +
+        " \u2014 " + p.name + (submission.contact.property ? " \u2014 " + submission.contact.property : ""),
+      files: { logo: state.files, inspiration: state.inspo }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(errBox, res); return; }
+      B.save(submission);
+      if (HL.track) HL.track(state.mode === "mockup" ? "Mockup Request" : "Bespoke Submit", { source: "drawer", product: p.slug });
 
-    var body = document.getElementById("bdrBody");
-    var msg = state.mode === "mockup"
-      ? "Your mockup request for " + p.name + " has been sent."
-      : "Your bespoke inquiry for " + p.name + " has been sent to the concierge.";
-    body.innerHTML =
-      '<div class="bdr__success">' +
-      '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <p>" + esc(msg) + "</p>" +
-      '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(submission.reference) + "</dd></div></dl>" +
-      '  <button type="button" class="btn btn--solid" id="bdrDone">Done</button>' +
-      "</div>";
+      var body = document.getElementById("bdrBody");
+      var msg = state.mode === "mockup"
+        ? "Your mockup request for " + p.name + " has been sent."
+        : "Your bespoke inquiry for " + p.name + " has been sent to your project lead.";
+      body.innerHTML =
+        '<div class="bdr__success">' +
+        '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
+        "  <p>" + esc(msg) + "</p>" +
+        '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(submission.reference) + "</dd></div></dl>" +
+        '  <button type="button" class="btn btn--solid" id="bdrDone">Done</button>' +
+        "</div>";
+    });
   }
 
   /* ---------------- trigger delegation ---------------- */

@@ -150,7 +150,7 @@ window.HLBespokePage = (function () {
     { q: "How long does a bespoke project take?", a: "Catalog adaptations typically follow the standard 4\u20136 week production window after proof approval. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware, and coordinated packaging are part of the bespoke process, evaluated against production feasibility and quantity." },
     { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
-    { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. The concierge replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
+    { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. A project lead replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
 
   function faqHTML() {
@@ -282,10 +282,11 @@ window.HLBespokePage = (function () {
       inputHTML("packaging", "Packaging Requirements", false) +
       uploadHTML("bfLogo", "Upload Logo / Artwork", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       uploadHTML("bfInspo", "Upload Inspiration / Reference Images", "Pantone references, sketches, inspiration images, or brand standards.") +
+      '      <input type="text" name="website" id="bf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       "    </div>" +
       '    <div class="qerror" id="bfError" role="alert" hidden></div>' +
       '    <button type="button" class="btn btn--solid qaction" id="bfSubmit">Submit Bespoke Request</button>' +
-      '    <p class="qnote">Reviewed by the concierge team. Final direction, pricing, and production path are confirmed after review.</p>' +
+      '    <p class="qnote">Reviewed by a project lead. Final direction, pricing, and production path are confirmed after review.</p>' +
       "  </div>" +
       "</section>"
     );
@@ -295,7 +296,7 @@ window.HLBespokePage = (function () {
     return (
       '<div class="qsuccess bsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <h1>Your bespoke request has been sent to the concierge.</h1>" +
+      "  <h1>Your bespoke request has been sent to your project lead.</h1>" +
       "  <p>Our team will review your product direction, customization details, artwork, quantity, and timeline before preparing next steps.</p>" +
       '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(ref) + "</dd></div></dl>" +
       '  <div class="btn-row">' +
@@ -310,13 +311,13 @@ window.HLBespokePage = (function () {
     return (
       '<section class="bsection bsection--tint">' +
       '  <div class="section-head">' +
-      '    <span class="eyebrow">Concierge</span>' +
+      '    <span class="eyebrow">Project lead</span>' +
       "    <h2>Not sure where to begin?</h2>" +
-      "    <p>Send the guest moment you have in mind and the concierge team will suggest the right product direction.</p>" +
+      "    <p>Send the guest moment you have in mind and a project lead will suggest the right product direction.</p>" +
       "  </div>" +
       '  <div class="btn-row">' +
       '    <a class="btn btn--solid" href="#bespokeForm">Start Bespoke Project</a>' +
-      '    <a class="btn" href="' + HOME("concierge") + '">Speak with the Concierge</a>' +
+      '    <a class="btn" href="' + HOME("concierge") + '">Talk to a project lead</a>' +
       "  </div>" +
       "</section>"
     );
@@ -385,14 +386,28 @@ window.HLBespokePage = (function () {
         inspirationFiles: inspoFiles.map(function (f) { return f.name; })
       }
     );
-    B.save(submission);
-    if (window.HLLeads) window.HLLeads.send("bespoke", submission);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Bespoke Submit", { source: "bespoke-page" });
-    var root = mount();
-    if (root) {
-      root.innerHTML = successHTML(submission.reference);
-      window.scrollTo(0, 0);
-    }
+    submission.website = (document.getElementById("bf-website") || {}).value || "";
+    var HL = window.HLLeads;
+    var btn = document.getElementById("bfSubmit");
+    if (btn && btn.disabled) return;
+    var check = HL.checkFiles(logoFiles.concat(inspoFiles));
+    if (!check.ok) { HL.showFailure(box, check); return; }
+    HL.busy(btn, true);
+    HL.send("bespoke", submission, {
+      reference: submission.reference,
+      subject: "HL Supply \u2014 Bespoke request " + submission.reference + (submission.contact.property ? " \u2014 " + submission.contact.property : ""),
+      files: { logo: logoFiles, inspiration: inspoFiles }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(box, res); return; }
+      B.save(submission);
+      if (HL.track) HL.track("Bespoke Submit", { source: "bespoke-page" });
+      var root = mount();
+      if (root) {
+        root.innerHTML = successHTML(submission.reference);
+        window.scrollTo(0, 0);
+      }
+    });
   }
 
   /* ---------------- events (bound once) ---------------- */
@@ -419,15 +434,26 @@ window.HLBespokePage = (function () {
     });
 
     root.addEventListener("change", function (e) {
-      if (e.target.id === "bfLogo" && e.target.files) {
-        for (var i = 0; i < e.target.files.length; i++) logoFiles.push(e.target.files[i]);
-        fileList("bfLogoList", logoFiles);
-      }
-      if (e.target.id === "bfInspo" && e.target.files) {
-        for (var j = 0; j < e.target.files.length; j++) inspoFiles.push(e.target.files[j]);
-        fileList("bfInspoList", inspoFiles);
-      }
+      if (e.target.id === "bfLogo" && e.target.files) addUpload("logo", e.target.files);
+      if (e.target.id === "bfInspo" && e.target.files) addUpload("inspo", e.target.files);
     });
+  }
+
+  function addUpload(which, incoming) {
+    var HL = window.HLLeads;
+    var mine = which === "logo" ? logoFiles : inspoFiles;
+    var other = which === "logo" ? inspoFiles : logoFiles;
+    var listId = which === "logo" ? "bfLogoList" : "bfInspoList";
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(mine, incoming, other);
+      if (which === "logo") logoFiles = taken.files; else inspoFiles = taken.files;
+      fileList(listId, which === "logo" ? logoFiles : inspoFiles);
+      if (taken.rejected) HL.showFailure(document.getElementById("bfError"), taken.rejected);
+      return;
+    }
+    var bucket = which === "logo" ? logoFiles : inspoFiles;
+    for (var i = 0; i < incoming.length; i++) bucket.push(incoming[i]);
+    fileList(listId, bucket);
   }
 
   function fileList(id, files) {

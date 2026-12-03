@@ -1,8 +1,9 @@
 // Suite 1: data integrity, catalog imagery, every view renders,
 // full link audit, pricing interactions, routing, not-found, overlay guard.
-const { read, exists, catalogDom, homeDom, data, harness, click, type } = require("./helpers");
+const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 
 const t = harness("SITE SUITE");
+(async () => {
 const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
@@ -420,8 +421,7 @@ for (const slug of PAGE_SLUGS) {
 }
 {
   const dom = catalogDom("#/contact"); const win = dom.window, doc = win.document;
-  const sent = []; win.fetch = (url, opts) => { sent.push({ url, body: JSON.parse(opts.body) }); return Promise.resolve({ ok: true, status: 200 }); };
-  win.HL_LEAD_ENDPOINT = "/api/lead";
+  const sent = spyFormspree(win);
   t.ok(/info@hotelluxurysupply\.com/.test(doc.getElementById("pageMount").textContent) && /\+1 \(302\) 203-9882/.test(doc.getElementById("pageMount").textContent), "contact: NAP present");
   click(win, doc.getElementById("cfSubmit"));
   t.ok(!doc.getElementById("cfError").hidden, "contact: validates");
@@ -429,10 +429,17 @@ for (const slug of PAGE_SLUGS) {
   type(win, doc.getElementById("cf-email"), "paul@grandriviera.com");
   type(win, doc.getElementById("cf-message"), "Arrival totes for a spring opening.");
   click(win, doc.getElementById("cfSubmit"));
+  t.ok(doc.getElementById("cfSubmit").disabled && doc.getElementById("cfSubmit").textContent === "Sending\u2026", "contact: button shows Sending\u2026 and is disabled while in flight");
+  await flush();
   t.ok(!doc.getElementById("contactSuccess").hidden && doc.getElementById("contactForm").hidden, "contact: success state");
-  t.ok(sent.length === 1 && sent[0].url === "/api/lead" && sent[0].body.type === "contact" && sent[0].body.payload.email === "paul@grandriviera.com", "contact: lead POSTed");
+  t.ok(sent.length === 1 && sent[0].url === "https://formspree.io/f/mgakggzj" && sent[0].type === "contact" && sent[0].fields.email === "paul@grandriviera.com" && sent[0].accept === "application/json" && sent[0].isFormData, "contact: lead POSTed to the Contact & Concierge form as FormData with Accept: application/json");
   t.ok(win.HLLeads.outbox().length === 1 && win.HLLeads.outbox()[0].type === "contact", "contact: lead mirrored to local outbox");
   t.ok(doc.querySelector('.contact-actions a[href="tel:+13022039882"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
+}
+{
+  const doc = catalogDom("#/privacy").window.document;
+  const html = doc.getElementById("pageMount").innerHTML;
+  t.ok(/Privacy Policy/.test(doc.getElementById("pageMount").textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(doc.getElementById("pageMount").textContent), "privacy policy is the ported legal page and names Formspree");
 }
 {
   // Phase 9.5: scheduling link is config-driven
@@ -446,18 +453,19 @@ if (LOOKBOOK_LIVE) {
   // Phase 9.2: lookbook gate (SPA mode) + 9.3 events
   const dom = catalogDom("#/lookbook"); const win = dom.window, doc = win.document;
   const events = []; win.plausible = (n, o) => events.push([n, o]);
-  const sent = []; win.fetch = (url, opts) => { sent.push(JSON.parse(opts.body)); return Promise.resolve({ ok: true, status: 200 }); };
-  win.HL_LEAD_ENDPOINT = "/api/lead";
+  const sent = spyFormspree(win);
   click(win, doc.getElementById("lbSubmit"));
   t.ok(!doc.getElementById("lbError").hidden && doc.getElementById("lookbookSuccess").hidden, "lookbook: gated until details are entered");
   type(win, doc.getElementById("lb-name"), "Paul");
   type(win, doc.getElementById("lb-email"), "paul@grandriviera.com");
   click(win, doc.getElementById("lbSubmit"));
+  await flush();
   t.ok(!doc.getElementById("lookbookSuccess").hidden && doc.getElementById("lookbookForm").hidden && doc.getElementById("lbDownload").getAttribute("href") === "downloads/hl-supply-lookbook.pdf", "lookbook: success state with download link");
-  t.ok(sent.length === 1 && sent[0].type === "lookbook" && sent[0].payload.email === "paul@grandriviera.com", "lookbook: lead POSTed");
+  t.ok(sent.length === 1 && sent[0].type === "lookbook" && sent[0].url === "https://formspree.io/f/mvkaeeqe" && sent[0].fields.email === "paul@grandriviera.com", "lookbook: lead POSTed");
   click(win, doc.getElementById("lbDownload"));
   click(win, doc.getElementById("lbSampleKit"));
-  t.ok(sent.length === 2 && sent[1].type === "sample-kit" && sent[1].payload.email === "paul@grandriviera.com" && /Sample kit requested/.test(doc.getElementById("lbSamples").textContent), "lookbook: sample kit request POSTed with the same details");
+  await flush();
+  t.ok(sent.length === 2 && sent[1].type === "sample-kit" && sent[1].url === "https://formspree.io/f/mvkaeeqe" && sent[1].fields.email === "paul@grandriviera.com" && /Sample kit requested/.test(doc.getElementById("lbSamples").textContent), "lookbook: sample kit request POSTed with the same details");
   t.ok(events.map((e) => e[0]).join(",") === "Lookbook Request,Lookbook Download,Sample Kit Request", "lookbook: analytics events in order (" + events.map((e) => e[0]).join(",") + ")");
 }
 {
@@ -496,4 +504,4 @@ for (const c of COLS) {
 }
 t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount").textContent.includes("Collection not found"), "collection not-found");
 
-t.done();
+})().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

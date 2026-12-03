@@ -213,8 +213,9 @@ window.HLQuotePage = (function () {
       '    <input type="file" id="logoInput" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
       '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded artwork files"></ul>' +
+      '  <input type="text" name="website" id="q-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '  <div class="qerror" id="upError" role="alert" hidden></div>' +
-      '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to Concierge</button>' +
+      '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to a project lead</button>' +
       '  <p class="qnote">Our team reviews artwork, customization, quantities, and production requirements, then follows up with a formal quote and proof.</p>' +
       "</section>"
     );
@@ -238,11 +239,11 @@ window.HLQuotePage = (function () {
     return (
       '<div class="qsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "  <h1>Your selections have been sent to the concierge.</h1>" +
+      "  <h1>Your selections have been sent to your project lead.</h1>" +
       "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
-      "    <div><dt>Confirmation sent to</dt><dd>" + esc(sub.email) + "</dd></div>" +
+      "    <div><dt>We'll reply to</dt><dd>" + esc(sub.email) + "</dd></div>" +
       "    <div><dt>Artwork received</dt><dd>" + artwork + "</dd></div>" +
       "  </dl>" +
       '  <div class="btn-row">' +
@@ -378,7 +379,7 @@ window.HLQuotePage = (function () {
     if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Instant Quote PDF", { ref: data.ref, lines: data.lines ? data.lines.length : 0 });
     Q.setLead(Q.buildLead(data.lines, data.summary));
     if (window.HLCatalog && window.HLCatalog.toast) {
-      window.HLCatalog.toast("Your instant quote has been generated. Submit to Concierge when you\u2019re ready for formal review.");
+      window.HLCatalog.toast("Your instant quote has been generated. Submit to a project lead when you\u2019re ready for formal review.");
     }
   }
 
@@ -393,30 +394,49 @@ window.HLQuotePage = (function () {
     }
     var missing = missingDetails();
     if (missing.length) {
-      showError("pdError", "Please complete your project details before submitting to the concierge.", missing);
+      showError("pdError", "Please complete your project details before submitting to a project lead.", missing);
       return;
     }
     if (quantityMissing()) {
       showError("pdError", "Please add an approximate quantity for each piece.", []);
       return;
     }
+    var HL = window.HLLeads;
+    var btn = document.getElementById("btnSubmit");
+    if (btn && btn.disabled) return;
+    var files = sessionFiles.slice();
+    var check = HL.checkFiles(files);
+    if (!check.ok) { HL.showFailure(document.getElementById("upError"), check); return; }
     var sub = {
       ref: Q.ensureRef(),
       email: (Q.details().email || "").trim(),
-      fileNames: sessionFiles.map(function (f) { return f.name; }),
+      fileNames: files.map(function (f) { return f.name; }),
       submittedAt: new Date().toISOString()
     };
-    Q.setSubmission(sub);
-    if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Quote Submit", { ref: sub.ref, lines: sub.items ? sub.items.length : 0 });
-    if (window.HLLeads) {
-      window.HLLeads.send("quote", {
-        ref: sub.ref, email: sub.email, fileNames: sub.fileNames, submittedAt: sub.submittedAt,
-        details: Q.details(), lead: Q.lead ? Q.lead() : null,
-        items: Q.items().map(function (it) { var p = prod(it.slug); return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" }; })
-      });
-    }
-    render();
-    window.scrollTo(0, 0);
+    var d = Q.details();
+    var payload = {
+      ref: sub.ref, email: sub.email, submittedAt: sub.submittedAt,
+      details: d,
+      items: Q.items().map(function (it) {
+        var p = prod(it.slug);
+        return { ref: p ? p.ref : it.slug, name: p ? p.name : it.slug, quantity: it.quantity, notes: it.notes || "" };
+      }),
+      attachedFiles: sub.fileNames,
+      website: (document.getElementById("q-website") || {}).value || ""
+    };
+    HL.busy(btn, true);
+    HL.send("quote", payload, {
+      reference: sub.ref,
+      subject: "HL Supply \u2014 Quote " + sub.ref + (d.property ? " \u2014 " + d.property : ""),
+      files: { logo: files }
+    }).then(function (res) {
+      HL.busy(btn, false);
+      if (!res.ok) { HL.showFailure(document.getElementById("upError"), res); return; }
+      Q.setSubmission(sub);
+      if (HL.track) HL.track("Quote Submit", { ref: sub.ref, lines: payload.items.length });
+      render();
+      window.scrollTo(0, 0);
+    });
   }
 
   function renderFileList() {
@@ -428,6 +448,15 @@ window.HLQuotePage = (function () {
   }
 
   function addFiles(fileList) {
+    var HL = window.HLLeads;
+    if (HL && HL.takeFiles) {
+      var taken = HL.takeFiles(sessionFiles, fileList);
+      sessionFiles = taken.files;
+      renderFileList();
+      clearError("upError");
+      if (taken.rejected) HL.showFailure(document.getElementById("upError"), taken.rejected);
+      return;
+    }
     for (var i = 0; i < fileList.length; i++) sessionFiles.push(fileList[i]);
     renderFileList();
     clearError("upError");
@@ -655,7 +684,7 @@ window.HLQuotePage = (function () {
     root.innerHTML =
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
-      "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to the HL Supply concierge team.</p>" +
+      "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
       '  <p class="qhead__note">Instant quotes are preliminary. Final pricing is confirmed after artwork, customization, shipping, and production review.</p>' +
       "</header>" +
       '<div class="qgrid">' +

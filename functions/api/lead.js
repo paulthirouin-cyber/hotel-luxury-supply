@@ -14,7 +14,7 @@ const TYPES = new Set(["contact", "concierge", "quote", "bespoke", "mockup", "lo
 const SITE = "https://hotelluxurysupply.com";
 
 // Phase 9.4: auto-reply to the sender (LEAD_AUTOREPLY=off disables it)
-const TYPE_LABEL = { contact: "message", concierge: "concierge request", quote: "quote", bespoke: "bespoke request", mockup: "mockup request", lookbook: "lookbook request", "sample-kit": "sample kit request" };
+const TYPE_LABEL = { contact: "message", concierge: "project lead request", quote: "quote", bespoke: "bespoke request", mockup: "mockup request", lookbook: "lookbook request", "sample-kit": "sample kit request" };
 function autoReply(lead, email) {
   const label = TYPE_LABEL[lead.type] || "request";
   const ref = lead.payload.ref || lead.payload.reference || "";
@@ -22,12 +22,12 @@ function autoReply(lead, email) {
   const greet = name ? `Dear ${esc(name.split(" ")[0])},` : "Hello,";
   const refLine = ref ? ` Your reference is <strong>${esc(ref)}</strong>; quote it in any reply.` : "";
   const next = lead.type === "lookbook"
-    ? `The lookbook opened on the page you submitted from; if you need it again, write back and we will send the PDF. If a piece caught your eye, build a quote at <a href="${SITE}/products/">${SITE}/products/</a> and the concierge replies with direction.`
+    ? `The lookbook opened on the page you submitted from; if you need it again, write back and we will send the PDF. If a piece caught your eye, build a quote at <a href="${SITE}/products/">${SITE}/products/</a> and a project lead replies with direction.`
     : lead.type === "sample-kit"
-      ? "We will confirm the sample kit and the delivery address by email before it ships."
+      ? "Your project lead will be in touch the same business day to confirm the kit and the delivery address."
       : `A member of our team follows up on every ${label} and replies the same business day (Monday to Friday) with product direction and next steps, usually with a few questions to shape the brief.${refLine}`;
   const html = `<div style="font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;color:#11224B;max-width:600px;line-height:1.55">
-<p style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#56617A">HL Supply · Concierge</p>
+<p style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#56617A">HL Supply · Project lead</p>
 <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0 0 16px">Your HL Supply request — next steps</h2>
 <p>${greet}</p>
 <p>Thank you. We have your ${esc(label)}.</p>
@@ -71,7 +71,7 @@ function render(lead) {
   return {
     subject: `[HL Supply] New ${lead.type} request` + (lead.payload.property ? ` — ${lead.payload.property}` : "") + (lead.payload.ref || lead.payload.reference ? ` (${lead.payload.ref || lead.payload.reference})` : ""),
     html: `<div style="font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;color:#11224B;max-width:640px">
-<p style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#56617A">HL Supply · Concierge</p>
+<p style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#56617A">HL Supply · Project lead</p>
 <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0 0 16px">New ${esc(lead.type)} request</h2>
 <table style="border-collapse:collapse;font-size:14px">${rows}</table>
 <p style="font-size:12px;color:#56617A;margin-top:24px">Sent ${esc(lead.sentAt)} from ${esc(lead.page)}</p>
@@ -111,7 +111,7 @@ export async function onRequestPost({ request, env }) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.LEAD_FROM || "HL Supply Concierge <onboarding@resend.dev>",
+      from: env.LEAD_FROM || "HL Supply <onboarding@resend.dev>",
       to: String(env.LEAD_TO).split(",").map((s) => s.trim()).filter(Boolean),
       reply_to: email,
       subject: mail.subject,
@@ -129,7 +129,7 @@ export async function onRequestPost({ request, env }) {
         method: "POST",
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: env.LEAD_FROM || "HL Supply Concierge <onboarding@resend.dev>",
+          from: env.LEAD_FROM || "HL Supply <onboarding@resend.dev>",
           to: [email],
           reply_to: String(env.LEAD_TO).split(",")[0].trim(),
           subject: reply.subject,

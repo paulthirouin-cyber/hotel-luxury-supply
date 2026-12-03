@@ -16,7 +16,7 @@ window.HL_CATEGORIES = [
       { q: "Which materials are available for resort totes?", a: "The collection spans 100% cotton canvas, heavy-duty structured canvas, canvas with contrast stripes or trim, canvas with genuine leather straps, and hand-woven vegan leather. Bespoke projects can change the body fabric, lining, handles, and hardware." },
       { q: "How is a hotel logo applied to a tote bag?", a: "Embroidery is the standard finish across the bag collection: a precise, durable, premium-feeling mark that suits resort retail and guest gifting. Placement, thread colors, and size are confirmed on the proof before production." },
       { q: "Can the tote be made in our property’s exact colors?", a: "Yes. Every bag is produced in any custom color or color pairing, matched to your brand palette. Striped and trimmed styles accept bespoke color combinations for the body, stripes, straps, and trim." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval for production, plus transit to your property. Share your delivery date in the quote so the concierge can plan around an opening, season launch, or event." },
+      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval for production, plus transit to your property. Share your delivery date in the quote so a project lead can plan around an opening, season launch, or event." },
       { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or packaging through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
     ],
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | HL Supply",
@@ -101,7 +101,7 @@ window.HL_CATEGORIES = [
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
       { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential uses that foam with a slip-resistant sole and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which the concierge confirms in the quote." }
+      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which a project lead confirms in the quote." }
     ],
     metaTitle: "Custom Hotel & Resort Flip-Flops with Logo | HL Supply",
     metaDescription: "Custom flip-flops for hotels, spas, and beach clubs in your property colors, with logo straps and sand-print soles. Guest amenity and retail ready, quote-based.",
@@ -185,7 +185,7 @@ window.HL_CATEGORIES = [
       { q: "What is the minimum order for custom hotel accessories?", a: "Minimums depend on the item: the yoga mat starts at 100 units, the umbrella at 200, and sunglasses, lens cloths, and sleep masks at 250. Quantity tiers are on each product page, confirmed at quote review." },
       { q: "How are logos applied across the accessories?", a: "Sunglasses, umbrellas, lens cloths, and yoga mats carry a laser-etched logo; the sleep mask is embroidered. Placement and scale are confirmed on the proof." },
       { q: "What are the sunglasses made of?", a: "Three styles: an aviator with a lightweight frame and polarized UV lenses, a classic acetate frame with integrated nose pads, and a modern matte acetate frame with scratch-resistant lenses." },
-      { q: "Can accessories be coordinated as a guest collection?", a: "Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. The concierge can quote a coordinated set in one project." },
+      { q: "Can accessories be coordinated as a guest collection?", a: "Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. A project lead can quote a coordinated set in one project." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery to the property. Custom packaging is available and quoted with the pieces." }
     ],
     metaTitle: "Custom Hotel Guest Accessories with Logo | HL Supply",

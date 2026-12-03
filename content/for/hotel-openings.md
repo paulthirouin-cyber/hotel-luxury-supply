@@ -29,7 +29,7 @@ Most pre-opening programs come down to five groups.
 
 ## Brief it with the interiors
 
-The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; the concierge matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one crest translates across deboss, embroidery, and etching.
+The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one crest translates across deboss, embroidery, and etching.
 
 ## Quantities from the room count
 
@@ -51,7 +51,7 @@ Share the opening date and the handover date in the quote notes. Soft openings o
 
 ## Renovations
 
-A renovation is an opening for part of the property, and the same logic applies: brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles in the renovated rooms while leaving other floors on the existing program. The concierge can match a new color to an existing crest so the property reads as one identity across old and new rooms.
+A renovation is an opening for part of the property, and the same logic applies: brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles in the renovated rooms while leaving other floors on the existing program. A project lead can match a new color to an existing crest so the property reads as one identity across old and new rooms.
 
 ## Presentation on opening day
 
