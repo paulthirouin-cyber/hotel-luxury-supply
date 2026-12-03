@@ -7,7 +7,7 @@ keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, 
 published: 2026-10-20
 updated: 2026-10-20
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
-answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with in-house embroidery and four quantity tiers, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
+answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. HL Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and four quantity tiers, produced in 4 to 6 weeks after proof approval. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
 ---
 
 # Custom Hotel & Resort Hats: The Complete Buyer's Guide
@@ -24,7 +24,7 @@ A hat is the one branded item a guest wears in public, on the course, at the bea
 
 ## The six HL Supply silhouettes
 
-All six are produced in any custom color and embroidered in-house. The choice is about shape, fabric, and the setting the hat is for.
+All six are produced in any custom color, with an embroidered mark. The choice is about shape, fabric, and the setting the hat is for.
 
 | Style | Reference | Build | Signature details | Best for |
 | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ A coastal property typically pairs the Riviera and the Heritage; a golf resort p
 
 ## Embroidery: the decisions that matter
 
-Every hat in the collection is embroidered in-house. Embroidery stitches the logo into the fabric, so it will not crack or peel, and the raised texture is part of why an embroidered cap feels premium. Four points decide how good the result looks.
+Every hat in the collection carries an embroidered mark. Embroidery stitches the logo into the fabric, so it will not crack or peel, and the raised texture is part of why an embroidered cap feels premium. Four points decide how good the result looks.
 
 1. **Vector artwork.** Supply AI, EPS, SVG, or vector PDF files. The logo is digitized into a stitch file, and clean paths produce clean stitches.
 2. **Simplify for scale.** A front-panel mark is small. Fine lines, tiny lettering, and gradients are simplified at digitizing; the mockup shows exactly how.
@@ -115,7 +115,7 @@ The Riviera Bucket Hat for full sun protection and a relaxed coastal look, often
 
 ### How is the logo applied?
 
-All hats are embroidered in-house. Front, side, and back placements are available, thread colors are matched to your artwork, and placement and scale are confirmed on the proof.
+Every hat carries an embroidered logo. Front, side, and back placements are available, thread colors are matched to your artwork, and placement and scale are confirmed on the proof.
 
 ### Can we match our brand colors exactly?
 

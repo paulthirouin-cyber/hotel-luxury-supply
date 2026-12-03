@@ -41,7 +41,7 @@ The strongest club programs keep the crest and the embroidery standard fixed and
 
 ## Embroidery for the crest
 
-All hats and bags are embroidered in-house. For a club crest, three decisions matter: the crest on the front panel in vector form, any secondary mark on the side (club name, founding year, or an event line), and thread colors chosen against the cap color. Structured caps present the crest crisply, which is why the Fairway and the Regent are the club standards. The [hats buying guide](guide:custom-hotel-hats) and the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) go deeper on digitizing and placement, and the [tote styles comparison](guide:hotel-tote-styles-compared) helps choose the shop tote.
+All hats and bags carry an embroidered mark. For a club crest, three decisions matter: the crest on the front panel in vector form, any secondary mark on the side (club name, founding year, or an event line), and thread colors chosen against the cap color. Structured caps present the crest crisply, which is why the Fairway and the Regent are the club standards. The [hats buying guide](guide:custom-hotel-hats) and the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) go deeper on digitizing and placement, and the [tote styles comparison](guide:hotel-tote-styles-compared) helps choose the shop tote.
 
 ## Quantities and tiers
 
