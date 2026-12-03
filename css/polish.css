@@ -163,17 +163,34 @@ h2 { letter-spacing: 0.012em; }
   );
 }
 @media (max-width: 899px) {
-  /* One dark scrim over the photo. Ivory type stays above 4.5:1 even on a white wall. */
+  /* Light vignette so the bed still reads below the type. The text block
+     carries its own scrim, held at 0.66 through the buttons and faded only under them. */
   .hero::before {
     background: linear-gradient(
       180deg,
-      rgba(10, 16, 32, 0.74) 0%,
-      rgba(10, 16, 32, 0.68) 46%,
-      rgba(10, 16, 32, 0.36) 72%,
-      rgba(10, 16, 32, 0.18) 100%
+      rgba(10, 16, 32, 0.28) 0%,
+      rgba(10, 16, 32, 0.16) 62%,
+      rgba(10, 16, 32, 0.08) 100%
     );
   }
   .hero__inner { z-index: 3; }
+  .hero__content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: calc(-1 * var(--pad));
+    right: calc(-1 * var(--pad));
+    top: -40px;
+    bottom: -88px;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 16, 32, 0) 0,
+      rgba(10, 16, 32, 0.66) 40px,
+      rgba(10, 16, 32, 0.66) calc(100% - 88px),
+      rgba(10, 16, 32, 0) 100%
+    );
+    pointer-events: none;
+  }
   .hero__label {
     color: #FCF8EE;
     border-bottom-color: rgba(252, 248, 238, 0.7);
@@ -181,11 +198,11 @@ h2 { letter-spacing: 0.012em; }
   }
   .hero h1,
   .hero h1 em,
-  .hero__sub { color: #FCF8EE; }
+  .hero__sub { color: #FFFFFF; }
   .hero .btn:not(.btn--solid) {
-    color: #FCF8EE;
-    border-color: rgba(252, 248, 238, 0.85);
-    background: transparent;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+    background: rgba(20, 24, 40, 0.45);
   }
   .hero .btn:not(.btn--solid):hover {
     background: #FCF8EE;
