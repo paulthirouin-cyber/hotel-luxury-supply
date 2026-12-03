@@ -353,13 +353,19 @@
   border: 1px solid rgba(228, 217, 194, 0.9);
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 24px 50px -36px rgba(17, 34, 75, 0.35);
-  position: sticky; /* scoped selector: the generic .ph { position: relative } must not win, or top:100px becomes a permanent push-down and the frame no longer lines up with the title */
-  top: 100px;
+  position: relative; /* the sticky behaviour lives on .pd__media (min-width 901px rule below); a top offset on the frame itself once pushed it 100px under the title */
 }
 
 /* Keep the frame positioned: .ph__img is absolute and must stay inside it (390px overlap bug). */
-@media (max-width: 900px) { .pd__media .pd__ph { position: relative; top: 0; aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .pd__media .pd__ph { aspect-ratio: 4 / 3; } }
+
+/* Hover loupe (2026-12-03): the product enlarges inside its frame and follows the pointer, so weave, stitching and marks can be inspected without leaving the page. Pointer devices only. */
+@media (hover: hover) and (pointer: fine) {
+  .pd__media .pd__ph { cursor: zoom-in; }
+  .pd__media .pd__ph .ph__img { transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1); transform-origin: 50% 50%; will-change: transform; }
+  .pd__media .pd__ph:hover .ph__img { transform: scale(1.9); }
+}
+@media (prefers-reduced-motion: reduce) { .pd__media .pd__ph .ph__img { transition: none; } }
 
 .pd__info h1 {
   font-family: var(--serif, "Cormorant Garamond", serif);

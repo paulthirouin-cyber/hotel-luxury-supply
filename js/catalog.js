@@ -802,5 +802,23 @@
     toast: toast
   };
 
+  // Product-page loupe: the enlarged image follows the pointer (CSS does the scale; this only moves the origin).
+  document.addEventListener("mousemove", function (e) {
+    var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
+    if (!ph) return;
+    var img = ph.querySelector(".ph__img");
+    if (!img) return;
+    var r = ph.getBoundingClientRect();
+    var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+    var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    img.style.transformOrigin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+  });
+  document.addEventListener("mouseout", function (e) {
+    var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
+    if (!ph || (e.relatedTarget && ph.contains(e.relatedTarget))) return;
+    var img = ph.querySelector(".ph__img");
+    if (img) img.style.transformOrigin = "50% 50%";
+  });
+
   init();
 })();
