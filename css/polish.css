@@ -135,38 +135,7 @@ h2 { letter-spacing: 0.012em; }
    hero polish
    ============================================================ */
 
-/* Readability wash: one full-bleed layer pinned to the whole hero (inset 0), so it always
-   covers the photograph edge to edge and moves with it. Strongest behind the copy on the
-   left, fading to clear over the terrace. Never a clipped box. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  /* Even wash under the copy, then a long eased (smoothstep) fade that starts ~560px inside the text column and is gone ~440px past it
-     (.hero__content is 620px wide inside .wrap, so its right edge is max(pad + 620px, 50% + pad)). */
-  --hero-text-end: max(calc(var(--pad) + 620px), calc(50% + var(--pad)));
-  background: linear-gradient(
-    90deg,
-    rgba(252, 248, 238, 0.62) 0%,
-    rgba(252, 248, 238, 0.620) calc(var(--hero-text-end) - 560px),
-    rgba(252, 248, 238, 0.603) calc(var(--hero-text-end) - 460px),
-    rgba(252, 248, 238, 0.556) calc(var(--hero-text-end) - 360px),
-    rgba(252, 248, 238, 0.486) calc(var(--hero-text-end) - 260px),
-    rgba(252, 248, 238, 0.402) calc(var(--hero-text-end) - 160px),
-    rgba(252, 248, 238, 0.310) calc(var(--hero-text-end) - 60px),
-    rgba(252, 248, 238, 0.218) calc(var(--hero-text-end) + 40px),
-    rgba(252, 248, 238, 0.134) calc(var(--hero-text-end) + 140px),
-    rgba(252, 248, 238, 0.064) calc(var(--hero-text-end) + 240px),
-    rgba(252, 248, 238, 0.017) calc(var(--hero-text-end) + 340px),
-    rgba(252, 248, 238, 0.000) calc(var(--hero-text-end) + 440px)
-  );
-}
-@media (max-width: 900px) {
-  /* copy spans the full width on phones: even wash */
-  .hero::before { background: rgba(252, 248, 238, 0.5); }
-}
+/* Readability wash removed 2026-12-03 at Paul's request: the suite photograph carries a quiet cream wall under the copy, so the headline sits on the picture itself. */
 .hero__content { position: relative; }
 
 /* label reads as stationery mark rather than a UI chip */
