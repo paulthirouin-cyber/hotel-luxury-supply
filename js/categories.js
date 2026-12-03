@@ -98,7 +98,7 @@ window.HL_CATEGORIES = [
     faqs: [
       { q: "What is the minimum order for custom flip-flops?", a: "Each flip-flop style starts at 200 units, with quantity pricing tiers at 200, 500, 1,000, and 2,500 units. Pricing is confirmed at quote review after artwork and sizing are settled." },
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
-      { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential is 100% recyclable and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
+      { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential uses that foam with a slip-resistant sole and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which the concierge confirms in the quote." }
     ],
@@ -150,16 +150,16 @@ window.HL_CATEGORIES = [
     slug: "slippers",
     guide: "custom-hotel-slippers",
     guideTitle: "Custom Hotel Slippers: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle-weave, ribbed knit, or biodegradable fibers, produced in your property’s colors. HL Supply’s four slipper styles start at 1,000 pairs with four quantity tiers, sized for amenity programs across an entire property. Every pair is proofed for embroidery placement before production.",
+    directAnswer: "Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle-weave, ribbed knit, or a woven natural-fiber sole, produced in your property’s colors. HL Supply’s four slipper styles start at 1,000 pairs with four quantity tiers, sized for amenity programs across an entire property. Every pair is proofed for embroidery placement before production.",
     faqs: [
       { q: "What is the minimum order for custom hotel slippers?", a: "Slipper styles start at 1,000 pairs, with quantity pricing tiers at 1,000, 2,500, 5,000, and 10,000 pairs, reflecting their use as a property-wide amenity. Pricing is confirmed at quote review." },
-      { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a sustainable, biodegradable-fiber eco style. Each can be made in any custom color." },
+      { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color." },
       { q: "How is the hotel logo applied?", a: "Embroidery on the vamp is standard, with thread colors matched to your artwork. Tonal embroidery is a popular choice for a quieter, more luxurious finish." },
       { q: "Are the slippers suitable for spa and wellness programs?", a: "Yes. The collection is designed for spa, suite, and wellness use: anti-slip soles, machine-washable terry, lightweight waffle weave, and a cushioned ribbed knit, each embroidered to match the program." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote." }
     ],
     metaTitle: "Custom Hotel Slippers with Logo | HL Supply",
-    metaDescription: "Custom embroidered hotel slippers for spas, suites, and wellness programs: terry, waffle, ribbed, and eco-friendly styles in your colors. Quote-based.",
+    metaDescription: "Custom embroidered hotel slippers for spas, suites, and wellness programs: terry, waffle, ribbed, and natural-fiber styles in your colors. Quote-based.",
     keywords: ["custom hotel slippers","embroidered spa slippers","luxury hotel slippers with logo"],
     tagline: "Plush Terry Cotton Fleece",
     image: A("assets/catalog/cat-slippers.jpg"),

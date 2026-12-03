@@ -34,7 +34,7 @@ Every piece is produced in any custom color. Logo method and minimum vary by ite
 | [The Canopy Premium Umbrella](product:canopy-premium-umbrella) | A-004 | Windproof frame, automatic opening, ergonomic wood grip | Laser-etched handle | 200 |
 | [The Clarity Lens Cloth](product:clarity-lens-cloth) | A-005 | Ultra-soft lint-free microfiber, travel pouch | Laser-etched | 250 |
 | [The Solace Sleeping Mask](product:solace-sleeping-mask) | A-006 | Plush light-blocking build, adjustable silk strap | Embroidered | 250 |
-| [The Zenith Yoga Mat](product:zenith-yoga-mat) | A-007 | Eco-friendly non-slip material, extra-thick cushioning | Laser-etched | 100 |
+| [The Zenith Yoga Mat](product:zenith-yoga-mat) | A-007 | Non-slip mat, extra-thick cushioning | Laser-etched | 100 |
 
 ## Sunglasses: three frames, one logo method
 
@@ -50,7 +50,7 @@ The Solace is a plush, light-blocking sleep mask with an adjustable silk strap, 
 
 ## Yoga mat: the wellness anchor
 
-The Zenith is an eco-friendly, non-slip yoga mat with extra-thick cushioning and a laser-etched logo, produced in any custom color. It serves in-room fitness, spa studios, and guided morning sessions on a terrace or a beach. With a minimum of 100 units it is the easiest accessory to specify for a single studio or a wellness retreat, and the extra-thick cushioning makes it comfortable on stone and decking.
+The Zenith is a non-slip yoga mat with extra-thick cushioning and a laser-etched logo, produced in any custom color. It serves in-room fitness, spa studios, and guided morning sessions on a terrace or a beach. With a minimum of 100 units it is the easiest accessory to specify for a single studio or a wellness retreat, and the extra-thick cushioning makes it comfortable on stone and decking.
 
 ## Logo methods
 

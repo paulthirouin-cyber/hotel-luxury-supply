@@ -23,9 +23,9 @@ A spa is the one place on a property where the guest is paying attention to text
 
 **Treatment suite.** [The Marquis Bottle](product:marquis-bottle) in 350 ml beside the bed; [The Solace Sleeping Mask](product:solace-sleeping-mask) with its plush light-blocking build and adjustable silk strap for rest after a treatment; [The Vanity Bathroom Box](product:vanity-bathroom-box), moisture-resistant with a plush lining, holding amenities on the vanity.
 
-**Studio and terrace.** [The Zenith Yoga Mat](product:zenith-yoga-mat), eco-friendly, non-slip, and extra-thick for stone and decking, with a laser-etched logo; [The Aura Bottle](product:aura-bottle) in 500 ml for a class.
+**Studio and terrace.** [The Zenith Yoga Mat](product:zenith-yoga-mat), non-slip and extra-thick for stone and decking, with a laser-etched logo; [The Aura Bottle](product:aura-bottle) in 500 ml for a class.
 
-**Take-home.** The sleep mask and [The Clarity Lens Cloth](product:clarity-lens-cloth) leave in a pocket; [The Verdant Eco-Friendly Slipper](product:verdant-eco-friendly-slipper) for properties whose wellness story includes sustainability.
+**Take-home.** The sleep mask and [The Clarity Lens Cloth](product:clarity-lens-cloth) leave in a pocket; [The Verdant Slipper](product:verdant-eco-friendly-slipper), with a woven natural-fiber sole, for properties that specify a natural fiber at the bedside.
 
 ## One palette, tone-on-tone
 
@@ -49,7 +49,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit. Spa openings an
 
 ## Presentation
 
-Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. For retreats and VIP wellness packages, custom gift packaging turns the mask, lens cloth, and a mini tote into a welcome set; the Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, biodegradable fibers, 304 stainless steel) is the detail wellness guests read.
+Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. For retreats and VIP wellness packages, custom gift packaging turns the mask, lens cloth, and a mini tote into a welcome set; the Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
 
 ## Beyond the catalog
 
@@ -59,7 +59,7 @@ A robe to match the slippers, a mat strap, a bottle sleeve, an open-toe slipper,
 
 ### Which slipper is best for a spa?
 
-The Lattice Waffle Slipper for warm, poolside, and treatment use; the Cloud Fleece Slipper where slippers are laundered and reissued; the Verdant for a sustainability-led program.
+The Lattice Waffle Slipper for warm, poolside, and treatment use; the Cloud Fleece Slipper where slippers are laundered and reissued; the Verdant when the brief specifies a natural fiber.
 
 ### What is the minimum order for spa amenities?
 
