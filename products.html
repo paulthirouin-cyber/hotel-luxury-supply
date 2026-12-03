@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Collection — HL Supply</title>
+  <meta name="description" content="Eight categories of guest goods for hotels, resorts and clubs. Every piece is a starting point: recolored, reproportioned or redesigned for one property." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/polish.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+  <link rel="stylesheet" href="css/quote.css" />
+  <link rel="stylesheet" href="css/bespoke.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/system.css" />
+</head>
+<body data-page="catalog">
+
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="wrap header__inner">
+      <a class="wordmark" href="index.html" aria-label="HL Supply home">HL<span>&nbsp;&middot;&nbsp;</span>Supply</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="products.html#/products">Products</a>
+        <a href="products.html#/bespoke">Bespoke</a>
+        <a href="products.html#/process">Process</a>
+        <a href="products.html#/about">About</a>
+        <a href="products.html#/contact">Project lead</a>
+      </nav>
+      <a class="btn btn--solid header__cta" href="products.html#/quote">Build a Quote<span class="quote-chip" id="quoteCount" hidden>0</span></a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu__ribbon" aria-hidden="true"></div>
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="products.html#/products">Products</a>
+      <a href="products.html#/bespoke">Bespoke</a>
+      <a href="products.html#/process">Process</a>
+      <a href="products.html#/about">About</a>
+      <a href="products.html#/contact">Project lead</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--solid" href="products.html#/quote">Build a Quote</a>
+      <p>Bespoke product design for luxury hospitality.</p>
+    </div>
+  </div>
+
+  <main id="catalogViews">
+
+    <!-- ============ /products : landing ============ -->
+    <div id="viewLanding">
+      <section class="page-hero page-hero--landing">
+        <div class="wrap page-hero__copy">
+          <span class="eyebrow">HL Supply / The Collection</span>
+          <h1>The Collection</h1>
+          <p>Guest goods for hotels, resorts, private clubs and destination events, from the pool deck to the suite. Each piece is shown in one color; imagine it in yours.</p>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="#catalogCategories">Browse Categories</a>
+            <a class="btn" href="products.html#/quote">Build a Quote</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catTitle">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Categories</span>
+            <h2 id="catTitle">Eight categories of starting points. Nothing here is finished until it is yours.</h2>
+          </div>
+          <div class="ccard-grid" id="catalogCategories">
+            <!-- Rendered by js/catalog.js from js/categories.js -->
+          </div>
+          <p class="catalog-note">Pricing, quantities, and customization details are shown inside each product category.</p>
+        </div>
+      </section>
+
+      <section class="catalog-section catalog-section--tint">
+        <div class="wrap custom-note">
+          <p>Designed in-house. Made with a specialist manufacturing partner &mdash; embroidery, deboss, laser etching, your colors, your packaging &mdash; and any of them can go further through the Bespoke Design Studio.</p>
+          <small>Add your logo now or send it later. Pricing is confirmed by the design studio at quote review.</small>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ /products/:category ============ -->
+    <div id="viewCategory" hidden>
+      <section class="page-hero page-hero--category">
+        <div class="wrap page-hero__inner" id="categoryHero">
+          <!-- Rendered by js/catalog.js -->
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-label="Products in this category">
+        <div class="wrap">
+          <p class="category-answer" id="categoryAnswer"></p>
+          <div id="categoryGuide"></div>
+          <div class="section-head">
+            <span class="eyebrow">The Collection</span>
+            <h2 id="categoryHeading"></h2>
+            <p id="categoryIntro"></p>
+          </div>
+          <div class="pgrid" id="categoryGrid">
+            <!-- Rendered by js/catalog.js from js/products.js -->
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section catalog-section--tint">
+        <div class="wrap custom-note">
+          <p>Designed in-house. Made with a specialist manufacturing partner &mdash; embroidery, deboss, laser etching, your colors, your packaging &mdash; and any of them can go further through the Bespoke Design Studio.</p>
+          <small>Add your logo now or send it later. Pricing is confirmed by the design studio at quote review.</small>
+        </div>
+      </section>
+
+      <section class="catalog-section catalog-section--faq">
+        <div class="wrap" id="categoryFaq">
+          <!-- Rendered by js/catalog.js from category faqs -->
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-label="Build a quote">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Project lead</span>
+            <h2>Picture these pieces in your property&rsquo;s colors.</h2>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="products.html#/quote">Build a Quote</a>
+            <a class="btn" href="products.html#/products">Back to Catalog</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ /products/:category/:product ============ -->
+    <div id="viewProduct" hidden>
+      <div class="wrap pd" id="productDetail">
+        <!-- Rendered by js/catalog.js from js/products.js -->
+      </div>
+    </div>
+
+    <!-- ============ /bespoke : Bespoke Design Studio ============ -->
+    <div id="viewBespoke" hidden>
+      <div class="wrap" id="bespokeMount">
+        <!-- Rendered by js/bespoke-page.js -->
+      </div>
+    </div>
+
+    <!-- ============ /about, /process, /contact, /privacy, /terms ============ -->
+    <div id="viewPage" hidden>
+      <div class="wrap" id="pageMount">
+        <!-- Rendered by js/pages.js -->
+      </div>
+    </div>
+
+    <!-- ============ /quote : Quote Cart ============ -->
+    <div id="viewQuote" hidden>
+      <div class="wrap qwrap" id="quoteMount">
+        <!-- Rendered by js/quote-page.js -->
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="wordmark" href="index.html">HL<span>&nbsp;&middot;&nbsp;</span>Supply</a>
+          <p class="footer__tag">Bespoke product design for luxury hospitality.</p>
+          <div class="footer__seal" aria-hidden="true"></div>
+        </div>
+        <div class="footer__col">
+          <h3>The Collection</h3>
+          <ul>
+            <li><a href="products.html#/products">Products</a></li>
+            <li><a href="products.html#/collections">Collections</a></li>
+            <li><a href="products.html#/guides">Buying Guides</a></li>
+            <li><a href="products.html#/glossary">Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Design Studio</h3>
+          <ul>
+            <li><a href="products.html#/bespoke">Bespoke Design Studio</a></li>
+            <li><a href="products.html#/process">Process</a></li>
+            <li><a href="products.html#/about">About</a></li>
+            <li><a href="products.html#/contact">Talk to a project lead</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Programs</h3>
+          <ul>
+            <li><a href="products.html#/for/golf-resorts">Golf Resorts</a></li>
+            <li><a href="products.html#/for/beach-clubs">Beach Clubs</a></li>
+            <li><a href="products.html#/for/spa-wellness">Spa &amp; Wellness</a></li>
+            <li><a href="products.html#/for/hotel-openings">Hotel Openings</a></li>
+            <li><a href="products.html#/for/corporate-retreats">Groups &amp; Retreats</a></li>
+            <li><a href="products.html#/for/incentive-travel">Incentive Travel</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Contact</h3>
+          <p class="footer__contact">
+            <a href="mailto:info@hotelluxurysupply.com">info@hotelluxurysupply.com</a><br />
+            <a href="tel:+13022039882">+1 (302) 203-9882</a><br />
+            24a Trolley Sq. Unit #4143<br />
+            Wilmington, DE 19806<br />
+            hotelluxurysupply.com
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom footer__bottom--legal">
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="products.html#/privacy">Privacy Policy</a>
+          <a href="products.html#/terms">Terms of Service</a>
+          <a href="products.html#/cookie-policy">Cookie Policy</a>
+          <a href="products.html#/disclaimers">Disclaimers</a>
+          <a href="products.html#/accessibility">Accessibility</a>
+        </nav>
+        <span class="footer__copy">&copy; 2026 hotelluxurysupply.com &middot; HL Supply LLC</span>
+        <span class="footer__fine">All estimates are indicative until logo artwork is reviewed.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/routes.js"></script>
+  <script src="js/leads.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/mobile-menu.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/collections.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/quote-store.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/quote-pdf.js"></script>
+  <script src="js/quote-page.js"></script>
+  <script src="js/bespoke-page.js"></script>
+  <script src="js/bespoke-drawers.js"></script>
+</body>
+</html>

@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 dist-preview/
+dist-reports/
+dist-worktest/

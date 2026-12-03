@@ -1,131 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotel Luxury Supply &amp; Amenities</title>
-  <meta name="description" content="Hotel Luxury Supply &amp; Amenities — premium supplies and guest amenities for hotels. New website on the way; inquiries welcome by email.">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --paper: #21382e;
-      --ink: #f1ecdf;
-      --muted: #a8b3a4;
-      --hairline: rgba(241, 236, 223, 0.22);
-    }
-
-    body {
-      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-      background: var(--paper);
-      color: var(--ink);
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding: clamp(1.25rem, 4vw, 3rem);
-    }
-
-    .small {
-      font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 0.8125rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .wordmark {
-      font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4rem 0;
-    }
-
-    h1 {
-      font-weight: 400;
-      font-size: clamp(1.9rem, 5.5vw, 3.4rem);
-      line-height: 1.18;
-      letter-spacing: -0.01em;
-      max-width: 21em;
-      text-wrap: balance;
-    }
-
-    .note {
-      margin-top: 1.75rem;
-      font-size: clamp(1rem, 2.2vw, 1.125rem);
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 34em;
-    }
-
-    .note a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--hairline);
-      text-underline-offset: 3px;
-    }
-
-    .note a:hover {
-      text-decoration-color: var(--ink);
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--hairline);
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HL Supply — Bespoke Product Design for Luxury Hospitality</title>
+  <meta name="description" content="HL Supply is a bespoke product design studio for luxury hotels, resorts, private clubs and spas: guest goods designed and produced around one property’s identity." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/guest-journey.css" />
+  <link rel="stylesheet" href="css/category-section.css" />
+  <link rel="stylesheet" href="css/concierge-bell.css" />
+  <link rel="stylesheet" href="css/polish.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/system.css" />
 </head>
 <body>
-  <header>
-    <span class="wordmark">Hotel Luxury Supply &amp; Amenities</span>
-    <span class="small">New website in progress</span>
+
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="wrap header__inner">
+      <a class="wordmark" href="#top" aria-label="HL Supply home">HL<span>&nbsp;·&nbsp;</span>Supply</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="products.html#/products">Products</a>
+        <a href="products.html#/bespoke">Bespoke</a>
+        <a href="products.html#/process">Process</a>
+        <a href="products.html#/about">About</a>
+        <a href="#concierge" data-open-concierge>Project lead</a>
+      </nav>
+      <a class="btn btn--solid header__cta" href="products.html#/quote">Build a Quote<span class="quote-chip" id="quoteCount" hidden>0</span></a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">Menu</button>
+    </div>
   </header>
 
-  <main>
-    <h1>Premium supplies and guest amenities for hotels that care about the details.</h1>
-    <p class="note">Our new website is on its way. Until then, we're happy to help directly — write to us at <a href="mailto:info@hotelluxurysupply.com">info@hotelluxurysupply.com</a> for catalogues, pricing, and orders.</p>
-  </main>
+  <!-- Mobile menu panel (Phase 5) -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu__ribbon" aria-hidden="true"></div>
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="products.html#/products">Products</a>
+      <a href="products.html#/bespoke">Bespoke</a>
+      <a href="products.html#/process">Process</a>
+      <a href="products.html#/about">About</a>
+      <a href="#concierge" data-open-concierge>Project lead</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--solid" href="products.html#/quote">Build a Quote</a>
+      <p>Bespoke product design for luxury hospitality.</p>
+    </div>
+  </div>
 
-  <footer class="small">
-    <span>&copy; 2026 Hotel Luxury Supply &amp; Amenities</span>
-    <a href="mailto:info@hotelluxurysupply.com">info@hotelluxurysupply.com</a>
+  <!-- ================= HERO ================= -->
+  <section class="hero ph" id="top">
+    <div class="hero__art ph__art" aria-hidden="true"></div>
+    <img class="hero__img" src="assets/catalog/luxury-hotel-suite-bespoke-guest-amenities.jpg"
+         alt="Cream hotel suite with a linen headboard piped in navy, white pillows with navy borders, a brass lamp and white hydrangeas on a marble-topped nightstand against a bare plaster wall"
+         fetchpriority="high" decoding="async" />
+    <div class="wrap hero__inner">
+      <div class="hero__content">
+        <span class="hero__label">HL Supply / Bespoke Hospitality Design</span>
+        <h1>Products worthy of carrying <em>your</em> name.</h1>
+        <p class="hero__sub">HL Supply designs and develops guest goods with luxury hotels, resorts and private clubs: the tote, the cap, the bottle, the slipper, each conceived for one property and the guests who will carry it home.</p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="products.html#/products">Explore the Collection</a>
+          <a class="btn" href="products.html#/bespoke">Begin with an Idea</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE GUEST JOURNEY (Phase 4) ================= -->
+  <section class="journey" id="journey">
+    <div class="wrap journey__intro">
+      <span class="eyebrow">The Guest Journey</span>
+      <h2>Designed for the moments guests remember.</h2>
+      <p>From arrival to checkout, a stay is remembered through what the guest touches. HL Supply designs those pieces to belong to the property: useful here, beautiful anywhere, and kept long after checkout.</p>
+    </div>
+    <div id="guestJourney">
+      <!-- Scenes are rendered by js/guest-journey.js from js/homepage-scenes.js -->
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="section categories" id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Products</span>
+        <h2>Explore the collection</h2>
+        <p>Eight categories, from pool deck to suite. Every piece can be recolored, reproportioned or redesigned for your property.</p>
+      </div>
+
+      <div class="atelier-grid" id="atelierGrid">
+        <!-- Category cards are rendered by js/category-section.js from js/categories.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIFESTYLE STATEMENT ================= -->
+  <section class="section statement" id="bespoke">
+    <div class="wrap statement__grid">
+      <div>
+        <span class="eyebrow" style="display:block; margin-bottom:18px;">The Bespoke Standard</span>
+        <h2>Not logo products. Guest objects.</h2>
+        <div class="statement__rule"></div>
+        <p class="statement__copy">HL Supply works with hospitality teams on the pieces a stay is remembered by: the tote carried to the pool, the cap worn on the course, the bottle waiting in the suite, the slippers kept after checkout. Each is colored, proportioned and finished for one property, so it reads as part of the place rather than a logo placed on it.</p>
+      </div>
+      <div class="ph ph--cover">
+        <img class="ph__img" src="assets/catalog/custom-leather-hotel-suite-amenities.jpg"
+             alt="Debossed vegan leather valet tray in a luxury hotel suite" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Process</span>
+        <h2>From an idea to a piece that belongs to the property.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">I</div>
+          <h3>Begin</h3>
+          <p>Start from a category, a single piece, or a moment in the guest’s day you want to design for.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">II</div>
+          <h3>Design</h3>
+          <p>Color, material, proportion, logo and packaging are worked through with the design studio until the piece is unmistakably yours.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">III</div>
+          <h3>Make</h3>
+          <p>You approve the proof. The run is made with a specialist manufacturing partner. Every piece is held to our quality standard before it ships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLIENT LOGOS ================= -->
+  <section class="section clients" id="clients">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Clients</span>
+        <h2>Made for properties where the detail is the point.</h2>
+        <p>Five-star resorts, luxury hotel groups, private clubs and independent boutique properties.</p>
+      </div>
+      <div class="logo-grid" aria-label="Client logos">
+        <div class="logo-box"><img src="assets/clients/four-seasons.webp" alt="Four Seasons Hotels and Resorts" loading="lazy" decoding="async" width="480" height="240" /></div>
+        <div class="logo-box"><img src="assets/clients/relais-chateaux.webp" alt="Relais &amp; Châteaux" loading="lazy" decoding="async" width="480" height="240" /></div>
+        <div class="logo-box"><img src="assets/clients/conrad-hotels.webp" alt="Conrad Hotels" loading="lazy" decoding="async" width="480" height="240" /></div>
+        <div class="logo-box"><img src="assets/clients/montage.webp" alt="Montage Hotels &amp; Resorts" loading="lazy" decoding="async" width="480" height="240" /></div>
+        <div class="logo-box"><img src="assets/clients/loews-hotels.webp" alt="Loews Hotels" loading="lazy" decoding="async" width="480" height="240" /></div>
+        <div class="logo-box"><img src="assets/clients/the-ned-london.webp" alt="The Ned London" loading="lazy" decoding="async" width="480" height="240" /></div>
+        <div class="logo-box"><img src="assets/clients/coupa.webp" alt="Coupa Software" loading="lazy" decoding="async" width="480" height="240" /></div>
+      </div>
+      <p class="logo-note">All trademarks are the property of their respective owners; display reflects past supply relationships and does not imply endorsement.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONCIERGE CTA ================= -->
+  <section class="concierge" id="concierge">
+    <div class="wrap concierge__inner">
+      <span class="eyebrow">Project lead</span>
+      <h2>Ready to create the guest goods your property is remembered for?</h2>
+      <p>Bring a brief, a sketch, or only a sense of the place. A project lead replies with a direction and the questions that shape the piece.</p>
+      <div class="btn-row">
+        <a class="btn btn--light-solid" href="products.html#/bespoke">Start a Bespoke Project</a>
+        <a class="btn btn--light" href="products.html#/products">Explore the Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="wordmark" href="#top">HL<span>&nbsp;·&nbsp;</span>Supply</a>
+          <p class="footer__tag">Bespoke product design for luxury hospitality.</p>
+          <div class="footer__seal" aria-hidden="true"></div>
+        </div>
+        <div class="footer__col">
+          <h3>The Collection</h3>
+          <ul>
+            <li><a href="products.html#/products">Products</a></li>
+            <li><a href="products.html#/collections">Collections</a></li>
+            <li><a href="products.html#/guides">Buying Guides</a></li>
+            <li><a href="products.html#/glossary">Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Design Studio</h3>
+          <ul>
+            <li><a href="products.html#/bespoke">Bespoke Design Studio</a></li>
+            <li><a href="products.html#/process">Process</a></li>
+            <li><a href="products.html#/about">About</a></li>
+            <li><a href="products.html#/contact">Talk to a project lead</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Programs</h3>
+          <ul>
+            <li><a href="products.html#/for/golf-resorts">Golf Resorts</a></li>
+            <li><a href="products.html#/for/beach-clubs">Beach Clubs</a></li>
+            <li><a href="products.html#/for/spa-wellness">Spa &amp; Wellness</a></li>
+            <li><a href="products.html#/for/hotel-openings">Hotel Openings</a></li>
+            <li><a href="products.html#/for/corporate-retreats">Groups &amp; Retreats</a></li>
+            <li><a href="products.html#/for/incentive-travel">Incentive Travel</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Contact</h3>
+          <p class="footer__contact">
+            <a href="mailto:info@hotelluxurysupply.com">info@hotelluxurysupply.com</a><br />
+            <a href="tel:+13022039882">+1 (302) 203-9882</a><br />
+            24a Trolley Sq. Unit #4143<br />
+            Wilmington, DE 19806<br />
+            hotelluxurysupply.com
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom footer__bottom--legal">
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="products.html#/privacy">Privacy Policy</a>
+          <a href="products.html#/terms">Terms of Service</a>
+          <a href="products.html#/cookie-policy">Cookie Policy</a>
+          <a href="products.html#/disclaimers">Disclaimers</a>
+          <a href="products.html#/accessibility">Accessibility</a>
+        </nav>
+        <span class="footer__copy">&copy; 2026 hotelluxurysupply.com &middot; HL Supply LLC</span>
+        <span class="footer__fine">All estimates are indicative until logo artwork is reviewed.</span>
+      </div>
+    </div>
   </footer>
+
+  <script src="js/routes.js"></script>
+  <script src="js/leads.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/mobile-menu.js"></script>
+  <script src="js/homepage-scenes.js"></script>
+  <script src="js/guest-journey.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/category-section.js"></script>
+  <script src="js/concierge-bell.js"></script>
 </body>
 </html>

@@ -1,0 +1,336 @@
+/* ============================================================
+   HL SUPPLY — Phase 5: polish & luxury refinement
+   Loaded last. Refines existing sections only — no new
+   structure, no new content sections.
+   ============================================================ */
+
+/* ---------- global refinement ---------- */
+
+::selection {
+  background: var(--navy, #11224B);
+  color: var(--cream, #FFFDF8);
+}
+
+h2 { letter-spacing: 0.012em; }
+
+/* slightly more confident section rhythm on large screens */
+@media (min-width: 1100px) {
+  :root { --section: clamp(100px, 12vw, 170px); }
+}
+
+/* ============================================================
+   header + mobile menu
+   ============================================================ */
+
+/* thinner, calmer scrolled state (no heavy shadow) */
+.header.is-scrolled {
+  box-shadow: none;
+  border-bottom-color: rgba(228, 217, 194, 0.9);
+}
+
+/* menu toggle — a word, not a hamburger */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--navy, #11224B);
+  border-bottom: 1px solid var(--navy, #11224B);
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--pool-deep, #1D4E9E);
+  outline-offset: 3px;
+}
+
+@media (max-width: 940px) {
+  .menu-toggle { display: inline-block; }
+}
+
+@media (max-width: 560px) {
+  .header__cta { display: none; } /* CTA lives inside the menu panel */
+}
+
+/* full-screen stationery panel */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45; /* below the sticky header so Close stays reachable */
+  background: var(--ivory, #FCF8EE);
+  display: flex;
+  flex-direction: column;
+  padding: 120px var(--pad, 24px) 40px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.mobile-menu:not(.is-open) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu__ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--navy, #11224B) 0 34px,
+    var(--cream, #FFFDF8) 34px 68px,
+    var(--terracotta, #EE5E22) 68px 102px,
+    var(--cream, #FFFDF8) 102px 136px
+  );
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu__nav a {
+  font-family: var(--serif, "Cormorant Garamond", serif); font-weight: 500;
+  font-size: clamp(30.2px, 7.6vw, 38.9px);
+  color: var(--navy, #11224B);
+  padding: 18px 2px;
+  border-bottom: 1px solid rgba(228, 217, 194, 0.9);
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+.mobile-menu__nav a:hover { color: var(--terracotta-text, #B5410F); padding-left: 6px; }
+
+.mobile-menu__foot {
+  margin-top: auto;
+  display: grid;
+  gap: 18px;
+  padding-top: 34px;
+}
+
+.mobile-menu__foot .btn { justify-self: start; }
+
+.mobile-menu__foot p {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--navy-soft, #2A3A66);
+  max-width: 30ch;
+}
+
+/* ============================================================
+   hero polish
+   ============================================================ */
+
+/* Readability wash (2026-12-03): a sun-white film pinned to the whole hero (inset 0) that pulls the photographed wall under the
+   copy toward the page beige (wall ~#EBD8C5 -> ~#F5EBDE at 60%), then a long eased (smoothstep) fade that begins halfway through the
+   title and is gone ~300px past the text column, so the bed and lamp keep their full depth. Never a clipped box.
+   (.hero__content is 620px wide inside .wrap, so its right edge is max(pad + 620px, 50% + pad).) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  --hero-text-end: max(calc(var(--pad) + 620px), calc(50% + var(--pad)));
+  background: linear-gradient(
+    90deg,
+    rgba(252, 248, 238, 0.60) 0%,
+    rgba(252, 248, 238, 0.600) calc(var(--hero-text-end) - 310px),
+    rgba(252, 248, 238, 0.583) calc(var(--hero-text-end) - 249px),
+    rgba(252, 248, 238, 0.538) calc(var(--hero-text-end) - 188px),
+    rgba(252, 248, 238, 0.470) calc(var(--hero-text-end) - 127px),
+    rgba(252, 248, 238, 0.389) calc(var(--hero-text-end) - 66px),
+    rgba(252, 248, 238, 0.300) calc(var(--hero-text-end) - 5px),
+    rgba(252, 248, 238, 0.211) calc(var(--hero-text-end) + 56px),
+    rgba(252, 248, 238, 0.130) calc(var(--hero-text-end) + 117px),
+    rgba(252, 248, 238, 0.062) calc(var(--hero-text-end) + 178px),
+    rgba(252, 248, 238, 0.017) calc(var(--hero-text-end) + 239px),
+    rgba(252, 248, 238, 0.000) calc(var(--hero-text-end) + 300px)
+  );
+}
+@media (max-width: 900px) {
+  /* copy spans the full width on phones: even film */
+  .hero::before { background: rgba(252, 248, 238, 0.42); }
+}
+.hero__content { position: relative; }
+
+/* label reads as stationery mark rather than a UI chip */
+.hero__label {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(17, 34, 75, 0.4);
+  padding: 0 0 10px;
+}
+
+/* ============================================================
+   lifestyle statement — restrained Riviera detail
+   ============================================================ */
+
+.statement .ph {
+  border: 1px solid var(--navy, #11224B);
+  box-shadow: 0 24px 50px -36px rgba(17, 34, 75, 0.4);
+}
+
+/* faint life preserver ring motif in the image */
+.statement .ph__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 72% 30%,
+    rgba(255, 253, 248, 0) 46px,
+    rgba(255, 253, 248, 0.35) 47px,
+    rgba(255, 253, 248, 0.35) 49px,
+    rgba(255, 253, 248, 0) 50px,
+    rgba(255, 253, 248, 0) 66px,
+    rgba(255, 253, 248, 0.35) 67px,
+    rgba(255, 253, 248, 0.35) 69px,
+    rgba(255, 253, 248, 0) 70px
+  );
+  pointer-events: none;
+}
+
+/* pool-blue accent beside the rule */
+.statement__rule {
+  background: linear-gradient(90deg, var(--terracotta, #EE5E22) 0 40px, var(--pool, #A9C2AE) 40px 64px);
+}
+
+/* ============================================================
+   collections — lift the lookbook feeling slightly
+   ============================================================ */
+
+.col-card .ph {
+  border: 1px solid rgba(228, 217, 194, 0.85);
+  border-radius: 4px;
+  box-shadow: 0 16px 36px -28px rgba(17, 34, 75, 0.3);
+}
+
+.col-card:hover .ph { border-color: rgba(154, 163, 181, 0.7); }
+
+/* ============================================================
+   client logos — quiet wordmarks, not a box grid
+   ============================================================ */
+
+.logo-grid { gap: 0; }
+
+.logo-box {
+  border: none;
+  border-bottom: 1px solid rgba(228, 217, 194, 0.8);
+  background: transparent;
+  aspect-ratio: auto;
+  padding: 34px 12px;
+  color: var(--chrome-text, #56617A);
+  letter-spacing: 0.3em;
+  transition: color 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.logo-box:hover { color: var(--navy, #11224B); border-color: rgba(228, 217, 194, 0.8); }
+
+/* thin rule above the strip to frame it like stationery */
+.logo-grid { border-top: 1px solid rgba(228, 217, 194, 0.8); }
+
+/* client marks: seven navy marks baked onto sun white (assets/clients/, 480×240 at 2x), centred rows */
+.logo-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.logo-box { flex: 0 0 calc(100% / 7); display: flex; align-items: center; justify-content: center; padding: 28px 10px; }
+.logo-box img { display: block; width: 100%; max-width: 200px; height: auto; opacity: 0.82; filter: saturate(0.9); transition: opacity 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.logo-box:hover img { opacity: 1; }
+.logo-note { margin: 22px auto 0; max-width: 720px; text-align: center; font-size: 12px; line-height: 1.6; letter-spacing: 0.02em; color: var(--chrome-text, #56617A); }
+@media (max-width: 1000px) { .logo-box { flex-basis: 25%; } }
+@media (max-width: 560px) { .logo-box { flex-basis: 50%; padding: 18px 8px; } .logo-box img { max-width: 150px; } }
+
+@media (max-width: 560px) {
+  .logo-box { padding: 26px 8px; font-size: 11.5px; letter-spacing: 0.22em; }
+}
+
+/* ============================================================
+   process — tighter, more discreet
+   ============================================================ */
+
+.process .steps { max-width: 1080px; }
+
+.step { border-top-color: rgba(17, 34, 75, 0.6); }
+
+.step__num { letter-spacing: 0.34em; }
+
+/* ============================================================
+   concierge CTA — stationery frame + trim
+   ============================================================ */
+
+.concierge { position: relative; overflow: hidden; }
+
+/* (inner frame and bottom stripe removed 2026-12-02: lines that aligned to nothing) */
+
+.concierge__inner { position: relative; z-index: 1; }
+
+/* ============================================================
+   footer — hotel stationery rules
+   ============================================================ */
+
+.footer { border-top: none; position: relative; }
+
+/* single hairline above the footer (double rule removed 2026-12-02) */
+.footer { border-top: 1px solid rgba(17, 34, 75, 0.35); }
+
+.footer__contact { font-weight: 300; }
+
+/* ============================================================
+   motion consistency
+   ============================================================ */
+
+/* keep every hover translate gentle and uniform */
+.at-card:hover { transform: translateY(-4px); }
+.cbell-btn:hover { transform: translateY(-2px); }
+
+/* ============================================================
+   mobile refinement
+   ============================================================ */
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+
+  .hero .ph,
+  .hero__inner { min-height: 78vh; }
+
+  .hero__content { padding: 70px 0 96px; }
+
+  .hero h1 { font-size: clamp(38.9px, 10.8vw, 47.5px); font-weight: 500; }
+
+  .btn { padding: 15px 26px 14px; }
+
+  .at-card__panel { padding: 20px 20px 22px; }
+
+  .journey__intro { padding-top: 72px; }
+
+  .steps { gap: 30px; }
+
+  .concierge__inner {
+    padding-top: 84px;
+    padding-bottom: 96px; /* clears the trim stripe and the bell */
+  }
+
+  .footer__grid { gap: 40px; }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu__nav a,
+  .logo-box {
+    transition-duration: 0.01ms !important;
+  }
+}

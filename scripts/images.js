@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+// Image pipeline: generates responsive variants next to the originals in
+// assets/catalog/ (committed, so Cloudflare needs no image tooling).
+//   <photo>.jpg         → <photo>-2600/-1600/-960.webp              (lifestyle heroes; descriptive SEO filenames)
+//   <slug>.webp         → <slug>-480.webp                             (product cutouts, card size)
+//   <slug>.webp         → <slug>-print.jpg                             (lookbook PDF: JPEG on cream, 600px)
+// perf.js adds srcset/sizes at build time whenever a variant exists;
+// scripts/lookbook.js embeds the -print.jpg files (PDF needs JPEG, not WebP).
+// Run after dropping new photography into assets/catalog/:  npm run images
+const fs = require("fs");
+const path = require("path");
+const sharp = require("sharp");
+
+const DIR = path.join(__dirname, "..", "assets", "catalog");
+const HERO_WIDTHS = [2600, 1600, 1200, 960, 640, 480, 320]; // largest first. Small widths exist so cards and slides load an image near their rendered size: browser downscaling of fine weaves (cap twill) produces moiré. Capped at 2600: the masters carry no real detail above that, and a 2600 file downscaled on a 4K screen reads crisper than a 3400 file at 1:1.
+// Mild unsharp mask after every downscale (resampling softens edges; this restores them without halos).
+const HERO_SHARPEN = { sigma: 0.9, m1: 0.8, m2: 1.6, x1: 2, y2: 10, y3: 20 };
+const CARD_WIDTH = 480;
+const DETAIL_WIDTH = 720; // product page hero column (~500px at 1x, ~1000px at 2x)
+const PRINT_WIDTH = 600;
+const CREAM = { r: 241, g: 236, b: 230 }; // product-frame beige #F1ECE6 (same as the bake behind every cutout)
+
+async function main() {
+  const files = fs.readdirSync(DIR);
+  let made = 0, skipped = 0;
+  const jobs = [];
+  for (const f of files) {
+    const full = path.join(DIR, f);
+    const base = f.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+    if (/-\d+\.webp$/.test(f) || /-print\.jpg$/.test(f) || f === "cover.webp") continue; // already a variant / not referenced
+    if (/\.(jpg|jpeg|png)$/i.test(f)) { // lifestyle photography: every JPEG master (product cutouts are WebP; -print.jpg was skipped above)
+      const hmeta = await sharp(full).metadata();
+      let built = false;
+      const sw = hmeta.width || 0;
+      HERO_WIDTHS.forEach((w, i) => {
+        const out = path.join(DIR, `${base}-${w}.webp`);
+        const next = HERO_WIDTHS[i + 1];
+        // build widths the source can honour (~90%), plus the first width above the source size
+        // (capped at the original) so a 1024px photo is never downscaled to 960
+        const wanted = sw >= w * 0.9 || (!built && (next === undefined || sw > next));
+        if (!wanted) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; return; }
+        built = true;
+        if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; return; }
+        const sharpen = base === "luxury-hotel-suite-bespoke-guest-amenities"; // only the soft homepage hero; sharpening a weave at reduced size invites moiré
+        jobs.push((sharpen ? sharp(full).resize({ width: w, withoutEnlargement: true }).sharpen(HERO_SHARPEN) : sharp(full).resize({ width: w, withoutEnlargement: true })).webp({ quality: 86 }).toFile(out).then(() => { made++; }));
+      });
+      await Promise.all(jobs.splice(0));
+    } else if (/\.webp$/i.test(f)) {
+      // print variant for the lookbook PDF (alpha flattened on brand cream)
+      const print = path.join(DIR, `${base}-print.jpg`);
+      if (!(fs.existsSync(print) && fs.statSync(print).mtimeMs >= fs.statSync(full).mtimeMs)) {
+        await sharp(full).resize({ width: PRINT_WIDTH, withoutEnlargement: true }).flatten({ background: CREAM }).jpeg({ quality: 82, progressive: false }).toFile(print);
+        made++;
+      }
+      const out = path.join(DIR, `${base}-${CARD_WIDTH}.webp`);
+      const meta = await sharp(full).metadata();
+      if ((meta.width || 0) <= CARD_WIDTH) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; continue; }
+      if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; continue; }
+      await sharp(full).resize({ width: CARD_WIDTH, withoutEnlargement: true }).webp({ quality: 86 }).toFile(out);
+      await sharp(full).resize({ width: DETAIL_WIDTH, withoutEnlargement: true }).webp({ quality: 90 }).toFile(path.join(DIR, `${base}-${DETAIL_WIDTH}.webp`));
+      made++;
+    }
+  }
+  console.log(`images: ${made} variant(s) generated, ${skipped} up to date`);
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });
