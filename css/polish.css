@@ -162,9 +162,35 @@ h2 { letter-spacing: 0.012em; }
     rgba(252, 248, 238, 0.000) calc(var(--hero-text-end) + 300px)
   );
 }
-@media (max-width: 900px) {
-  /* copy spans the full width on phones: even film */
-  .hero::before { background: rgba(252, 248, 238, 0.42); }
+@media (max-width: 899px) {
+  /* One dark scrim over the photo. Ivory type stays above 4.5:1 even on a white wall. */
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 16, 32, 0.74) 0%,
+      rgba(10, 16, 32, 0.68) 46%,
+      rgba(10, 16, 32, 0.36) 72%,
+      rgba(10, 16, 32, 0.18) 100%
+    );
+  }
+  .hero__inner { z-index: 3; }
+  .hero__label {
+    color: #FCF8EE;
+    border-bottom-color: rgba(252, 248, 238, 0.7);
+    background: transparent;
+  }
+  .hero h1,
+  .hero h1 em,
+  .hero__sub { color: #FCF8EE; }
+  .hero .btn:not(.btn--solid) {
+    color: #FCF8EE;
+    border-color: rgba(252, 248, 238, 0.85);
+    background: transparent;
+  }
+  .hero .btn:not(.btn--solid):hover {
+    background: #FCF8EE;
+    color: #11224B;
+  }
 }
 .hero__content { position: relative; }
 
@@ -299,31 +325,30 @@ h2 { letter-spacing: 0.012em; }
    mobile refinement
    ============================================================ */
 
-/* A landscape suite photo in an 78–82vh portrait frame is cover-cropped to a
-   strip of wall. On phones the photo keeps its own ratio above the headline. */
-@media (max-width: 900px) {
+/* Mobile hero is a full-bleed cover again, with the type over the photo.
+   899px matches the guest-journey desktop query (min-width: 900px). */
+@media (max-width: 899px) {
   .hero.ph,
   .hero .ph,
-  .hero__inner { min-height: 0; }
+  .hero__inner {
+    min-height: 88vh;
+    min-height: 88svh;
+  }
+  .hero__art { display: none; }
   .hero__img {
-    position: relative;
-    inset: auto;
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: center center;
+    height: 100%;
+    object-fit: cover;
+    object-position: 74% 46%;
   }
-  .hero__content { padding: 36px 0 48px; }
+  .hero__content { padding: 48px 0 56px; }
 }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-
-  .hero .ph,
-  .hero__inner { min-height: 0; }
-
-  .hero__content { padding: 28px 0 40px; }
 
   .hero h1 { font-size: clamp(38.9px, 10.8vw, 47.5px); font-weight: 500; }
 

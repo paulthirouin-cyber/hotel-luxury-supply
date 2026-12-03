@@ -468,7 +468,7 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 
 .statement .ph { aspect-ratio: 4 / 4.6; }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   /* The suite photo is 1619×971. 4:3 cover cut the tray off the sides. */
   .statement .ph { aspect-ratio: 5 / 3; order: -1; }
 }
