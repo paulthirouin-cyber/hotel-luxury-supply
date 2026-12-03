@@ -173,7 +173,6 @@ window.HLBespokePage = (function () {
       "    </div>" +
       '    <div class="ph bhero__ph">' +
       '      <div class="ph__art jt-tint-arrival"><span class="ph__line"></span></div>' +
-      '      <span class="ph__cap">Image \u2014 Riviera design studio desk with fabric swatches, embroidered cap, canvas tote, leather tag, Pantone cards, and hotel stationery.</span>' +
       "    </div>" +
       "  </div>" +
       "</section>"

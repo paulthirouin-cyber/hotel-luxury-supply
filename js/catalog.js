@@ -138,7 +138,7 @@
     return (
       '<div class="ph ' + (extraClass || "") + '">' +
       '  <div class="ph__art ' + tint + '"><span class="ph__line"></span></div>' +
-      '  <span class="ph__cap">Image — ' + esc(label) + "</span>" +
+      '  <span class="ph__cap"></span>' +
       "</div>"
     );
   }

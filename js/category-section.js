@@ -41,7 +41,7 @@
         "    </div>" +
         (img
           ? '    <img class="ph__img" src="' + img + '" alt="' + esc(cat.imageLabel) + '" loading="lazy" />'
-          : '    <span class="ph__cap">Image — ' + esc(cat.imageLabel) + "</span>") +
+          : '    <span class="ph__cap"></span>') +
         "  </div>" +
         '  <div class="at-card__panel">' +
         '    <span class="at-card__accent" aria-hidden="true"></span>' +

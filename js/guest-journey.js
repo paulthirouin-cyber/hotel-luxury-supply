@@ -36,7 +36,7 @@
           ' alt="' + esc(scene.imageLabel) + '" loading="lazy" decoding="async"' +
           (scene.focus ? ' style="object-position:' + esc(scene.focus) + '"' : "") + " /></div>"
         : '  <div class="ph__art ' + scene.tint + '"><span class="jt-detail" aria-hidden="true"></span></div>' +
-          '  <span class="ph__cap">Image — ' + esc(scene.imageLabel) + "</span>") +
+          '  <span class="ph__cap"></span>') +
       "</div>"
     );
   }

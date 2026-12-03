@@ -65,7 +65,7 @@ window.HLQuotePage = (function () {
       (p.image && p.flat ? "" : '    <div class="ph__art ' + p.tint + '"></div>') +
       (p.image
         ? '    <img class="ph__img" src="' + p.image + '" alt="' + esc(p.imageLabel) + '" loading="lazy" />'
-        : '    <span class="ph__cap">' + esc(p.imageLabel) + "</span>") +
+        : '    <span class="ph__cap"></span>') +
       "  </div>" +
       '  <div class="qline__body">' +
       '    <div class="qline__top">' +
