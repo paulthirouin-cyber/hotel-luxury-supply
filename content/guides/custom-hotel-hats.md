@@ -119,7 +119,7 @@ Every hat carries an embroidered logo. Front, side, and back placements are avai
 
 ### Can we match our brand colors exactly?
 
-Yes. Every style is made in any custom color, including two-tone combinations for crowns, brims, and mesh panels. Share Pantone references with the brief and the proof confirms the match on the actual fabric.
+We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made.
 
 ### How long does production take?
 

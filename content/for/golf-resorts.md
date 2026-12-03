@@ -88,4 +88,4 @@ Yes. Side or back embroidery carries the event name and year alongside the club 
 
 ### Can we match the club's colors?
 
-Yes. Every piece is produced in any custom color, including two-tone caps. Share Pantone references with the brief.
+We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made.

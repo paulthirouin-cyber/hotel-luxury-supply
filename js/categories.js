@@ -43,7 +43,7 @@ window.HL_CATEGORIES = [
       { q: "What is the minimum order for custom resort hats?", a: "Hat styles start at 100 units, with quantity pricing tiers at 100, 250, 500, and 1,000 units. Pricing is confirmed at quote review once the embroidery and color details are set." },
       { q: "Which hat styles can be customized for a hotel or club?", a: "Six silhouettes: a structured classic cap, a bucket hat, a golf cap, a trucker hat with mesh backing, a relaxed dad hat, and a performance sports cap. Each is produced in any custom color with an embroidered logo." },
       { q: "How is the logo applied?", a: "Every hat carries an embroidered logo. Front, side, and back placements are available, and thread colors are matched to your artwork and confirmed on the proof." },
-      { q: "Can we match our brand colors exactly?", a: "Yes. Every style is made in any custom color, including two-tone combinations for crowns, brims, and mesh panels on the trucker and sports caps." },
+      { q: "Can we match our brand colors exactly?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Plan on 4–6 weeks after proof approval, plus delivery to the property. Tournament and season dates can be noted in the quote so timing is built into the production plan." }
     ],
     metaTitle: "Custom Hotel & Resort Hats with Logo | HL Supply",
@@ -127,7 +127,7 @@ window.HL_CATEGORIES = [
       { q: "What is the minimum order for custom leather goods?", a: "Leather pieces start at 100 units, with quantity pricing tiers at 100, 250, 500, and 1,000 units. Pricing is confirmed at quote review once the deboss artwork and color are approved." },
       { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Design Studio." },
       { q: "Is the leather genuine or vegan?", a: "The catalog leather collection uses premium vegan leather with hand-finished edges, structured cores, and soft-touch or plush linings depending on the piece. Alternative materials can be quoted for bespoke projects." },
-      { q: "Can we match a leather color to our interiors?", a: "Yes. Every piece is produced in any custom color, so a tray or tag can match the suite’s palette rather than defaulting to black or tan." },
+      { q: "Can we match a leather color to our interiors?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery to the property. Gift packaging is available and quoted with the pieces." }
     ],
     metaTitle: "Custom Leather Goods for Hotels & Suites | HL Supply",

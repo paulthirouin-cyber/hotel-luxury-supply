@@ -109,7 +109,7 @@ Most properties start with the Concierge valet tray, the Hideaway tissue box cov
 
 ### Can we match a leather color to our interiors?
 
-Yes. Every piece is produced in any custom color, so a tray or tag can match the suite's palette rather than defaulting to black or tan. Share Pantone references or finish samples with the brief.
+We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made.
 
 ### How long does production take?
 
