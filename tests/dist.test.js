@@ -475,6 +475,48 @@ for (const slug of USECASES) {
   t.ok(home.querySelectorAll(".col-card").length === 0 && home.querySelector('a[href="/collections/"]'), "homepage collections section is parked until after launch (docs/parked); footer still links /collections/");
   t.ok(fs.existsSync(path.join(ROOT, "docs", "KEYWORD-MAP.md")), "keyword map exists");
 }
+{
+  const legacy = require("../scripts/legacy-redirects");
+  const rows = readDist("_redirects").split("\n").filter((line) => line.trim() && !line.startsWith("#"));
+  const parsed = rows.map((line) => {
+    const parts = line.split(" ");
+    t.ok(parts.length === 3 && parts[2] === "301" && line.length <= 1000, "redirect is one 301 within the line limit: " + line);
+    return { src: parts[0], dest: parts[1], line: line };
+  });
+  t.ok(parsed[0].line === "/index.html / 301" && parsed[1].line === "/for/golf-tournaments/ /for/golf-resorts/ 301" && parsed[2].line === "/for/golf-tournaments /for/golf-resorts/ 301", "existing redirects stay first and unchanged");
+  const generated = legacy.lines();
+  const body = parsed.map((row) => row.line);
+  generated.specific.forEach((line) => t.ok(body.includes(line), "legacy redirect present: " + line));
+  t.ok(body.slice(-2).join("\n") === generated.catchalls.join("\n"), "splat catch-alls are last: /product-category/* then /product/*");
+  const firstDynamic = body.findIndex((line) => line.split(" ")[0].includes("*"));
+  t.ok(firstDynamic === body.length - 2 && body.slice(0, firstDynamic).every((line) => !line.split(" ")[0].includes("*")), "static redirects precede the two dynamic catch-alls");
+  t.ok(parsed.filter((row) => row.src.includes("*")).length === 2, "only two dynamic redirects (under the 100 limit)");
+  t.ok(parsed.filter((row) => !row.src.includes("*")).length < 2000, "static redirects stay under the 2,000 limit");
+  parsed.forEach((row) => t.ok(distExists(row.dest), "redirect destination is a built page: " + row.dest));
+  function walk(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p, acc);
+      else if (ent.name.endsWith(".html")) acc.push(p);
+    }
+    return acc;
+  }
+  const built = walk(DIST, []).map((file) => {
+    const rel = path.relative(DIST, file).split(path.sep).join("/");
+    return rel === "index.html" ? "/" : rel.endsWith("/index.html") ? "/" + rel.slice(0, -"index.html".length) : "/" + rel;
+  });
+  const shadows = [];
+  parsed.forEach((row) => built.forEach((url) => { if (legacy.matches(row.src, url)) shadows.push(row.src + " shadows " + url); }));
+  t.ok(shadows.length === 0, "no redirect source matches a built path: " + shadows.slice(0, 6).join("; "));
+  ["/products/", "/about/", "/products/accessories/", "/products/accessories/clarity-lens-cloth/"].forEach((url) =>
+    t.ok(!parsed.some((row) => legacy.matches(row.src, url)), "live path is not redirected: " + url));
+  t.ok(!legacy.matches("/product/*", "/products/") && !legacy.matches("/product/*", "/products/slippers/verdant-eco-friendly-slipper/"), "/product/* does not match /products/ paths");
+  const first = (pathname) => parsed.find((row) => legacy.matches(row.src, pathname));
+  t.ok(first("/product/eyeglasses-cloth/").dest === "/products/accessories/clarity-lens-cloth/" && first("/product/eyeglasses-cloth").dest === "/products/accessories/clarity-lens-cloth/", "eyeglasses-cloth wins over the product catch-all");
+  t.ok(first("/product/unknown-old-page/").dest === "/products/" && first("/product-category/unknown/").dest === "/products/", "unknown product and category URLs use the catch-alls");
+  t.ok(first("/product/valet-tray/feed/").dest === "/products/leather-goods/concierge-valet-tray/", "valet-tray feed is specific, not the catch-all");
+  t.ok(first("/product/valet-tray/").dest === "/products/leather-goods/concierge-valet-tray/" && first("/product/valet-tray").dest === "/products/leather-goods/concierge-valet-tray/", "valet-tray, with and without a slash, wins over the product catch-all");
+}
 
 /* ---------- Phase 8.4: collections layer ---------- */
 {
