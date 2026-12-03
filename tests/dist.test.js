@@ -199,7 +199,7 @@ function liveDom(url, opts) {
   const win = dom.window, doc = win.document;
   t.ok(win.HLRoutes.isStatic && win.HLCatalog.isStatic, "static mode detected");
   t.ok(doc.querySelector("#productDetail h1") === h1Before, "product page NOT re-rendered by JS (same h1 node)");
-  t.ok(doc.querySelectorAll("#productDetail h1").length === 1 && doc.querySelectorAll(".pt-tier").length === 4, "no duplicate markup after hydration");
+  t.ok(doc.querySelectorAll("#productDetail h1").length === 1 && doc.querySelectorAll(".pt-tier").length === 5, "no duplicate markup after hydration");
   t.ok(doc.title === "Custom Fairway Golf Cap for Hotels | HL Supply", "JS leaves the SEO title alone");
   const input = doc.querySelector('[data-qty-for="fairway-golf-cap"]');
   const active = () => { const e = doc.querySelector(".pt-tier.is-active .pt-tier__qty"); return e && e.textContent; };
@@ -207,7 +207,7 @@ function liveDom(url, opts) {
   type(win, input, "40");
   t.ok(doc.querySelector('[data-summary="fairway-golf-cap"]').textContent.includes("Minimum order"), "static: MOQ warning");
   doc.querySelectorAll('[data-tier-for="fairway-golf-cap"]')[1].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
-  t.ok(input.value === "500", "static: tier click sets quantity");
+  t.ok(input.value === "250", "static: tier click sets quantity");
   click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
   t.ok(doc.getElementById("quoteCount").textContent === "1" && !doc.getElementById("quoteCount").hidden, "static: add to quote updates chip");
   t.ok(JSON.parse(win.localStorage.getItem("hl_quote_v2")).items[0].slug === "fairway-golf-cap", "static: quote persisted");

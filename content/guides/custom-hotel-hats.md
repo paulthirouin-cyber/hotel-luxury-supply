@@ -71,7 +71,7 @@ Every style is offered in any custom color, including two-tone combinations: a c
 
 ## Minimums, tiers, and pricing
 
-Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods. The caps are priced from 250 units, at 250, 500, 1,000, and 2,500; a run between 100 and 249 is confirmed with the quote, and 250 caps take the 250 tier. The bucket hat has its own ladder on the product page. The unit price follows the highest tier an order qualifies for. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
+Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods. The caps are tiered at 100, 250, 500, 1,000, and 2,500. The bucket hat has its own ladder on the product page. The unit price follows the highest tier an order qualifies for. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
 
 ## Timelines
 
@@ -103,7 +103,7 @@ Two things shorten the proofing cycle. First, decide the thread colors before th
 
 ### What is the minimum order for custom resort hats?
 
-Hat styles start at 100 units. The caps are priced from 250 units, at 250, 500, 1,000, and 2,500; quantities between 100 and 249 are confirmed with the quote. The bucket hat has its own ladder on the product page. Pricing is confirmed at quote review once the embroidery and color details are set.
+Hat styles start at 100 units. The caps are tiered at 100, 250, 500, 1,000, and 2,500. The bucket hat has its own ladder on the product page. Pricing is confirmed at quote review once the embroidery and color details are set.
 
 ### Which cap is best for a golf pro shop?
 
