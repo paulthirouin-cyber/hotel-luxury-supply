@@ -69,7 +69,7 @@
   box-shadow: 0 24px 50px -36px rgba(17, 34, 75, 0.35);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   /* Studio photo is 1441×1091. 4:3.1 cover shaves the totes at the edges. */
   .bhero__ph { aspect-ratio: 1441 / 1091; }
   .bhero__ph .ph__img { object-fit: contain; object-position: center; }

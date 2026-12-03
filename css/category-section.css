@@ -43,7 +43,7 @@
 
 /* Phone and tablet: the card follows the file, so cover cannot slice a square
    tote or a 4:3 cap. Desktop ratios above 900px stay as designed. */
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .at-card--feature .at-card__media,
   .at-card--small .at-card__media,
   .at-card--wide .at-card__media {

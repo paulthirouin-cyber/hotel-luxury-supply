@@ -325,7 +325,7 @@ html { overflow-x: clip; }
 
 /* Phone and tablet: product frames follow the file (4:3 cutouts stay 4:3)
    instead of a shorter cover box. Desktop frames above 900px are unchanged. */
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .pcard__media,
   .rel-card__media,
   .pd__media .pd__ph,
