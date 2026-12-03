@@ -322,3 +322,34 @@ html { overflow-x: clip; }
 /* Product page hero: flat cutouts are baked 4:3 with equal margins, so the frame takes the same ratio
    (a 4:4.4 frame left a wide tray floating in empty sun white). Photographed cutouts keep the tall frame. */
 .pd__media .pd__ph.ph--flat { aspect-ratio: 4 / 3; }
+
+/* Phone and tablet: product frames follow the file (4:3 cutouts stay 4:3)
+   instead of a shorter cover box. Desktop frames above 900px are unchanged. */
+@media (max-width: 899px) {
+  .pcard__media,
+  .rel-card__media,
+  .pd__media .pd__ph,
+  .pd__media .pd__ph.ph--flat,
+  .pd__thumb,
+  .qline__media,
+  .page-hero__ph,
+  .col-card .ph {
+    aspect-ratio: auto;
+    background: #F1ECE6;
+  }
+  .pcard__media .ph__img,
+  .rel-card__media .ph__img,
+  .pd__media .pd__ph .ph__img,
+  .pd__thumb .ph__img,
+  .qline__media .ph__img,
+  .page-hero__ph .ph__img,
+  .col-card .ph .ph__img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    padding: 0;
+  }
+}

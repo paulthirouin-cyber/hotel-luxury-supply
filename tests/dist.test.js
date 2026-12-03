@@ -846,6 +846,23 @@ for (const p of PRODS) {
   ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"].forEach((ua) =>
     t.ok(new RegExp("User-agent: " + ua + "\\s+Allow: /").test(robots), "robots allows " + ua));
   t.ok(/Sitemap: https:\/\/hotelluxurysupply\.com\/sitemap\.xml/.test(robots), "robots: sitemap line");
+  {
+    const botBlocks = [];
+    let current = null;
+    for (const line of robots.split("\n")) {
+      const ua = line.match(/^User-agent:\s*(.*)$/);
+      if (ua) { current = { name: ua[1], rules: [] }; botBlocks.push(current); continue; }
+      if (current && line.trim() && !line.startsWith("#") && !line.startsWith("Sitemap:")) current.rules.push(line.trim());
+    }
+    const welcome = ["Allow: /", "Disallow: /quote/", "Disallow: /downloads/"];
+    ["Claude-SearchBot", "Claude-User", "Perplexity-User", "Applebot", "Googlebot", "Bingbot", "Amazonbot", "meta-externalagent", "DuckAssistBot"].forEach((name) => {
+      const block = botBlocks.find((b) => b.name === name);
+      t.ok(block && block.rules.join("\n") === welcome.join("\n"), "robots allows " + name + " with the same quote/downloads rules");
+    });
+    botBlocks.filter((b) => b.name !== "*").forEach((b) =>
+      t.ok(!b.rules.some((r) => r === "Disallow: /"), "robots: " + b.name + " is not fully disallowed"));
+    t.ok((robots.match(/^Sitemap: https:\/\/hotelluxurysupply\.com\/sitemap\.xml$/m) || []).length === 1, "robots: one Sitemap line for the apex");
+  }
   const llms = readDist("llms.txt");
   t.ok(llms.startsWith("# HL Supply"), "llms.txt header");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
