@@ -25,6 +25,8 @@ const seo = require("./scripts/seo");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const lookbook = require("./scripts/lookbook");
+const indexablePages = require("./scripts/indexable-pages");
+const previewHosts = require("./scripts/preview-hosts");
 const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook PDF and /lookbook/ parked until after launch (see js/pages.js)
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
@@ -554,16 +556,31 @@ function build() {
     "  Cache-Control: public, max-age=86400",
     "  X-Robots-Tag: noindex",
     "",
-    ...(indexNowOk ? ["/" + indexNowKey + ".txt", "  Content-Type: text/plain; charset=utf-8", ""] : [])
+    ...(indexNowOk ? ["/" + indexNowKey + ".txt", "  Content-Type: text/plain; charset=utf-8", ""] : []),
+    ...previewHosts.headerLines(),
+    ""
   ].join("\n"));
   if (indexNowOk) write(indexNowKey + ".txt", indexNowKey);
   const today = new Date().toISOString().slice(0, 10);
-  write("sitemap.xml", seo.sitemapXml(routes, today));
+  const builtPages = indexablePages.collect(OUT);
+  const indexablePaths = new Set();
+  for (const p of builtPages) {
+    if (!p.indexable) continue;
+    if (p.canonical !== SITE + p.urlPath) throw new Error("canonical drift on " + p.urlPath + " (" + p.canonical + ")");
+    indexablePaths.add(p.urlPath);
+  }
+  const sitemapRoutes = routes.filter((r) => indexablePaths.has(r.path));
+  if (sitemapRoutes.length !== indexablePaths.size) {
+    const have = new Set(sitemapRoutes.map((r) => r.path));
+    const missing = [...indexablePaths].filter((p) => !have.has(p));
+    throw new Error("indexable pages missing from the route list: " + missing.join(", "));
+  }
+  write("sitemap.xml", seo.sitemapXml(sitemapRoutes, today));
   write("robots.txt", seo.robotsTxt());
   write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS }));
   write("build-manifest.json", JSON.stringify({ builtAt: new Date().toISOString(), site: SITE, routes }, null, 2));
 
-  console.log(`built ${pages.length} pages into ${path.relative(ROOT, OUT) || "."}/ (${routes.filter((r) => !r.noindex).length} indexable)`);
+  console.log(`built ${pages.length} pages into ${path.relative(ROOT, OUT) || "."}/ (${builtPages.filter((p) => p.indexable).length} indexable)`);
   return { pages, routes };
 }
 
