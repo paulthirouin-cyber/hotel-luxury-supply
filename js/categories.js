@@ -109,7 +109,7 @@ window.HL_CATEGORIES = [
     image: A("assets/catalog/cat-flip-flops.jpg"),
     imageSquare: A("assets/catalog/cat-flip-flops-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Poolside and beach-ready essentials customized for the property.",
-    catalogIntro: "Flip-flops in the property\u2019s colors, from the spa amenity to the pair guests buy at the beach club. One style leaves your mark in the sand with every step.",
+    catalogIntro: "Flip-flops in the property\u2019s colors, from the spa amenity to the beach club shop. One style leaves your mark in the sand with every step.",
     name: "Flip-flops",
     line: "Poolside and beach-ready essentials customized for the property.",
     imageLabel: "Navy flip-flops with white straps resting on rippled ivory sand in soft sunlight.",

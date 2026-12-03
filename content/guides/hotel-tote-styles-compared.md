@@ -13,7 +13,7 @@ answer: The HL Supply tote collection spans eight silhouettes: a classic solid c
 
 # Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring
 
-Material is one axis of a tote decision; silhouette is the other, and it is the one guests notice first. A squared tote and a drawstring bag in the same canvas and the same color serve entirely different moments. This comparison takes the eight silhouettes in the HL Supply collection and sorts them by shape, size, and the program each fits, ending with a decision table.
+Material is one axis of a tote decision; silhouette is the other, and the shape decides where the bag is carried. A squared tote and a drawstring bag in the same canvas and the same color serve entirely different moments. This comparison takes the eight silhouettes in the HL Supply collection and sorts them by shape, size, and the program each fits, ending with a decision table.
 
 ## The eight silhouettes
 
@@ -64,7 +64,7 @@ The **Nomad** is the only closed bag: a soft, breathable canvas that cinches wit
 
 ## Building a family
 
-A tote program rarely needs more than three silhouettes: an open amenity tote, a retail piece, and a small or specialized bag. The pairing that appears most often is Signature, Atelier, and Petite in one colorway with one crest, which covers the room, the shop, and the VIP arrival. Coastal properties swap the Signature for the Nautical; wellness properties add the Nomad; city hotels lead with the Sovereign or the Pavilion. Quote the family together so the combined quantity reaches a better tier and colors are matched on one proof.
+A tote program rarely needs more than three silhouettes: an open amenity tote, a retail piece, and a small or specialized bag. A common pairing is Signature, Atelier, and Petite in one colorway with one crest, which covers the room, the shop, and the VIP arrival. Coastal properties swap the Signature for the Nautical; wellness properties add the Nomad; city hotels lead with the Sovereign or the Pavilion. Quote the family together so the combined quantity reaches a better tier and colors are matched on one proof.
 
 ## Common to all eight
 

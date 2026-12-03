@@ -56,7 +56,7 @@ All four are embroidered on the vamp. Tone-on-tone thread is the luxury default 
 
 ## Color
 
-Every texture is produced in any custom color. White and ivory remain the most specified for their match to linens; a slipper in the property's signature shade hides spa wear better and is a stronger brand moment. The proof confirms the color on the actual fabric, and the same shade can be matched across textures so a Cloud in the suite and a Lattice in the spa read as one program.
+Every texture is produced in any custom color. White and ivory match linens; a slipper in the property's signature shade hides spa wear better and is a stronger brand moment. The proof confirms the color on the actual fabric, and the same shade can be matched across textures so a Cloud in the suite and a Lattice in the spa read as one program.
 
 ## Specifying by program
 

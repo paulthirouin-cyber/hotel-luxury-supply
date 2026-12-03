@@ -12,11 +12,11 @@ answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles
 
 # Custom Hotel & Resort Hats: The Complete Buyer's Guide
 
-A hat is the one branded item a guest wears in public, on the course, at the beach, and in photographs that travel further than any advertisement. It is also the item most often bought rather than gifted, which puts it at the center of a pro shop or boutique. This guide covers the silhouettes, the embroidery decisions, and the practical numbers behind a custom hat program for a hotel, resort, golf property, beach club, or private club.
+A hat is the one branded item a guest wears in public, on the course, at the beach, and in photographs that travel further than any advertisement. Worn away from the property, it sits at the center of a pro shop or boutique. This guide covers the silhouettes, the embroidery decisions, and the practical numbers behind a custom hat program for a hotel, resort, golf property, beach club, or private club.
 
 ## Where hats work on a property
 
-- **Pro shop and golf retail.** A structured golf cap in club colors is the single best-selling branded item at many properties. Tournaments add a second run in the event colorway.
+- **Pro shop and golf retail.** A structured golf cap in club colors carries the crest on the front panel. Tournaments add a second run in the event colorway.
 - **Beach club and pool deck.** Bucket hats and relaxed caps for sun protection, sold at the club or placed in cabanas.
 - **Boutique retail.** A classic cap and a dad hat in a restrained palette, merchandised with totes and sunglasses.
 - **Fitness, marina, and outdoor programs.** Performance caps and trucker hats for guided hikes, tennis, sailing, and mountain properties.
@@ -79,7 +79,7 @@ Production runs **4 to 6 weeks after proof approval**, plus transit. For a tourn
 
 ## Merchandising a hat program
 
-A hat program sells best as a small, coherent family rather than a wall of options. The pattern that works at most properties is three silhouettes in two colorways: one structured cap, one relaxed style, one seasonal or event style. Display one of each colorway, keep the embroidery consistent across styles, and let sizing be handled by adjustable closures. Sunglasses from the [accessories collection](category:accessories) and a tote from the [bags collection](category:bags) complete the shelf.
+A hat program works as a small, coherent family rather than a wall of options. The pattern that works at most properties is three silhouettes in two colorways: one structured cap, one relaxed style, one seasonal or event style. Display one of each colorway, keep the embroidery consistent across styles, and let sizing be handled by adjustable closures. Sunglasses from the [accessories collection](category:accessories) and a tote from the [bags collection](category:bags) complete the shelf.
 
 ## Beyond the catalog
 
@@ -93,7 +93,7 @@ Two things shorten the proofing cycle. First, decide the thread colors before th
 
 ## Common mistakes, and how to avoid them
 
-- **Too many styles at once.** A wall of six silhouettes in four colors dilutes the program and leaves slow sellers. Start with three silhouettes in two colorways and add a seasonal style later.
+- **Too many styles at once.** A wall of six silhouettes in four colors dilutes the program and leaves styles that sit. Start with three silhouettes in two colorways and add a seasonal style later.
 - **Detail that cannot be stitched.** Gradients, hairline type, and photographic marks lose definition in thread. The mockup will show the simplification; approve it rather than fighting it.
 - **Ignoring climate.** A structured twill cap sells on a golf course and sits unsold on a tropical beach. Match fabric and silhouette to where the hat will be worn.
 - **Ordering below the next tier.** At 240 units a program is priced at the 100 tier; at 250 it reaches the next break. Round up when the difference is a handful of caps.

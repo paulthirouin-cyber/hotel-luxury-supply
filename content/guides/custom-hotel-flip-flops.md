@@ -41,7 +41,7 @@ Every style is produced in any custom color. The differences are the foam, the s
 
 **All-over custom print (Canvas).** The printed canvas footbed carries a full-surface design: a repeating pattern, an illustration, a stripe that matches the cabanas, or a map of the property. High-definition printing with a fade-resistant finish keeps the artwork sharp through sun and salt. This is the style for properties with a strong visual identity beyond the logo.
 
-**Sand-print outsole (Impression).** A reversed logo molded into the outsole stamps the property's mark into the sand with every step. It is playful, highly photographed, and the kind of detail guests post. Because a custom mold is tooled for the artwork, this option carries extra set-up time that the concierge confirms in the quote.
+**Sand-print outsole (Impression).** A reversed logo molded into the outsole stamps the property's mark into the sand with every step. The molded mark is reversed so it reads in the sand. Because a custom mold is tooled for the artwork, this option carries extra set-up time that the concierge confirms in the quote.
 
 ## Foam and comfort
 

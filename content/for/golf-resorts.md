@@ -15,7 +15,7 @@ answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, 
 
 # Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
 
-A golf property has three places where branded goods do real work: the pro shop, where the cap is the best-selling item on the floor; the member program, where a gift at renewal or a welcome at joining carries the club's standing; and the course itself, where the cart bottle, the locker-room amenity, and the umbrella at the first tee are the quiet signs of a property that has thought about its guests. This page covers what golf resorts and private clubs commission from HL Supply for each of the three, how to run them as one collection, and the quantities and timelines that fit a golf season.
+A golf property has three places where branded goods do real work: the pro shop, where a structured cap carries the club crest; the member program, where a gift at renewal or a welcome at joining carries the club's standing; and the course itself, where the cart bottle, the locker-room amenity, and the umbrella at the first tee are the quiet signs of a property that has thought about its guests. This page covers what golf resorts and private clubs commission from HL Supply for each of the three, how to run them as one collection, and the quantities and timelines that fit a golf season.
 
 ## Three surfaces, one collection
 
@@ -78,7 +78,7 @@ Hats and leather goods start at 100 units, bags and bottles at 200. A club's sho
 
 Brief 10 to 12 weeks before opening day or the member renewal date. Production takes 4 to 6 weeks after proof approval, and artwork and proofing come before that.
 
-### Which cap sells best in a pro shop?
+### Which cap fits a pro shop?
 
 The Fairway Golf Cap: performance twill, structured front panels for a crisp crest, and a stay-dry headband. The Regent Classic Cap is the dressier alternative and the usual member-gift cap.
 

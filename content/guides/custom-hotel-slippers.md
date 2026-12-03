@@ -12,7 +12,7 @@ answer: Custom hotel slippers are embroidered spa and suite slippers in plush te
 
 # Custom Hotel Slippers: The Complete Buyer's Guide
 
-Slippers are the amenity guests remember after checkout. They are worn at the most private moments of a stay, in the spa, after a bath, at turndown, and they are the one item almost every guest takes home. That makes them the most repeated expression of a property's identity, and the one where a cheap pair does the most damage. This guide covers the four textures in the HL Supply collection, the embroidery decisions, the quantities a property-wide program needs, and how to schedule it.
+Slippers are worn at the most private moments of a stay, in the spa, after a bath, and at turndown. They are also the pair a guest can pack. That makes the texture and the mark part of the property's identity, and a poor pair works against it. This guide covers the four textures in the HL Supply collection, the embroidery decisions, the quantities a property-wide program needs, and how to schedule it.
 
 ## Where slippers work on a property
 
@@ -54,7 +54,7 @@ Logos are embroidered on the vamp, the upper that faces the guest when the slipp
 
 ## Color
 
-Every style is produced in any custom color. White and ivory remain the most specified because they read as clean and match linens, but a slipper in the property's signature shade, a deep green, a navy, a sand, is a stronger brand moment and hides wear better in the spa. The proof confirms the color on the actual fabric.
+Every style is produced in any custom color. White and ivory read as clean and match linens, but a slipper in the property's signature shade, a deep green, a navy, a sand, is a stronger brand moment and hides wear better in the spa. The proof confirms the color on the actual fabric.
 
 ## Minimums, tiers, and sizing a program
 
