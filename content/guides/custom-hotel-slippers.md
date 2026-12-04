@@ -7,7 +7,7 @@ keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers
 published: 2026-10-20
 updated: 2026-10-20
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
-answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround varies by item and is confirmed with your quote. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
+answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround is typically 20 to 30 days. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
 
 # Custom Hotel Slippers: The Complete Buyer's Guide
@@ -62,7 +62,7 @@ Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are 
 
 ## Timelines and staged deliveries
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Because volumes are large, a project lead can plan staged deliveries so the property receives stock as it is needed rather than warehousing a season at once; note the preference and the restocking rhythm in the quote. The [process page](page:process) lays out each milestone.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. Because volumes are large, a project lead can plan staged deliveries so the property receives stock as it is needed rather than warehousing a season at once; note the preference and the restocking rhythm in the quote. The [process page](page:process) lays out each milestone.
 
 ## Packaging and presentation
 
@@ -118,4 +118,4 @@ Yes. The collection is designed for spa, suite, and wellness use: anti-slip sole
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote.

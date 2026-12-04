@@ -67,6 +67,15 @@
 
   function asset(p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; }
 
+  // A woven tote is a tote whose name, type, material, or slug says "woven".
+  // The Atelier (hand-woven vegan leather) is the only one. A woven slipper
+  // sole, a woven leash, or a woven rope toy is not a tote.
+  function isWovenTote(o) {
+    var tote = o.category === "bags" || /tote/i.test(o.name || "") || /tote/i.test(o.type || "") || /tote/i.test(o.slug || "");
+    var woven = /woven/i.test([o.name, o.type, o.material, o.slug].join(" "));
+    return !!(tote && woven);
+  }
+
   function make(o) {
     var pub = PUBLISHED[o.slug] || null;
     var tiers = pub && pub.tiers
@@ -80,7 +89,7 @@
       { label: "Dimensions", value: o.dimensions || "Confirmed at proofing" },
       { label: "Features", value: o.features.join(" \u00b7 ") },
       { label: "Packaging", value: "Individual wrap; custom gift packaging available" },
-      { label: "Lead time", value: "Confirmed with your quote" }
+      { label: "Lead time", value: isWovenTote(o) ? "About 60 days" : "20 to 30 days" }
     ];
     return {
       id: o.ref,

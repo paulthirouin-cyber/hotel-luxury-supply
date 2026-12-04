@@ -124,9 +124,9 @@ window.HL_PAGES = (function () {
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on the quantity tiers for each piece.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
-      "Production begins once you approve the proof. Turnaround depends on the item, its materials and the quantity, and we confirm it with your quote before you commit.",
+      "Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.",
       "Your part: proof approval. Ours: production, quality review, and updates from your project lead.",
-      "timing varies by item and is confirmed with your quote"],
+      "typically 20 to 30 days; woven totes about 60 days"],
     ["IV", "Deliver", "Arrive at the property",
       "Goods are packed individually, with custom gift packaging where specified, and shipped to the destination named in your quote. Staged deliveries can be planned for large amenity programs.",
       "Your part: the delivery address and any receiving requirements. Ours: logistics coordination and confirmation.",
@@ -161,8 +161,8 @@ window.HL_PAGES = (function () {
       crumbs("Process") +
       hero("Hotel Luxury Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one project lead. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
-      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Turnaround</dt><dd>varies by item, confirmed with your quote</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">Hotel Luxury Supply’s process runs Begin, Design, Make, Deliver. Turnaround varies by item and is confirmed with your quote; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Turnaround</dt><dd>typically 20 to 30 days; woven totes about 60 days</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
+      '<p class="category-answer">Hotel Luxury Supply’s process runs Begin, Design, Make, Deliver. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -171,7 +171,7 @@ window.HL_PAGES = (function () {
       "<tbody>" +
       "<tr><th scope=\"row\">Brief</th><td>Direction, quantity, and artwork shared with a project lead</td><td>Day one</td></tr>" +
       "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, materials, and packaging confirmed</td><td>Confirmed with your quote</td></tr>" +
-      "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>Production: timing varies by item and is confirmed with your quote.</td></tr>" +
+      "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>Typically 20 to 30 days; woven totes about 60 days.</td></tr>" +
       "<tr><th scope=\"row\">Delivery</th><td>Shipping to the destination in your quote</td><td>Quoted per destination</td></tr>" +
       "</tbody></table>" +
       "<p class=\"page-note\">For an opening, a tournament, or a seasonal launch, share the date in your quote or bespoke request and your project lead will build the schedule backwards from it.</p>" +
@@ -455,7 +455,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Sharing With Third Parties",
-          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Form Delivery:</strong> Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to a project lead by email. The service that hosts this website processes that data only on our behalf.</li><li><strong>Advertising Measurement:</strong> When a quote request is successfully submitted, Google Ads (Google LLC, <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>) records that conversion so we can measure advertising, without receiving the contents of the form.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
+          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Form Delivery:</strong> Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to a project lead by email. The service that hosts this website processes that data only on our behalf.</li><li><strong>Advertising Measurement:</strong> This website uses Google Ads tags (Google LLC, <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>) on its pages to measure how well our advertising works, including when a quote request is submitted. Google may set cookies for this purpose but does not receive the contents of any form. For visitors in the EEA, the UK and Switzerland, and for browsers sending a Global Privacy Control signal, advertising cookies are off by default.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
         ],
         [
           "Data Retention and Security",
@@ -506,7 +506,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Timelines and Force Majeure",
-          "<ul><li><strong>Standard Lead Time:</strong> Our estimated production timeline is approximately 4 to 6 weeks after you approve your sample and pay your deposit. This is a good-faith estimate, not a guarantee.</li><li><strong>Rush Orders:</strong> If a guaranteed date is agreed upon in writing, it is subject to your timely email approvals. Every 24-hour delay in your response may add 24 hours to the guarantee.</li><li><strong>Uncontrollable Events:</strong> We are not liable for delays caused by customs inspections, international holidays, or global logistics disruptions.</li></ul>"
+          "<ul><li><strong>Standard Lead Time:</strong> Our estimated production timeline is typically 20 to 30 days for most orders, and about 60 days for woven totes, after you approve your sample and pay your deposit. This is a good-faith estimate, not a guarantee.</li><li><strong>Rush Orders:</strong> If a guaranteed date is agreed upon in writing, it is subject to your timely email approvals. Every 24-hour delay in your response may add 24 hours to the guarantee.</li><li><strong>Uncontrollable Events:</strong> We are not liable for delays caused by customs inspections, international holidays, or global logistics disruptions.</li></ul>"
         ],
         [
           "Governing Law and Jurisdiction",
@@ -529,7 +529,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "How We Use Cookies",
-          "<ul><li><strong>Necessary Cookies:</strong> Vital for the site to function, navigating the site, using the quote and request forms, and keeping your quote selections in your session.</li><li><strong>Functional Cookies:</strong> Remember your preferences for a more personalized experience.</li><li><strong>Analytics Cookies:</strong> Help us understand how visitors find us (e.g., via search or social media), so we can improve the site and manage production capacity.</li><li><strong>Marketing/Targeting Cookies:</strong> May show you relevant advertisements after you leave our site. We do not sell your cookie data to third-party data brokers.</li></ul>"
+          "<ul><li><strong>Necessary Cookies:</strong> Vital for the site to function, navigating the site, using the quote and request forms, and keeping your quote selections in your session.</li><li><strong>Functional Cookies:</strong> Remember your preferences for a more personalized experience.</li><li><strong>Analytics Cookies:</strong> Help us understand how visitors find us (e.g., via search or social media), so we can improve the site and manage production capacity.</li><li><strong>Marketing/Targeting Cookies:</strong> May show you relevant advertisements after you leave our site. We do not sell your cookie data to third-party data brokers.</li><li><strong>Advertising Measurement:</strong> This website uses Google Ads tags (Google LLC, <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>) on its pages to measure how well our advertising works, including when a quote request is submitted. Google may set cookies for this purpose but does not receive the contents of any form. For visitors in the EEA, the UK and Switzerland, and for browsers sending a Global Privacy Control signal, advertising cookies are off by default.</li></ul>"
         ],
         [
           "International Data Flow",
@@ -572,7 +572,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Timeline and Estimated Delivery",
-          "<ul><li><strong>4 to 6 Week Window:</strong> Our stated production time of approximately 4 to 6 weeks is a good-faith estimate, not a contractual guarantee.</li><li><strong>Force Majeure:</strong> We are not liable for delays caused by customs inspections, international holidays, flight cancellations, or global logistics disruptions.</li></ul>"
+          "<ul><li><strong>Typical Lead Time:</strong> Our stated production time is typically 20 to 30 days for most orders, and about 60 days for woven totes. This is a good-faith estimate, not a contractual guarantee.</li><li><strong>Force Majeure:</strong> We are not liable for delays caused by customs inspections, international holidays, flight cancellations, or global logistics disruptions.</li></ul>"
         ],
         [
           "Product Classification",
@@ -689,7 +689,7 @@ window.HL_PAGES = (function () {
     process: {
       path: "/process/",
       title: "How It Works: Begin, Design, Make, Deliver | HL Supply",
-      description: "How Hotel Luxury Supply makes custom hotel products: brief, mockup and proof, then a turnaround confirmed with your quote.",
+      description: "How Hotel Luxury Supply makes custom hotel products: brief, mockup and proof, then 20 to 30 days, or about 60 days for woven totes.",
       keywords: ["custom hotel products process", "how to order custom hotel amenities", "custom merchandise lead time"],
       schemaType: "WebPage",
       crumb: "Process",
