@@ -66,7 +66,7 @@ window.HL_PAGES = (function () {
     return (
       crumbs("About") +
       hero("HL Supply / The Design Studio", "Bespoke product design and development for luxury hospitality.",
-        "HL Supply partners with five-star resorts, luxury hotel groups, and independent boutique properties to create guest goods that feel inherently connected to the place they come from.") +
+        "HL Supply partners with five-star resorts, luxury hotel groups, and independent boutique properties to create custom hotel supplies that feel inherently connected to the place they come from.") +
       '<div class="guide-layout"><aside class="guide-toc"><nav aria-label="On this page"><span class="eyebrow">On this page</span><ol>' +
       '<li><a href="#who-we-are">Who we are</a></li><li><a href="#philosophy">Our philosophy</a></li><li><a href="#starting-point">The catalog is a starting point</a></li><li><a href="#approach">Our approach to luxury</a></li><li><a href="#what-we-bring">What we bring</a></li><li><a href="#how-we-work">How we work</a></li>' +
       '</ol></nav></aside>' +
@@ -419,7 +419,7 @@ window.HL_PAGES = (function () {
   /* ================= legal (ported 2026-12-03 from customhotelslippers.com, same company, same terms) ================= */
 
   // Every legal page is rendered from this table so the six documents share one layout. Effective date and the
-  // company block are identical across the HL Supply sites; product wording covers the full guest-goods range.
+  // company block are identical across the HL Supply sites; product wording covers the full hotel-supplies range.
   var LEGAL_EFFECTIVE = "Effective January 2026";
   var LEGAL = {
     "privacy": {
@@ -437,7 +437,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Purpose of Processing",
-          "<p>We process your data exclusively for the following business purposes:</p><ul><li><strong>Order Fulfillment:</strong> Designing, proofing, and manufacturing custom branded guest goods.</li><li><strong>Logistics:</strong> Coordinating production and shipping to your destination.</li><li><strong>Quality Control:</strong> Verifying sample photos against your approved logo artwork.</li><li><strong>Legal Compliance:</strong> Satisfying tax, import, and trade regulations in the applicable jurisdictions.</li></ul>"
+          "<p>We process your data exclusively for the following business purposes:</p><ul><li><strong>Order Fulfillment:</strong> Designing, proofing, and manufacturing custom branded hotel supplies.</li><li><strong>Logistics:</strong> Coordinating production and shipping to your destination.</li><li><strong>Quality Control:</strong> Verifying sample photos against your approved logo artwork.</li><li><strong>Legal Compliance:</strong> Satisfying tax, import, and trade regulations in the applicable jurisdictions.</li></ul>"
         ],
         [
           "International Data Transfers",
@@ -471,7 +471,7 @@ window.HL_PAGES = (function () {
     },
     "terms": {
       "h1": "Terms of Service",
-      "lede": "The terms that govern quotes, approvals, deposits, production, and delivery of custom guest goods from HL Supply LLC.",
+      "lede": "The terms that govern quotes, approvals, deposits, production, and delivery of custom hotel supplies from HL Supply LLC.",
       "intro": "<p>Welcome to HL Supply LLC. By placing an order, submitting a logo, or approving a design, you agree to be bound by the following Terms of Service. These terms protect both the integrity of your custom products and the operations of our Delaware-registered business.</p>",
       "sections": [
         [
@@ -670,7 +670,7 @@ window.HL_PAGES = (function () {
     about: {
       path: "/about/",
       title: "About HL Supply: Bespoke Hospitality Design Studio",
-      description: "HL Supply designs, develops, and supplies bespoke branded guest goods for luxury hotels, resorts, private clubs, and spas. Our story, philosophy, and approach to luxury.",
+      description: "HL Supply designs custom products for luxury hotels, resorts, private clubs, and spas.",
       keywords: ["bespoke hospitality products", "luxury hotel merchandise supplier", "hotel product design studio"],
       schemaType: "AboutPage",
       crumb: "About",
@@ -698,7 +698,7 @@ window.HL_PAGES = (function () {
     lookbook: {
       path: "/lookbook/",
       title: "The HL Supply Lookbook: Custom Hotel Amenities PDF",
-      description: "Download the HL Supply lookbook: custom guest goods across eight categories and five collections for hotels, resorts, and clubs, with minimums, methods, and lead times.",
+      description: "Download the HL Supply lookbook: custom hotel supplies across eight categories and five collections, with minimums, methods, and lead times.",
       keywords: ["hotel amenities lookbook", "custom hotel products catalog pdf", "hotel merchandise catalog"],
       schemaType: "WebPage",
       crumb: "Lookbook",
@@ -708,7 +708,7 @@ window.HL_PAGES = (function () {
     privacy: {
       path: "/privacy/",
       title: "Privacy Policy | HL Supply",
-      description: "How HL Supply LLC collects, uses, and protects your personal information when you request quotes, mockups, and custom guest goods through hotelluxurysupply.com.",
+      description: "How HL Supply LLC collects, uses, and protects personal information when you request quotes, mockups, and custom hotel supplies on hotelluxurysupply.com.",
       schemaType: "WebPage",
       crumb: "Privacy Policy",
       noindex: true,
@@ -717,7 +717,7 @@ window.HL_PAGES = (function () {
     terms: {
       path: "/terms/",
       title: "Terms of Service | HL Supply",
-      description: "The terms governing custom guest-goods orders from HL Supply LLC: approvals, deposits, cancellations, quality claims, color standards, shipping, and governing law.",
+      description: "Terms for custom hotel supply orders from HL Supply LLC: approvals, deposits, cancellations, quality claims, color standards, shipping, and governing law.",
       schemaType: "WebPage",
       crumb: "Terms of Service",
       noindex: true,
@@ -753,7 +753,7 @@ window.HL_PAGES = (function () {
     "refund-return-policy": {
       path: "/refund-return-policy/",
       title: "Refund & Return Policy | HL Supply",
-      description: "How HL Supply LLC handles deposits, cancellations, and quality claims on custom guest goods: approval before deposit, reporting windows, defects, and remedies.",
+      description: "Deposits, cancellations, and quality claims on custom hotel supplies: approval before deposit, reporting windows, defects, and remedies.",
       schemaType: "WebPage",
       crumb: "Refund & Return Policy",
       noindex: true,
