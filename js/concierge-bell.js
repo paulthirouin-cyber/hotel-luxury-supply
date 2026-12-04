@@ -32,7 +32,7 @@
     "    </div>" +
     '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. The concierge replies with a direction and the questions that shape it.</p>' +
     '    <div class="cbell-divider" aria-hidden="true"></div>' +
-    '    <form class="cbell-form" id="cbellForm" novalidate>' +
+    '    <form class="cbell-form" id="cbellForm" data-clarity-mask="true" novalidate>' +
     '      <div class="cbell-field">' +
     '        <label for="cbellName">Name</label>' +
     '        <input id="cbellName" name="name" type="text" autocomplete="name" required />' +

@@ -213,7 +213,7 @@ window.HL_PAGES = (function () {
       "  </aside>" +
       '  <section class="qcard contact-form" aria-labelledby="contactFormTitle">' +
       '    <h2 id="contactFormTitle">Send a request</h2>' +
-      '    <form id="contactForm" class="qd-form" novalidate>' +
+      '    <form id="contactForm" class="qd-form" data-clarity-mask="true" novalidate>' +
       '      <div class="qd-field" data-field="name"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required /></div>' +
       '      <div class="qd-field" data-field="email"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required /></div>' +
       '      <div class="qd-field" data-field="phone"><label for="cf-phone">Phone <span class="qd-optional">(optional)</span></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" /></div>' +
@@ -326,7 +326,7 @@ window.HL_PAGES = (function () {
       "  </aside>" +
       '  <section class="qcard contact-form" aria-labelledby="lookbookFormTitle">' +
       '    <h2 id="lookbookFormTitle">Download the lookbook</h2>' +
-      '    <form id="lookbookForm" class="qd-form" novalidate>' +
+      '    <form id="lookbookForm" class="qd-form" data-clarity-mask="true" novalidate>' +
       '      <div class="qd-field" data-field="name"><label for="lb-name">Name</label><input id="lb-name" name="name" type="text" autocomplete="name" required /></div>' +
       '      <div class="qd-field" data-field="email"><label for="lb-email">Work email</label><input id="lb-email" name="email" type="email" autocomplete="email" required /></div>' +
       '      <div class="qd-field qd-field--wide" data-field="property"><label for="lb-property">Property / Company <span class="qd-optional">(optional)</span></label><input id="lb-property" name="property" type="text" autocomplete="organization" /></div>' +
@@ -455,7 +455,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Sharing With Third Parties",
-          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Form Delivery:</strong> Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to a project lead by email. The service that hosts this website processes that data only on our behalf.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
+          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Form Delivery:</strong> Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to a project lead by email. The service that hosts this website processes that data only on our behalf.</li><li><strong>Site Improvement:</strong> How visitors use these pages (clicks, scrolls, and session replays, with form fields masked) is collected by Microsoft Clarity (Microsoft Corporation, <a href=\"https://privacy.microsoft.com/en-us/privacystatement\">https://privacy.microsoft.com/en-us/privacystatement</a>) so we can improve the site.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
         ],
         [
           "Data Retention and Security",

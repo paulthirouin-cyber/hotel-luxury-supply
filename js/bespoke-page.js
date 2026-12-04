@@ -139,7 +139,7 @@ window.HLBespokePage = (function () {
       '    <span class="qdrop__sub">' + esc(helper) + "</span>" +
       '    <input type="file" id="' + id + '" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
-      '  <ul class="qfiles" id="' + id + 'List" aria-label="' + esc(label) + ' files"></ul>' +
+      '  <ul class="qfiles" id="' + id + 'List" data-clarity-mask="true" aria-label="' + esc(label) + ' files"></ul>' +
       "</div>"
     );
   }
@@ -260,7 +260,7 @@ window.HLBespokePage = (function () {
       '    <h2>Start a Bespoke Project</h2>' +
       '    <p class="qcard__intro">Tell us about the property, the guest moment, and the piece you imagine. The design studio replies with a direction, a material path, and what it would take to make.</p>' +
       contextChipHTML() +
-      '    <div class="qd-form bform__grid">' +
+      '    <div class="qd-form bform__grid" data-clarity-mask="true">' +
       inputHTML("name", "Name", true) +
       inputHTML("email", "Email", true, "email") +
       inputHTML("phone", "Phone", false, "tel") +
