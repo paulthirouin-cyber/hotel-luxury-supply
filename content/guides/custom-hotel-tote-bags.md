@@ -7,7 +7,7 @@ keywords: custom hotel tote bags, branded resort totes, custom beach bags for re
 published: 2026-10-20
 updated: 2026-10-20
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
-answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. HL Supply offers eight tote styles from 200 units, each with quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
+answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. HL Supply offers eight tote styles from 200 units, each with quantity tiers on the product page. Turnaround varies by item and is confirmed with your quote. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---
 
 # Custom Hotel Tote Bags: The Complete Buyer's Guide
@@ -77,7 +77,7 @@ Every tote style starts at **200 units**. Quantity tiers and unit prices are on 
 
 ## Timelines
 
-Plan on **4 to 6 weeks of production after proof approval**, plus transit to the property. The proof is the gate: artwork delays are the usual reason a tote program misses an opening. A realistic schedule for a seasonal launch looks like this.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to the property. The proof is the gate: artwork delays are the usual reason a tote program misses an opening. A realistic schedule for a seasonal launch looks like this.
 
 | Milestone | What happens | Timing |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Every HL Supply tote style starts at 200 units. Quantity tiers and unit prices a
 
 ### How long do custom totes take to produce?
 
-Allow 4 to 6 weeks of production after proof approval, plus transit to your property. Artwork readiness is the biggest factor in the overall schedule, so share logo files with the quote.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to your property. Artwork readiness is the biggest factor in the overall schedule, so share logo files with the quote.
 
 ### Which tote is best for a hotel boutique?
 

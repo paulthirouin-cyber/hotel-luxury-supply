@@ -10,7 +10,7 @@ categories: hats, bags, bottles, leather-goods, accessories
 published: 2026-10-20
 updated: 2026-10-21
 summary: Pro shop retail, member gifts, and the on-course amenity program, briefed as one collection that looks like the club rather than a sponsor.
-answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. HL Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page and a 4-to-6 week production window after proof approval, so a season's collection is briefed in winter and on the shelf by opening day.
+answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. HL Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround varies by item and is confirmed with your quote, so a season's collection is briefed in winter and on the shelf by opening day.
 ---
 
 # Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
@@ -49,7 +49,7 @@ A pro shop season, a member program, and an amenity restock each sit on the cata
 
 ## Timeline for a golf season
 
-Production runs 4 to 6 weeks after proof approval, plus transit. Working backwards from opening day or the member renewal date:
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Working backwards from opening day or the member renewal date:
 
 | Milestone | What happens | Timing |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Hats and leather goods start at 100 units, bags and bottles at 200. A club's sho
 
 ### How far ahead should a season's collection be ordered?
 
-Brief 10 to 12 weeks before opening day or the member renewal date. Production takes 4 to 6 weeks after proof approval, and artwork and proofing come before that.
+Brief 10 to 12 weeks before opening day or the member renewal date. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. Artwork and proofing come before that.
 
 ### Which cap fits a pro shop?
 

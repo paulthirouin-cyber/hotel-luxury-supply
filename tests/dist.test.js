@@ -1001,14 +1001,35 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   const files = walkDist(DIST, []);
   const hits = files.filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
   t.ok(hits.length === 0, "dist has no [NEEDS PAUL] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
-  const legal = /\/(privacy|terms|cookie-policy|disclaimers|accessibility|refund-return-policy)\/index\.html$/;
-  // The bags meta still says this, on purpose, until PR #19 changes it.
-  const bagsMeta = "MOQ 200 units, 4\u20136 weeks.";
-  const blanket = files.filter((file) => {
-    if (legal.test(file)) return false;
-    return /4[\u2013-]6 weeks/.test(fs.readFileSync(file, "utf8").split(bagsMeta).join(""));
+  const legalPage = /\/(privacy|terms|cookie-policy|disclaimers|accessibility|refund-return-policy)\/index\.html$/;
+  // Kept on purpose: bags meta (PR #19), opening guidance, and briefing windows that are not a production figure.
+  const allowedPhrases = [
+    "MOQ 200 units, 4\u20136 weeks.",
+    "12 to 16 weeks",
+    "14 to 16 weeks",
+    "14\u201316 weeks",
+    "14-16 weeks",
+    "10 to 12 weeks"
+  ];
+  const legalSourcePhrases = [
+    "approximately 4 to 6 weeks after you approve your sample and pay your deposit",
+    "approximately 4 to 6 weeks is a good-faith estimate",
+    "4 to 6 Week Window"
+  ];
+  function leadTimeHits(file, text) {
+    if (legalPage.test(file)) return [];
+    if (/\/js\/pages\.js$/.test(file)) legalSourcePhrases.forEach((s) => { text = text.split(s).join(""); });
+    allowedPhrases.forEach((s) => { text = text.split(s).join(""); });
+    return text.match(/\b(?:\d+\s+to\s+\d+\s+weeks?|4[\u2013-]6\s+weeks?|4-to-6\s+weeks?)\b/gi) || [];
+  }
+  const blanket = [];
+  files.forEach((file) => {
+    const hits = leadTimeHits(file, fs.readFileSync(file, "utf8"));
+    if (hits.length) blanket.push(path.relative(DIST, file) + " (" + hits.slice(0, 3).join("; ") + ")");
   });
-  t.ok(blanket.length === 0, "no 4–6 weeks outside the legal pages and the bags meta" + (blanket.length ? ": " + blanket.slice(0, 8).map((f) => path.relative(DIST, f)).join(", ") : ""));
+  const lookbookHits = leadTimeHits("scripts/lookbook.js", fs.readFileSync(path.join(ROOT, "scripts/lookbook.js"), "utf8"));
+  if (lookbookHits.length) blanket.push("scripts/lookbook.js (" + lookbookHits.join("; ") + ")");
+  t.ok(blanket.length === 0, "no blanket week-range outside legal pages, the bags meta, and the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

@@ -10,7 +10,7 @@ categories: bags, bottles, hats, accessories, leather-goods
 published: 2026-10-20
 updated: 2026-10-21
 summary: Kits for the groups a property hosts, built from its own collection so they feel like the property, carry the group quietly, and survive the flight home.
-answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. HL Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250, produced in 4 to 6 weeks after proof approval, which fits most event lead times.
+answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. HL Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround varies by item and is confirmed with your quote.
 ---
 
 # Custom Welcome Kits for Groups and Retreats at Your Property
@@ -41,7 +41,7 @@ Retreat and event groups typically run 50 to 300 people, which sits at or just a
 
 ## Timeline for an event date
 
-Production runs 4 to 6 weeks after proof approval, plus transit. Working backwards from the event:
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Working backwards from the event:
 
 | Milestone | What happens | Timing before the event |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Yes. The property's crest takes the standard position and the group's mark sits 
 
 ### How far ahead should an event kit be ordered?
 
-Brief 10 to 12 weeks before the event. Production takes 4 to 6 weeks after proof approval; pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before the event. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. Pieces using the property's existing crest proof fastest.
 
 ### Which pieces do guests actually keep?
 

@@ -10,7 +10,7 @@ categories: bags, hats, leather-goods, accessories, bottles
 published: 2026-10-21
 updated: 2026-10-21
 summary: Room drops and welcome kits that look like the property, carry the program quietly, and fit an incentive group's size and timeline.
-answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. HL Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200, produced in 4 to 6 weeks after proof approval, which fits the planning window of most incentive programs.
+answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. HL Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround varies by item and is confirmed with your quote.
 ---
 
 # Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs
@@ -50,7 +50,7 @@ Incentive groups typically run 50 to 250 qualifiers plus partners and staff, whi
 
 ## Timeline for a program date
 
-Production runs 4 to 6 weeks after proof approval, plus transit to the property. Working backwards from the arrival date:
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to the property. Working backwards from the arrival date:
 
 | Milestone | What happens | Timing before arrival |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The property's crest takes the standard position and the sponsor's mark sits sma
 
 ### How far ahead should an incentive program brief its gifts?
 
-Brief 10 to 12 weeks before arrival. Production takes 4 to 6 weeks after proof approval; pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. Pieces using the property's existing crest proof fastest.
 
 ### Who assembles the room drops?
 

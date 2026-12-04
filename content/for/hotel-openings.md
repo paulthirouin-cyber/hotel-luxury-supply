@@ -10,7 +10,7 @@ categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
 updated: 2026-10-20
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
-answer: A hotel opening collection is the first set of branded guest goods a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. HL Supply produces each in 4 to 6 weeks after proof approval, with minimums from 100 units for leather goods and hats to 1,000 pairs for slippers, so the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
+answer: A hotel opening collection is the first set of branded guest goods a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround varies by item and is confirmed with your quote. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---
 
 # Custom Guest Goods for Hotel Openings and Renovations
@@ -37,7 +37,7 @@ An opening order is sized from keys, room types, and spares rather than guesses.
 
 ## The pre-opening timeline
 
-Production runs 4 to 6 weeks after proof approval, plus transit, and an opening has more pieces to proof than any other program. A workable schedule:
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit, and an opening has more pieces to proof than any other program. A workable schedule:
 
 | Milestone | What happens | Timing before first guest |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Openings are where bespoke pieces usually begin: a key fob, a do-not-disturb sig
 
 ### How far before opening should guest goods be ordered?
 
-Brief 14 to 16 weeks before the first guest. Production takes 4 to 6 weeks after proof approval, and an opening has many pieces to mock up and proof first.
+Brief 14 to 16 weeks before the first guest. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. An opening has many pieces to mock up and proof first.
 
 ### What should a new hotel order first?
 

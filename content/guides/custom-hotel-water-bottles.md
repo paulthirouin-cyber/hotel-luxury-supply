@@ -7,7 +7,7 @@ keywords: custom hotel water bottles, branded insulated bottles for resorts, las
 published: 2026-10-20
 updated: 2026-10-20
 summary: Sizes, insulation, laser etching, and the programs (suite, spa, fitness, retail) that make a custom bottle worth its place on the nightstand.
-answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. HL Supply offers four bottle styles from 200 units, with quantity tiers from that minimum, produced in 4 to 6 weeks after proof approval. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
+answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. HL Supply offers four bottle styles from 200 units, with quantity tiers from that minimum. Turnaround varies by item and is confirmed with your quote. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
 ---
 
 # Custom Hotel Water Bottles: The Complete Buyer's Guide
@@ -66,7 +66,7 @@ Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,0
 
 ## Timelines
 
-Production takes **4 to 6 weeks after proof approval**, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
 
 ## Packaging and the suite presentation
 
@@ -118,4 +118,4 @@ Yes. Every style is produced in any custom color. Share Pantone references with 
 
 ### How long does production take?
 
-Allow 4 to 6 weeks after proof approval, plus transit. Custom gift packaging is available and quoted alongside the bottles.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Custom gift packaging is available and quoted alongside the bottles.

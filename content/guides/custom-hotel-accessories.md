@@ -7,7 +7,7 @@ keywords: custom hotel accessories, branded resort accessories, hotel guest amen
 published: 2026-10-20
 updated: 2026-10-20
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
-answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. HL Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page, produced in 4 to 6 weeks after proof approval. They work best specified as sets: a suite set, a pool set, and a wellness set.
+answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. HL Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page. Turnaround varies by item and is confirmed with your quote. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
 
 # Custom Hotel Guest Accessories: The Complete Buyer's Guide
@@ -75,7 +75,7 @@ Minimums depend on the item: the yoga mat starts at **100** units, the umbrella 
 
 ## Timelines
 
-Production takes **4 to 6 weeks after proof approval**, plus transit. Sets are produced together and shipped together unless staged deliveries are requested. The [process page](page:process) shows each milestone; share the opening, season, or retreat date in the quote notes.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Sets are produced together and shipped together unless staged deliveries are requested. The [process page](page:process) shows each milestone; share the opening, season, or retreat date in the quote notes.
 
 ## Packaging and presentation
 
@@ -123,4 +123,4 @@ Yes. The Solace sleep mask and Clarity lens cloth in a Petite mini tote is a fre
 
 ### How long does production take?
 
-Allow 4 to 6 weeks after proof approval, plus delivery to the property. Custom packaging is available and quoted with the pieces.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery to the property. Custom packaging is available and quoted with the pieces.
