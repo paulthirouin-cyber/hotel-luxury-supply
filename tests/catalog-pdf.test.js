@@ -143,6 +143,8 @@ for (const p of PRODS) {
   const listLines = pg.runs.filter((r) => r.size === 8.4 && /·/.test(r.text));
   t.ok(listLines.every((r) => !/·\s*$/.test(r.text) && !/^\s*·/.test(r.text)), p.slug + ": no list line starts or ends on a hanging dot");
   t.ok(f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel)), p.slug + ": minimum order");
+  const lead = spec("Lead time");
+  t.ok(lead && f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel + "Lead time " + lead.charAt(0).toLowerCase() + lead.slice(1))), p.slug + ": its own lead time, as on its product page (" + lead + ")");
   t.ok(f.includes(flat("USD PER " + (p.unitLabel === "pairs" ? "PAIR" : "UNIT"))), p.slug + ": prices are labelled per " + (p.unitLabel === "pairs" ? "pair" : "unit"));
   // the ladder, in order: quantity then price, the last quantity marked "+"
   const ladder = p.tiers.map((tier, i) => qty(tier.qty) + (i === p.tiers.length - 1 && p.tiers.length > 1 ? "+" : "") + money(tier.price)).join("");
@@ -224,9 +226,11 @@ CATS.forEach((c, i) => {
   const welcome = P[1];
   t.ok(welcome.flat.includes(flat("We don’t simply put hotel names on products. We help hotels create products worthy of carrying their names.")), "welcome: the essence line");
   t.ok(welcome.runs.some((r) => r.font === "F3" && r.text === "your"), "welcome: the headline keeps its one italic word");
-  t.ok(welcome.flat.includes(flat("Final pricing")) && welcome.flat.includes(flat("Shipping and any applicable duties are quoted separately with your quote.")) && welcome.flat.includes(flat("Turnaround varies by item and is confirmed with your quote.")), "welcome: pricing is preliminary, shipping is separate, lead time is confirmed with the quote");
-  const process = P.find((p) => p.flat.includes(flat("FROM IDEA TO PROPERTY-READY GOODS")));
   const steps = (() => { const dom = new JSDOM("<!DOCTYPE html><html><body></body></html>", { runScripts: "outside-only", url: "https://test.local/" }); ["js/routes.js", "js/pages.js"].forEach((f) => dom.window.eval(read(f))); return dom.window.HL_PAGES.__steps.map((s) => s.slice()); })();
+  const make = steps.find((s) => s[1] === "Make");
+  t.ok(welcome.flat.includes(flat("Final pricing")) && welcome.flat.includes(flat("Shipping and any applicable duties are quoted separately with your quote.")), "welcome: pricing is preliminary and shipping is separate");
+  t.ok(make && /\d+ to \d+ days/.test(make[3]) && welcome.flat.includes(flat("Lead time " + make[3])), "welcome: the lead time is the sentence of the site's process page, word for word");
+  const process = P.find((p) => p.flat.includes(flat("FROM IDEA TO PROPERTY-READY GOODS")));
   t.ok(steps.length === 4 && steps.every((s) => process.flat.includes(flat(s[0] + " " + s[1].toUpperCase() + " " + s[2] + " " + s[3]))), "process: the four steps are the ones on the site, word for word");
   const bespoke = P.find((p) => p.flat.includes(flat("CURATED SETS BY GUEST MOMENT")));
   t.ok(COLS.every((c) => nodot(bespoke.flat).includes(nodot(c.name + c.products.map((s) => bare(PRODS.find((p) => p.slug === s).name)).join(""))) && bespoke.links.some((l) => l.uri === SITE + "/collections/" + c.slug + "/")), "collections: each with its pieces and a link to its page");

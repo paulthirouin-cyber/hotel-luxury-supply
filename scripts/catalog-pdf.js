@@ -258,12 +258,16 @@ function compose(data, pageOf) {
     y = 502;
     draw(doc, up("How to read this catalog"), M, y, S.eyebrow);
     draw(doc, "Six things to know before the first page", M, y + 30, { font: F.serif, size: 24, color: C.navy });
+    // The lead-time sentence is the site's own: the "Make" step of the process page (js/pages.js).
+    // When the production figures change there, this page says the same on the next build.
+    const makeStep = STEPS.find((s) => s[1] === "Make");
+    const leadTime = makeStep ? makeStep[3] : "Production begins once you approve the proof. Turnaround is confirmed with your quote.";
     const facts = [
       ["Quantity pricing", "Each piece lists its unit price at every quantity tier, in US dollars. A quantity between two tiers takes the lower tier: 750 units are priced at the 500 tier."],
       ["Minimum order", "The smallest quantity we produce for a piece, printed beside its pricing. Minimums run from 100 units for hats and leather goods to 1,000 pairs for slippers."],
       ["Customization", "Every piece is made in any custom color. The logo method listed for each piece is confirmed on your proof, with placement and scale."],
       ["Final pricing", "Confirmed after artwork, customization and production review. Shipping and any applicable duties are quoted separately with your quote."],
-      ["Lead time", "Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote."],
+      ["Lead time", leadTime],
       ["Packaging", "Pieces ship individually wrapped. Custom gift packaging is available and quoted with the pieces."]
     ];
     const gw = (CW - 2 * 26) / 3;
@@ -271,7 +275,8 @@ function compose(data, pageOf) {
       const fx = M + (i % 3) * (gw + 26), fy = 554 + Math.floor(i / 3) * 82;
       doc.line(fx, fy, fx + gw, fy, C.hair, 0.5);
       draw(doc, k, fx, fy + 19, { font: F.serifSemi, size: 13, color: C.navy });
-      para(doc, v, fx, fy + 34, gw, S.small, 11.9);
+      const end = para(doc, v, fx, fy + 34, gw, S.small, 11.9) - 11.9;
+      if (end > (i < 3 ? fy + 82 - 8 : 722)) throw new Error("catalog: “" + k + "” on the welcome page is too long for its box");
     });
     const note = "Prices are current as of " + edition + ". The live collection at " + SITE + "/products always carries the latest.";
     doc.link(M, 725, draw(doc, note, M, 734, S.fine), 12, { url: ORIGIN + "/products/" });
@@ -402,7 +407,7 @@ function compose(data, pageOf) {
   }
 
   // one piece: photograph and story above, specifications and quantity pricing below
-  const MOD = 312; // height of a piece
+  const MOD = 318; // height of a piece
   // Every product photograph keeps at least 10.8% of clear beige on each side of the item (measured across all 39,
   // and the rule the bakes follow: an 11% margin; `npm run images` refuses a photo fitted tighter). Cropping in by
   // this factor still leaves 7% around the piece and shows it 9% larger.
@@ -477,11 +482,19 @@ function compose(data, pageOf) {
         draw(doc, money(t.price), cx + cw / 2, cy + 31, { font: F.medium, size: 8.6, color: C.navy, align: "center" });
       });
     }
-    const my = cy + ch + 16;
+    // under the ladder: the minimum and the lead time of this piece (the product page's own figure), then the link
+    const my = cy + ch + 15, ly = my + 14;
     let moq = "Minimum order " + qty(x.moq) + " " + x.unitLabel;
     if (tiers.length && tiers[0].qty > x.moq) moq += "; under " + qty(tiers[0].qty) + " priced on your quote";
-    draw(doc, moq, TX, my, st(S.small, { color: C.navy }));
-    tlinkRight("View online", W - M, my - 0.2, { url });
+    const fact = st(S.small, { color: C.navy });
+    const mw = draw(doc, moq, TX, my, fact);
+    const leadSpec = (x.specifications.find((s) => s.label === "Lead time") || {}).value;
+    const lead = leadSpec ? "Lead time " + leadSpec.charAt(0).toLowerCase() + leadSpec.slice(1) : "";
+    const beside = lead && mw + 14 + measure(doc, lead, fact) <= TW;
+    if (beside) draw(doc, lead, W - M, my, st(fact, { align: "right" }));
+    else if (lead) { fit(doc, lead, fact, TW - 96, x.slug + " lead time"); draw(doc, lead, TX, ly, fact); }
+    if (beside || !lead) tlink("View online", TX, ly - 0.2, { url });
+    else tlinkRight("View online", W - M, ly - 0.2, { url });
   }
 
   // closes a chapter that ends on a single piece: the route beyond the catalog
