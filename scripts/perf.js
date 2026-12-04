@@ -164,7 +164,7 @@ function responsiveImages(doc, distDir) {
       const mid = "/assets/catalog/" + p[1] + "-720.webp";
       img.setAttribute("srcset", small + " 480w, " + (fs.existsSync(path.join(distDir, mid)) ? mid + " 720w, " : "") + src + " " + w + "w");
       const main = img.closest(".pd__ph");
-      img.setAttribute("sizes", main ? "(max-width: 900px) 200vw, 70vw" : "(max-width: 600px) 90vw, 400px"); // product hero: the column is ~1/3 of the viewport, but the hover loupe shows it at 1.9x, so ask for roughly twice the slot and the browser takes the full-size file
+      img.setAttribute("sizes", main ? "(max-width: 900px) 200vw, 130vw" : "(max-width: 600px) 90vw, 400px"); // product hero: the column is ~1/3 of the viewport, but the hover loupe shows it at 1.9x, so ask for roughly twice the slot and the browser takes the full-size file
     }
   });
 }

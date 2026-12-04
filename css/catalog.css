@@ -208,6 +208,10 @@
 .pt__rows--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pt__rows--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pt__rows--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* in the narrower info column (2026-12-04) four- and five-tier ladders wrap to two rows instead of squeezing the tiles */
+@media (min-width: 900px) {
+  .pd__info .pt__rows, .pd__info .pt__rows--5 { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+}
 
 .pt-tier {
   position: relative;
@@ -360,8 +364,9 @@
 
 .pd__grid {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: clamp(36px, 5vw, 80px);
+  /* 2026-12-04: the photograph sells. The image column takes ~62% of the page; copy and pricing sit in the remaining third. */
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
 }
 
@@ -384,7 +389,7 @@
 @media (hover: hover) and (pointer: fine) {
   .pd__media .pd__ph { cursor: zoom-in; }
   .pd__media .pd__ph .ph__img { transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1); transform-origin: 50% 50%; will-change: transform; }
-  .pd__media .pd__ph:hover .ph__img { transform: scale(1.9); }
+  .pd__media .pd__ph:hover .ph__img { transform: scale(2.2); }
 }
 @media (prefers-reduced-motion: reduce) { .pd__media .pd__ph .ph__img { transition: none; } }
 
