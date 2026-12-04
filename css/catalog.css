@@ -346,6 +346,10 @@
   max-width: 18ch;
 }
 
+/* the lead column is too narrow for two equal buttons side by side without breaking a label, so they stack at one width */
+.custom-note .btn-row { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 340px; gap: 10px; }
+.custom-note .btn-row .btn { width: 100%; }
+
 .custom-note__lead p {
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
   font-weight: 300;
