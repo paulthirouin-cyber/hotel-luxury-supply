@@ -164,7 +164,7 @@ window.HLBespokePage = (function () {
       '  <div class="bhero__grid">' +
       '    <div class="bhero__copy">' +
       '      <span class="eyebrow">HL Supply / Bespoke Design Studio</span>' +
-      "      <h1>Beyond the catalog.</h1>" +
+      "      <h1>" + esc(((window.HL_SEO_COPY && window.HL_SEO_COPY.pages["/bespoke/"]) || {}).h1 || "Beyond the catalog.") + "</h1>" +
       "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims, packaging and logo treatment are developed with the design studio until the piece could belong nowhere else.</p>" +
       '      <div class="btn-row">' +
       '        <a class="btn btn--solid" href="#bespokeForm">Start Bespoke Project</a>' +

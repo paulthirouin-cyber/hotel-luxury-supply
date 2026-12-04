@@ -9,7 +9,7 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p));
 
 const CATALOG_SCRIPTS = [
   "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
-  "js/collections.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
+  "js/collections.js", "js/seo-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
 
@@ -42,7 +42,7 @@ function homeDom() {
     url: "https://test.local/index.html"
   });
   stub(dom.window);
-  ["js/routes.js", "js/categories.js", "js/category-section.js"].forEach((f) => dom.window.eval(read(f)));
+  ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"].forEach((f) => dom.window.eval(read(f)));
   return dom;
 }
 
@@ -67,6 +67,7 @@ function data() {
   dom.window.eval(read("js/categories.js"));
   dom.window.eval(read("js/products.js"));
   dom.window.eval(read("js/collections.js"));
+  dom.window.eval(read("js/seo-copy.js"));
   const ALL_CATS = dom.window.HL_CATEGORIES, ALL_PRODS = dom.window.HL_PRODUCTS;
   const CATS = ALL_CATS.filter((c) => !c.comingSoon); // live categories (what gets pages); ALL_* for data integrity
   const PRODS = ALL_PRODS.filter((p) => CATS.some((c) => c.slug === p.category));

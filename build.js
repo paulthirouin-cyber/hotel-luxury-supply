@@ -22,6 +22,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const seo = require("./scripts/seo");
+const seoCopy = require("./js/seo-copy");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const lookbook = require("./scripts/lookbook");
@@ -43,17 +44,17 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 
 const CATALOG_SCRIPTS = [
   "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
-  "js/collections.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
+  "js/collections.js", "js/seo-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
-const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/category-section.js"];
+const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"];
 const STATIC_DIRS = ["css", "js", "assets"];
 
 /* ---------------- data ---------------- */
 
 function loadData() {
   const dom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
-  ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js"].forEach((f) => dom.window.eval(read(f)));
+  ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js", "js/seo-copy.js"].forEach((f) => dom.window.eval(read(f)));
   // A category flagged comingSoon stays in the data (the homepage shows its card) but gets no pages,
   // no product pages, no guide, no sitemap or llms entries, and nothing links to it.
   const CATS = dom.window.HL_CATEGORIES.filter((c) => !c.comingSoon);
@@ -66,20 +67,20 @@ function loadData() {
 /* ---------------- page meta ---------------- */
 
 const HOME_META = {
-  title: "Bespoke Product Design for Luxury Hospitality | HL Supply",
-  description: "HL Supply is a bespoke product design studio for luxury hotels, resorts, private clubs and spas: guest goods designed and produced around one property’s identity.",
+  title: seoCopy.pages["/"].title,
+  description: seoCopy.pages["/"].description,
   path: "/",
   image: "/assets/catalog/luxury-hotel-suite-bespoke-guest-amenities.jpg"
 };
 const LANDING_META = {
-  title: "Custom Hospitality Products Catalog | HL Supply",
-  description: "Guest goods for hotels, resorts and private clubs: bags, hats, bottles, flip-flops, leather goods, slippers and accessories, each a starting point for your property.",
+  title: seoCopy.pages["/products/"].title,
+  description: seoCopy.pages["/products/"].description,
   path: "/products/",
   image: "/assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"
 };
 const BESPOKE_META = {
-  title: "Bespoke Hospitality Products & Custom Guest Goods | HL Supply",
-  description: "Custom dimensions, materials, colors, trims, packaging, and logo treatments for hospitality goods that need to feel completely your own. Start a bespoke project.",
+  title: seoCopy.pages["/bespoke/"].title,
+  description: seoCopy.pages["/bespoke/"].description,
   path: "/bespoke/",
   image: "/assets/catalog/custom-leather-hotel-suite-amenities.jpg"
 };
@@ -394,7 +395,7 @@ function build() {
   }
 
   emit("index.html", renderHome(), HOME_META);
-  emit("products/index.html", renderCatalogPage("#/products", { ...LANDING_META, keywords: ["custom hospitality products", "hotel guest goods catalog"] },
+  emit("products/index.html", renderCatalogPage("#/products", { ...LANDING_META, keywords: ["custom hospitality products", "custom hotel supplies catalog"] },
     { view: "viewLanding", ld: () => seo.landingLd(LANDING_META, CATS) }), LANDING_META);
 
   for (const c of CATS) {
@@ -418,7 +419,7 @@ function build() {
 
   // collections: cross-category curation rendered by catalog.js into the page view
   {
-    const colsMeta = { title: "Collections: Custom Guest Goods by Property Moment | HL Supply", description: "Five curated collections from the HL Supply catalog: poolside, beach club, spa suite, golf and club, sports and wellness. One guest moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
+    const colsMeta = { title: "Custom Hotel Supplies by Property Moment | HL Supply", description: "Five curated collections from the HL Supply catalog: poolside, beach club, spa suite, golf and club, sports and wellness. One guest moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
     emit("collections/index.html", renderCatalogPage("#/collections", colsMeta,
       { view: "viewPage", ld: () => seo.collectionsIndexLd(colsMeta, COLS) }), colsMeta);
     for (const c of COLS) {
@@ -482,7 +483,7 @@ function build() {
       }), meta);
       GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
     }
-    const forMeta = { title: "Custom Guest Goods by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, hosted groups, and incentive programs commission from HL Supply, with the quantities and timelines that fit each.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
+    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, hosted groups, and incentive programs commission from HL Supply, with the quantities and timelines that fit each.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
     emit("for/index.html", renderCatalogPage("#/for", forMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderUseCasesIndex(data); },
@@ -507,7 +508,7 @@ function build() {
         }), meta);
         GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
       }
-      const workMeta = { title: "Work: Custom Guest Goods Projects | HL Supply", description: "Case studies from the HL Supply design studio: branded guest goods programs and collections produced for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
+      const workMeta = { title: "Work: Custom Hotel Supplies Projects | HL Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
       emit("work/index.html", renderCatalogPage("#/work", workMeta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderWorkIndex(data); },
@@ -515,7 +516,7 @@ function build() {
       }), workMeta);
     }
 
-    const glMeta = { title: "Hospitality Customization Glossary | HL Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom branded guest goods: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
+    const glMeta = { title: "Hospitality Customization Glossary | HL Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
     emit("glossary/index.html", renderCatalogPage("#/glossary", glMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGlossary(data); },

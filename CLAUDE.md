@@ -2,7 +2,7 @@
 
 HL Supply is a bespoke product atelier for luxury hospitality (hotels, resorts,
 private clubs, beach clubs, golf properties, spas, destination events). It sells
-custom branded guest goods: bags, hats, bottles, flip-flops, leather goods,
+custom branded hotel supplies: bags, hats, bottles, flip-flops, leather goods,
 slippers, accessories. B2B quote-based sales — **never** ecommerce checkout.
 
 The owner (Paul) is non-technical and busy with customers. He drives this repo
