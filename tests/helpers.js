@@ -9,7 +9,7 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p));
 
 const CATALOG_SCRIPTS = [
   "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
-  "js/collections.js", "js/seo-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
+  "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
 
@@ -31,6 +31,7 @@ function catalogDom(hash) {
     url: "https://test.local/products.html" + (hash || "")
   });
   stub(dom.window);
+  dom.window.HL_CATALOG_COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
   CATALOG_SCRIPTS.forEach((f) => dom.window.eval(read(f)));
   return dom;
 }
@@ -64,10 +65,12 @@ function previewDom(previewPath) {
 /** Load raw data files in a sandbox window. */
 function data() {
   const dom = new JSDOM("", { runScripts: "outside-only" });
+  dom.window.HL_CATALOG_COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
   dom.window.eval(read("js/categories.js"));
   dom.window.eval(read("js/products.js"));
   dom.window.eval(read("js/collections.js"));
   dom.window.eval(read("js/seo-copy.js"));
+  dom.window.eval(read("js/catalog-copy.js"));
   const ALL_CATS = dom.window.HL_CATEGORIES, ALL_PRODS = dom.window.HL_PRODUCTS;
   const CATS = ALL_CATS.filter((c) => !c.comingSoon); // live categories (what gets pages); ALL_* for data integrity
   const PRODS = ALL_PRODS.filter((p) => CATS.some((c) => c.slug === p.category));

@@ -7,12 +7,12 @@ keywords: custom hotel accessories, branded resort accessories, hotel guest amen
 published: 2026-10-20
 updated: 2026-10-20
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
-answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. HL Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page, produced in 4 to 6 weeks after proof approval. They work best specified as sets: a suite set, a pool set, and a wellness set.
+answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. Hotel Luxury Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page. Turnaround varies by item and is confirmed with your quote. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
 
 # Custom Hotel Guest Accessories: The Complete Buyer's Guide
 
-Accessories are the category where a property expresses care in small, specific ways: a sleep mask on the pillow, a lens cloth beside the sunglasses, an umbrella in the wardrobe before a coastal shower, a yoga mat on the terrace for the morning session. Individually they are modest; as a considered set they are the difference between a room and a stay. This guide covers the seven pieces in the HL Supply collection, the logo methods, how to combine them, and the quantities behind each.
+Accessories are the category where a property expresses care in small, specific ways: a sleep mask on the pillow, a lens cloth beside the sunglasses, an umbrella in the wardrobe before a coastal shower, a yoga mat on the terrace for the morning session. Individually they are modest; as a considered set they are the difference between a room and a stay. This guide covers the seven pieces in the Hotel Luxury Supply collection, the logo methods, how to combine them, and the quantities behind each.
 
 ## Where accessories work on a property
 
@@ -22,7 +22,7 @@ Accessories are the category where a property expresses care in small, specific 
 - **Arrival and VIP gifts.** A sleep mask and lens cloth in a mini tote; sunglasses for a VIP arrival.
 - **Retail.** Sunglasses and umbrellas as boutique items with real margin.
 
-## The seven HL Supply accessory pieces
+## The seven Hotel Luxury Supply accessory pieces
 
 Every piece is produced in any custom color. Logo method and minimum vary by item, so they are listed here.
 
@@ -58,7 +58,7 @@ Laser etching is the method across the collection except the sleep mask: the log
 
 ## Color and coordination
 
-Every piece is produced in any custom color, and the strongest programs coordinate rather than match. A suite set in a soft neutral with the logo tone-on-tone; a pool set in the property's signature shade; a wellness set in a calm green or sand. Share Pantone references with the brief; the proof confirms the shade on each material, which matters because acetate, microfiber, and mat material take color differently.
+Every piece is produced in any custom color, and coordinated programs specify rather than match. A suite set in a soft neutral with the logo tone-on-tone; a pool set in the property's signature shade; a wellness set in a calm green or sand. Share Pantone references with the brief; the proof confirms the shade on each material, which matters because acetate, microfiber, and mat material take color differently.
 
 ## Building sets
 
@@ -75,7 +75,7 @@ Minimums depend on the item: the yoga mat starts at **100** units, the umbrella 
 
 ## Timelines
 
-Production takes **4 to 6 weeks after proof approval**, plus transit. Sets are produced together and shipped together unless staged deliveries are requested. The [process page](page:process) shows each milestone; share the opening, season, or retreat date in the quote notes.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Sets are produced together and shipped together unless staged deliveries are requested. The [process page](page:process) shows each milestone; share the opening, season, or retreat date in the quote notes.
 
 ## Packaging and presentation
 
@@ -123,4 +123,4 @@ Yes. The Solace sleep mask and Clarity lens cloth in a Petite mini tote is a fre
 
 ### How long does production take?
 
-Allow 4 to 6 weeks after proof approval, plus delivery to the property. Custom packaging is available and quoted with the pieces.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery to the property. Custom packaging is available and quoted with the pieces.

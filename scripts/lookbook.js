@@ -1,4 +1,4 @@
-// HL Supply — Lookbook PDF (Phase 9.2), generated at build time from the
+// Hotel Luxury Supply — Lookbook PDF (Phase 9.2), generated at build time from the
 // same catalog data as the site. No prices (pricing is quote-based), no
 // stock imagery: catalog cutouts (assets/catalog/<slug>-print.jpg, made by
 // `npm run images`) and the category heroes. Draft pieces without
@@ -32,7 +32,7 @@ function build(data) {
   const { CATS, PRODS, COLS } = data;
   const root = data.root || path.join(__dirname, "..");
   const year = new Date().getFullYear();
-  const doc = new Doc({ title: `HL Supply Lookbook ${year}`, author: "HL Supply", subject: "Custom branded hotel supplies for luxury hospitality" });
+  const doc = new Doc({ title: `Hotel Luxury Supply Lookbook ${year}`, author: "Hotel Luxury Supply", subject: "Custom branded hotel supplies for luxury hospitality" });
   const W = doc.width, H = doc.height, M = 48;
   const asset = (p) => path.join(root, String(p).replace(/^\//, ""));
   let pageNo = 0;
@@ -41,7 +41,7 @@ function build(data) {
     // running footer on every page after the cover
     pageNo++;
     doc.line(M, 40, W - M, 40, C.hairline, 0.5);
-    doc.text("HL · Supply", M, 28, { size: 8, bold: true, color: C.navy, letterSpacing: 1.2 });
+    doc.text("Hotel Luxury Supply", M, 28, { size: 8, bold: true, color: C.navy, letterSpacing: 0.6 });
     doc.text(label || "", W / 2, 28, { size: 7.5, color: C.chrome, align: "center", letterSpacing: 0.8 });
     doc.text(String(pageNo), W - M, 28, { size: 8, color: C.chrome, align: "right" });
   }
@@ -50,7 +50,7 @@ function build(data) {
   /* ---------- cover ---------- */
   doc.addPage();
   doc.rect(0, 0, W, H, C.ivory);
-  doc.text("HL · SUPPLY", M, H - 70, { size: 11, bold: true, color: C.navy, letterSpacing: 3 });
+  doc.text("HOTEL LUXURY SUPPLY", M, H - 70, { size: 11, bold: true, color: C.navy, letterSpacing: 1.4 });
   doc.text("Bespoke product design for luxury hospitality", W - M, H - 70, { size: 8.5, color: C.chrome, align: "right", letterSpacing: 0.6 });
   const heroFile = asset(CATS[0].image || "assets/catalog/custom-hotel-tote-bags-woven-resort.jpg");
   doc.image(heroFile, M, H - 470, W - 2 * M, 360, { cover: true });
@@ -67,12 +67,12 @@ function build(data) {
   doc.text("HOW TO USE THIS LOOKBOOK", M, H - 72, { size: 9, color: C.terracotta, letterSpacing: 3 });
   doc.text("A starting point for inspiration", M, H - 104, { size: 22, bold: true, color: C.navy });
   let y = H - 134;
-  y = doc.paragraph("HL Supply is a bespoke product design studio for hotels, resorts, private clubs, beach clubs, golf properties, and spas. Every piece in this lookbook is produced in your property’s colors with your mark applied by embroidery, debossing, laser etching, or print. Dimensions, materials, trims, and packaging can be adapted; the catalog is where a project starts, not where it ends.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
+  y = doc.paragraph("Hotel Luxury Supply is a bespoke product design studio for hotels, resorts, private clubs, beach clubs, golf properties, and spas. Every piece in this lookbook is produced in your property’s colors with your mark applied by embroidery, debossing, laser etching, or print. Dimensions, materials, trims, and packaging can be adapted; the catalog is where a project starts, not where it ends.", M, y, W - 2 * M, { size: 10.5, color: C.navySoft, leading: 16 });
   y -= 10;
   const facts = [
     ["Minimums", "Hats and leather goods from 100 units; bags and bottles from 200; flip-flops from 500; slippers from 1,000 pairs; accessories 100–250; pet pieces 100–200. Quantity tiers are on each piece."],
     ["Pricing", "Confirmed by the design studio at quote review, after artwork and customization are settled. Build a quote on the website and a project lead replies with direction."],
-    ["Lead time", "4–6 weeks after proof approval, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
+    ["Lead time", "Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
     ["Logo methods", "Embroidery (textiles), debossing (leather), laser etching (steel, acetate, wood), print and woven labels. Placement and scale are confirmed on the proof."],
     ["Bespoke", "Adapt any piece or develop a new one: dimensions, materials, colors, trims, packaging. Start at " + SITE + "/bespoke/."]
   ];
@@ -162,7 +162,7 @@ function build(data) {
   const steps = [
     ["01  Select", "Choose pieces from the catalog, a collection, or a guide. Add them to a quote on the website with quantities and notes, or send the brief to a project lead."],
     ["02  Customize", "Colors, logo method and placement, trims, packaging. The design studio prepares a mockup, then a proof on the confirmed material; nothing is produced before the proof is approved."],
-    ["03  Produce", "4–6 weeks after proof approval. Every piece is held to our quality standard before it ships and individually wrapped; custom gift packaging is quoted alongside the goods."],
+    ["03  Produce", "Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote. Every piece is held to our quality standard before it ships and individually wrapped; custom gift packaging is quoted alongside the goods."],
     ["04  Deliver", "Shipped to the property, staged by season or program where needed. Your project lead stays on the project through delivery."]
   ];
   for (const [k, v] of steps) {

@@ -1,14 +1,14 @@
 ---
 title: Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?
 metaTitle: Canvas vs Woven Leather Hotel Totes Compared | HL Supply
-description: Cotton canvas vs hand-woven vegan leather totes for hotels: hand, durability, positioning, customization, retail vs amenity use, and which HL Supply styles fit.
+description: Cotton canvas vs hand-woven vegan leather totes: hand, durability, positioning, and which Hotel Luxury Supply styles fit retail or amenity use.
 type: comparison
 keywords: canvas vs leather tote, woven leather tote hotel, cotton canvas resort tote, hotel boutique tote bag
 products: signature-tote, atelier-woven-tote, sovereign-leather-strap-tote, nautical-striped-tote, pavilion-squared-tote, envoy-accent-tote
 published: 2026-10-20
 updated: 2026-10-20
 summary: Hand, durability, positioning, and program fit for the two materials that anchor a resort tote collection.
-answer: A cotton canvas tote is the resort amenity and retail workhorse: durable, natural in hand, embroidered cleanly, and offered from 200 units across six HL Supply styles. A hand-woven vegan leather tote, The Atelier, is the boutique statement piece: larger, more structured, and positioned as a fashion object. Most properties run both in one colorway, canvas for the pool deck and woven for the shop floor.
+answer: A cotton canvas tote is the resort amenity and retail workhorse: durable, natural in hand, embroidered cleanly, and offered from 200 units across six Hotel Luxury Supply styles. A hand-woven vegan leather tote, The Atelier, is the boutique statement piece: larger, more structured, and positioned as a fashion object. Most properties run both in one colorway, canvas for the pool deck and woven for the shop floor.
 ---
 
 # Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?
@@ -19,7 +19,7 @@ Every tote program eventually arrives at the same question: should the bag be ca
 
 | | Cotton canvas | Hand-woven vegan leather | Canvas with leather trim |
 | --- | --- | --- | --- |
-| HL Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Woven Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
+| Hotel Luxury Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Woven Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
 | Hand | Natural, matte, softens with use | Supple, textured weave, holds deep color | Canvas body with the weight of leather handles |
 | Shape | Soft to structured depending on weight | High-capacity, holds its form | Soft body, firm straps |
 | Logo | Embroidered | Embroidered | Embroidered |
@@ -60,7 +60,7 @@ All three take an embroidered logo in any thread color, and every style is produ
 
 ## Running both
 
-The strongest programs do not choose. They run a canvas amenity tote and a woven retail tote in the same colorway, with the same embroidered crest, so the guest sees one identity whether the bag was gifted or bought. The canvas bag is the one the guest takes to the beach; the woven bag is the one they buy on the last day. A Sovereign in the same color sits between them in the boutique for the guest who wants leather without the full price. Quote the family together so quantities reach better tiers and colors are matched across materials on one proof.
+A full program does not choose. They run a canvas amenity tote and a woven retail tote in the same colorway, with the same embroidered crest, so the guest sees one identity whether the bag was gifted or bought. The canvas bag is the one the guest takes to the beach; the woven bag is the one they buy on the last day. A Sovereign in the same color sits between them in the boutique for the guest who wants leather without the full price. Quote the family together so quantities reach better tiers and colors are matched across materials on one proof.
 
 Properties that run both usually brief the sand and the shop together. The [custom hotel tote bags buyer's guide](guide:custom-hotel-tote-bags) covers minimums and embroidery; the [beach club collection](collection:beach-club) is the canvas group, with [custom hotel flip-flops](category:flip-flops) for the sand and [hotel guest accessories](category:accessories) for the hours off the lounger.
 

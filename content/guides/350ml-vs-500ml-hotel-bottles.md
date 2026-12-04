@@ -1,19 +1,19 @@
 ---
 title: 350 ml vs 500 ml: Choosing the Right Custom Bottle Size for Hotels and Spas
 metaTitle: 350 ml vs 500 ml Custom Hotel Bottles Compared | HL Supply
-description: The two sizes available on every HL Supply bottle compared for suites, spas, fitness, retail, and events: capacity, weight, presentation, and which programs choose which.
+description: The two sizes on every Hotel Luxury Supply bottle, compared for suites, spas, fitness, retail, and events: capacity, weight, and presentation.
 type: comparison
 keywords: 350ml vs 500ml bottle, hotel water bottle size, custom insulated bottle sizes, spa water bottle
 products: marquis-bottle, aura-bottle, vanguard-bottle, lumiere-bottle
 published: 2026-10-20
 updated: 2026-10-20
 summary: Capacity, weight, presentation, and program fit for the two bottle sizes, with a style-by-style recommendation.
-answer: Every HL Supply bottle is available in 350 ml or 500 ml. The 350 ml size suits suites, spas, and retail shelves: it fits a nightstand and a treatment-room ledge and weighs less full. The 500 ml size suits fitness, outdoor, and all-day use. Properties running more than one program usually specify the same style in both sizes so the identity stays consistent.
+answer: Every Hotel Luxury Supply bottle is available in 350 ml or 500 ml. The 350 ml size suits suites, spas, and retail shelves: it fits a nightstand and a treatment-room ledge and weighs less full. The 500 ml size suits fitness, outdoor, and all-day use. Properties running more than one program usually specify the same style in both sizes so the identity stays consistent.
 ---
 
 # 350 ml vs 500 ml: Choosing the Right Custom Bottle Size for Hotels and Spas
 
-Size is the first question on a bottle brief and the one that most often gets answered by preference rather than program. The right answer depends on where the bottle lives: a nightstand, a treatment lounge, a gym floor, a hiking trail, or a boutique shelf. This comparison lays out the two sizes available on every HL Supply bottle, what each is for, and how the four styles behave in each.
+Size is the first question on a bottle brief and the one that most often gets answered by preference rather than program. The right answer depends on where the bottle lives: a nightstand, a treatment lounge, a gym floor, a hiking trail, or a boutique shelf. This comparison lays out the two sizes available on every Hotel Luxury Supply bottle, what each is for, and how the four styles behave in each.
 
 ## At a glance
 
@@ -61,7 +61,7 @@ Properties running more than one program usually specify one style in both sizes
 
 ## Minimums and tiers
 
-Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500, and the same ladder applies to a 350 ml bottle of that style. Sizes are specified per line in the quote, so a suite program at 350 ml and a fitness program at 500 ml are quoted separately but reviewed together; a project lead can show whether combining programs into one style reaches a better tier. Pricing is confirmed at quote review once size, color, and etch artwork are set, and production runs 4 to 6 weeks after proof approval.
+Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500, and the same ladder applies to a 350 ml bottle of that style. Sizes are specified per line in the quote, so a suite program at 350 ml and a fitness program at 500 ml are quoted separately but reviewed together; a project lead can show whether combining programs into one style reaches a better tier. Pricing is confirmed at quote review once size, color, and etch artwork are set, Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote.
 
 ## Frequently asked questions
 

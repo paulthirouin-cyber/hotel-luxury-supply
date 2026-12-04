@@ -1,4 +1,4 @@
-// HL Supply — Phase 7
+// Hotel Luxury Supply — Phase 7
 // Instant Quote document. Renders a full, professional preliminary quote
 // as a printable in-page document with a Print / Save as PDF action.
 // (Frontend PDF libraries can be swapped in later; the UI is built for it.)
@@ -61,7 +61,7 @@ window.HLQuotePDF = (function () {
     el.id = "hlQuoteDoc";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
-    el.setAttribute("aria-label", "HL Supply Preliminary Quote");
+    el.setAttribute("aria-label", "Hotel Luxury Supply Preliminary Quote");
     el.innerHTML =
       '<div class="qdoc__toolbar">' +
       '  <p>PDF export will be connected in production. Printable quote view is available now &mdash; use Print / Save as PDF.</p>' +
@@ -73,13 +73,13 @@ window.HLQuotePDF = (function () {
       '<div class="qdoc" id="qdocPaper">' +
       '  <div class="qdoc__ribbon" aria-hidden="true"></div>' +
       '  <header class="qdoc__head">' +
-      '    <span class="qdoc__wordmark">HL &middot; Supply</span>' +
+      '    <span class="qdoc__wordmark">Hotel Luxury Supply</span>' +
       '    <div class="qdoc__refblock">' +
       '      <span>Quote Ref: <strong>' + esc(data.ref) + "</strong></span>" +
       "      <span>Date: " + esc(data.date) + "</span>" +
       "    </div>" +
       "  </header>" +
-      "  <h1>HL Supply Preliminary Quote</h1>" +
+      "  <h1>Hotel Luxury Supply Preliminary Quote</h1>" +
       '  <p class="qdoc__sub">Custom hospitality goods for luxury properties and destination experiences.</p>' +
       '  <div class="qdoc__rule" aria-hidden="true"></div>' +
       '  <dl class="qdoc__meta">' +
@@ -103,8 +103,8 @@ window.HLQuotePDF = (function () {
       "    <div><dt>Shipping</dt><dd>Calculated after review</dd></div>" +
       '    <div class="qdoc__total"><dt>Estimated total</dt><dd>' + esc(data.summary.subtotal) + "</dd></div>" +
       "  </dl>" +
-      '  <p class="qdoc__disclaimer">This is a preliminary instant quote generated from current selections. Final pricing, artwork suitability, setup fees, shipping, production timing, and customization details are confirmed after HL Supply review.</p>' +
-      '  <footer class="qdoc__foot">HL Supply &mdash; Bespoke product design for luxury hospitality.<br />info@hotelluxurysupply.com &middot; +1 (302) 203-9882 &middot; hotelluxurysupply.com<br />24a Trolley Sq. Unit #4143 &middot; Wilmington, DE 19806</footer>' +
+      '  <p class="qdoc__disclaimer">This is a preliminary instant quote generated from current selections. Final pricing, artwork suitability, setup fees, shipping, production timing, and customization details are confirmed after Hotel Luxury Supply review.</p>' +
+      '  <footer class="qdoc__foot">Hotel Luxury Supply &mdash; Bespoke product design for luxury hospitality.<br />info@hotelluxurysupply.com &middot; +1 (302) 203-9882 &middot; hotelluxurysupply.com<br />24a Trolley Sq. Unit #4143 &middot; Wilmington, DE 19806</footer>' +
       "</div>";
 
     document.body.appendChild(el);

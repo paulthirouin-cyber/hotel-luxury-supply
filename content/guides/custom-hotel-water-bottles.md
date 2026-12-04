@@ -7,7 +7,7 @@ keywords: custom hotel water bottles, branded insulated bottles for resorts, las
 published: 2026-10-20
 updated: 2026-10-20
 summary: Sizes, insulation, laser etching, and the programs (suite, spa, fitness, retail) that make a custom bottle worth its place on the nightstand.
-answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. HL Supply offers four bottle styles from 200 units, with quantity tiers from that minimum, produced in 4 to 6 weeks after proof approval. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
+answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. Hotel Luxury Supply offers four bottle styles from 200 units, with quantity tiers from that minimum. Turnaround varies by item and is confirmed with your quote. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
 ---
 
 # Custom Hotel Water Bottles: The Complete Buyer's Guide
@@ -22,7 +22,7 @@ Properties are replacing single-use plastic in rooms, spas, and fitness spaces, 
 - **Retail.** The boutique bottle in the property's signature color is a reliable seller alongside caps and totes.
 - **Events and conferences.** A bottle in the event colorway for a retreat or an owners' meeting, often paired with a tote.
 
-## The four HL Supply bottle styles
+## The four Hotel Luxury Supply bottle styles
 
 Every bottle is vacuum-insulated stainless steel, offered in 350 ml or 500 ml, produced in any custom color, and finished with a laser-etched logo. The differences are silhouette and hardware.
 
@@ -52,7 +52,7 @@ Finish is part of the material story. The Marquis's soft-touch finish is matte a
 
 ## Laser etching: why it is the right logo method
 
-Logos on HL Supply bottles are laser-etched rather than printed. The laser removes or marks the top coating, revealing the steel beneath, so the mark is permanent: it does not chip, scratch off, or fade in a dishwasher, and it needs no ink that could wear away on a bottle used daily. Etching also suits the quiet aesthetic of a luxury property; the logo reads as tone-on-tone metal rather than a printed label. Supply vector artwork; the etch reproduces fine line work well, and the mockup shows scale and placement before the proof locks it.
+Logos on Hotel Luxury Supply bottles are laser-etched rather than printed. The laser removes or marks the top coating, revealing the steel beneath, so the mark is permanent: it does not chip, scratch off, or fade in a dishwasher, and it needs no ink that could wear away on a bottle used daily. Etching also suits the quiet aesthetic of a luxury property; the logo reads as tone-on-tone metal rather than a printed label. Supply vector artwork; the etch reproduces fine line work well, and the mockup shows scale and placement before the proof locks it.
 
 Placement options include the front of the body at label height, a lower offset for a small mark, or the lid where the design allows. A secondary line (the property name, a wellness program, an event date) can sit beneath the crest.
 
@@ -66,7 +66,7 @@ Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,0
 
 ## Timelines
 
-Production takes **4 to 6 weeks after proof approval**, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
 
 ## Packaging and the suite presentation
 
@@ -118,4 +118,4 @@ Yes. Every style is produced in any custom color. Share Pantone references with 
 
 ### How long does production take?
 
-Allow 4 to 6 weeks after proof approval, plus transit. Custom gift packaging is available and quoted alongside the bottles.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Custom gift packaging is available and quoted alongside the bottles.

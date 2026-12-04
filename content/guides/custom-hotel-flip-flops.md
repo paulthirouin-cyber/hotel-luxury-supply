@@ -1,13 +1,13 @@
 ---
 title: Custom Hotel & Resort Flip-Flops: The Complete Buyer's Guide
-metaTitle: Custom Hotel Flip-Flops: Buyer's Guide | HL Supply
+metaTitle: Custom Hotel Flip-Flops: Buyer's Guide | Hotel Luxury Supply
 description: How to commission custom flip-flops for a resort, spa, or beach club: foam grades, printed footbeds, strap logos, sand-print outsoles, sizes, 500-pair minimums.
 category: flip-flops
 keywords: custom hotel flip flops, branded resort flip flops, spa flip flops with logo, sand print flip flops
 published: 2026-10-20
 updated: 2026-10-20
 summary: Four logo methods, four styles, and how spa amenity programs and beach club retail choose between them.
-answer: Custom hotel flip-flops are high-density foam sandals produced in a property's colors with the logo printed on the footbed, carried on the strap, printed edge to edge, or molded into the outsole so it stamps the sand. HL Supply offers four styles from 500 units, with quantity tiers at 500, 1,000, and 2,500, produced in 4 to 6 weeks after proof approval. Spa amenity programs favor the clean Essential; beach club retail favors the Signature, the Canvas, and the sand-print Impression.
+answer: Custom hotel flip-flops are high-density foam sandals produced in a property's colors with the logo printed on the footbed, carried on the strap, printed edge to edge, or molded into the outsole so it stamps the sand. Hotel Luxury Supply offers four styles from 500 units, with quantity tiers at 500, 1,000, and 2,500. Turnaround varies by item and is confirmed with your quote. Spa amenity programs favor the clean Essential; beach club retail favors the Signature, the Canvas, and the sand-print Impression.
 ---
 
 # Custom Hotel & Resort Flip-Flops: The Complete Buyer's Guide
@@ -22,7 +22,7 @@ Flip-flops are the most democratic item in a resort's branded collection: everyo
 - **Retail.** The boutique's summer bestseller, often in two colorways.
 - **Events.** Destination weddings and beach-side retreats use a custom pair as the welcome-kit anchor.
 
-## The four HL Supply flip-flop styles
+## The four Hotel Luxury Supply flip-flop styles
 
 Every style is produced in any custom color. The differences are the foam, the strap, and the logo method.
 
@@ -61,7 +61,7 @@ Every flip-flop style starts at **500 units**, with quantity pricing tiers at 50
 
 ## Timelines
 
-Production takes **4 to 6 weeks after proof approval**, plus transit. The Impression's custom-molded outsole adds tooling time that is confirmed in the quote, so for a summer launch it should be briefed first. The [process page](page:process) lays out each milestone; share the season start or event date in the quote notes.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. The Impression's custom-molded outsole adds tooling time that is confirmed in the quote, so for a summer launch it should be briefed first. The [process page](page:process) lays out each milestone; share the season start or event date in the quote notes.
 
 ## Amenity versus retail
 
@@ -113,4 +113,4 @@ Yes. Size runs are set in the quote so a spa amenity or retail program can carry
 
 ### How long does production take?
 
-Allow 4 to 6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which a project lead confirms in the quote.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery. Custom molded outsoles add tooling time, which a project lead confirms in the quote.

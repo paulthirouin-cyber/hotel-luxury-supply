@@ -8,18 +8,18 @@ products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, v
 published: 2026-10-20
 updated: 2026-10-20
 summary: Feel, climate, laundering, and embroidery for the four textures, with a program-by-program recommendation.
-answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four HL Supply styles start at 1,000 pairs and are produced in 4 to 6 weeks after proof approval.
+answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround varies by item and is confirmed with your quote.
 ---
 
 # Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
 
-A slipper is judged in the first three seconds a guest's foot is inside it, and that judgment is almost entirely about texture. The HL Supply collection offers four, each built for a different room, climate, and program. This comparison sets them side by side so a director of rooms or a spa director can specify by setting rather than by photograph.
+A slipper is judged in the first three seconds a guest's foot is inside it, and that judgment is almost entirely about texture. The Hotel Luxury Supply collection offers four, each built for a different room, climate, and program. This comparison sets them side by side so a director of rooms or a spa director can specify by setting rather than by photograph.
 
 ## At a glance
 
 | | Terry fleece | Waffle weave | Ribbed knit | Natural fiber |
 | --- | --- | --- | --- | --- |
-| HL Supply style | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | [The Verdant Slipper](product:verdant-eco-friendly-slipper) |
+| Hotel Luxury Supply style | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | [The Verdant Slipper](product:verdant-eco-friendly-slipper) |
 | Feel | Plush, towel-like, warm | Light, airy, textured | Structured, cushioned, modern | Soft, natural, understated |
 | Climate | Cooler rooms, classic spa | Warm climates, poolside | Any; suits stone floors | Any |
 | Laundering | Machine washable, reissue-ready | Lightweight, dries fast | Cushioned footbed, suite use | Woven herringbone sole |
@@ -69,7 +69,7 @@ Every texture is produced in any custom color. White and ivory match linens; a s
 
 ## Minimums, laundering, and deliveries
 
-Every slipper style starts at 1,000 pairs, with quantity tiers on each product page, reflecting their use as a property-wide amenity. Whether a property launders and reissues or replaces per stay changes both the texture choice (terry reissues; the others are typically replaced) and the quantity, so state the operating model in the brief. Large programs take staged deliveries scheduled to the restocking rhythm, and production runs 4 to 6 weeks after proof approval.
+Every slipper style starts at 1,000 pairs, with quantity tiers on each product page, reflecting their use as a property-wide amenity. Whether a property launders and reissues or replaces per stay changes both the texture choice (terry reissues; the others are typically replaced) and the quantity, so state the operating model in the brief. Large programs take staged deliveries scheduled to the restocking rhythm, Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote.
 
 ## Frequently asked questions
 

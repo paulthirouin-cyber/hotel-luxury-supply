@@ -1,4 +1,4 @@
-// HL Supply — Phase 2
+// Hotel Luxury Supply — Phase 2
 // ConciergeBell component (static JS version).
 // Injects its own markup so the Phase 1 homepage stays untouched.
 
@@ -25,7 +25,7 @@
     '  <div class="cbell-drawer__inner">' +
     '    <div class="cbell-drawer__top">' +
     "      <div>" +
-    '        <span class="cbell-drawer__eyebrow">HL Supply / Concierge</span>' +
+    '        <span class="cbell-drawer__eyebrow">Hotel Luxury Supply / Concierge</span>' +
     '        <h2 id="cbellTitle">Talk to the Concierge</h2>' +
     "      </div>" +
     '      <button type="button" class="cbell-close" id="cbellClose" aria-label="Close">&times;</button>' +

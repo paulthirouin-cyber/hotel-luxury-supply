@@ -608,6 +608,46 @@
   margin-bottom: clamp(24px, 3vw, 36px);
 }
 
+/* Long-form product essay, under the buy column and above related pieces. */
+.pd__story {
+  max-width: 68ch;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(28px, 3.5vw, 40px);
+  border-top: 1px solid rgba(228, 217, 194, 0.8);
+  overflow-wrap: break-word;
+}
+.pd__story h2 {
+  font-family: var(--serif, "Cormorant Garamond", serif);
+  font-weight: 500;
+  font-size: clamp(25.9px, 2.8vw, 34.6px);
+  line-height: 1.15;
+  color: var(--navy, #11224B);
+  margin: clamp(28px, 3.5vw, 40px) 0 12px;
+}
+.pd__story h2:first-child { margin-top: 0; }
+.pd__story p {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-weight: 300;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--navy-soft, #2A3A66);
+  margin: 0 0 16px;
+}
+.pd__story p:last-child { margin-bottom: 0; }
+.pd__story em {
+  font-family: var(--serif, "Cormorant Garamond", serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--navy, #11224B);
+}
+.pd__faq { margin-top: clamp(36px, 4vw, 56px); }
+.page-faq { margin: clamp(36px, 5vw, 64px) 0; }
+@media (max-width: 430px) {
+  .pd__story { max-width: none; }
+  .pd__story h2 { font-size: 26px; }
+  .pd__story p { font-size: 16px; }
+}
+
 .rel-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
