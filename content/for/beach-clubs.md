@@ -10,16 +10,16 @@ categories: bags, hats, flip-flops, accessories, bottles
 published: 2026-10-20
 updated: 2026-10-20
 summary: The pool deck collection: what to issue at the cabana, what to sell at the club, and how to match it all to the stripes.
-answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. HL Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround varies by item and is confirmed with your quote. The Impression flip-flop even stamps the club's logo into the sand.
+answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. Hotel Luxury Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround varies by item and is confirmed with your quote. The Impression flip-flop even stamps the club's logo into the sand.
 ---
 
 # Custom Beach Club Merchandise and Pool Deck Amenities
 
-A beach club is the most photographed part of a property, and almost everything in the frame can carry its identity: the stripe on the tote, the hat on the lounger, the flip-flops by the pool, the sunglasses on the bar. This page covers what beach clubs and pool decks commission from HL Supply, how to split issue from retail, and how to match a collection to the cabana stripes.
+A beach club is the most photographed part of a property, and almost everything in the frame can carry its identity: the stripe on the tote, the hat on the lounger, the flip-flops by the pool, the sunglasses on the bar. This page covers what beach clubs and pool decks commission from Hotel Luxury Supply, how to split issue from retail, and how to match a collection to the cabana stripes.
 
 ## Issue versus sell
 
-Beach club programs run on two tracks. **Issued** pieces come with a cabana or a day pass: a tote at the desk, flip-flops in the locker, a bottle on the lounger. They need to be durable, easy to restock, and recognizable from across the deck. **Sold** pieces sit in the club shop: the bucket hat, the sunglasses, the striped tote, the sand-print flip-flop, the pieces guests want to own. The strongest clubs run both in one colorway so the guest sees a single identity whether the item was issued or bought.
+Beach club programs run on two tracks. **Issued** pieces come with a cabana or a day pass: a tote at the desk, flip-flops in the locker, a bottle on the lounger. They need to be durable, easy to restock, and recognizable from across the deck. **Sold** pieces sit in the club shop: the bucket hat, the sunglasses, the striped tote, the sand-print flip-flop, the pieces guests want to own. Clubs with one identity run both in one colorway so the guest sees a single identity whether the item was issued or bought.
 
 ## The pool deck collection
 

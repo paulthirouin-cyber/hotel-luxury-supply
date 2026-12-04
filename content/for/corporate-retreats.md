@@ -10,12 +10,12 @@ categories: bags, bottles, hats, accessories, leather-goods
 published: 2026-10-20
 updated: 2026-10-21
 summary: Kits for the groups a property hosts, built from its own collection so they feel like the property, carry the group quietly, and survive the flight home.
-answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. HL Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround varies by item and is confirmed with your quote.
+answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. Hotel Luxury Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround varies by item and is confirmed with your quote.
 ---
 
 # Custom Welcome Kits for Groups and Retreats at Your Property
 
-The best group gift is the one that does not look like a group gift. A retreat kit that reads as the property's own collection, with the group's mark applied quietly, is kept and used; a bag of sponsor logos is left in the room. This page covers what a property's groups and events team commissions from HL Supply for the retreats, meetings, weddings, and gatherings it hosts, how co-branding works, and the quantities and timelines that fit a group calendar. Programs placed by an incentive house or agency have their own page: [incentive travel](for:incentive-travel).
+The best group gift is the one that does not look like a group gift. A retreat kit that reads as the property's own collection, with the group's mark applied quietly, is kept and used; a bag of sponsor logos is left in the room. This page covers what a property's groups and events team commissions from Hotel Luxury Supply for the retreats, meetings, weddings, and gatherings it hosts, how co-branding works, and the quantities and timelines that fit a group calendar. Programs placed by an incentive house or agency have their own page: [incentive travel](for:incentive-travel).
 
 ## The retreat kit
 

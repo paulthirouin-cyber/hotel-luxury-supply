@@ -60,7 +60,7 @@ function auditPage(url) {
 
   t.ok(doc.documentElement.hasAttribute("data-static"), ctx + " html[data-static]");
   const title = doc.title;
-  t.ok(title && title.length <= 75 && (url === "/" || /HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
+  t.ok(title && title.length <= 75 && (url === "/" || /Hotel Luxury Supply|HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
   t.ok(!titles.has(title), ctx + " title unique (dup of " + titles.get(title) + ")");
   titles.set(title, url);
   const desc = doc.querySelector('meta[name="description"]');
@@ -778,6 +778,7 @@ function ldOf(url) {
   const { graph, types } = ldOf("/");
   t.ok(types.includes("WebPage"), "home: WebPage node");
   const org = graph.find((n) => n["@type"] === "Organization");
+  t.ok(org && org.name === "Hotel Luxury Supply" && org.alternateName === "HL Supply", "organization name with HL Supply as the short alternate");
   t.ok(org && Array.isArray(org.knowsAbout) && !org.knowsAbout.some((k) => /pet/i.test(k)), "organization knowsAbout has no pet amenities");
 }
 {
@@ -816,7 +817,7 @@ for (const p of PRODS) {
   const prod = graph.find((n) => n["@type"] === "Product");
   const lead = (prod.additionalProperty || []).find((a) => a.name === "Lead time");
   t.ok(lead && lead.value === "Confirmed with your quote" && /Confirmed with your quote/.test(doc.querySelector(".pd__specs").textContent), p.slug + ": lead time is confirmed with the quote, in the spec and the schema");
-  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
+  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "Hotel Luxury Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   const priced = p.tiers.filter((tier) => typeof tier.price === "number");
@@ -908,7 +909,7 @@ for (const p of PRODS) {
     t.ok((robots.match(/^Sitemap: https:\/\/hotelluxurysupply\.com\/sitemap\.xml$/m) || []).length === 1, "robots: one Sitemap line for the apex");
   }
   const llms = readDist("llms.txt");
-  t.ok(llms.startsWith("# HL Supply"), "llms.txt header");
+  t.ok(llms.startsWith("# Hotel Luxury Supply"), "llms.txt header");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
   PRODS.forEach((p) => t.ok(llms.includes("/products/" + p.category + "/" + p.slug + "/") && llms.includes(p.ref), "llms.txt lists " + p.slug));
   t.ok(/MOQ|Minimum order/.test(llms) && /Lead time: varies by item and quantity, and is confirmed with each quote\. Production starts after proof approval\./.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");

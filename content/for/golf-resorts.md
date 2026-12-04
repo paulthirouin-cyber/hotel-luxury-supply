@@ -10,12 +10,12 @@ categories: hats, bags, bottles, leather-goods, accessories
 published: 2026-10-20
 updated: 2026-10-21
 summary: Pro shop retail, member gifts, and the on-course amenity program, briefed as one collection that looks like the club rather than a sponsor.
-answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. HL Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround varies by item and is confirmed with your quote, so a season's collection is briefed in winter and on the shelf by opening day.
+answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. Hotel Luxury Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround varies by item and is confirmed with your quote, so a season's collection is briefed in winter and on the shelf by opening day.
 ---
 
 # Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
 
-A golf property has three places where branded goods do real work: the pro shop, where a structured cap carries the club crest; the member program, where a gift at renewal or a welcome at joining carries the club's standing; and the course itself, where the cart bottle, the locker-room amenity, and the umbrella at the first tee are the quiet signs of a property that has thought about its guests. This page covers what golf resorts and private clubs commission from HL Supply for each of the three, how to run them as one collection, and the quantities and timelines that fit a golf season.
+A golf property has three places where branded goods do real work: the pro shop, where a structured cap carries the club crest; the member program, where a gift at renewal or a welcome at joining carries the club's standing; and the course itself, where the cart bottle, the locker-room amenity, and the umbrella at the first tee are the quiet signs of a property that has thought about its guests. This page covers what golf resorts and private clubs commission from Hotel Luxury Supply for each of the three, how to run them as one collection, and the quantities and timelines that fit a golf season.
 
 ## Three surfaces, one collection
 
@@ -37,7 +37,7 @@ The Fairway, Regent, Heritage, Canopy, Wayfarer, and Vanguard also form the [Gol
 
 ## Seasonal colorway, permanent crest
 
-The strongest club programs keep the crest and the embroidery standard fixed and change only the color each season. The cap and tote arrive in the year's colorway; the pro shop sells the previous season's as a limited run; the member gift carries the current one. Every style in the catalog is produced in any custom color, with two-tone combinations on caps, so matching a club tartan, a course signature color, or a quiet heritage palette is straightforward. Where an event at the property needs its own edition, a side embroidery with the event name and date is added to the standard cap rather than a new design being briefed.
+Lasting club programs keep the crest and the embroidery standard fixed and change only the color each season. The cap and tote arrive in the year's colorway; the pro shop sells the previous season's as a limited run; the member gift carries the current one. Every style in the catalog is produced in any custom color, with two-tone combinations on caps, so matching a club tartan, a course signature color, or a quiet heritage palette is straightforward. Where an event at the property needs its own edition, a side embroidery with the event name and date is added to the standard cap rather than a new design being briefed.
 
 ## Embroidery for the crest
 

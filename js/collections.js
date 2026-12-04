@@ -1,4 +1,4 @@
-// HL Supply — Phase 8.4
+// Hotel Luxury Supply — Phase 8.4
 // Collections: cross-category curation. Categories remain the single canonical
 // product URL; a collection lists and links catalog pieces for a guest moment
 // (/collections/<slug>/), never duplicates them. Load after js/products.js:
@@ -17,7 +17,7 @@
       line: "Totes, hats, bottles, and sun accessories for long afternoons on the deck.",
       intro: "Long afternoons, striped shade, the tote on the lounger. The Poolside Collection gathers the pieces a guest reaches for between the cabana and the bar, produced in the property’s colors so the whole deck reads as one.",
       framing: "For the director of guest experience or the retail buyer dressing a pool deck: issue the pieces at the cabana, sell the same colorway at the boutique, and brief quantities per lounger rather than per guest.",
-      directAnswer: "The Poolside Collection curates six catalog pieces for pool decks: the Signature and Nautical Striped totes, the Riviera bucket hat, the Essential flip-flop, the Pilot aviator sunglasses, and the Marquis bottle. Minimums run from 100 units for the hat to 500 pairs for the flip-flop, every piece in any custom color, with turnaround confirmed with your quote.",
+      directAnswer: "The Poolside Collection curates six catalog pieces for pool decks: the Signature and Nautical Striped totes, the Riviera bucket hat, the Essential flip-flop, the Pilot aviator sunglasses, and the Marquis bottle. Minimums run from 100 units for the hat to 500 for the flip-flop, every piece in any custom color, with turnaround confirmed with your quote.",
       hook: {
         title: "Need a cabana set the catalog doesn’t hold yet?",
         copy: "Send the deck plan, the stripe, and the number of loungers; the design studio develops the towel clip, the lounger tag, or the cabana kit around these pieces.",
@@ -38,7 +38,7 @@
       line: "Beach bags, flip-flops, and shade-ready goods made for sand, salt, and sunlight.",
       intro: "Sand, salt, and the hour before sunset. The Beach Club Collection is the drawstring tote, the sand-print flip-flop, the trucker hat, and the mini tote that leave the club in photographs and come back the next summer.",
       framing: "For beach club managers and boutique buyers: pieces that survive sand and salt, restock easily, and sell at the club shop in the same stripe they were issued in.",
-      directAnswer: "The Beach Club Collection curates five catalog pieces for beach clubs: the Nomad drawstring tote, the Canvas and Impression sand-print flip-flops, the Summit trucker hat, and the Petite mini tote. Minimums run from 100 units for the hat to 200 for the totes and 500 pairs for the flip-flops, in any custom color, with turnaround confirmed with your quote.",
+      directAnswer: "The Beach Club Collection curates five catalog pieces for beach clubs: the Nomad drawstring tote, the Canvas and Impression sand-print flip-flops, the Summit trucker hat, and the Petite mini tote. Minimums run from 100 units for the hat to 200 for the totes and 500 for the flip-flops, in any custom color, with turnaround confirmed with your quote.",
       hook: {
         title: "Need a club-specific stripe, strap, or sand-print mold?",
         copy: "Send the club’s stripe, the artwork, and the season date; the design studio develops the outsole mold, the stripe weave, or the day-pass kit around these pieces.",

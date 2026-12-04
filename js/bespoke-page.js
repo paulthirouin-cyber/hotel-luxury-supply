@@ -1,4 +1,4 @@
-// HL Supply — Phase 8
+// Hotel Luxury Supply — Phase 8
 // Bespoke system: structured submission store + the /bespoke page
 // (hero, two paths, capabilities, project form, scenarios, concierge CTA).
 // Drawers for product pages live in js/bespoke-drawers.js.
@@ -145,7 +145,7 @@ window.HLBespokePage = (function () {
   }
 
   var FAQS = [
-    { q: "What does \u201cbespoke\u201d mean at HL Supply?", a: "Bespoke means the catalog is a starting point, not a limit. We adapt an existing piece (dimensions, materials, colors, trims, hardware, packaging, logo method) or develop an entirely new product from a sketch, reference image, or guest moment." },
+    { q: "What does \u201cbespoke\u201d mean at Hotel Luxury Supply?", a: "Bespoke means the catalog is a starting point, not a limit. We adapt an existing piece (dimensions, materials, colors, trims, hardware, packaging, logo method) or develop an entirely new product from a sketch, reference image, or guest moment." },
     { q: "What is the minimum order for a bespoke product?", a: "Minimums follow the closest catalog category: hats and leather goods from 100 units, bags and bottles from 200, flip-flops from 500, slippers from 1,000 pairs. Fully custom developments are quoted individually once the design is defined." },
     { q: "How long does a bespoke project take?", a: "Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware, and coordinated packaging are part of the bespoke process, evaluated against production feasibility and quantity." },
@@ -163,7 +163,7 @@ window.HLBespokePage = (function () {
       '<section class="bhero">' +
       '  <div class="bhero__grid">' +
       '    <div class="bhero__copy">' +
-      '      <span class="eyebrow">HL Supply / Bespoke Design Studio</span>' +
+      '      <span class="eyebrow">Hotel Luxury Supply / Bespoke Design Studio</span>' +
       "      <h1>" + esc(((window.HL_SEO_COPY && window.HL_SEO_COPY.pages["/bespoke/"]) || {}).h1 || "Beyond the catalog.") + "</h1>" +
       "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims, packaging and logo treatment are developed with the design studio until the piece could belong nowhere else.</p>" +
       '      <div class="btn-row">' +
@@ -191,7 +191,7 @@ window.HLBespokePage = (function () {
       '    <article class="bpath">' +
       '      <span class="bpath__num">I</span>' +
       "      <h3>Adapt a Signature Product</h3>" +
-      "      <p>Begin with an existing HL Supply item and adjust the details to suit your property, event, or brand standards.</p>" +
+      "      <p>Begin with an existing Hotel Luxury Supply item and adjust the details to suit your property, event, or brand standards.</p>" +
       '      <ul><li>Change dimensions</li><li>Match a Pantone color</li><li>Select alternate fabric or material</li><li>Adjust logo placement</li><li>Change strap, trim, or hardware</li><li>Add custom packaging</li></ul>' +
       '      <a class="tlink" href="' + U("#/products") + '">Browse Products</a>' +
       "    </article>" +

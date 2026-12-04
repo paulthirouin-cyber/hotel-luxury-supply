@@ -1,10 +1,10 @@
-// HL Supply — titles, H1s, and meta descriptions.
+// Hotel Luxury Supply — titles, H1s, and meta descriptions.
 //
 // One place for the copy team. build.js reads this file, and the pages
 // apply it at render time, so a wording change here is the change that ships.
 //
 // Titles must be 60 characters or fewer. Meta descriptions must be 155 or fewer.
-// Most titles end in " | HL Supply". The homepage ends in " | Hotel Luxury Supply".
+// Titles use " | Hotel Luxury Supply" when the full title stays within 60 characters, and " | HL Supply" otherwise. The homepage already uses the full name.
 // Leave title or description off a page to keep the wording already in the
 // catalog data. h1 is the visible heading; it does not rename the product
 // or the category card.
@@ -90,7 +90,7 @@
       title: "Canvas Hotel Tote Bag, Custom Embroidered | HL Supply"
     },
     "/products/bags/nautical-striped-tote/": {
-      title: "Striped Resort Beach Tote, Custom Logo | HL Supply"
+      title: "Striped Resort Beach Tote, Custom Logo | Hotel Luxury Supply"
     },
     "/products/bags/sovereign-leather-strap-tote/": {
       title: "Canvas Tote with Leather Straps, Custom Logo | HL Supply"
@@ -102,7 +102,7 @@
       title: "Two-Tone Accent Canvas Tote, Custom Hotel Logo | HL Supply"
     },
     "/products/bags/petite-mini-tote/": {
-      title: "Mini Canvas Tote, Custom Hotel Logo | HL Supply"
+      title: "Mini Canvas Tote, Custom Hotel Logo | Hotel Luxury Supply"
     },
     "/products/bags/nomad-drawstring-tote/": {
       title: "Canvas Drawstring Bag, Custom Hotel Logo | HL Supply"
@@ -120,7 +120,7 @@
       title: "Natural-Fiber Hotel Slippers, Custom Logo | HL Supply"
     },
     "/products/flip-flops/impression-sand-print-flip-flop/": {
-      title: "Sand-Print Logo Flip-Flops for Resorts | HL Supply"
+      title: "Sand-Print Logo Flip-Flops for Resorts | Hotel Luxury Supply"
     },
     "/products/leather-goods/concierge-valet-tray/": {
       title: "Vegan Leather Valet Tray, Custom Debossed | HL Supply"

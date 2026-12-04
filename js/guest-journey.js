@@ -1,4 +1,4 @@
-// HL Supply — Phase 4
+// Hotel Luxury Supply — Phase 4
 // GuestJourney: scroll-driven lifestyle section.
 // Desktop: sticky viewport, five scenes driven by scroll progress.
 // Mobile / tablet-narrow / reduced-motion: stacked scenes with simple fade-up.

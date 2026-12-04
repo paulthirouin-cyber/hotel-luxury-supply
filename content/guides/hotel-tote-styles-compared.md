@@ -1,19 +1,19 @@
 ---
 title: Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring
 metaTitle: Resort Tote Styles Compared: Which Custom Tote? | HL Supply
-description: The eight HL Supply tote silhouettes compared by shape, size, and program: solid, woven, striped, leather-strap, squared, accent, mini, and drawstring.
+description: Eight Hotel Luxury Supply tote silhouettes by shape, size, and program: solid, woven, striped, leather-strap, squared, accent, mini, and drawstring.
 type: comparison
 keywords: tote bag styles, resort tote comparison, custom tote shapes, hotel welcome bag styles
 products: signature-tote, atelier-woven-tote, nautical-striped-tote, sovereign-leather-strap-tote, pavilion-squared-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote
 published: 2026-10-20
 updated: 2026-10-20
 summary: Shape, size, and program fit for all eight tote silhouettes, with a decision table.
-answer: The HL Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are embroidered, produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
+answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are embroidered, produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
 ---
 
 # Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring
 
-Material is one axis of a tote decision; silhouette is the other, and the shape decides where the bag is carried. A squared tote and a drawstring bag in the same canvas and the same color serve entirely different moments. This comparison takes the eight silhouettes in the HL Supply collection and sorts them by shape, size, and the program each fits, ending with a decision table.
+Material is one axis of a tote decision; silhouette is the other, and the shape decides where the bag is carried. A squared tote and a drawstring bag in the same canvas and the same color serve entirely different moments. This comparison takes the eight silhouettes in the Hotel Luxury Supply collection and sorts them by shape, size, and the program each fits, ending with a decision table.
 
 ## The eight silhouettes
 

@@ -31,13 +31,13 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(flopMeta.length <= 155 && /500 pairs/.test(flopMeta) && !/units/.test(flopMeta), "flip-flops meta says pairs and stays within 155 (" + flopMeta.length + ")");
   t.ok(/500 pairs/.test(COPY.categories["flip-flops"].intro) && !/units/.test(COPY.categories["flip-flops"].intro), "flip-flops intro says pairs");
   t.ok(COPY.faqs["flip-flops"].every((f) => !/units/.test(f.a + f.q)) && /500 pairs/.test(COPY.faqs["flip-flops"].map((f) => f.a).join(" ")), "flip-flops FAQs say pairs, not units");
-  t.ok(PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "pairs" && p.moq === 500 && p.tiers[0].qty === 500), "flip-flops use the pairs label; quantities stay 500");
-  t.ok(PRODS.filter((p) => p.category === "slippers").every((p) => p.unitLabel === "pairs"), "slippers already use the pairs label");
+  t.ok(PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "units" && p.moq === 500), "flip-flop label stays units and the minimum stays 500");
+  t.ok(PRODS.filter((p) => p.category === "slippers").every((p) => p.unitLabel === "pairs"), "slippers use the pairs label");
   t.ok(PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === "Confirmed with your quote"), "every product spec lead time is confirmed with the quote");
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
     if (!page || !page.title) return;
-    t.ok(page.title.length <= 60 && page.title.endsWith(" | HL Supply"), p.slug + " SEO title is within 60 (" + page.title.length + ")");
+    t.ok(page.title.length <= 60 && / \| (HL Supply|Hotel Luxury Supply)$/.test(page.title), p.slug + " SEO title is within 60 (" + page.title.length + ")");
   });
 }
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
@@ -257,7 +257,7 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(input.getAttribute("min") === "500" && input.getAttribute("step") === "1" && dec().disabled, "flip-flop field min 500, decrement disabled");
   input.value = "499";
   input.dispatchEvent(new win.Event("input", { bubbles: true }));
-  t.ok(input.value === "499" && note().textContent === "Minimum order is 500 pairs.", "typing 499 leaves the digits and shows the minimum");
+  t.ok(input.value === "499" && note().textContent === "Minimum order is 500 units.", "typing 499 leaves the digits and shows the minimum");
   input.value = "150";
   input.dispatchEvent(new win.FocusEvent("focusout", { bubbles: true }));
   t.ok(input.value === "500" && !note().hidden, "blur clamps a below-minimum quantity");

@@ -1,5 +1,5 @@
-// HL Supply — Product catalog data
-// SOURCE OF TRUTH: HL Supply Product Catalog 2025-2026 (docs/BRAND-BRIEF.md
+// Hotel Luxury Supply — Product catalog data
+// SOURCE OF TRUTH: Hotel Luxury Supply Product Catalog 2025-2026 (docs/BRAND-BRIEF.md
 // has the company brief). 45 products across 8 categories, refs B-001..A-007
 // plus the Pet Collection P-001..P-006 (DRAFT, see below).
 // Names, descriptions, features, dimensions, and MOQs are the catalog's own.
@@ -108,7 +108,7 @@
       // SEO (defaults generated from catalog copy; hand-tune per product here)
       metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | HL Supply"),
       metaDescription: o.metaDescription || metaDesc(o.description),
-      keywords: o.keywords || ["custom " + o.type.toLowerCase() + " for hotels", "branded " + o.type.toLowerCase() + " for resorts", o.name.replace(/^The /, "") + " HL Supply"]
+      keywords: o.keywords || ["custom " + o.type.toLowerCase() + " for hotels", "branded " + o.type.toLowerCase() + " for resorts", o.name.replace(/^The /, "") + " Hotel Luxury Supply"]
     };
   }
 
@@ -147,7 +147,7 @@
       type: "Woven Leather Tote",
       material: "Hand-woven vegan leather",
       dimensions: "20\u2033 W \u00d7 13\u2033 H",
-      description: "The Atelier is hand-woven vegan leather at twenty inches wide, the largest bag in the collection and the one with the most presence. In a deep property color with an embroidered mark it holds its own in a boutique window and makes the most considered VIP gift.",
+      description: "The Atelier is hand-woven vegan leather at twenty inches wide, the widest bag in the collection and the one with the most presence. In a deep property color with an embroidered mark it holds its own in a boutique window and makes the most considered VIP gift.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Vegan leather", "Hand-crafted weave"],
       alt: "The Atelier Woven Leather Tote \u2014 woven leather tote for luxury hotels and resorts, shown in a custom color",
@@ -355,7 +355,7 @@
       category: "bottles",
       type: "Bottle",
       material: "304 stainless steel, triple-wall vacuum insulation, 350ml or 500ml",
-      description: "The Aura is the quietest bottle in the collection: 304 stainless steel, triple-wall vacuum insulation, a flush-mount lid and nothing to interrupt the line. In 350ml or 500ml, finished in the suite’s color with a laser-etched mark, it sits on a nightstand like an object chosen for the room.",
+      description: "The Aura is a quiet bottle in the collection: 304 stainless steel, triple-wall vacuum insulation, a flush-mount lid and nothing to interrupt the line. In 350ml or 500ml, finished in the suite’s color with a laser-etched mark, it sits on a nightstand like an object chosen for the room.",
       customization: ["Any custom color", "Laser-etched logo", "350ml or 500ml"],
       features: ["Flush-mount lid", "304 stainless steel"],
       alt: "The Aura Bottle \u2014 bottle for luxury hotels and resorts, shown in a custom color",
@@ -395,7 +395,6 @@
       flat: true,
       name: "The Essential Flip Flop",
       category: "flip-flops",
-      unitLabel: "pairs",
       type: "Flip Flop",
       material: "Premium high-density foam, slip-resistant sole",
       description: "The Essential is the flip-flop in its purest form: premium high-density foam, a slip-resistant sole, and a discreet printed mark on the footbed. In the property’s color it is the pair issued at the spa and the pool.",
@@ -410,7 +409,6 @@
       flat: true,
       name: "The Signature Flip Flop",
       category: "flip-flops",
-      unitLabel: "pairs",
       type: "Flip Flop",
       material: "High-density foam with soft-touch strap",
       description: "The Signature carries the mark twice, on the soft-touch strap and on the footbed, with enhanced arch support for a day on the deck. Strap and sole in your colors, it is the flip-flop that reads as the property’s from the next lounger over.",
@@ -425,7 +423,6 @@
       flat: true,
       name: "The Canvas Flip Flop",
       category: "flip-flops",
-      unitLabel: "pairs",
       type: "Flip Flop",
       material: "Printed canvas footbed on premium foam",
       description: "The Canvas has a printed canvas footbed on premium foam, which opens the whole surface to your pattern: a stripe, a tile motif, a drawing of the property. High-definition and fade-resistant, it is the pair that looks designed rather than branded.",
@@ -440,7 +437,6 @@
       flat: true,
       name: "The Impression Flip Flop",
       category: "flip-flops",
-      unitLabel: "pairs",
       type: "Flip Flop",
       material: "High-rebound foam with custom-molded outsole",
       description: "The Impression carries your mark in reverse on a custom-molded outsole, so every step leaves it in the sand. High-rebound foam, any color, and a logo that guests photograph without being asked. Custom tooling means it needs the earliest brief in a program.",
@@ -473,7 +469,7 @@
       type: "Luggage Tag",
       material: "Vegan leather with stainless steel buckle",
       tierPattern: "t100",
-      description: "The Wayfarer is a vegan leather luggage tag with a privacy flap, a stainless steel buckle and reinforced stitching. In the property’s color with a debossed mark, it is the smallest piece in the collection and the one seen in the most airports.",
+      description: "The Wayfarer is a vegan leather luggage tag with a privacy flap, a stainless steel buckle and reinforced stitching. In the property’s color with a debossed mark, it is a small piece in the collection and the one seen in the most airports.",
       customization: ["Any custom color", "Debossed logo"],
       features: ["Privacy flap cover", "Stainless steel buckle", "Reinforced stitching"],
       alt: "The Wayfarer Luggage Tag — two forest-green leather luggage tags with buckled straps, shown front and back, for luxury hotels and resorts",
@@ -549,7 +545,7 @@
       material: "Plush terry cotton fleece",
       tierPattern: "t1000",
       unitLabel: "pairs",
-      description: "The Cloud is a plush terry cotton fleece slipper with an anti-slip sole, machine-washable for a program at property scale. In your color with an embroidered mark on the vamp, it is the softest thing a guest steps into all stay.",
+      description: "The Cloud is a plush terry cotton fleece slipper with an anti-slip sole, machine-washable for a program at property scale. In your color with an embroidered mark on the vamp, it is a soft thing a guest steps into all stay.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Terry cotton fleece", "Anti-slip sole", "Machine washable"],
       alt: "The Cloud Fleece Slipper — white closed-toe terry cotton fleece slipper pair with a textured anti-slip sole, for luxury hotels and spas",
@@ -671,7 +667,7 @@
       type: "Lens Cloth",
       material: "Ultra-soft lint-free microfiber",
       tierPattern: "t250",
-      description: "The Clarity is an ultra-soft, lint-free microfiber cloth in a travel pouch, for sunglasses, reading glasses and screens. In your color with a laser-etched mark, it is the smallest gesture in the suite and one of the most used.",
+      description: "The Clarity is an ultra-soft, lint-free microfiber cloth in a travel pouch, for sunglasses, reading glasses and screens. In your color with a laser-etched mark, it is a small gesture in the suite and one of the most used.",
       customization: ["Any custom color", "Laser-etched logo"],
       features: ["Ultra-soft microfiber", "Lint-free finish", "Travel-size pouch"],
       alt: "The Clarity Lens Cloth \u2014 lens cloth for luxury hotels and resorts, shown in a custom color",

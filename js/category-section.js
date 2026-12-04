@@ -1,4 +1,4 @@
-// HL Supply — Phase 3
+// Hotel Luxury Supply — Phase 3
 // CategorySection: renders the "Explore the collection" cards from
 // window.HL_CATEGORIES and handles the staggered entrance reveal.
 // Hover interactions are pure CSS (css/category-section.css).

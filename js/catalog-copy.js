@@ -1,4 +1,4 @@
-// HL Supply — catalog positioning copy (intros, product essays, FAQs).
+// Hotel Luxury Supply — catalog positioning copy (intros, product essays, FAQs).
 //
 // Wording lives in data/catalog-copy.json so a later copy file can replace it.
 // build.js and the test harness set window.HL_CATALOG_COPY_DATA, then eval

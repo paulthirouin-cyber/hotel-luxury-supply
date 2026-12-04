@@ -1,4 +1,4 @@
-// HL Supply — Phase 7
+// Hotel Luxury Supply — Phase 7
 // Quote Cart page (#/quote): Project Selections, Quote Summary,
 // Project Details, gated Instant Quote PDF, Logo Upload, Submit to Concierge.
 

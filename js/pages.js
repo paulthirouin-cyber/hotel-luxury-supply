@@ -1,4 +1,4 @@
-// HL Supply — Phase 3: trust & entity pages.
+// Hotel Luxury Supply — Phase 3: trust & entity pages.
 // /about/, /process/, /contact/, /lookbook/ and the legal pages (/privacy/, /terms/, /cookie-policy/, /disclaimers/, /accessibility/, /refund-return-policy/) — content lives here
 // (brand voice from docs/BRAND-BRIEF.md), rendered by the catalog router in
 // SPA mode and pre-rendered by build.js in static mode. Each page declares
@@ -65,15 +65,15 @@ window.HL_PAGES = (function () {
   function aboutHTML() {
     return (
       crumbs("About") +
-      hero("HL Supply / The Design Studio", "Bespoke product design and development for luxury hospitality.",
-        "HL Supply partners with five-star resorts, luxury hotel groups, and independent boutique properties to create custom hotel supplies that feel inherently connected to the place they come from.") +
+      hero("Hotel Luxury Supply / The Design Studio", "Bespoke product design and development for luxury hospitality.",
+        "Hotel Luxury Supply partners with five-star resorts, luxury hotel groups, and independent boutique properties to create custom hotel supplies that feel inherently connected to the place they come from.") +
       '<div class="guide-layout"><aside class="guide-toc"><nav aria-label="On this page"><span class="eyebrow">On this page</span><ol>' +
       '<li><a href="#who-we-are">Who we are</a></li><li><a href="#philosophy">Our philosophy</a></li><li><a href="#starting-point">The catalog is a starting point</a></li><li><a href="#approach">Our approach to luxury</a></li><li><a href="#what-we-bring">What we bring</a></li><li><a href="#how-we-work">How we work</a></li>' +
       '</ol></nav></aside>' +
       '<div class="page-body">' +
       "<section class=\"page-section\" id=\"who-we-are\">" +
       "<h2>Who we are</h2>" +
-      "<p>HL Supply is a bespoke product design studio for luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
+      "<p>Hotel Luxury Supply is a bespoke product design studio for luxury hospitality. We work at the intersection of product design, luxury hospitality, and custom manufacturing, helping properties translate their identities into beautiful, functional, and distinctive physical products: resort totes, headwear, bottles, footwear, slippers, leather goods, in-room accessories, and the guest extras that complete a stay.</p>" +
       "<p>Our clientele is primarily five-star resorts, internationally recognized luxury hotel groups, independent luxury hotels, and boutique properties where presentation, individuality, and attention to detail are fundamental to the guest experience.</p>" +
       "</section>" +
       "<section class=\"page-section\" id=\"philosophy\">" +
@@ -84,7 +84,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       "<section class=\"page-section\" id=\"starting-point\">" +
       "<h2>The catalog is a starting point, not a limit</h2>" +
-      "<p>Unlike merchandise suppliers that offer standardized products with added logos, HL Supply brings a team of designers together for each project, able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
+      "<p>Unlike merchandise suppliers that offer standardized products with added logos, Hotel Luxury Supply brings a team of designers together for each project, able to substantially modify existing products or develop entirely original creations. A property may find a bag it likes in the collection and envision something different: new dimensions, shape, materials, construction, handles, interior details, or colors. We explore those changes together and develop the product around the property’s vision.</p>" +
       "<p>If a property has an original concept, a sketch, a reference image, or simply an idea, our team can collaborate to bring it to life from the ground up. Every concept is evaluated with materials, production feasibility, quantities, and commercial requirements in mind.</p>" +
       '<p><a class="tlink" href="' + U("#/bespoke") + '">Visit the Bespoke Design Studio</a></p>' +
       "</section>" +
@@ -159,10 +159,10 @@ window.HL_PAGES = (function () {
     }).join("");
     return (
       crumbs("Process") +
-      hero("HL Supply / The Process", "From idea to property-ready goods.",
+      hero("Hotel Luxury Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one project lead. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
       '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Turnaround</dt><dd>varies by item, confirmed with your quote</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Turnaround varies by item and is confirmed with your quote; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 pairs for flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<p class="category-answer">Hotel Luxury Supply’s process runs Begin, Design, Make, Deliver. Turnaround varies by item and is confirmed with your quote; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -178,7 +178,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       '<section class="page-section">' +
       "<h2>Minimums and quantity tiers</h2>" +
-      "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500 pairs, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
+      "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
       processFaqHTML() +
@@ -194,11 +194,11 @@ window.HL_PAGES = (function () {
     var options = PROJECT_TYPES.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("");
     return (
       crumbs("Contact") +
-      hero("HL Supply / Project lead", "Talk to a project lead.",
+      hero("Hotel Luxury Supply / Project lead", "Talk to a project lead.",
         "Tell us about the property and the moment you have in mind. A project lead replies with a direction, the questions that shape it, and what it would take to make.") +
       '<div class="contact-grid">' +
       '  <aside class="contact-card">' +
-      "    <h2>HL Supply</h2>" +
+      "    <h2>Hotel Luxury Supply</h2>" +
       '    <p class="contact-card__tag">Bespoke product design for luxury hospitality.</p>' +
       '    <dl class="contact-card__nap">' +
       '      <div><dt>Email</dt><dd><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></dd></div>" +
@@ -311,7 +311,7 @@ window.HL_PAGES = (function () {
     var n = (window.HL_PRODUCTS || []).filter(function (p) { return live.some(function (c) { return c.slug === p.category; }); }).length;
     return (
       crumbs("Lookbook") +
-      hero("HL Supply / Lookbook", "The Collection Lookbook",
+      hero("Hotel Luxury Supply / Lookbook", "The Collection Lookbook",
         "The whole catalog as a PDF: every piece with materials, logo methods, minimums, and quantity tiers, plus the five collections and how a project runs. Enter your details and the download opens immediately.") +
       '<div class="contact-grid lookbook-grid">' +
       '  <aside class="contact-card">' +
@@ -429,7 +429,7 @@ window.HL_PAGES = (function () {
   /* ================= legal (ported 2026-12-03 from customhotelslippers.com, same company, same terms) ================= */
 
   // Every legal page is rendered from this table so the six documents share one layout. Effective date and the
-  // company block are identical across the HL Supply sites; product wording covers the full hotel-supplies range.
+  // company block are identical across the Hotel Luxury Supply sites; product wording covers the full hotel-supplies range.
   var LEGAL_EFFECTIVE = "Effective January 2026";
   var LEGAL = {
     "privacy": {
@@ -679,8 +679,8 @@ window.HL_PAGES = (function () {
   var PAGES = {
     about: {
       path: "/about/",
-      title: "About HL Supply: Bespoke Hospitality Design Studio",
-      description: "HL Supply designs custom products for luxury hotels, resorts, private clubs, and spas.",
+      title: "About Hotel Luxury Supply: Bespoke Design Studio",
+      description: "Hotel Luxury Supply designs custom products for luxury hotels, resorts, private clubs, and spas.",
       keywords: ["bespoke hospitality products", "luxury hotel merchandise supplier", "hotel product design studio"],
       schemaType: "AboutPage",
       crumb: "About",
@@ -689,7 +689,7 @@ window.HL_PAGES = (function () {
     process: {
       path: "/process/",
       title: "How It Works: Begin, Design, Make, Deliver | HL Supply",
-      description: "How custom hotel products are made with HL Supply: brief, mockup and proof, then a turnaround confirmed with your quote. Minimums and tiers explained.",
+      description: "How Hotel Luxury Supply makes custom hotel products: brief, mockup and proof, then a turnaround confirmed with your quote.",
       keywords: ["custom hotel products process", "how to order custom hotel amenities", "custom merchandise lead time"],
       schemaType: "WebPage",
       crumb: "Process",
@@ -697,9 +697,9 @@ window.HL_PAGES = (function () {
     },
     contact: {
       path: "/contact/",
-      title: "Talk to a Project Lead | HL Supply",
-      description: "Contact HL Supply, Wilmington, Delaware: info@hotelluxurysupply.com or +1 (302) 203-9882. Send a request and a project lead replies with product direction.",
-      keywords: ["contact HL Supply", "hotel luxury supply contact"],
+      title: "Talk to a Project Lead | Hotel Luxury Supply",
+      description: "Contact Hotel Luxury Supply in Wilmington: info@hotelluxurysupply.com or +1 (302) 203-9882. A project lead replies with product direction.",
+      keywords: ["contact Hotel Luxury Supply", "hotel luxury supply contact"],
       schemaType: "ContactPage",
       crumb: "Contact",
       render: contactHTML,
@@ -707,8 +707,8 @@ window.HL_PAGES = (function () {
     },
     lookbook: {
       path: "/lookbook/",
-      title: "The HL Supply Lookbook: Custom Hotel Amenities PDF",
-      description: "Download the HL Supply lookbook: custom hotel supplies across eight categories and five collections, with minimums, methods, and lead times.",
+      title: "The Hotel Luxury Supply Lookbook: Custom Hotel Amenities PDF",
+      description: "Download the Hotel Luxury Supply lookbook: custom hotel supplies across eight categories and five collections, with minimums, methods, and lead times.",
       keywords: ["hotel amenities lookbook", "custom hotel products catalog pdf", "hotel merchandise catalog"],
       schemaType: "WebPage",
       crumb: "Lookbook",
@@ -800,7 +800,7 @@ window.HL_PAGES = (function () {
     var label = isGlossary ? "Glossary" : (seg[0] === "for" ? "Programs" : seg[0] === "work" ? "Work" : "Guides");
     mount.innerHTML =
       crumbs(label) +
-      hero("HL Supply / " + label,
+      hero("Hotel Luxury Supply / " + label,
         isGlossary ? "Hospitality customization glossary" : (seg[0] === "for" ? "Custom goods by property and event" : "Buying guides"),
         "This content is generated for the published site. Open the preview deployment to read it, or continue to the catalog.") +
       '<div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + U("#/contact") + '">Talk to a project lead</a></div>';

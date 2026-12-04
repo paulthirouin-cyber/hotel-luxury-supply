@@ -10,12 +10,12 @@ categories: slippers, accessories, bottles, bags, leather-goods, flip-flops
 published: 2026-10-20
 updated: 2026-10-20
 summary: Treatment suite, changing area, studio, and take-home: a coordinated wellness collection in one palette.
-answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. HL Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs, finished with tone-on-tone embroidery or laser etching. Turnaround varies by item and is confirmed with your quote.
+answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. Hotel Luxury Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs, finished with tone-on-tone embroidery or laser etching. Turnaround varies by item and is confirmed with your quote.
 ---
 
 # Custom Spa and Wellness Amenities for Hotels and Resorts
 
-A spa is the one place on a property where the guest is paying attention to texture, weight, and quiet. The slipper's hand, the mask's strap, the bottle on the treatment ledge: every object is noticed, and every one is an opportunity for the property's identity to be present without being loud. This page covers what spa and wellness directors commission from HL Supply, how the pieces fit the spa journey, and the quantities and timelines that make a program run.
+A spa is the one place on a property where the guest is paying attention to texture, weight, and quiet. The slipper's hand, the mask's strap, the bottle on the treatment ledge: every object is noticed, and every one is an opportunity for the property's identity to be present without being loud. This page covers what spa and wellness directors commission from Hotel Luxury Supply, how the pieces fit the spa journey, and the quantities and timelines that make a program run.
 
 ## The wellness journey, piece by piece
 

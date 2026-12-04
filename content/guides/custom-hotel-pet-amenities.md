@@ -7,18 +7,18 @@ keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supp
 published: 2026-10-21
 updated: 2026-10-21
 summary: The six pieces of a pet program, which finish suits which use, how in-room and retail differ, and the brief that gets the collection produced.
-answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. HL Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround varies by item and is confirmed with your quote. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
+answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround varies by item and is confirmed with your quote. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
 ---
 
 # Custom Hotel Pet Amenities: Building a Hotel Pet Program
 
-Pet-friendly used to mean a policy. At luxury properties it now means a program: a welcome at check-in, a bed and bowl already in the room, a walking map at the desk, a menu from the kitchen. What most programs still lack is a branded object. The bowl is from a pet store, the bandana is the sponsor's, and the one guest who photographs everything is photographing someone else's logo. This guide covers the six pieces HL Supply produces for a hotel pet program, which finish suits which use, how an in-room program differs from boutique retail, and how to write the brief so the collection arrives in time for the season.
+Pet-friendly used to mean a policy. At luxury properties it now means a program: a welcome at check-in, a bed and bowl already in the room, a walking map at the desk, a menu from the kitchen. What most programs still lack is a branded object. The bowl is from a pet store, the bandana is the sponsor's, and the one guest who photographs everything is photographing someone else's logo. This guide covers the six pieces Hotel Luxury Supply produces for a hotel pet program, which finish suits which use, how an in-room program differs from boutique retail, and how to write the brief so the collection arrives in time for the season.
 
 ## Why a pet program needs its own collection
 
 The guest who travels with a dog is a high-value, high-loyalty guest who returns to properties that made the animal welcome, and who posts about it. A branded bowl in the room costs less than a single night's rate and is photographed more than the lobby. The economics are also unusual: there is no established hospitality supplier for pet amenities, so a property that commissions a collection defines the standard rather than matching one. The six pieces below were selected on three rules. Every item is one-size, so there is no inventory by breed. Nothing is clothing, because fit and comfort vary too much to brand responsibly. And every piece reuses a finishing method the design studio already runs for the rest of the catalog, so the pet collection can be matched exactly to the bottles, the leather suite set, and the totes.
 
-## The six HL Supply pet pieces
+## The six Hotel Luxury Supply pet pieces
 
 | Piece | Reference | Build | Logo method | MOQ |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ The pet collection uses three finishing families, and the right one follows from
 | Debossed vegan leather | Promenade Leash handle, Beacon pouch | Boutique retail, VIP arrival kits | Quiet, tactile, matches the suite leather set exactly | Fine detail in a crest can fill; simplify to the wordmark or monogram |
 | Printed or embroidered textile | Scout Bandana, Voyager Travel Bowl, Harbor Rope Toy label | Take-home pieces, photographs, retail | Full color, fast, lowest unit cost | Print needs a colorfast finish; embroidery adds weight to a light bandana |
 
-A property rarely needs to choose only one. The strongest programs put the etched bowl and the rope toy in the room, the debossed lead and pouch in the boutique, and the bandana in both, so the guest meets the collection as an amenity and leaves with a piece of it.
+A property rarely needs to choose only one. A full program puts the etched bowl and the rope toy in the room, the debossed lead and pouch in the boutique, and the bandana in both, so the guest meets the collection as an amenity and leaves with a piece of it.
 
 ## Etched steel: the bowl that stays in the room
 

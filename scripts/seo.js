@@ -1,4 +1,4 @@
-// HL Supply — SEO artefacts generated at build time (Phase 2).
+// Hotel Luxury Supply — SEO artefacts generated at build time (Phase 2).
 // JSON-LD graphs per page type, sitemap.xml, robots.txt, llms.txt.
 // Rule: never emit data we do not have. Product offers are AggregateOffer
 // nodes built from the quantity-tier prices already shown on the page.
@@ -11,8 +11,8 @@ const SITE_ID = SITE + "/#website";
 const ORG = {
   "@type": "Organization",
   "@id": ORG_ID,
-  name: "HL Supply",
-  alternateName: "Hotel Luxury Supply",
+  name: "Hotel Luxury Supply",
+  alternateName: "HL Supply",
   url: SITE + "/",
   description: "Bespoke product design and supply for luxury hospitality: custom products for hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
@@ -34,7 +34,7 @@ const WEBSITE = {
   "@type": "WebSite",
   "@id": SITE_ID,
   url: SITE + "/",
-  name: "HL Supply",
+  name: "Hotel Luxury Supply",
   publisher: { "@id": ORG_ID },
   inLanguage: "en"
 };
@@ -94,7 +94,7 @@ function landingLd(meta, CATS) {
       "@type": "CollectionPage",
       mainEntity: {
         "@type": "ItemList",
-        name: "HL Supply product categories",
+        name: "Hotel Luxury Supply product categories",
         numberOfItems: CATS.length,
         itemListElement: CATS.map((c, i) => ({
           "@type": "ListItem", position: i + 1, name: c.name, url: SITE + "/products/" + c.slug + "/"
@@ -151,7 +151,7 @@ function productLd(meta, p, cat) {
     url: SITE + meta.path,
     image: p.image ? abs(p.image) : undefined,
     description: p.description,
-    brand: { "@type": "Brand", name: "HL Supply" },
+    brand: { "@type": "Brand", name: "Hotel Luxury Supply" },
     category: cat ? cat.name : p.category,
     material: spec("Material") || undefined,
     audience: { "@type": "BusinessAudience", audienceType: "Luxury hotels, resorts, private clubs, spas, and destination events" },
@@ -181,7 +181,7 @@ function collectionsIndexLd(meta, COLS) {
       "@type": "CollectionPage",
       mainEntity: {
         "@type": "ItemList",
-        name: "HL Supply collections",
+        name: "Hotel Luxury Supply collections",
         numberOfItems: COLS.length,
         itemListElement: COLS.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: SITE + "/collections/" + c.slug + "/" }))
       }
@@ -276,7 +276,7 @@ function xmlEsc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;
 function sitemapXml(routes, lastmod) {
   const rows = routes.filter((r) => !r.noindex).map((r) => {
     const img = r.image
-      ? "\n    <image:image>\n      <image:loc>" + SITE + (r.image.startsWith("/") ? r.image : "/" + r.image) + "</image:loc>\n      <image:title>" + xmlEsc(String(r.title || "").replace(/ \| HL Supply$/, "")) + "</image:title>\n    </image:image>"
+      ? "\n    <image:image>\n      <image:loc>" + SITE + (r.image.startsWith("/") ? r.image : "/" + r.image) + "</image:loc>\n      <image:title>" + xmlEsc(String(r.title || "").replace(/ \| (?:Hotel Luxury Supply|HL Supply)$/, "")) + "</image:title>\n    </image:image>"
       : "";
     return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + lastmod + "</lastmod>" + img + "\n  </url>";
   }).join("\n");
@@ -285,7 +285,7 @@ function sitemapXml(routes, lastmod) {
 
 function robotsTxt() {
   return [
-    "# HL Supply — hotelluxurysupply.com",
+    "# Hotel Luxury Supply — hotelluxurysupply.com",
     "User-agent: *",
     "Allow: /",
     "Disallow: /quote/",
@@ -304,9 +304,9 @@ function llmsTxt(CATS, PRODS, extra) {
   extra = extra || {};
   const byCat = (slug) => PRODS.filter((p) => p.category === slug);
   const lines = [
-    "# HL Supply",
+    "# Hotel Luxury Supply",
     "",
-    "> HL Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
+    "> Hotel Luxury Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
     "",
     "Essence: We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.",
     "",
@@ -323,7 +323,7 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [Homepage](${SITE}/)`,
     `- [Product catalog](${SITE}/products/)`,
     `- [Bespoke Design Studio](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
-    `- [About HL Supply](${SITE}/about/)`,
+    `- [About Hotel Luxury Supply](${SITE}/about/)`,
     `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,
     `- [Talk to a project lead](${SITE}/contact/)`,
     `- [Buying guides](${SITE}/guides/)`,

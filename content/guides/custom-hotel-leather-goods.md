@@ -7,12 +7,12 @@ keywords: custom hotel leather goods, debossed leather valet tray, hotel luggage
 published: 2026-10-20
 updated: 2026-10-20
 summary: The six suite pieces, how debossing works, and how to build a coordinated in-room collection from 100 units.
-answer: Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, serving trays, cable snaps, tissue box covers, and bathroom boxes, produced in a property's colors to finish a room. HL Supply offers six pieces from 100 units with four quantity tiers. Turnaround varies by item and is confirmed with your quote. Debossing presses the logo into the surface for a quiet, tactile mark that suits a suite better than print.
+answer: Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, serving trays, cable snaps, tissue box covers, and bathroom boxes, produced in a property's colors to finish a room. Hotel Luxury Supply offers six pieces from 100 units with four quantity tiers. Turnaround varies by item and is confirmed with your quote. Debossing presses the logo into the surface for a quiet, tactile mark that suits a suite better than print.
 ---
 
 # Custom Leather Goods for Hotels & Suites: The Complete Buyer's Guide
 
-Leather goods are the details a director of rooms notices first and a guest notices last, which is exactly the point. A valet tray on the nightstand, a tissue box cover that matches the headboard, a cable snap on the desk: individually quiet, together they make a suite feel finished rather than furnished. This guide covers the six pieces in the HL Supply collection, the deboss finish, color and material choices, and the practical numbers behind an in-room leather program.
+Leather goods are the details a director of rooms notices first and a guest notices last, which is exactly the point. A valet tray on the nightstand, a tissue box cover that matches the headboard, a cable snap on the desk: individually quiet, together they make a suite feel finished rather than furnished. This guide covers the six pieces in the Hotel Luxury Supply collection, the deboss finish, color and material choices, and the practical numbers behind an in-room leather program.
 
 ## Where leather goods work on a property
 
@@ -22,7 +22,7 @@ Leather goods are the details a director of rooms notices first and a guest noti
 - **Arrival and VIP gifts.** Luggage tags and cable snaps as take-home pieces that travel with the guest.
 - **Boutique retail.** Tags and trays sold as a coordinated home collection.
 
-## The six HL Supply leather pieces
+## The six Hotel Luxury Supply leather pieces
 
 Every piece is produced in any custom color and finished with a debossed logo. The differences are function, structure, and lining.
 
@@ -49,7 +49,7 @@ The catalog collection is premium vegan leather, chosen for consistent color acr
 
 ## Color: match the room, not the logo
 
-The strongest leather programs choose a color from the interior scheme, a warm sand, a deep green, a navy, rather than the brightest brand color. The deboss carries the identity; the color carries the room. Every piece is produced in any custom color, so share Pantone references or an interior finish sample with the brief. The proof confirms the shade on the actual material, which matters because leather finishes shift between matte and sheen.
+Leather programs that belong in the room choose a color from the interior scheme, a warm sand, a deep green, a navy, rather than the brightest brand color. The deboss carries the identity; the color carries the room. Every piece is produced in any custom color, so share Pantone references or an interior finish sample with the brief. The proof confirms the shade on the actual material, which matters because leather finishes shift between matte and sheen.
 
 ## Building a coordinated suite collection
 
@@ -65,7 +65,7 @@ Production begins once you approve the proof. Turnaround varies by item and is c
 
 ## Durability and care
 
-Vegan leather wipes clean, resists moisture (the Vanity box specifically), and holds its deboss indefinitely. Hand-finished edges and reinforced stitching on the Wayfarer tag are the details that keep pieces looking new through housekeeping cycles. Plan spares into the first order rather than reordering a small quantity later.
+Vegan leather wipes clean, resists moisture (the Vanity box specifically), and holds a crisp deboss. Hand-finished edges and reinforced stitching on the Wayfarer tag are the details that keep pieces looking new through housekeeping cycles. Plan spares into the first order rather than reordering a small quantity later.
 
 ## Packaging and presentation
 

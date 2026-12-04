@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// HL Supply — static pre-render build (Phase 1).
+// Hotel Luxury Supply — static pre-render build (Phase 1).
 //
 // Turns the hash-routed catalog SPA into real, crawlable URLs in dist/:
 //   /                                 homepage
@@ -92,13 +92,13 @@ const BESPOKE_META = {
   image: "/assets/catalog/custom-leather-hotel-suite-amenities.jpg"
 };
 const QUOTE_META = {
-  title: "Quote Cart | HL Supply",
+  title: "Quote Cart | Hotel Luxury Supply",
   description: "Review your project selections and submit them to a project lead for a formal quote and proof.",
   path: "/quote/",
   noindex: true
 };
 const NOT_FOUND_META = {
-  title: "Page Not Found | HL Supply",
+  title: "Page Not Found | Hotel Luxury Supply",
   description: "The page you were looking for isn’t in the collection. Explore the catalog instead.",
   path: "/404.html",
   noindex: true
@@ -140,7 +140,7 @@ function headHTML(meta) {
     `<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />`, // new path on purpose: the old /favicon.svg sat in CDN caches for 7 days
     `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`,
     `<link rel="manifest" href="/site.webmanifest" />`,
-    `<meta property="og:site_name" content="HL Supply" />`,
+    `<meta property="og:site_name" content="Hotel Luxury Supply" />`,
     `<meta property="og:type" content="${meta.ogType || "website"}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
@@ -326,18 +326,18 @@ function shimPage(title, body, script) {
 `;
 }
 
-const PRODUCTS_SHIM = shimPage("HL Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
+const PRODUCTS_SHIM = shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
   `// legacy hash routes (#/products/...) are handled by routes.js; otherwise go to the catalog
   if ((window.location.hash || "").indexOf("#/") !== 0) window.HLRoutes.go("/products/", true);`);
 
-const CATEGORY_SHIM = shimPage("HL Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
+const CATEGORY_SHIM = shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
   `var cat = new URLSearchParams(window.location.search).get("cat") || "";
   window.HLRoutes.go("/products/" + (cat ? cat.replace(/[^a-z0-9-]/g, "") + "/" : ""), true);`);
 
 function productShim(PRODS) {
   const map = {};
   PRODS.forEach((p) => { map[p.slug] = "/products/" + p.category + "/" + p.slug + "/"; });
-  return shimPage("HL Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
+  return shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
     `var MAP = ${JSON.stringify(map)};
   var item = new URLSearchParams(window.location.search).get("item") || "";
   window.HLRoutes.go(MAP[item] || "/products/", true);`);
@@ -427,7 +427,7 @@ function build() {
 
   // collections: cross-category curation rendered by catalog.js into the page view
   {
-    const colsMeta = { title: "Custom Hotel Supplies by Property Moment | HL Supply", description: "Five curated collections from the HL Supply catalog: poolside, beach club, spa suite, golf and club, sports and wellness. One guest moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
+    const colsMeta = { title: "Custom Hotel Supplies by Property Moment | HL Supply", description: "Five curated collections from Hotel Luxury Supply: poolside, beach club, spa suite, golf and club, sports and wellness. One moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
     emit("collections/index.html", renderCatalogPage("#/collections", colsMeta,
       { view: "viewPage", ld: () => seo.collectionsIndexLd(colsMeta, COLS) }), colsMeta);
     for (const c of COLS) {
@@ -492,7 +492,7 @@ function build() {
       }), meta);
       GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
     }
-    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, hosted groups, and incentive programs commission from HL Supply, with the quantities and timelines that fit each.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
+    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
     emit("for/index.html", renderCatalogPage("#/for", forMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderUseCasesIndex(data); },
@@ -517,7 +517,7 @@ function build() {
         }), meta);
         GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
       }
-      const workMeta = { title: "Work: Custom Hotel Supplies Projects | HL Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
+      const workMeta = { title: "Work: Custom Hotel Supplies Projects | Hotel Luxury Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
       emit("work/index.html", renderCatalogPage("#/work", workMeta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderWorkIndex(data); },
@@ -525,7 +525,7 @@ function build() {
       }), workMeta);
     }
 
-    const glMeta = { title: "Hospitality Customization Glossary | HL Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
+    const glMeta = { title: "Hospitality Customization Glossary | Hotel Luxury Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
     emit("glossary/index.html", renderCatalogPage("#/glossary", glMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGlossary(data); },
