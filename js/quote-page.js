@@ -386,14 +386,29 @@ window.HLQuotePage = (function () {
 
   // Google Ads "HLS Quote request". Only a confirmed Formspree 2xx for this quote
   // form. Bespoke and mockup post to the same Formspree form and do not call this.
-  // send_to only: no email, name, property, reference, or other field values.
+  // send_to plus a random transaction_id for dedupe. No email, name, property,
+  // quote reference, or other field values.
+  function newTransactionId() {
+    var bytes = new Uint8Array(16);
+    var crypto = window.crypto;
+    var i;
+    try {
+      if (crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+      else throw new Error("no crypto");
+    } catch (e) {
+      for (i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    var hex = "";
+    for (i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+    return hex;
+  }
   function reportQuoteConversion() {
     try {
       var ads = window.HL_GOOGLE_ADS;
       if (!ads || typeof window.gtag !== "function") return;
       var sendTo = String(ads.sendTo || "");
       if (!/^AW-\d+\/[A-Za-z0-9_-]+$/.test(sendTo)) return;
-      window.gtag("event", "conversion", { send_to: sendTo });
+      window.gtag("event", "conversion", { send_to: sendTo, transaction_id: newTransactionId() });
     } catch (e) { /* conversion tracking must never break the quote */ }
   }
 

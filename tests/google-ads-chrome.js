@@ -256,7 +256,14 @@ async function main() {
     note("LIVE doubleclick mirror of that same event: " + mirrors.length);
     mirrors.forEach((e) => note("  " + e.method + " " + e.url));
     if (calls.length !== 1) results.fail("expected one gtag conversion call, got " + calls.length);
-    if (calls[0] && (Object.keys(calls[0]).join(",") !== "send_to" || calls[0].send_to !== SEND_TO)) results.fail("conversion payload was not send_to only: " + JSON.stringify(calls[0]));
+    const payload = calls[0] || {};
+    const keys = Object.keys(payload).sort().join(",");
+    if (keys !== "send_to,transaction_id" || payload.send_to !== SEND_TO || !/^[a-f0-9]{32}$/.test(payload.transaction_id || "")) {
+      results.fail("conversion payload should be send_to plus a random transaction_id: " + JSON.stringify(payload));
+    }
+    if (hits[0] && payload.transaction_id && !((hits[0].url + (hits[0].post || "")).includes(payload.transaction_id))) {
+      results.fail("conversion request did not carry transaction_id " + payload.transaction_id);
+    }
     if (hits.length !== 1) results.fail("expected exactly one googleadservices/google.com conversion hit, got " + hits.length);
     if (hits.concat(mirrors).some(hasPii)) results.fail("conversion request contained form fields");
     const otherGoogle = success.log.filter((e) => isGoogle(e.url) && !isPrimaryConversion(e) && !isMirrorConversion(e));
@@ -265,7 +272,7 @@ async function main() {
     if (success.errors.length) results.fail("success page console errors: " + success.errors.slice(0, 6).join(" | "));
     else note("LIVE success console errors: 0");
     await success.page.screenshot({ path: path.join(OUT, "quote-success.png") });
-    await success.page.close();
+    await Promise.race([success.page.close({ runBeforeUnload: false }), sleep(4000)]);
 
     const failure = await openQuote(500);
     await failure.page.evaluate(() => {
@@ -292,12 +299,12 @@ async function main() {
     if (failure.errors.length) results.fail("failure page console errors: " + failure.errors.slice(0, 6).join(" | "));
     else note("LIVE failure console errors: 0");
     await failure.page.screenshot({ path: path.join(OUT, "quote-failure.png") });
-    await failure.page.close();
-    await close();
+    await Promise.race([failure.page.close({ runBeforeUnload: false }), sleep(4000)]);
+    await Promise.race([close(), sleep(4000)]);
   }
 
   fs.writeFileSync(path.join(OUT, "network-log.txt"), lines.join("\n") + "\n");
-  await browser.close();
+  await Promise.race([browser.close(), sleep(4000)]);
   if (!results.ok) process.exit(1);
   note("CHROME: ALL PASSED");
   fs.writeFileSync(path.join(OUT, "network-log.txt"), lines.join("\n") + "\n");
