@@ -8,7 +8,7 @@ products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, v
 published: 2026-10-20
 updated: 2026-10-20
 summary: Feel, climate, laundering, and embroidery for the four textures, with a program-by-program recommendation.
-answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround varies by item and is confirmed with your quote.
+answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround is typically 20 to 30 days.
 ---
 
 # Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
@@ -69,7 +69,7 @@ Every texture is produced in any custom color. White and ivory match linens; a s
 
 ## Minimums, laundering, and deliveries
 
-Every slipper style starts at 1,000 pairs, with quantity tiers on each product page, reflecting their use as a property-wide amenity. Whether a property launders and reissues or replaces per stay changes both the texture choice (terry reissues; the others are typically replaced) and the quantity, so state the operating model in the brief. Large programs take staged deliveries scheduled to the restocking rhythm, Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote.
+Every slipper style starts at 1,000 pairs, with quantity tiers on each product page, reflecting their use as a property-wide amenity. Whether a property launders and reissues or replaces per stay changes both the texture choice (terry reissues; the others are typically replaced) and the quantity, so state the operating model in the brief. Large programs take staged deliveries scheduled to the restocking rhythm, Production begins once you approve the proof, and turnaround is typically 20 to 30 days.
 
 ## Frequently asked questions
 

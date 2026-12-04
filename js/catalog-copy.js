@@ -7,9 +7,11 @@
 // pre-rendered views are not drawn again. The preview still inlines it,
 // because that file renders the catalog in the browser.
 //
-// Lead times in this file are the copy sentences ("Turnaround varies by item…",
-// plus tooling time for custom-molded flip-flop outsoles). The product spec
-// row is set in js/products.js and reads "Confirmed with your quote".
+// Lead times in this file are the copy sentences. Most orders are typically
+// 20 to 30 days; woven totes are about 60 days. Tooling time for a
+// custom-molded flip-flop outsole is still confirmed in the quote. The
+// product spec row is set in js/products.js: "20 to 30 days", or
+// "About 60 days" for a woven tote.
 
 (function (root) {
   "use strict";

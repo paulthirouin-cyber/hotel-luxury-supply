@@ -866,7 +866,10 @@ for (const p of PRODS) {
   t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + ": long-form has no [NEEDS PAUL]");
   const prod = graph.find((n) => n["@type"] === "Product");
   const lead = (prod.additionalProperty || []).find((a) => a.name === "Lead time");
-  t.ok(lead && lead.value === "Confirmed with your quote" && /Confirmed with your quote/.test(doc.querySelector(".pd__specs").textContent), p.slug + ": lead time is confirmed with the quote, in the spec and the schema");
+  const approvedLead = p.slug === "atelier-woven-tote" ? "About 60 days" : "20 to 30 days";
+  const leadDays = approvedLead === "About 60 days" ? [60, 60] : [20, 30];
+  t.ok(lead && (lead.value === "20 to 30 days" || lead.value === "About 60 days") && lead.value === approvedLead && lead.minValue === leadDays[0] && lead.maxValue === leadDays[1] && lead.unitCode === "DAY" && lead.unitText === "days" && doc.querySelector(".pd__specs").textContent.includes(approvedLead), p.slug + ": page and schema show the approved lead time");
+  t.ok(!("shippingDetails" in prod) && !(prod.offers && "shippingDetails" in prod.offers), p.slug + ": no shippingDetails without a rate or destination");
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "Hotel Luxury Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
@@ -879,6 +882,8 @@ for (const p of PRODS) {
     const high = Math.max.apply(null, prices);
     const offer = prod.offers;
     t.ok(offer && offer["@type"] === "AggregateOffer" && offer.priceCurrency === "USD" && offer.lowPrice === low && offer.highPrice === high && offer.offerCount === priced.length, p.slug + ": AggregateOffer from visible tiers (" + low + "–" + high + ", " + priced.length + ")");
+    const handling = offer && offer.deliveryLeadTime;
+    t.ok(handling && handling["@type"] === "QuantitativeValue" && handling.minValue === leadDays[0] && handling.maxValue === leadDays[1] && handling.unitCode === "DAY" && !("shippingDetails" in offer), p.slug + ": deliveryLeadTime is " + leadDays[0] + "–" + leadDays[1] + " days, with no shippingDetails");
     const visible = staticDom(url).window.document.body.textContent;
     t.ok(visible.includes(money(low)) && visible.includes(money(high)), p.slug + ": offer prices are shown on the page");
   }
@@ -962,7 +967,7 @@ for (const p of PRODS) {
   t.ok(llms.startsWith("# Hotel Luxury Supply"), "llms.txt header");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
   PRODS.forEach((p) => t.ok(llms.includes("/products/" + p.category + "/" + p.slug + "/") && llms.includes(p.ref), "llms.txt lists " + p.slug));
-  t.ok(/MOQ|Minimum order/.test(llms) && /Lead time: varies by item and quantity, and is confirmed with each quote\. Production starts after proof approval\./.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
+  t.ok(/MOQ|Minimum order/.test(llms) && /Lead time: most orders typically take 20 to 30 days; woven totes take about 60 days\. Production starts after proof approval\./.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
   t.ok(!/pet amenit/i.test(llms) && !/pet pieces/i.test(llms), "llms.txt has no pet-amenity wording");
 }
 
@@ -1085,8 +1090,8 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   const files = walkDist(DIST, []);
   const hits = files.filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
   t.ok(hits.length === 0, "dist has no [NEEDS PAUL] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
-  const legalPage = /\/(privacy|terms|cookie-policy|disclaimers|accessibility|refund-return-policy)\/index\.html$/;
-  // Kept on purpose: bags meta (PR #19), opening guidance, and briefing windows that are not a production figure.
+  // Kept on purpose: opening guidance and briefing windows that are not a production figure.
+  // Production lead time is stated in days (20 to 30, or about 60 for woven totes), including on the legal pages.
   const allowedPhrases = [
     "MOQ 200 units, 4\u20136 weeks.",
     "12 to 16 weeks",
@@ -1095,15 +1100,8 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     "14-16 weeks",
     "10 to 12 weeks"
   ];
-  const legalSourcePhrases = [
-    "approximately 4 to 6 weeks after you approve your sample and pay your deposit",
-    "approximately 4 to 6 weeks is a good-faith estimate",
-    "4 to 6 Week Window"
-  ];
   function leadTimeHits(file, text) {
     file = file.replace(/\\/g, "/"); // Windows walks dist with backslashes; the path tests below are written with slashes
-    if (legalPage.test(file)) return [];
-    if (/\/js\/pages\.js$/.test(file)) legalSourcePhrases.forEach((s) => { text = text.split(s).join(""); });
     allowedPhrases.forEach((s) => { text = text.split(s).join(""); });
     return text.match(/\b(?:\d+\s+to\s+\d+\s+weeks?|4[\u2013-]6\s+weeks?|4-to-6\s+weeks?)\b/gi) || [];
   }
@@ -1114,7 +1112,7 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   });
   const lookbookHits = leadTimeHits("scripts/lookbook.js", fs.readFileSync(path.join(ROOT, "scripts/lookbook.js"), "utf8"));
   if (lookbookHits.length) blanket.push("scripts/lookbook.js (" + lookbookHits.join("; ") + ")");
-  t.ok(blanket.length === 0, "no blanket week-range outside legal pages, the bags meta, and the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
+  t.ok(blanket.length === 0, "no blanket week-range production lead time outside the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });
