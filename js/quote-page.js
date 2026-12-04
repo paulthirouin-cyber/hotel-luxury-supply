@@ -12,6 +12,7 @@ window.HLQuotePage = (function () {
   function HOME(anchor) { return R ? R.home(anchor) : "index.html" + (anchor ? "#" + anchor : ""); }
 
   var sessionFiles = []; // File objects live only for the session; names persist at submit
+  var submitting = false; // one in-flight quote POST; a second click does not send again
 
   var REQUIRED = [
     ["name", "Name"],
@@ -383,6 +384,19 @@ window.HLQuotePage = (function () {
     }
   }
 
+  // Google Ads "HLS Quote request". Only a confirmed Formspree 2xx for this quote
+  // form. Bespoke and mockup post to the same Formspree form and do not call this.
+  // send_to only: no email, name, property, reference, or other field values.
+  function reportQuoteConversion() {
+    try {
+      var ads = window.HL_GOOGLE_ADS;
+      if (!ads || typeof window.gtag !== "function") return;
+      var sendTo = String(ads.sendTo || "");
+      if (!/^AW-\d+\/[A-Za-z0-9_-]+$/.test(sendTo)) return;
+      window.gtag("event", "conversion", { send_to: sendTo });
+    } catch (e) { /* conversion tracking must never break the quote */ }
+  }
+
   function onSubmitClick() {
     clearError("upError");
     clearError("pdError");
@@ -403,7 +417,7 @@ window.HLQuotePage = (function () {
     }
     var HL = window.HLLeads;
     var btn = document.getElementById("btnSubmit");
-    if (btn && btn.disabled) return;
+    if (submitting || (btn && btn.disabled)) return;
     var files = sessionFiles.slice();
     var check = HL.checkFiles(files);
     if (!check.ok) { HL.showFailure(document.getElementById("upError"), check); return; }
@@ -425,15 +439,23 @@ window.HLQuotePage = (function () {
       website: (document.getElementById("q-website") || {}).value || ""
     };
     HL.busy(btn, true);
+    submitting = true;
+    var reported = false;
     HL.send("quote", payload, {
       reference: sub.ref,
       subject: "HL Supply \u2014 Quote " + sub.ref + (d.property ? " \u2014 " + d.property : ""),
       files: { logo: files }
     }).then(function (res) {
+      submitting = false;
       HL.busy(btn, false);
       if (!res.ok) { HL.showFailure(document.getElementById("upError"), res); return; }
       Q.setSubmission(sub);
       if (HL.track) HL.track("Quote Submit", { ref: sub.ref, lines: payload.items.length });
+      // Honeypot resolves ok without a Formspree response. That is not a conversion.
+      if (!res.spam && !reported) {
+        reported = true;
+        reportQuoteConversion();
+      }
       render();
       window.scrollTo(0, 0);
     });
