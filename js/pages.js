@@ -680,7 +680,7 @@ window.HL_PAGES = (function () {
     about: {
       path: "/about/",
       title: "About HL Supply: Bespoke Hospitality Design Studio",
-      description: "HL Supply designs and supplies custom hotel supplies for luxury hotels, resorts, private clubs, and spas.",
+      description: "HL Supply designs custom products for luxury hotels, resorts, private clubs, and spas.",
       keywords: ["bespoke hospitality products", "luxury hotel merchandise supplier", "hotel product design studio"],
       schemaType: "AboutPage",
       crumb: "About",
