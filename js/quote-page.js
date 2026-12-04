@@ -126,7 +126,7 @@ window.HLQuotePage = (function () {
           ? '<span class="qline__moq">Unit price for this quantity is confirmed with the quote. Published pricing starts at ' + P.formatQty(p.tiers[0].qty) + " " + esc(p.unitLabel) + ".</span>"
           : "<span>Line total</span><strong>" + L.lineTotal + "</strong>")) +
       "    </p>" +
-      '    <div class="qline__notes">' +
+      '    <div class="qline__notes" data-clarity-mask="true">' +
       '      <label for="qline-notes-' + p.slug + '">Product notes</label>' +
       '      <textarea id="qline-notes-' + p.slug + '" rows="2" data-qline-notes="' + p.slug + '"' +
       '        placeholder="Colors, placement, packaging, or anything the design studio should know.">' + esc(item.notes) + "</textarea>" +
@@ -179,7 +179,7 @@ window.HLQuotePage = (function () {
   function detailsHTML() {
     var d = Q.details();
     return (
-      '<section class="qcard" aria-labelledby="qpdTitle">' +
+      '<section class="qcard" data-clarity-mask="true" aria-labelledby="qpdTitle">' +
       '  <h2 id="qpdTitle">Project Details</h2>' +
       '  <p class="qcard__intro">Please provide your information to generate your instant quote PDF. This helps us prepare an accurate follow-up if you choose to submit your project for review.</p>' +
       '  <div class="qd-form">' +
@@ -204,7 +204,7 @@ window.HLQuotePage = (function () {
 
   function uploadHTML() {
     return (
-      '<section class="qcard" aria-labelledby="qupTitle">' +
+      '<section class="qcard" data-clarity-mask="true" aria-labelledby="qupTitle">' +
       '  <h2 id="qupTitle">Add your logo</h2>' +
       '  <p class="qcard__intro">Add your logo now or send it later. Vector files are preferred for embroidery, etching, debossing, printing, and production review.</p>' +
       '  <label class="qdrop" id="logoDrop" for="logoInput">' +
@@ -212,7 +212,7 @@ window.HLQuotePage = (function () {
       '    <span class="qdrop__sub">Vector artwork is preferred. AI, EPS, SVG, PDF, PNG, JPG.</span>' +
       '    <input type="file" id="logoInput" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
-      '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded artwork files"></ul>' +
+      '  <ul class="qfiles" id="logoFiles" data-clarity-mask="true" aria-label="Uploaded artwork files"></ul>' +
       '  <input type="text" name="website" id="q-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '  <div class="qerror" id="upError" role="alert" hidden></div>' +
       '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to a project lead</button>' +
@@ -237,7 +237,7 @@ window.HLQuotePage = (function () {
     var files = (sub.fileNames || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
     var artwork = files ? "<ul>" + files + "</ul>" : "To be sent later";
     return (
-      '<div class="qsuccess">' +
+      '<div class="qsuccess" data-clarity-mask="true">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
       "  <h1>Your selections have been sent to your project lead.</h1>" +
       "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +

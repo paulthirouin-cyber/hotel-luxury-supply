@@ -58,7 +58,7 @@ window.HLBespokeDrawers = (function () {
       '    <span class="qdrop__sub">' + esc(helper) + "</span>" +
       '    <input type="file" id="' + id + '" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
-      '  <ul class="qfiles" id="' + id + 'List" aria-label="Uploaded files"></ul>' +
+      '  <ul class="qfiles" id="' + id + 'List" data-clarity-mask="true" aria-label="Uploaded files"></ul>' +
       "</div>"
     );
   }
@@ -82,7 +82,7 @@ window.HLBespokeDrawers = (function () {
     }).join("");
     return (
       contextHTML(p) +
-      '<div class="bdr__form">' +
+      '<div class="bdr__form" data-clarity-mask="true">' +
       field("name", "Name", true) +
       field("email", "Email", true, "email") +
       field("property", "Property / Company", true) +
@@ -115,7 +115,7 @@ window.HLBespokeDrawers = (function () {
       '    <span class="qdrop__sub">Sketches, reference images, or brand standards.</span>' +
       '    <input type="file" id="bdInspo" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
-      '  <ul class="qfiles" id="bdInspoList" aria-label="Inspiration files"></ul>' +
+      '  <ul class="qfiles" id="bdInspoList" data-clarity-mask="true" aria-label="Inspiration files"></ul>' +
       "</div>"
     );
   }
@@ -123,7 +123,7 @@ window.HLBespokeDrawers = (function () {
   function mockupFormHTML(p) {
     return (
       contextHTML(p) +
-      '<div class="bdr__form">' +
+      '<div class="bdr__form" data-clarity-mask="true">' +
       field("name", "Name", true) +
       field("email", "Email", true, "email") +
       field("property", "Property / Company", true) +

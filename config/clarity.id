@@ -1,0 +1,3 @@
+# Paste the Clarity project id on its own line (letters and digits only).
+# Leave this file as comments and the build ships no Clarity tag.
+# The tag does not run on *.pages.dev or localhost unless that build has CLARITY_ON_PREVIEW=1.

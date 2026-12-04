@@ -28,6 +28,7 @@ const lookbook = require("./scripts/lookbook");
 const indexablePages = require("./scripts/indexable-pages");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
+const clarity = require("./scripts/clarity");
 const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook PDF and /lookbook/ parked until after launch (see js/pages.js)
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
@@ -136,7 +137,8 @@ function headHTML(meta) {
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${esc(img)}" />`,
     verificationHTML(),
-    meta.noindex ? "" : analyticsHTML()
+    meta.noindex ? "" : analyticsHTML(),
+    clarity.tagHTML(ROOT)
   ].filter(Boolean).map((l) => "  " + l).join("\n");
 }
 
@@ -302,6 +304,7 @@ function shimPage(title, body, script) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="robots" content="noindex" />
+${clarity.tagHTML(ROOT)}
 <script src="/js/routes.js"></script>
 <script>${script}</script>
 </head>
