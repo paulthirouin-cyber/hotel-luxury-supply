@@ -1,10 +1,11 @@
 // HL Supply — catalog positioning copy (intros, product essays, FAQs).
 //
 // Wording lives in data/catalog-copy.json so a later copy file can replace it.
-// The build and the test harness set window.HL_CATALOG_COPY_DATA before this
-// script runs. Static pages are pre-rendered from that data; if the global is
-// missing (a browser hitting an already-rendered page) this file does nothing
-// and leaves the HTML alone.
+// build.js and the test harness set window.HL_CATALOG_COPY_DATA, then eval
+// this file, so the pre-rendered HTML already contains the copy. The public
+// pages do not load this script: a browser has no copy payload, and the
+// pre-rendered views are not drawn again. The preview still inlines it,
+// because that file renders the catalog in the browser.
 //
 // Lead times in this file are the copy sentences ("Turnaround varies by item…",
 // plus tooling time for custom-molded flip-flop outsoles). The product spec

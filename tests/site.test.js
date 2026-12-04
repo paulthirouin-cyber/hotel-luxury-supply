@@ -31,7 +31,8 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(flopMeta.length <= 155 && /500 pairs/.test(flopMeta) && !/units/.test(flopMeta), "flip-flops meta says pairs and stays within 155 (" + flopMeta.length + ")");
   t.ok(/500 pairs/.test(COPY.categories["flip-flops"].intro) && !/units/.test(COPY.categories["flip-flops"].intro), "flip-flops intro says pairs");
   t.ok(COPY.faqs["flip-flops"].every((f) => !/units/.test(f.a + f.q)) && /500 pairs/.test(COPY.faqs["flip-flops"].map((f) => f.a).join(" ")), "flip-flops FAQs say pairs, not units");
-  t.ok(PRODS.every((p) => p.unitLabel !== "pairs" || p.category === "slippers") && PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "units" && p.moq === 500), "flip-flop unitLabel and MOQ are unchanged");
+  t.ok(PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "pairs" && p.moq === 500 && p.tiers[0].qty === 500), "flip-flops use the pairs label; quantities stay 500");
+  t.ok(PRODS.filter((p) => p.category === "slippers").every((p) => p.unitLabel === "pairs"), "slippers already use the pairs label");
   t.ok(PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === "Confirmed with your quote"), "every product spec lead time is confirmed with the quote");
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
@@ -179,6 +180,7 @@ for (const c of CATS) {
   t.ok(intro && intro.textContent === c.catalogSubtitle && intro.textContent === COPY.categories[c.slug].intro, c.slug + " intro under the H1");
   const answer = doc.getElementById("categoryAnswer");
   t.ok(answer && (answer.textContent.match(/\./g) || []).length === 1 && !/4[\u2013-]6/.test(answer.textContent), c.slug + " direct answer is one sentence without a blanket lead time");
+  t.ok(!/^They\b/.test(answer.textContent), c.slug + " direct answer names its subject");
   t.ok(doc.querySelectorAll("#categoryFaq .faq__item").length === COPY.faqs[c.slug].length, c.slug + " FAQ count matches catalog copy");
   const cards = doc.querySelectorAll("#categoryGrid .pcard");
   t.ok(cards.length === COUNTS[c.slug], c.slug + " product count");
@@ -255,7 +257,7 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(input.getAttribute("min") === "500" && input.getAttribute("step") === "1" && dec().disabled, "flip-flop field min 500, decrement disabled");
   input.value = "499";
   input.dispatchEvent(new win.Event("input", { bubbles: true }));
-  t.ok(input.value === "499" && note().textContent === "Minimum order is 500 units.", "typing 499 leaves the digits and shows the minimum");
+  t.ok(input.value === "499" && note().textContent === "Minimum order is 500 pairs.", "typing 499 leaves the digits and shows the minimum");
   input.value = "150";
   input.dispatchEvent(new win.FocusEvent("focusout", { bubbles: true }));
   t.ok(input.value === "500" && !note().hidden, "blur clamps a below-minimum quantity");

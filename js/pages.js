@@ -162,7 +162,7 @@ window.HL_PAGES = (function () {
       hero("HL Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one project lead. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
       '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Turnaround</dt><dd>varies by item, confirmed with your quote</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Turnaround varies by item and is confirmed with your quote; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Turnaround varies by item and is confirmed with your quote; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 pairs for flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -178,7 +178,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       '<section class="page-section">' +
       "<h2>Minimums and quantity tiers</h2>" +
-      "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
+      "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500 pairs, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
       processFaqHTML() +

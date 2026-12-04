@@ -7,7 +7,7 @@ keywords: custom hotel flip flops, branded resort flip flops, spa flip flops wit
 published: 2026-10-20
 updated: 2026-10-20
 summary: Four logo methods, four styles, and how spa amenity programs and beach club retail choose between them.
-answer: Custom hotel flip-flops are high-density foam sandals produced in a property's colors with the logo printed on the footbed, carried on the strap, printed edge to edge, or molded into the outsole so it stamps the sand. HL Supply offers four styles from 500 units, with quantity tiers at 500, 1,000, and 2,500. Turnaround varies by item and is confirmed with your quote. Spa amenity programs favor the clean Essential; beach club retail favors the Signature, the Canvas, and the sand-print Impression.
+answer: Custom hotel flip-flops are high-density foam sandals produced in a property's colors with the logo printed on the footbed, carried on the strap, printed edge to edge, or molded into the outsole so it stamps the sand. HL Supply offers four styles from 500 pairs, with quantity tiers at 500, 1,000, and 2,500. Turnaround varies by item and is confirmed with your quote. Spa amenity programs favor the clean Essential; beach club retail favors the Signature, the Canvas, and the sand-print Impression.
 ---
 
 # Custom Hotel & Resort Flip-Flops: The Complete Buyer's Guide
@@ -57,7 +57,7 @@ Every style is produced in any custom color, with strap and sole colors specifie
 
 ## Minimums, tiers, and pricing
 
-Every flip-flop style starts at **500 units**, with quantity pricing tiers at 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for. Pricing is confirmed at quote review once artwork, colors, sizes, and any tooling (for the Impression) are settled. A spa amenity program typically sits at the 500 to 1,000 tier; a retail run is sized per colorway at the same tiers.
+Every flip-flop style starts at **500 pairs**, with quantity pricing tiers at 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for. Pricing is confirmed at quote review once artwork, colors, sizes, and any tooling (for the Impression) are settled. A spa amenity program typically sits at the 500 to 1,000 tier; a retail run is sized per colorway at the same tiers.
 
 ## Timelines
 
@@ -93,7 +93,7 @@ Spa amenity programs should also state how pairs are issued (with the robe, in t
 
 ### What is the minimum order for custom flip-flops?
 
-Each flip-flop style starts at 500 units, with quantity pricing tiers at 500, 1,000, and 2,500 units. Pricing is confirmed at quote review after artwork and sizing are settled.
+Each flip-flop style starts at 500 pairs, with quantity pricing tiers at 500, 1,000, and 2,500 pairs. Pricing is confirmed at quote review after artwork and sizing are settled.
 
 ### Which logo options are available?
 

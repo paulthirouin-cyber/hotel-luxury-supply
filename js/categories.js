@@ -22,7 +22,7 @@ window.HL_CATEGORIES = [
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | HL Supply",
     metaDescription: "Custom tote bags for hotels, resorts, and beach clubs: cotton canvas, woven leather, and striped totes embroidered with your logo. Bespoke colors, low MOQs, quote-based.",
     keywords: ["custom hotel tote bags","branded resort totes","custom beach bags for resorts"],
-    tagline: "100% Pure Cotton Canvas",
+    tagline: "Canvas, Woven & Striped Totes",
     image: A("assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"),
     imageSquare: A("assets/catalog/custom-hotel-tote-bags-woven-resort-square.jpg"), // square crop centred on the tote for the homepage feature card
     catalogSubtitle: "Resort totes, beach bags, and carryalls made for arrival, poolside, retail, and guest gifting.",
@@ -67,7 +67,7 @@ window.HL_CATEGORIES = [
     slug: "bottles",
     guide: "custom-hotel-water-bottles",
     guideTitle: "Custom Hotel Water Bottles: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel water bottles are triple-wall vacuum-insulated stainless steel bottles in 350ml or 500ml, finished in your property’s colors with a laser-etched logo. HL Supply’s four bottle styles start at 200 units, with quantity tiers from that minimum. They are built for suites, spa bars, fitness programs, and days on the property.",
+    directAnswer: "Custom hotel water bottles are triple-wall vacuum-insulated stainless steel bottles in 350ml or 500ml, finished in your property’s colors with a laser-etched logo. HL Supply’s four bottle styles start at 200 units, with quantity tiers from that minimum. These bottles are built for suites, spa bars, fitness programs, and days on the property.",
     faqs: [
       { q: "What is the minimum order for custom hotel water bottles?", a: "Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review." },
       { q: "What sizes and materials are the bottles?", a: "Each style is offered in 350ml or 500ml, made from vacuum-insulated stainless steel with triple-wall construction for hot and cold drinks." },
@@ -95,9 +95,9 @@ window.HL_CATEGORIES = [
     slug: "flip-flops",
     guide: "custom-hotel-flip-flops",
     guideTitle: "Custom Hotel & Resort Flip-Flops: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel flip-flops are premium high-density foam sandals produced in your property’s colors with logo straps, printed footbeds, or sand-print outsoles that leave your mark on the beach. HL Supply’s four flip-flop styles start at 500 units, with quantity tiers at 500, 1,000, and 2,500. They serve spa amenity programs, pool decks, and beach club retail.",
+    directAnswer: "Custom hotel flip-flops are premium high-density foam sandals produced in your property’s colors with logo straps, printed footbeds, or sand-print outsoles that leave your mark on the beach. HL Supply’s four flip-flop styles start at 500 pairs, with quantity tiers at 500, 1,000, and 2,500. These flip-flops serve spa amenity programs, pool decks, and beach club retail.",
     faqs: [
-      { q: "What is the minimum order for custom flip-flops?", a: "Each flip-flop style starts at 500 units, with quantity pricing tiers at 500, 1,000, and 2,500 units. Pricing is confirmed at quote review after artwork and sizing are settled." },
+      { q: "What is the minimum order for custom flip-flops?", a: "Each flip-flop style starts at 500 pairs, with quantity pricing tiers at 500, 1,000, and 2,500 pairs. Pricing is confirmed at quote review after artwork and sizing are settled." },
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
       { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential uses that foam with a slip-resistant sole and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
@@ -180,7 +180,7 @@ window.HL_CATEGORIES = [
     landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-accessories",
     guideTitle: "Custom Hotel Guest Accessories: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel accessories are the guest extras that complete a stay: umbrellas, sunglasses, sleep masks, lens cloths, and yoga mats produced in your property’s colors with laser-etched or embroidered logos. HL Supply’s seven accessory pieces start at 100 to 250 units depending on the item, with quantity tiers on each product page. They are designed for suites, spas, pool decks, and wellness programs.",
+    directAnswer: "Custom hotel accessories are the guest extras that complete a stay: umbrellas, sunglasses, sleep masks, lens cloths, and yoga mats produced in your property’s colors with laser-etched or embroidered logos. HL Supply’s seven accessory pieces start at 100 to 250 units depending on the item, with quantity tiers on each product page. These accessories are designed for suites, spas, pool decks, and wellness programs.",
     faqs: [
       { q: "What is the minimum order for custom hotel accessories?", a: "Minimums depend on the item: the yoga mat starts at 100 units, the umbrella at 200, and sunglasses, lens cloths, and sleep masks at 250. Quantity tiers are on each product page, confirmed at quote review." },
       { q: "How are logos applied across the accessories?", a: "Sunglasses, umbrellas, lens cloths, and yoga mats carry a laser-etched logo; the sleep mask is embroidered. Placement and scale are confirmed on the proof." },
