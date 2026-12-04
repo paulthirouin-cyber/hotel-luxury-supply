@@ -2,7 +2,7 @@
 
 Objective: make **hotelluxurysupply.com** (the company's real domain, per the catalog) the definitive organic result — in Google,
 Bing, and AI answer engines (ChatGPT, Perplexity, Claude, Google AI Overviews) —
-for custom branded guest goods in luxury hospitality. The MrBeast principle
+for custom branded hotel supplies in luxury hospitality. The MrBeast principle
 applies: nothing on a page is accidental. Every page has one search job, one
 reader job, and one conversion job, and a monthly measurement loop feeds what
 we learn back into the next content cycle. Rankings compound; we engineer the

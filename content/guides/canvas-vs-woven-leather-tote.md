@@ -62,6 +62,8 @@ All three take an embroidered logo in any thread color, and every style is produ
 
 The strongest programs do not choose. They run a canvas amenity tote and a woven retail tote in the same colorway, with the same embroidered crest, so the guest sees one identity whether the bag was gifted or bought. The canvas bag is the one the guest takes to the beach; the woven bag is the one they buy on the last day. A Sovereign in the same color sits between them in the boutique for the guest who wants leather without the full price. Quote the family together so quantities reach better tiers and colors are matched across materials on one proof.
 
+Properties that run both usually brief the sand and the shop together. The [custom hotel tote bags buyer's guide](guide:custom-hotel-tote-bags) covers minimums and embroidery; the [beach club collection](collection:beach-club) is the canvas group, with [custom hotel flip-flops](category:flip-flops) for the sand and [hotel guest accessories](category:accessories) for the hours off the lounger.
+
 ## Frequently asked questions
 
 ### Is canvas or woven leather better for a hotel boutique?

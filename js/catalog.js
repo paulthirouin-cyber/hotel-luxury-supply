@@ -496,10 +496,33 @@
 
   /* ---------------- page renderers ---------------- */
 
+  function seoPage(path) {
+    var map = window.HL_SEO_COPY && window.HL_SEO_COPY.pages;
+    return (map && map[path]) || null;
+  }
+
+  function seoInCopy(path) {
+    var page = seoPage(path);
+    if (!page || !page.inCopy || !window.HL_SEO_COPY) return "";
+    return window.HL_SEO_COPY.expand(page.inCopy);
+  }
+
   function renderLanding() {
     var grid = document.getElementById("catalogCategories");
     if (grid) grid.innerHTML = CATS.map(categoryCardHTML).join("");
-
+    var heading = document.getElementById("catTitle");
+    if (heading && window.HL_SEO_COPY) {
+      var n = grid ? grid.querySelectorAll(".ccard").length : CATS.length;
+      heading.textContent = window.HL_SEO_COPY.categoryCountHeading(n);
+    }
+    var page = seoPage("/products/");
+    var h1 = document.querySelector("#viewLanding h1");
+    if (h1 && page && page.h1) h1.textContent = page.h1;
+    var lede = document.getElementById("landingLede");
+    if (lede && page && page.inCopy) {
+      if (!lede.getAttribute("data-base")) lede.setAttribute("data-base", lede.textContent);
+      lede.innerHTML = esc(lede.getAttribute("data-base")) + " " + seoInCopy("/products/");
+    }
   }
 
   function notFoundHTML(kind) {
@@ -534,7 +557,7 @@
       return;
     }
 
-    if (!STATIC) document.title = cat.name + " \u2014 HL Supply";
+    if (!STATIC) document.title = cat.metaTitle || (cat.name + " \u2014 HL Supply");
 
     var hero = document.getElementById("categoryHero");
     if (hero) {
@@ -542,7 +565,7 @@
         '<div class="page-hero__media">' + phHTML(cat.tint, cat.imageLabel, "page-hero__ph", cat.image, true) + "</div>" +
         '<div class="page-hero__copy">' +
         '  <span class="eyebrow">The Collection</span>' +
-        "  <h1>" + esc(cat.name) + "</h1>" +
+        "  <h1>" + esc(cat.h1 || cat.name) + "</h1>" +
         (cat.tagline ? '<p class="page-hero__tagline">' + esc(cat.tagline) + "</p>" : "") +
         "  <p>" + esc(cat.catalogSubtitle || cat.line) + "</p>" +
         '  <a class="btn btn--solid" href="#categoryGrid">See the ' + esc(cat.name) + "</a>" +
@@ -550,7 +573,11 @@
     }
 
     var intro = document.getElementById("categoryIntro");
-    if (intro) intro.textContent = cat.catalogIntro || "";
+    if (intro) {
+      intro.textContent = cat.catalogIntro || "";
+      var introLinks = seoInCopy("/products/" + cat.slug + "/");
+      if (introLinks) intro.insertAdjacentHTML("beforeend", " " + introLinks);
+    }
     var heading = document.getElementById("categoryHeading");
     if (heading) heading.textContent = cat.collectionTitle || ("Custom " + cat.name.toLowerCase() + " for hotels, resorts, and clubs");
     var answer = document.getElementById("categoryAnswer");
@@ -628,7 +655,7 @@
     var moq = product.moq;
     var res = P.resolve(product, moq);
 
-    if (!STATIC) document.title = product.name + " \u2014 HL Supply";
+    if (!STATIC) document.title = product.metaTitle || (product.name + " \u2014 HL Supply");
 
     var mount = document.getElementById("productDetail");
     if (!mount) return;
@@ -653,8 +680,8 @@
       "  </div>" +
       '  <div class="pd__info">' +
       '    <span class="pcard__cat">' + esc(cat ? cat.name : "") + " \u2014 " + esc(product.type || "") + "</span>" +
-      "    <h1>" + esc(product.name) + "</h1>" +
-      '    <p class="pd__desc">' + esc(product.description) + "</p>" +
+      "    <h1>" + esc(product.h1 || product.name) + "</h1>" +
+      '    <p class="pd__desc">' + esc(product.description) + (seoInCopy("/products/" + product.category + "/" + product.slug + "/") ? " " + seoInCopy("/products/" + product.category + "/" + product.slug + "/") : "") + "</p>" +
       '    <dl class="pcard__meta pd__meta">' +
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(moq) + " " + esc(product.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(product.customization.join(", ")) + "</dd></div>" +
@@ -738,7 +765,7 @@
       document.title = "Collection not found \u2014 HL Supply";
       return;
     }
-    if (!STATIC) document.title = col.title + " \u2014 HL Supply";
+    if (!STATIC) document.title = col.metaTitle || (col.title + " \u2014 HL Supply");
     var prods = col.products.map(prodBySlug).filter(Boolean);
     var cats = [];
     prods.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
@@ -747,7 +774,7 @@
     mount.innerHTML =
       crumbsHTML([{ name: "Home", href: HOME() }, { name: "Collections", href: U("#/collections") }, { name: col.name }]) +
       '<header class="page-intro collection-intro"><span class="eyebrow">Collection</span>' +
-      "<h1>" + esc(col.title) + "</h1>" +
+      "<h1>" + esc(col.h1 || col.title) + "</h1>" +
       '<p class="page-intro__lede">' + esc(col.intro) + "</p></header>" +
       '<p class="category-answer">' + esc(col.directAnswer) + "</p>" +
       '<p class="collection-framing"><span class="eyebrow">Who it is for</span>' + esc(col.framing) + "</p>" +
@@ -824,7 +851,7 @@
 
     if (seg[0] === "bespoke") {
       showView("viewBespoke");
-      if (!STATIC) document.title = "Bespoke Design Studio \u2014 HL Supply";
+      if (!STATIC) document.title = (seoPage("/bespoke/") && seoPage("/bespoke/").title) || "Bespoke Design Studio \u2014 HL Supply";
       if (window.HLBespokePage) window.HLBespokePage.render(query);
       scrollTop();
       return;
@@ -885,7 +912,7 @@
       if (!prerendered("viewCategory")) renderCategory(seg[1]);
     } else {
       showView("viewLanding");
-      if (!STATIC) document.title = "The Collection \u2014 HL Supply";
+      if (!STATIC) document.title = (seoPage("/products/") && seoPage("/products/").title) || "The Collection \u2014 HL Supply";
       if (!prerendered("viewLanding")) renderLanding();
     }
     scrollTop();
