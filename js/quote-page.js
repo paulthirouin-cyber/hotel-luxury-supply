@@ -227,7 +227,7 @@ window.HLQuotePage = (function () {
     return (
       '<div class="qempty">' +
       "  <h1>Your quote cart is waiting.</h1>" +
-      "  <p>Explore the collection and add the guest goods you would like quoted for your property, event, or collection.</p>" +
+      "  <p>Explore the collection and add the custom hotel supplies you would like quoted for your property, event, or collection.</p>" +
       '  <a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a>' +
       "</div>"
     );

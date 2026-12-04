@@ -240,7 +240,7 @@ function renderGuidesIndex(data) {
   const usecases = data.USECASES || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides" }]) +
     '<header class="page-intro"><span class="eyebrow">HL Supply / Guides</span><h1>Buying guides for custom hospitality products</h1>' +
-    '<p class="page-intro__lede">What to specify, what it costs to get wrong, and how the design studio produces it: one guide per category, written for the people who commission guest goods for hotels, resorts, clubs, and spas.</p></header>' +
+    '<p class="page-intro__lede">What to specify, what it costs to get wrong, and how the design studio produces it: one guide per category, written for the people who commission custom hotel supplies for hotels, resorts, clubs, and spas.</p></header>' +
     '<div class="gcards gcards--index">' + buying.map(guideCard).join("") + "</div>" +
     (comparisons.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">Comparisons</span><h2>Side by side</h2></div><div class="gcards' + gridClass(comparisons.length) + '">' + comparisons.map(guideCard).join("") + "</div></section>" : "") +
     (usecases.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">By property and event</span><h2>Custom goods for your program</h2></div><div class="gcards' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + '</div><p class="page-note"><a href="/for/">All programs</a></p></section>' : "") +
@@ -286,7 +286,7 @@ function renderGlossary(data) {
 function renderUseCasesIndex(data) {
   const usecases = data.USECASES || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "For" }]) +
-    '<header class="page-intro"><span class="eyebrow">HL Supply / Programs</span><h1>Custom guest goods by property and event</h1>' +
+    '<header class="page-intro"><span class="eyebrow">HL Supply / Programs</span><h1>Custom hotel supplies by property and event</h1>' +
     '<p class="page-intro__lede">Golf resorts, beach clubs, spas, openings, the groups a property hosts, and the incentive programs that arrive each ask something different of a branded collection. These pages show what properties commission for each, built from the catalog, with the quantities and timelines that fit.</p></header>' +
     '<div class="gcards gcards--index' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + "</div>" +
     '<section class="page-section page-section--tint"><h2>Buying guides and comparisons</h2><p>Materials, minimums, logo methods, and timelines by category, plus side-by-side comparisons of the decisions buyers ask about most.</p><p><a class="tlink" href="/guides/">Read the guides</a></p></section>';

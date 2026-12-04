@@ -32,7 +32,7 @@ function build(data) {
   const { CATS, PRODS, COLS } = data;
   const root = data.root || path.join(__dirname, "..");
   const year = new Date().getFullYear();
-  const doc = new Doc({ title: `HL Supply Lookbook ${year}`, author: "HL Supply", subject: "Custom branded guest goods for luxury hospitality" });
+  const doc = new Doc({ title: `HL Supply Lookbook ${year}`, author: "HL Supply", subject: "Custom branded hotel supplies for luxury hospitality" });
   const W = doc.width, H = doc.height, M = 48;
   const asset = (p) => path.join(root, String(p).replace(/^\//, ""));
   let pageNo = 0;
@@ -56,7 +56,7 @@ function build(data) {
   doc.image(heroFile, M, H - 470, W - 2 * M, 360, { cover: true });
   doc.rect(M, H - 470, W - 2 * M, 1, C.hairline);
   doc.text("THE COLLECTION LOOKBOOK", M, H - 520, { size: 9, color: C.terracotta, letterSpacing: 3 });
-  doc.text(`Custom guest goods, ${year}`, M, H - 560, { size: 30, bold: true, color: C.navy });
+  doc.text(`Custom hotel supplies, ${year}`, M, H - 560, { size: 30, bold: true, color: C.navy });
   doc.paragraph(ESSENCE, M, H - 600, W - 2 * M - 120, { size: 11.5, color: C.navySoft, leading: 17 });
   doc.line(M, 120, W - M, 120, C.hairline, 0.5);
   doc.text(`${SITE}  ·  ${EMAIL}  ·  ${PHONE}`, M, 100, { size: 8.5, color: C.navy, letterSpacing: 0.4 });
