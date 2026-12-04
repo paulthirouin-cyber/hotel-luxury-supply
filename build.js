@@ -133,9 +133,11 @@ function headHTML(meta) {
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta name="theme-color" content="#11224B" />`,
     // favicon set (2026-12-04): circular HLS monogram. ico for legacy + Windows, PNG sizes for tabs and Android, SVG wrapper for browsers that prefer vector slots, Apple touch and maskable squares, web manifest.
-    `<link rel="icon" href="/favicon.ico" sizes="32x32" />`,
+    `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />`,
     `<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png" />`,
     `<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png" />`,
+    `<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/icon-48.png" />`,
+    `<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/icon-96.png" />`,
     `<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />`,
     `<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />`, // new path on purpose: the old /favicon.svg sat in CDN caches for 7 days
     `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`,
