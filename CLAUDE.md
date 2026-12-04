@@ -90,6 +90,7 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   non-draft entry exists. Files starting with `_` are drafts (never built).
 - Contact page CTA (Phase 9.5): call button + `config/site.json` →
   `contact.schedulingUrl` (empty → “Request a Call Back” mailto).
+- Favicon (2026-12-04): circular HLS monogram from `assets/icons/` (ico 16/32/48, PNG 16–512, `assets/icons/favicon.svg` wrapper with a circle clip (moved off /favicon.svg to dodge the 7-day CDN cache of the old square mark), Apple touch and maskable squares on #11224B); build writes `/favicon.ico`, `/apple-touch-icon.png`, `/site.webmanifest`; Organization schema `logo` points at the 512px icon. Source master: Paul's 6000px PNG.
 - Config: `config/site.json` (analytics gate, verification tags),
   `config/indexnow.key`. Paul's click-steps: `docs/LAUNCH-CHECKLIST.md`.
   Keyword map: `docs/KEYWORD-MAP.md`. Decisions: `docs/ROADMAP.md` log.
