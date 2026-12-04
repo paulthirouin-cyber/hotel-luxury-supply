@@ -36,7 +36,7 @@
     },
     "/products/bags/": {
       title: "Custom Hotel Tote Bags & Resort Beach Bags | HL Supply",
-      description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. MOQ 200 units, 4\u20136 weeks.",
+      description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. Starts at 200 units.",
       h1: "Custom Hotel Tote Bags and Resort Beach Bags",
       inCopy: "Beach clubs usually order these beside {category:flip-flops|custom hotel flip-flops} from the {collection:beach-club|beach club collection}, with {category:accessories|hotel guest accessories} in the same colors. The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} covers materials, minimums, and where the embroidery sits."
     },
