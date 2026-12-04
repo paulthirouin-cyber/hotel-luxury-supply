@@ -56,7 +56,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit to the property.
 | --- | --- | --- |
 | Brief | Kit and drop contents, qualifier count, colorway, both logos in vector form, property delivery address | 10–12 weeks |
 | Mockup and proof | Logo hierarchy, placements, and threads approved | Confirmed with the quote |
-| Production | Pieces held to our quality standard before they ship | 4–6 weeks after proof approval |
+| Production | Pieces held to our quality standard before they ship | timing varies by item and is confirmed with your quote |
 | Delivery and staging | Individually wrapped pieces delivered to the property; drops assembled on site by the DMC or the concierge | 1–2 weeks |
 
 For a short lead time, pieces that use the property's existing crest with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.

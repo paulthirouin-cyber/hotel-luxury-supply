@@ -80,7 +80,7 @@
       { label: "Dimensions", value: o.dimensions || "Confirmed at proofing" },
       { label: "Features", value: o.features.join(" \u00b7 ") },
       { label: "Packaging", value: "Individual wrap; custom gift packaging available" },
-      { label: "Lead time", value: "4\u20136 weeks after proof approval" }
+      { label: "Lead time", value: "Confirmed with your quote" }
     ];
     return {
       id: o.ref,

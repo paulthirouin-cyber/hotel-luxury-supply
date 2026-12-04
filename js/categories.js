@@ -10,13 +10,13 @@ window.HL_CATEGORIES = [
     landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-tote-bags",
     guideTitle: "Custom Hotel Tote Bags: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel tote bags are resort-grade canvas, woven, or leather-trimmed totes produced in your property’s colors and finished with an embroidered logo. HL Supply’s eight bag styles start at 200 units, with quantity tiers on each product page and a 4–6 week production window after proof approval. Each piece is designed as a guest object first and a branded item second.",
+    directAnswer: "Custom hotel tote bags are resort-grade canvas, woven, or leather-trimmed totes produced in your property’s colors and finished with an embroidered logo. HL Supply’s eight bag styles start at 200 units, with quantity tiers on each product page and the turnaround is confirmed with your quote. Each piece is designed as a guest object first and a branded item second.",
     faqs: [
       { q: "What is the minimum order for custom hotel tote bags?", a: "Every HL Supply bag style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled." },
       { q: "Which materials are available for resort totes?", a: "The collection spans 100% cotton canvas, heavy-duty structured canvas, canvas with contrast stripes or trim, canvas with genuine leather straps, and hand-woven vegan leather. Bespoke projects can change the body fabric, lining, handles, and hardware." },
       { q: "How is a hotel logo applied to a tote bag?", a: "Embroidery is the standard finish across the bag collection: a precise, durable, premium-feeling mark that suits resort retail and guest gifting. Placement, thread colors, and size are confirmed on the proof before production." },
       { q: "Can the tote be made in our property’s exact colors?", a: "Yes. Every bag is produced in any custom color or color pairing, matched to your brand palette. Striped and trimmed styles accept bespoke color combinations for the body, stripes, straps, and trim." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval for production, plus transit to your property. Share your delivery date in the quote so a project lead can plan around an opening, season launch, or event." },
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Share your delivery date in the quote so a project lead can plan around an opening, season launch, or event." },
       { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or packaging through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
     ],
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | HL Supply",
@@ -45,7 +45,7 @@ window.HL_CATEGORIES = [
       { q: "Which hat styles can be customized for a hotel or club?", a: "Six silhouettes: a structured classic cap, a bucket hat, a golf cap, a trucker hat with mesh backing, a relaxed dad hat, and a performance sports cap. Each is produced in any custom color with an embroidered logo." },
       { q: "How is the logo applied?", a: "Every hat carries an embroidered logo. Front, side, and back placements are available, and thread colors are matched to your artwork and confirmed on the proof." },
       { q: "Can we match our brand colors exactly?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
-      { q: "How long does production take?", a: "Plan on 4–6 weeks after proof approval, plus delivery to the property. Tournament and season dates can be noted in the quote so timing is built into the production plan." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Tournament and season dates can be noted in the quote so timing is built into the production plan." }
     ],
     metaTitle: "Custom Hotel & Resort Hats with Logo | HL Supply",
     metaDescription: "Custom embroidered caps, bucket hats, and trucker hats for hotels, golf clubs, and beach clubs. Any color, with an embroidered mark, quote-based pricing.",
@@ -73,7 +73,7 @@ window.HL_CATEGORIES = [
       { q: "What sizes and materials are the bottles?", a: "Each style is offered in 350ml or 500ml, made from vacuum-insulated stainless steel with triple-wall construction for hot and cold drinks." },
       { q: "How is the hotel logo applied to a bottle?", a: "Logos are laser-etched into the finish for a permanent, dishwasher-safe mark with no printed layer to wear away. Etch placement and scale are confirmed on the proof." },
       { q: "Can bottles be made in our property’s colors?", a: "Yes. Bottles are produced in any custom color, from matte neutrals to a signature accent shade, so the piece reads as part of the suite or spa rather than a generic giveaway." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus transit. Custom gift packaging is available and quoted alongside the bottles." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Custom gift packaging is available and quoted alongside the bottles." }
     ],
     metaTitle: "Custom Hotel Water Bottles with Logo | HL Supply",
     metaDescription: "Custom insulated water bottles for hotels, spas, and resorts, laser-etched with your logo. Triple-wall vacuum insulation, custom colors, quote-based.",
@@ -101,7 +101,7 @@ window.HL_CATEGORIES = [
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
       { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential uses that foam with a slip-resistant sole and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Custom molded outsoles add tooling time, which a project lead confirms in the quote." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Custom molded outsoles add tooling time, which a project lead confirms in the quote." }
     ],
     metaTitle: "Custom Hotel & Resort Flip-Flops with Logo | HL Supply",
     metaDescription: "Custom flip-flops for hotels, spas, and beach clubs in your property colors, with logo straps and sand-print soles. Guest amenity and retail ready, quote-based.",
@@ -129,7 +129,7 @@ window.HL_CATEGORIES = [
       { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Design Studio." },
       { q: "Is the leather genuine or vegan?", a: "The catalog leather collection uses premium vegan leather with hand-finished edges, structured cores, and soft-touch or plush linings depending on the piece. Alternative materials can be quoted for bespoke projects." },
       { q: "Can we match a leather color to our interiors?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery to the property. Gift packaging is available and quoted with the pieces." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Gift packaging is available and quoted with the pieces." }
     ],
     metaTitle: "Custom Leather Goods for Hotels & Suites | HL Supply",
     metaDescription: "Debossed leather valet trays, luggage tags, tissue box covers, and suite details for luxury hotels. Hand-finished vegan leather, custom colors, quote-based pricing.",
@@ -157,7 +157,7 @@ window.HL_CATEGORIES = [
       { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color." },
       { q: "How is the hotel logo applied?", a: "Embroidery on the vamp is standard, with thread colors matched to your artwork. Tonal embroidery is a popular choice for a quieter, more luxurious finish." },
       { q: "Are the slippers suitable for spa and wellness programs?", a: "Yes. The collection is designed for spa, suite, and wellness use: anti-slip soles, machine-washable terry, lightweight waffle weave, and a cushioned ribbed knit, each embroidered to match the program." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote." }
     ],
     metaTitle: "Custom Hotel Slippers with Logo | HL Supply",
     metaDescription: "Custom embroidered hotel slippers for spas, suites, and wellness programs: terry, waffle, ribbed, and natural-fiber styles in your colors. Quote-based.",
@@ -186,7 +186,7 @@ window.HL_CATEGORIES = [
       { q: "How are logos applied across the accessories?", a: "Sunglasses, umbrellas, lens cloths, and yoga mats carry a laser-etched logo; the sleep mask is embroidered. Placement and scale are confirmed on the proof." },
       { q: "What are the sunglasses made of?", a: "Three styles: an aviator with a lightweight frame and polarized UV lenses, a classic acetate frame with integrated nose pads, and a modern matte acetate frame with scratch-resistant lenses." },
       { q: "Can accessories be coordinated as a guest collection?", a: "Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. A project lead can quote a coordinated set in one project." },
-      { q: "How long does production take?", a: "Allow 4–6 weeks after proof approval, plus delivery to the property. Custom packaging is available and quoted with the pieces." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Custom packaging is available and quoted with the pieces." }
     ],
     metaTitle: "Custom Hotel Guest Accessories with Logo | HL Supply",
     metaDescription: "Custom umbrellas, sunglasses, sleep masks, yoga mats, and lens cloths for luxury hotels and resorts, finished with your logo. Quote-based, bespoke colors.",
@@ -209,14 +209,14 @@ window.HL_CATEGORIES = [
     guide: "custom-hotel-pet-amenities",
     guideTitle: "Custom Hotel Pet Amenities: Building a Hotel Pet Program",
     collectionTitle: "Custom pet amenities for hotels, resorts, and clubs",
-    directAnswer: "Custom hotel pet amenities are the bowl, bandana, lead, and travel pieces a property produces in its own colors for a VIP pet program and its boutique. HL Supply\u2019s six pet pieces start at 100 or 200 units, each one-size with four quantity tiers, finished with laser etching, embroidery, print, or debossed vegan leather, and produced in 4\u20136 weeks after proof approval.",
+    directAnswer: "Custom hotel pet amenities are the bowl, bandana, lead, and travel pieces a property produces in its own colors for a VIP pet program and its boutique. HL Supply\u2019s six pet pieces start at 100 or 200 units, each one-size with four quantity tiers, finished with laser etching, embroidery, print, or debossed vegan leather, and the turnaround is confirmed with your quote.",
     faqs: [
       { q: "What is the minimum order for custom hotel pet amenities?", a: "The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the design studio at quote review." },
       { q: "Which pieces make up a hotel pet program?", a: "An in-room set is usually a bowl and a toy waiting at check-in, with a bandana as the take-home piece. The lead, travel bowl, and waste-bag pouch sit in the boutique or go into a VIP arrival kit. Everything is one-size; the collection deliberately excludes beds, collars, and clothing." },
       { q: "How is the property\u2019s logo applied to pet pieces?", a: "Laser etching on the stainless bowl, embroidery or print on the bandana, a woven label on the rope toy, and debossing on the vegan leather handle wrap and pouch. Placement and scale are confirmed on the proof before production." },
       { q: "Can the pieces match our property\u2019s colors?", a: "Yes. Every piece is produced in any custom color, including the bowl finish, the bandana fabric, the lead webbing, and the rope-toy strands, so the pet program reads as part of the suite rather than a pet-store add-on." },
       { q: "Are the materials suitable for pets?", a: "Materials are specified for pet use: food-grade stainless steel bowls with a non-slip base, pet-safe textiles and dyes for the bandana, lead, and rope toy, and vegan leather for the handle wrap and pouch. Final material specifications are confirmed with the design studio at proofing." },
-      { q: "How long does production take?", a: "Allow 4\u20136 weeks after proof approval, plus delivery. Pet programs often launch with a season or an opening; share the date in the quote so staged delivery can be planned." }
+      { q: "How long does production take?", a: "Turnaround varies by item; we confirm it with your quote. Pet programs often launch with a season or an opening; share the date in the quote so staged delivery can be planned." }
     ],
     metaTitle: "Custom Hotel Pet Amenities with Logo | HL Supply",
     metaDescription: "Custom pet amenities for luxury hotels and resorts: laser-etched steel bowls, embroidered bandanas, debossed leather leads, and travel pieces in your colors. Quote-based.",

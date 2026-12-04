@@ -124,9 +124,9 @@ window.HL_PAGES = (function () {
       "Your part: artwork files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on the quantity tiers for each piece.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
-      "Once the proof is approved, production begins. Each piece is made with a specialist manufacturing partner to the approved specification. Every piece is held to our quality standard before it ships.",
+      "Production begins once you approve the proof. Turnaround depends on the item, its materials and the quantity, and we confirm it with your quote before you commit.",
       "Your part: proof approval. Ours: production, quality review, and updates from your project lead.",
-      "4–6 weeks after proof approval"],
+      "timing varies by item and is confirmed with your quote"],
     ["IV", "Deliver", "Arrive at the property",
       "Goods are packed individually, with custom gift packaging where specified, and shipped to the destination named in your quote. Staged deliveries can be planned for large amenity programs.",
       "Your part: the delivery address and any receiving requirements. Ours: logistics coordination and confirmation.",
@@ -161,8 +161,8 @@ window.HL_PAGES = (function () {
       crumbs("Process") +
       hero("HL Supply / The Process", "From idea to property-ready goods.",
         "Four steps, one project lead. A piece is briefed, developed with the design studio, made, and delivered on a timeline you can plan an opening or a season around.") +
-      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Production</dt><dd>4–6 weeks after proof</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
-      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Production takes 4–6 weeks after proof approval; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
+      '<dl class="facts" aria-label="At a glance"><div><dt>Steps</dt><dd>Begin · Design · Make · Deliver</dd></div><div><dt>Turnaround</dt><dd>varies by item, confirmed with your quote</dd></div><div><dt>Quantity tiers</dt><dd>On each product</dd></div><div><dt>Minimums</dt><dd>100 to 1,000 by category</dd></div><div><dt>Pricing</dt><dd>Confirmed at quote review</dd></div></dl>' +
+      '<p class="category-answer">HL Supply’s process runs Begin, Design, Make, Deliver. Turnaround varies by item and is confirmed with your quote; before that, artwork, mockups, and a quote on each piece’s quantity tiers are prepared with a project lead. Minimums start at 100 units for hats and leather goods, 200 for bags and bottles, 500 for flip-flops, and 1,000 pairs for slippers.</p>' +
       '<div class="psteps">' + steps + "</div>" +
       '<section class="page-section page-section--tint">' +
       "<h2>Planning your timeline</h2>" +
@@ -171,7 +171,7 @@ window.HL_PAGES = (function () {
       "<tbody>" +
       "<tr><th scope=\"row\">Brief</th><td>Direction, quantity, and artwork shared with a project lead</td><td>Day one</td></tr>" +
       "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, materials, and packaging confirmed</td><td>Confirmed with your quote</td></tr>" +
-      "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>4–6 weeks after proof approval</td></tr>" +
+      "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>Production: timing varies by item and is confirmed with your quote.</td></tr>" +
       "<tr><th scope=\"row\">Delivery</th><td>Shipping to the destination in your quote</td><td>Quoted per destination</td></tr>" +
       "</tbody></table>" +
       "<p class=\"page-note\">For an opening, a tournament, or a seasonal launch, share the date in your quote or bespoke request and your project lead will build the schedule backwards from it.</p>" +
@@ -689,7 +689,7 @@ window.HL_PAGES = (function () {
     process: {
       path: "/process/",
       title: "How It Works: Begin, Design, Make, Deliver | HL Supply",
-      description: "How custom hotel products are made with HL Supply: brief, mockup and proof, 4–6 week production after proof approval, then delivery. Minimums and tiers explained.",
+      description: "How custom hotel products are made with HL Supply: brief, mockup and proof, then a turnaround confirmed with your quote. Minimums and tiers explained.",
       keywords: ["custom hotel products process", "how to order custom hotel amenities", "custom merchandise lead time"],
       schemaType: "WebPage",
       crumb: "Process",

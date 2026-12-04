@@ -132,7 +132,7 @@ function factsHTML(prods, cat) {
   prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
   const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
   const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
-  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Production", "4\u20136 weeks after proof"]];
+  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Turnaround", "varies by item, confirmed with your quote"]];
   return '<dl class="facts" aria-label="At a glance">' + cells.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
 }
 

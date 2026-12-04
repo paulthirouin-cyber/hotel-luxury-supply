@@ -27,6 +27,12 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(faqTotal === 51, "catalog copy ships 51 FAQs (" + faqTotal + ")");
   const seo = require("../js/seo-copy");
   t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. MOQ 200 units, 4\u20136 weeks.", "bags meta description left unchanged");
+  const flopMeta = seo.pages["/products/flip-flops/"].description;
+  t.ok(flopMeta.length <= 155 && /500 pairs/.test(flopMeta) && !/units/.test(flopMeta), "flip-flops meta says pairs and stays within 155 (" + flopMeta.length + ")");
+  t.ok(/500 pairs/.test(COPY.categories["flip-flops"].intro) && !/units/.test(COPY.categories["flip-flops"].intro), "flip-flops intro says pairs");
+  t.ok(COPY.faqs["flip-flops"].every((f) => !/units/.test(f.a + f.q)) && /500 pairs/.test(COPY.faqs["flip-flops"].map((f) => f.a).join(" ")), "flip-flops FAQs say pairs, not units");
+  t.ok(PRODS.every((p) => p.unitLabel !== "pairs" || p.category === "slippers") && PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "units" && p.moq === 500), "flip-flop unitLabel and MOQ are unchanged");
+  t.ok(PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === "Confirmed with your quote"), "every product spec lead time is confirmed with the quote");
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
     if (!page || !page.title) return;
@@ -450,7 +456,8 @@ for (const slug of PAGE_SLUGS) {
 }
 {
   const doc = catalogDom("#/process").window.document;
-  t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /4\u20136 weeks/.test(doc.getElementById("pageMount").textContent), "process: 4 steps + timeline table");
+  t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /Turnaround/.test(doc.querySelector(".facts").textContent) && /varies by item, confirmed with your quote/.test(doc.querySelector(".facts").textContent), "process: 4 steps, timeline table, turnaround fact");
+  t.ok(/Production begins once you approve the proof/.test(doc.getElementById("pageMount").textContent) && /Production: timing varies by item and is confirmed with your quote/.test(doc.getElementById("pageMount").textContent), "process: make step and production timeline");
   t.ok(doc.querySelectorAll("#pageMount .page-faq .faq__item").length === COPY.faqs["process-bespoke"].length, "process: FAQ count matches catalog copy");
   t.ok(/Turnaround varies by item/.test(doc.querySelector("#pageMount .page-faq").textContent), "process FAQ uses the v2 turnaround line");
 }

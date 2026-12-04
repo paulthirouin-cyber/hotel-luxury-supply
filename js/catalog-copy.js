@@ -6,9 +6,9 @@
 // missing (a browser hitting an already-rendered page) this file does nothing
 // and leaves the HTML alone.
 //
-// Lead times are the sentences in the copy file ("Turnaround varies by item…",
-// plus tooling time for custom-molded flip-flop outsoles). They are not
-// rewritten from the product spec, which still says 4–6 weeks.
+// Lead times in this file are the copy sentences ("Turnaround varies by item…",
+// plus tooling time for custom-molded flip-flop outsoles). The product spec
+// row is set in js/products.js and reads "Confirmed with your quote".
 
 (function (root) {
   "use strict";

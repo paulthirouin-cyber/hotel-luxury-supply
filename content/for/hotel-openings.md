@@ -44,7 +44,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit, and an opening 
 | Brief | Collection list, palette references, key count, brand guide, crest files | 14–16 weeks |
 | Mockups | Each piece shown in the matched color with the logo at scale | 12–13 weeks |
 | Proofs | Colors confirmed on actual materials; placements locked | 10–11 weeks |
-| Production | All pieces held to our quality standard before they ship | 4–6 weeks after proof approval |
+| Production | All pieces held to our quality standard before they ship | timing varies by item and is confirmed with your quote |
 | Staged delivery | Suite sets and turndown stock to the handover; slippers in stages; boutique pieces before soft opening | 2–3 weeks |
 
 Share the opening date and the handover date in the quote notes. Soft openings often need only the suite set, slippers, and bottles; the boutique collection can follow by the public opening.

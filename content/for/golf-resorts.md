@@ -55,7 +55,7 @@ Production runs 4 to 6 weeks after proof approval, plus transit. Working backwar
 | --- | --- | --- |
 | Brief | Shop range, member gift, amenity list, colorway, crest files | 10–12 weeks out |
 | Mockup and proof | Embroidery digitized, placements and threads approved | Confirmed with the quote |
-| Production | Caps, totes, bottles, and leather pieces held to our quality standard before they ship | 4–6 weeks after proof approval |
+| Production | Caps, totes, bottles, and leather pieces held to our quality standard before they ship | timing varies by item and is confirmed with your quote |
 | Delivery | Individually wrapped; member gifts boxed on request; cart and locker stock staged | 1–2 weeks before the season |
 
 Share the opening date or renewal date in the quote notes and a project lead plans the schedule to it. For a late brief, the Signature tote and the Fairway cap are the fastest to proof because both use the club's existing crest.

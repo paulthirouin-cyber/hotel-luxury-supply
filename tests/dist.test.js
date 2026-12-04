@@ -804,6 +804,8 @@ for (const p of PRODS) {
   t.ok(doc.querySelectorAll("#productDetail .pd__faq .faq__item").length === (COPY.faqs[p.slug] || []).length, p.slug + ": product FAQ count matches catalog copy");
   t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + ": long-form has no [NEEDS PAUL]");
   const prod = graph.find((n) => n["@type"] === "Product");
+  const lead = (prod.additionalProperty || []).find((a) => a.name === "Lead time");
+  t.ok(lead && lead.value === "Confirmed with your quote" && /Confirmed with your quote/.test(doc.querySelector(".pd__specs").textContent), p.slug + ": lead time is confirmed with the quote, in the spec and the schema");
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
@@ -899,7 +901,7 @@ for (const p of PRODS) {
   t.ok(llms.startsWith("# HL Supply"), "llms.txt header");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
   PRODS.forEach((p) => t.ok(llms.includes("/products/" + p.category + "/" + p.slug + "/") && llms.includes(p.ref), "llms.txt lists " + p.slug));
-  t.ok(/MOQ|Minimum order/.test(llms) && /4–6 weeks/.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
+  t.ok(/MOQ|Minimum order/.test(llms) && /Lead time: varies by item and quantity, and is confirmed with each quote\. Production starts after proof approval\./.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
   t.ok(!/pet amenit/i.test(llms) && !/pet pieces/i.test(llms), "llms.txt has no pet-amenity wording");
 }
 
@@ -996,8 +998,17 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     }
     return acc;
   }
-  const hits = walkDist(DIST, []).filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
+  const files = walkDist(DIST, []);
+  const hits = files.filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
   t.ok(hits.length === 0, "dist has no [NEEDS PAUL] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
+  const legal = /\/(privacy|terms|cookie-policy|disclaimers|accessibility|refund-return-policy)\/index\.html$/;
+  // The bags meta still says this, on purpose, until PR #19 changes it.
+  const bagsMeta = "MOQ 200 units, 4\u20136 weeks.";
+  const blanket = files.filter((file) => {
+    if (legal.test(file)) return false;
+    return /4[\u2013-]6 weeks/.test(fs.readFileSync(file, "utf8").split(bagsMeta).join(""));
+  });
+  t.ok(blanket.length === 0, "no 4–6 weeks outside the legal pages and the bags meta" + (blanket.length ? ": " + blanket.slice(0, 8).map((f) => path.relative(DIST, f)).join(", ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });
