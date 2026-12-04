@@ -370,6 +370,10 @@
   align-items: start;
 }
 
+/* Grid items default to min-width:auto, which lets a wide descendant widen the page. */
+.pd__media,
+.pd__info { min-width: 0; }
+
 @media (max-width: 900px) {
   .pd__grid { grid-template-columns: 1fr; }
 }
@@ -435,6 +439,21 @@
 }
 
 .pd__ctas { margin-bottom: 14px; } /* layout: shared button-row rules in styles.css */
+
+/* The info column is ~38% once the photograph takes 62%. Three letterspaced
+   labels ("Add to Quote", "Make It Bespoke", "Request Mockup") need ~680px
+   on one line and still overflow the column when their text wraps to the
+   longest word (~440px). From the two-column breakpoint up, stack them
+   full width so each label stays on one line and the page cannot scroll sideways.
+   Below 900px the detail is a single column and the shared row rules apply. */
+@media (min-width: 901px) {
+  .pd__ctas {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .pd__ctas .btn { width: 100%; min-width: 0; text-align: center; }
+}
 
 .pd__logonote {
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
