@@ -726,9 +726,12 @@ if (LOOKBOOK_LIVE) {
   t.ok(!readDist("sitemap.xml").includes(key) && !readDist("llms.txt").includes(key), "IndexNow key is absent from sitemap and llms.txt");
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
   const home = readDist("index.html");
-  if (cfg.analytics && cfg.analytics.enabled) t.ok(/plausible\.io|googletagmanager/.test(home), "analytics snippet present when enabled");
-  else t.ok(!/plausible\.io|googletagmanager/.test(home), "no analytics snippet while disabled");
-  t.ok(!/plausible\.io|googletagmanager/.test(readDist("quote/index.html")), "no analytics on noindex pages");
+  // Plausible / GA4 (config/site.json) stays off the noindex pages. The Google Ads
+  // tag (config/google-ads.id, id=AW-) is a separate snippet and is allowed on /quote/.
+  const analyticsSnippet = /plausible\.io|googletagmanager\.com\/gtag\/js\?id=G-/;
+  if (cfg.analytics && cfg.analytics.enabled) t.ok(analyticsSnippet.test(home), "analytics snippet present when enabled");
+  else t.ok(!analyticsSnippet.test(home), "no Plausible or GA4 snippet while analytics is disabled");
+  t.ok(!analyticsSnippet.test(readDist("quote/index.html")), "no Plausible or GA4 snippet on noindex pages");
   t.ok(fs.existsSync(path.join(ROOT, "docs", "LAUNCH-CHECKLIST.md")) && fs.existsSync(path.join(ROOT, "scripts", "indexnow.js")), "launch checklist + indexnow script exist");
 }
 
