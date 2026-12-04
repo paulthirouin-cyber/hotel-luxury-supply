@@ -1,6 +1,7 @@
 // Suite 1: data integrity, catalog imagery, every view renders,
 // full link audit, pricing interactions, routing, not-found, overlay guard.
-const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush } = require("./helpers");
+const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush, ROOT } = require("./helpers");
+const googleAds = require("../scripts/google-ads");
 
 const t = harness("SITE SUITE");
 (async () => {
@@ -481,10 +482,25 @@ for (const slug of PAGE_SLUGS) {
   t.ok(doc.querySelector('.contact-actions a[href="tel:+13022039882"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
 }
 {
-  const doc = catalogDom("#/privacy").window.document;
-  const html = doc.getElementById("pageMount").innerHTML;
-  t.ok(/Privacy Policy/.test(doc.getElementById("pageMount").textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(doc.getElementById("pageMount").textContent), "privacy policy is the ported legal page and names Formspree");
-  t.ok(/Google Ads \(Google LLC/.test(html) && /https:\/\/policies\.google\.com\/privacy/.test(html) && /without receiving the contents of the form/.test(html) && /Sharing With Third Parties/.test(doc.getElementById("pageMount").textContent), "privacy policy discloses Google Ads conversion measurement in the same third-party list as Formspree");
+  // Google Ads sentences follow config/google-ads.id. The build sets the same flag.
+  const adsOn = !!googleAds.readConfig(ROOT).id;
+  function legalMount(slug) {
+    const win = catalogDom("#/" + slug).window;
+    win.HL_GOOGLE_ADS_DISCLOSURE = adsOn;
+    win.HL_PAGES.__render(slug, win.document.getElementById("pageMount"));
+    return win.document.getElementById("pageMount");
+  }
+  const privacy = legalMount("privacy");
+  const html = privacy.innerHTML;
+  t.ok(/Privacy Policy/.test(privacy.textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(privacy.textContent), "privacy policy is the ported legal page and names Formspree");
+  const adsCopy = /The Google Ads tag \(Google LLC\)/.test(html) && /loads on every page/.test(html) && /ad clicks/.test(html) && /quote request was submitted/.test(html) && /may set cookies/.test(html) && /contents of our forms are not sent to Google/.test(html) && /off by default/.test(html) && /European Economic Area/.test(html) && /United Kingdom/.test(html) && /Switzerland/.test(html) && /Global Privacy Control/.test(html) && /policies\.google\.com\/technologies\/partner-sites/.test(html) && /How Google uses information from sites or apps that use our services/.test(html) && /https:\/\/adssettings\.google\.com/.test(html);
+  t.ok(adsCopy === adsOn, "privacy Google Ads sentence follows config/google-ads.id (" + (adsOn ? "present" : "omitted") + ")");
+  t.ok(!/without receiving the contents of the form/.test(html) && (html.match(/Advertising Measurement/g) || []).length === (adsOn ? 1 : 0), "privacy has a single Google Ads item, and the old quote-only sentence is gone");
+  const cookies = legalMount("cookie-policy");
+  const cookieHtml = cookies.innerHTML;
+  const cookieCopy = /_gcl_au/.test(cookieHtml) && /_gcl_aw/.test(cookieHtml) && /IDE/.test(cookieHtml) && /test_cookie/.test(cookieHtml) && /doubleclick\.net/.test(cookieHtml) && /off by default/.test(cookieHtml) && /adssettings\.google\.com/.test(cookieHtml);
+  t.ok(cookieCopy === adsOn, "cookie policy Google Ads entry follows config/google-ads.id (" + (adsOn ? "present" : "omitted") + ")");
+  t.ok(/Global Privacy Control/.test(cookieHtml), "cookie policy still describes Global Privacy Control");
 }
 {
   // Phase 9.5: scheduling link is config-driven

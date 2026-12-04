@@ -455,7 +455,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Sharing With Third Parties",
-          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Form Delivery:</strong> Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to a project lead by email. The service that hosts this website processes that data only on our behalf.</li><li><strong>Advertising Measurement:</strong> When a quote request is successfully submitted, Google Ads (Google LLC, <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>) records that conversion so we can measure advertising, without receiving the contents of the form.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
+          "<p>We do not \"sell\" your personal data to third parties for marketing purposes. We only disclose data to:</p><ul><li><strong>Logistics Partners:</strong> International and domestic carriers (e.g., USPS, FedEx, UPS).</li><li><strong>Customs Brokers:</strong> Where required to facilitate the legal entry of goods.</li><li><strong>Payment Processors:</strong> To securely process transactions.</li><li><strong>Form Delivery:</strong> Form submissions, including any files you attach, are processed and stored by Formspree (Formspree, Inc., <a href=\"https://formspree.io/legal/privacy-policy\">https://formspree.io/legal/privacy-policy</a>) to deliver them to a project lead by email. The service that hosts this website processes that data only on our behalf.</li><li><strong>Legal Authorities:</strong> When required by law or to protect our rights in a dispute.</li></ul>"
         ],
         [
           "Data Retention and Security",
@@ -660,9 +660,27 @@ window.HL_PAGES = (function () {
     }
   };
 
+  // Present only when the build set this from a non-empty config/google-ads.id.
+  // An empty id omits the sentences, because the tag is not shipped.
+  function googleAdsDisclosure() {
+    return window.HL_GOOGLE_ADS_DISCLOSURE === true;
+  }
+  var GOOGLE_ADS_PRIVACY_ITEM = "<li><strong>Advertising Measurement:</strong> The Google Ads tag (Google LLC) loads on every page to measure ad clicks and whether a quote request was submitted. It may set cookies. The contents of our forms are not sent to Google. For visitors in the European Economic Area, the United Kingdom, and Switzerland, and for browsers that send a Global Privacy Control signal, this is off by default. Google describes this in <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses information from sites or apps that use our services</a>. Ad settings are at <a href=\"https://adssettings.google.com\">https://adssettings.google.com</a>.</li>";
+  var GOOGLE_ADS_COOKIE_ITEM = "<li><strong>Google Ads:</strong> The Google Ads tag may set first-party cookies named _gcl_au and _gcl_aw (about 90 days) to measure ad clicks and whether a quote request was submitted, and Google may set IDE and test_cookie on doubleclick.net. These cookies are off by default for visitors in the European Economic Area, the United Kingdom, and Switzerland, and for browsers that send a Global Privacy Control signal. The contents of our forms are not stored in these cookies. See <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses information from sites or apps that use our services</a> and <a href=\"https://adssettings.google.com\">https://adssettings.google.com</a>.</li>";
+  function legalSectionHTML(key, section) {
+    var html = section[1];
+    if (!googleAdsDisclosure()) return html;
+    if (key === "privacy" && section[0] === "Sharing With Third Parties") {
+      return html.replace("<li><strong>Legal Authorities:</strong>", GOOGLE_ADS_PRIVACY_ITEM + "<li><strong>Legal Authorities:</strong>");
+    }
+    if (key === "cookie-policy" && section[0] === "How We Use Cookies") {
+      return html.replace("</ul>", GOOGLE_ADS_COOKIE_ITEM + "</ul>");
+    }
+    return html;
+  }
   function legalHTML(key) {
     var pg = LEGAL[key];
-    var body = pg.sections.map(function (s) { return "<h2>" + s[0] + "</h2>" + s[1]; }).join("");
+    var body = pg.sections.map(function (s) { return "<h2>" + s[0] + "</h2>" + legalSectionHTML(key, s); }).join("");
     return (
       crumbs(PAGES[key].crumb) +
       hero("HL Supply / Legal", pg.h1, pg.lede) +
