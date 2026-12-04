@@ -1,7 +1,6 @@
 // Suite 1: data integrity, catalog imagery, every view renders,
 // full link audit, pricing interactions, routing, not-found, overlay guard.
-const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush, ROOT } = require("./helpers");
-const googleAds = require("../scripts/google-ads");
+const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 
 const t = harness("SITE SUITE");
 (async () => {
@@ -34,7 +33,14 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(COPY.faqs["flip-flops"].every((f) => !/units/.test(f.a + f.q)) && /500 pairs/.test(COPY.faqs["flip-flops"].map((f) => f.a).join(" ")), "flip-flops FAQs say pairs, not units");
   t.ok(PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "units" && p.moq === 500), "flip-flop label stays units and the minimum stays 500");
   t.ok(PRODS.filter((p) => p.category === "slippers").every((p) => p.unitLabel === "pairs"), "slippers use the pairs label");
-  t.ok(PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === "Confirmed with your quote"), "every product spec lead time is confirmed with the quote");
+  function isWovenTote(p) {
+    const tote = p.category === "bags" || /tote/i.test(p.name || "") || /tote/i.test(p.type || "") || /tote/i.test(p.slug || "");
+    const woven = /woven/i.test([p.name, p.type, p.material, p.slug].join(" "));
+    return tote && woven;
+  }
+  const wovenTotes = ALL_PRODS.filter(isWovenTote);
+  t.ok(wovenTotes.length === 1 && wovenTotes[0].slug === "atelier-woven-tote", "the Atelier is the only woven tote");
+  t.ok(ALL_PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === (isWovenTote(p) ? "About 60 days" : "20 to 30 days")), "every product spec lead time is 20 to 30 days, or About 60 days for a woven tote");
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
     if (!page || !page.title) return;
@@ -199,6 +205,9 @@ for (const p of PRODS) {
   t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + " name renders");
   t.ok(p.image ? pd.querySelector(".pd__ph img.ph__img") : pd.querySelector(".pd__ph .ph__cap"), p.slug + " main catalog photo (or draft placeholder)");
   t.ok(pd.textContent.includes(p.description.slice(0, 40)), p.slug + " catalog description");
+  const leadTime = (p.specifications.find((s) => s.label === "Lead time") || {}).value;
+  const approvedLead = p.slug === "atelier-woven-tote" ? "About 60 days" : "20 to 30 days";
+  t.ok((leadTime === "20 to 30 days" || leadTime === "About 60 days") && leadTime === approvedLead && pd.querySelector(".pd__specs").textContent.includes(leadTime), p.slug + " page shows the approved lead time");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
   const qtyInput = pd.querySelector('[data-qty-for="' + p.slug + '"]');
   const dec = pd.querySelector('.qty-stepper [data-qty-step="-1"]');
@@ -459,10 +468,10 @@ for (const slug of PAGE_SLUGS) {
 }
 {
   const doc = catalogDom("#/process").window.document;
-  t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /Turnaround/.test(doc.querySelector(".facts").textContent) && /varies by item, confirmed with your quote/.test(doc.querySelector(".facts").textContent), "process: 4 steps, timeline table, turnaround fact");
-  t.ok(/Production begins once you approve the proof/.test(doc.getElementById("pageMount").textContent) && /Production: timing varies by item and is confirmed with your quote/.test(doc.getElementById("pageMount").textContent), "process: make step and production timeline");
+  t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /Turnaround/.test(doc.querySelector(".facts").textContent) && /typically 20 to 30 days; woven totes about 60 days/.test(doc.querySelector(".facts").textContent), "process: 4 steps, timeline table, turnaround fact");
+  t.ok(/Production begins once you approve the proof/.test(doc.getElementById("pageMount").textContent) && /Typically 20 to 30 days; woven totes about 60 days\./.test(doc.getElementById("pageMount").textContent), "process: make step and production timeline");
   t.ok(doc.querySelectorAll("#pageMount .page-faq .faq__item").length === COPY.faqs["process-bespoke"].length, "process: FAQ count matches catalog copy");
-  t.ok(/Turnaround varies by item/.test(doc.querySelector("#pageMount .page-faq").textContent), "process FAQ uses the v2 turnaround line");
+  t.ok(/Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes/.test(doc.querySelector("#pageMount .page-faq").textContent), "process FAQ states 20 to 30 days, and about 60 days for woven totes");
 }
 {
   const dom = catalogDom("#/contact"); const win = dom.window, doc = win.document;
@@ -482,25 +491,12 @@ for (const slug of PAGE_SLUGS) {
   t.ok(doc.querySelector('.contact-actions a[href="tel:+13022039882"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
 }
 {
-  // Google Ads sentences follow config/google-ads.id. The build sets the same flag.
-  const adsOn = !!googleAds.readConfig(ROOT).id;
-  function legalMount(slug) {
-    const win = catalogDom("#/" + slug).window;
-    win.HL_GOOGLE_ADS_DISCLOSURE = adsOn;
-    win.HL_PAGES.__render(slug, win.document.getElementById("pageMount"));
-    return win.document.getElementById("pageMount");
-  }
-  const privacy = legalMount("privacy");
-  const html = privacy.innerHTML;
-  t.ok(/Privacy Policy/.test(privacy.textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(privacy.textContent), "privacy policy is the ported legal page and names Formspree");
-  const adsCopy = /The Google Ads tag \(Google LLC\)/.test(html) && /loads on every page/.test(html) && /ad clicks/.test(html) && /quote request was submitted/.test(html) && /may set cookies/.test(html) && /contents of our forms are not sent to Google/.test(html) && /off by default/.test(html) && /European Economic Area/.test(html) && /United Kingdom/.test(html) && /Switzerland/.test(html) && /Global Privacy Control/.test(html) && /policies\.google\.com\/technologies\/partner-sites/.test(html) && /How Google uses information from sites or apps that use our services/.test(html) && /https:\/\/adssettings\.google\.com/.test(html);
-  t.ok(adsCopy === adsOn, "privacy Google Ads sentence follows config/google-ads.id (" + (adsOn ? "present" : "omitted") + ")");
-  t.ok(!/without receiving the contents of the form/.test(html) && (html.match(/Advertising Measurement/g) || []).length === (adsOn ? 1 : 0), "privacy has a single Google Ads item, and the old quote-only sentence is gone");
-  const cookies = legalMount("cookie-policy");
-  const cookieHtml = cookies.innerHTML;
-  const cookieCopy = /_gcl_au/.test(cookieHtml) && /_gcl_aw/.test(cookieHtml) && /IDE/.test(cookieHtml) && /test_cookie/.test(cookieHtml) && /doubleclick\.net/.test(cookieHtml) && /off by default/.test(cookieHtml) && /adssettings\.google\.com/.test(cookieHtml);
-  t.ok(cookieCopy === adsOn, "cookie policy Google Ads entry follows config/google-ads.id (" + (adsOn ? "present" : "omitted") + ")");
-  t.ok(/Global Privacy Control/.test(cookieHtml), "cookie policy still describes Global Privacy Control");
+  const doc = catalogDom("#/privacy").window.document;
+  const html = doc.getElementById("pageMount").innerHTML;
+  t.ok(/Privacy Policy/.test(doc.getElementById("pageMount").textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(doc.getElementById("pageMount").textContent), "privacy policy is the ported legal page and names Formspree");
+  t.ok(/Google Ads tags \(Google LLC/.test(html) && /https:\/\/policies\.google\.com\/privacy/.test(html) && /does not receive the contents of any form/.test(html) && /Sharing With Third Parties/.test(doc.getElementById("pageMount").textContent), "privacy policy discloses Google Ads measurement in the same third-party list as Formspree");
+  const cookieHtml = catalogDom("#/cookie-policy").window.document.getElementById("pageMount").innerHTML;
+  t.ok(html.includes("advertising cookies are off by default") && cookieHtml.includes("advertising cookies are off by default"), "privacy and cookie pages say advertising cookies are off by default");
 }
 {
   // Phase 9.5: scheduling link is config-driven

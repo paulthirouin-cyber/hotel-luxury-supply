@@ -7,7 +7,7 @@ keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supp
 published: 2026-10-21
 updated: 2026-10-21
 summary: The six pieces of a pet program, which finish suits which use, how in-room and retail differ, and the brief that gets the collection produced.
-answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround varies by item and is confirmed with your quote. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
+answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround is typically 20 to 30 days. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
 ---
 
 # Custom Hotel Pet Amenities: Building a Hotel Pet Program
@@ -77,7 +77,7 @@ A complete brief for a pet program covers seven things, and a brief that covers 
 4. **Colors.** Pantone references or the matching catalog pieces the program should sit beside.
 5. **Artwork.** Vector logo files and a note on which mark goes where: wordmark on steel and leather, crest on textile.
 6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
-7. **The date.** A season launch, an opening, or a boutique reset. Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery; staged delivery suits programs that launch in-room first and retail second.
+7. **The date.** A season launch, an opening, or a boutique reset. Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 
 Put the pieces in the [quote cart](quote) with notes on each, and a project lead replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
 
@@ -113,4 +113,4 @@ Materials are specified for pet use: food-grade stainless steel bowls with a non
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery to the property. Pet programs often launch with a season or an opening; share the date in the quote so staged delivery can be planned.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. Pet programs often launch with a season or an opening; share the date in the quote so staged delivery can be planned.

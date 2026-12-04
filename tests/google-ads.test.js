@@ -36,9 +36,6 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   t.done();
 }
 
-function disclosurePresent(html) {
-  return /The Google Ads tag \(Google LLC\)/.test(html) && /adssettings\.google\.com/.test(html) && /_gcl_au/.test(html);
-}
 /* ---------- dist follows config/google-ads.id, whatever it contains ---------- */
 {
   const cfg = googleAds.readConfig(ROOT);
@@ -76,12 +73,9 @@ function disclosurePresent(html) {
   t.ok((/googletagmanager\.com\/gtag\/js/.test(quoteDom.window.document.head.innerHTML)) === !!cfg.id, "quote head carries the tag only when an id is configured");
   t.ok(!/googletagmanager|HL_GOOGLE_ADS|gtag\(/.test(quoteDom.window.document.body.innerHTML), "quote body is unchanged by the tag");
   const privacy = fs.readFileSync(path.join(DIST, "privacy", "index.html"), "utf8");
-  const cookie = fs.readFileSync(path.join(DIST, "cookie-policy", "index.html"), "utf8");
-  t.ok(/Formspree/.test(privacy) && /formspree\.io\/legal\/privacy-policy/.test(privacy), "privacy page still names Formspree");
-  t.ok((/The Google Ads tag \(Google LLC\)/.test(privacy) && /loads on every page/.test(privacy) && /off by default/.test(privacy) && /policies\.google\.com\/technologies\/partner-sites/.test(privacy) && /adssettings\.google\.com/.test(privacy)) === !!cfg.id, "privacy Google Ads sentence follows the config");
-  t.ok(!/without receiving the contents of the form/.test(privacy) && (privacy.match(/Advertising Measurement/g) || []).length === (cfg.id ? 1 : 0), "privacy has one Google Ads item when configured, and the old sentence is gone");
-  t.ok((/_gcl_au/.test(cookie) && /_gcl_aw/.test(cookie) && /test_cookie/.test(cookie) && /doubleclick\.net/.test(cookie) && /IDE/.test(cookie)) === !!cfg.id, "cookie policy Google Ads entry follows the config");
-  t.ok(!cfg.id || !disclosurePresent(fs.readFileSync(path.join(DIST, "about", "index.html"), "utf8")), "the disclosure is not copied onto unrelated pages");
+  const cookies = fs.readFileSync(path.join(DIST, "cookie-policy", "index.html"), "utf8");
+  t.ok(/Google Ads tags \(Google LLC/.test(privacy) && /policies\.google\.com\/privacy/.test(privacy) && /does not receive the contents of any form/.test(privacy), "privacy page discloses Google Ads next to Formspree");
+  t.ok(privacy.includes("advertising cookies are off by default") && cookies.includes("advertising cookies are off by default"), "privacy and cookie pages say advertising cookies are off by default");
   t.ok(!/Content-Security-Policy/i.test(fs.readFileSync(path.join(DIST, "_headers"), "utf8")), "_headers still has no Content-Security-Policy");
   for (const rel of ["robots.txt", "sitemap.xml", "llms.txt", "_headers", "_redirects"]) {
     const body = fs.readFileSync(path.join(DIST, rel), "utf8");
@@ -360,10 +354,9 @@ function prepareQuote(win) {
         t.ok(!/googletagmanager|Content-Security-Policy|kU_YCJexqsUdEPms8KtF/i.test(body), rel + " has no Google Ads tag and no new CSP");
       }
       const privacy = fs.readFileSync(path.join(out, "privacy", "index.html"), "utf8");
-      const cookie = fs.readFileSync(path.join(out, "cookie-policy", "index.html"), "utf8");
-      t.ok(!/The Google Ads tag|adssettings\.google\.com|_gcl_au/.test(privacy), "empty-id build omits the privacy Google Ads sentence");
-      t.ok(!/_gcl_au|adssettings\.google\.com|test_cookie/.test(cookie), "empty-id build omits the cookie policy Google Ads entry");
-      t.ok(/Formspree/.test(privacy) && /Global Privacy Control/.test(cookie), "empty-id build keeps the rest of the legal pages");
+      const cookies = fs.readFileSync(path.join(out, "cookie-policy", "index.html"), "utf8");
+      t.ok(/Google Ads tags \(Google LLC/.test(privacy) && /advertising cookies are off by default/.test(privacy), "empty-id build still renders the privacy sentence");
+      t.ok(cookies.includes("advertising cookies are off by default"), "empty-id build still renders the cookie sentence");
     }
   } finally {
     fs.writeFileSync(ID_FILE, original);

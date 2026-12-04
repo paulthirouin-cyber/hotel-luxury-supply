@@ -126,17 +126,58 @@ function categoryLd(meta, cat, prods) {
 
 // Visible quantity-tier unit prices only. A product with no numeric tier
 // price gets no offers node, so we never publish a price the page does not show.
+//
+// Lead time is a production figure (20 to 30 days, or about 60 days for a
+// woven tote), not a carrier transit time. It is stated on the Product as a
+// PropertyValue that matches the spec row, and on the AggregateOffer as
+// deliveryLeadTime. shippingDetails is omitted: Google's merchant listing
+// requires shippingRate and shippingDestination inside OfferShippingDetails,
+// and this catalog does not publish a freight rate or a single destination
+// (shipping is quoted per destination). An incomplete shippingDetails node
+// would make the offer ineligible for that enhancement.
 function aggregateOffer(p) {
   const priced = (p.tiers || []).filter((t) => typeof t.price === "number");
   if (!priced.length) return null;
   const prices = priced.map((t) => t.price);
-  return {
+  const offer = {
     "@type": "AggregateOffer",
     priceCurrency: "USD",
     lowPrice: Math.min.apply(null, prices),
     highPrice: Math.max.apply(null, prices),
     offerCount: priced.length
   };
+  const days = leadTimeDays(p);
+  if (days) {
+    offer.deliveryLeadTime = {
+      "@type": "QuantitativeValue",
+      minValue: days.minValue,
+      maxValue: days.maxValue,
+      unitCode: "DAY"
+    };
+  }
+  return offer;
+}
+
+function leadTimeDays(p) {
+  const spec = (p.specifications || []).find((x) => x.label === "Lead time");
+  const value = spec ? spec.value : "";
+  if (value === "About 60 days") return { minValue: 60, maxValue: 60 };
+  if (value === "20 to 30 days") return { minValue: 20, maxValue: 30 };
+  return null;
+}
+
+function leadTimeProperty(p) {
+  const spec = (p.specifications || []).find((x) => x.label === "Lead time");
+  if (!spec) return null;
+  const days = leadTimeDays(p);
+  const prop = { "@type": "PropertyValue", name: "Lead time", value: spec.value };
+  if (days) {
+    prop.minValue = days.minValue;
+    prop.maxValue = days.maxValue;
+    prop.unitCode = "DAY";
+    prop.unitText = "days";
+  }
+  return prop;
 }
 
 function productLd(meta, p, cat) {
@@ -159,7 +200,7 @@ function productLd(meta, p, cat) {
       moq ? { "@type": "PropertyValue", name: "Minimum order quantity", value: moq, unitText: p.unitLabel } : null,
       { "@type": "PropertyValue", name: "Customization", value: (p.customization || []).join(", ") },
       spec("Dimensions") ? { "@type": "PropertyValue", name: "Dimensions", value: spec("Dimensions") } : null,
-      spec("Lead time") ? { "@type": "PropertyValue", name: "Lead time", value: spec("Lead time") } : null
+      leadTimeProperty(p)
     ].filter(Boolean)
   };
   const offer = aggregateOffer(p);
@@ -315,7 +356,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), custom packaging, bespoke dimensions and materials.",
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item.",
     "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
-    "- Lead time: varies by item and quantity, and is confirmed with each quote. Production starts after proof approval.",
+    "- Lead time: most orders typically take 20 to 30 days; woven totes take about 60 days. Production starts after proof approval.",
     "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882 · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806",
     "",
     "## Pages",

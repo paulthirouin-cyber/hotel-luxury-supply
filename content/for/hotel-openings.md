@@ -10,7 +10,7 @@ categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
 updated: 2026-10-20
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
-answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround varies by item and is confirmed with your quote. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
+answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---
 
 # Custom Hotel Supplies for Hotel Openings and Renovations
@@ -37,14 +37,14 @@ An opening order is sized from keys, room types, and spares rather than guesses.
 
 ## The pre-opening timeline
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit, and an opening has more pieces to proof than any other program. A workable schedule:
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit, and an opening has more pieces to proof than any other program. A workable schedule:
 
 | Milestone | What happens | Timing before first guest |
 | --- | --- | --- |
 | Brief | Collection list, palette references, key count, brand guide, crest files | 14–16 weeks |
 | Mockups | Each piece shown in the matched color with the logo at scale | 12–13 weeks |
 | Proofs | Colors confirmed on actual materials; placements locked | 10–11 weeks |
-| Production | All pieces held to our quality standard before they ship | timing varies by item and is confirmed with your quote |
+| Production | All pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Staged delivery | Suite sets and turndown stock to the handover; slippers in stages; boutique pieces before soft opening | 2–3 weeks |
 
 Share the opening date and the handover date in the quote notes. Soft openings often need only the suite set, slippers, and bottles; the boutique collection can follow by the public opening.
@@ -65,7 +65,7 @@ Openings are where bespoke pieces usually begin: a key fob, a do-not-disturb sig
 
 ### How far before opening should custom hotel supplies be ordered?
 
-Brief 14 to 16 weeks before the first guest. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. An opening has many pieces to mock up and proof first.
+Brief 14 to 16 weeks before the first guest. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. An opening has many pieces to mock up and proof first.
 
 ### What should a new hotel order first?
 

@@ -213,9 +213,6 @@ function footerExtras(doc) {
 
 function stub(win) {
   win.HL_SITE_CONFIG = SITE_CONFIG;
-  // Legal pages read this while they render. Empty config/google-ads.id leaves it false,
-  // so the privacy and cookie sentences are omitted from the built HTML.
-  win.HL_GOOGLE_ADS_DISCLOSURE = !!googleAds.readConfig(ROOT).id;
   win.matchMedia = win.matchMedia || (() => ({ matches: false, addEventListener() {}, addListener() {} }));
   win.scrollTo = () => {};
   win.IntersectionObserver = win.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} };
