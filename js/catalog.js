@@ -577,6 +577,10 @@
       intro.textContent = cat.catalogIntro || "";
       var introLinks = seoInCopy("/products/" + cat.slug + "/");
       if (introLinks) intro.insertAdjacentHTML("beforeend", " " + introLinks);
+      // Quiet cross-link to the sister studio. Slippers only; same body paragraph, not a callout.
+      if (cat.slug === "slippers") {
+        intro.insertAdjacentHTML("beforeend", " For slipper-only programs, see our dedicated studio, <a href=\"https://customhotelslippers.com/\">Custom Hotel Slippers</a>.");
+      }
     }
     var heading = document.getElementById("categoryHeading");
     if (heading) heading.textContent = cat.collectionTitle || ("Custom " + cat.name.toLowerCase() + " for hotels, resorts, and clubs");
