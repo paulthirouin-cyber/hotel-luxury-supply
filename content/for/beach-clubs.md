@@ -10,7 +10,7 @@ categories: bags, hats, flip-flops, accessories, bottles
 published: 2026-10-20
 updated: 2026-10-20
 summary: The pool deck collection: what to issue at the cabana, what to sell at the club, and how to match it all to the stripes.
-answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. Hotel Luxury Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround varies by item and is confirmed with your quote. The Impression flip-flop even stamps the club's logo into the sand.
+answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. Hotel Luxury Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The Impression flip-flop even stamps the club's logo into the sand.
 ---
 
 # Custom Beach Club Merchandise and Pool Deck Amenities
@@ -48,7 +48,7 @@ Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses 
 
 ## Timeline for a season opening
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. For a season opening, brief the Impression first (tooling), then the rest of the collection, and share the opening date in the quote notes so a project lead schedules deliveries before the first cabana is booked. Large issued programs can take staged deliveries through the season.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit. For a season opening, brief the Impression first (tooling), then the rest of the collection, and share the opening date in the quote notes so a project lead schedules deliveries before the first cabana is booked. Large issued programs can take staged deliveries through the season.
 
 ## Presentation
 
@@ -78,4 +78,4 @@ Bags and bottles from 200 units; flip-flops from 500; hats from 100; sunglasses 
 
 ### How long before the season should we order?
 
-Brief 10 to 12 weeks before opening. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. The Impression's tooling adds time, so brief it first.
+Brief 10 to 12 weeks before opening. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The Impression's tooling adds time, so brief it first.

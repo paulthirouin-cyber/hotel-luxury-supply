@@ -68,7 +68,7 @@ A tote program rarely needs more than three silhouettes: an open amenity tote, a
 
 ## Common to all eight
 
-Every style is embroidered, produced in any custom color (the Nautical and the Envoy in custom pairings and combinations), starts at 200 units with the quantity tiers shown on its product page, ships individually wrapped with custom gift packaging available. Turnaround varies by item and is confirmed with your quote. Dimensions, pockets, straps, closures, and hardware on any style can be adjusted through the Bespoke Design Studio, and the [full buying guide](guide:custom-hotel-tote-bags) covers materials, logo methods, and timelines in depth.
+Every style is embroidered, produced in any custom color (the Nautical and the Envoy in custom pairings and combinations), starts at 200 units with the quantity tiers shown on its product page, ships individually wrapped with custom gift packaging available. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Dimensions, pockets, straps, closures, and hardware on any style can be adjusted through the Bespoke Design Studio, and the [full buying guide](guide:custom-hotel-tote-bags) covers materials, logo methods, and timelines in depth.
 
 ## Frequently asked questions
 

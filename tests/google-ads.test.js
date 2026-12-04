@@ -36,42 +36,54 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   t.done();
 }
 
-/* ---------- committed id: one guarded tag per HTML page ---------- */
+/* ---------- dist follows config/google-ads.id, whatever it contains ---------- */
 {
   const cfg = googleAds.readConfig(ROOT);
-  t.ok(cfg.id === AW && cfg.label === LABEL, "committed config/google-ads.id is " + AW + " / " + LABEL);
   const html = textFiles(DIST).filter((p) => p.endsWith(".html"));
   const bad = [];
+  const sendTo = cfg.label ? cfg.id + "/" + cfg.label : "";
   for (const file of html) {
     const body = fs.readFileSync(file, "utf8");
     const n = (body.match(/https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=/g) || []).length;
-    const sendN = (body.match(new RegExp(SEND_TO.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
+    if (!cfg.id) {
+      if (n !== 0 || /HL_GOOGLE_ADS|gtag\(/.test(body)) bad.push(path.relative(DIST, file));
+      continue;
+    }
+    const sendN = sendTo ? (body.match(new RegExp(sendTo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length : 0;
     const consentAt = body.indexOf('gtag("consent","default"');
     const configAt = body.indexOf('gtag("config"');
-    if (n !== 1 || sendN !== 1 || !body.includes("s.async=true") || consentAt < 0 || configAt < 0 || consentAt > configAt || !body.includes("pages.dev") || !body.includes('ad_storage:"denied"') || !body.includes('ad_user_data:"denied"') || !body.includes('ad_personalization:"denied"') || !body.includes("globalPrivacyControl===true")) {
+    const idOk = body.includes(JSON.stringify(cfg.id));
+    const sendOk = sendTo ? sendN === 1 : !body.includes("HL_GOOGLE_ADS");
+    if (n !== 1 || !sendOk || !idOk || !body.includes("s.async=true") || consentAt < 0 || configAt < 0 || consentAt > configAt || !body.includes("pages.dev") || !body.includes('ad_storage:"denied"') || !body.includes("globalPrivacyControl===true") || body.includes("analytics_storage")) {
       bad.push(path.relative(DIST, file) + " n=" + n + " send=" + sendN);
     }
   }
-  t.ok(html.length > 80 && bad.length === 0, "dist has one async guarded tag per page, consent before config (" + html.length + " html, " + bad.slice(0, 6).join("; ") + ")");
+  t.ok(html.length > 80 && bad.length === 0, "dist matches config/google-ads.id " + (cfg.id || "(empty)") + " (" + html.length + " html, " + bad.slice(0, 6).join("; ") + ")");
   const leaks = [];
   for (const file of textFiles(DIST)) {
     if (file.endsWith(".html")) continue;
     const body = fs.readFileSync(file, "utf8");
-    if (/googletagmanager\.com|kU_YCJexqsUdEPms8KtF|AW-18614064761/.test(body)) leaks.push(path.relative(DIST, file));
+    if (/googletagmanager\.com/.test(body)) leaks.push(path.relative(DIST, file));
+    if (cfg.id && body.includes(cfg.id)) leaks.push(path.relative(DIST, file) + " id");
+    if (cfg.label && body.includes(cfg.label)) leaks.push(path.relative(DIST, file) + " label");
   }
-  t.ok(leaks.length === 0, "tag is not copied into non-HTML dist files (" + leaks.join(", ") + ")");
+  t.ok(leaks.length === 0, "tag id is not copied into non-HTML dist files (" + leaks.join(", ") + ")");
   const quote = fs.readFileSync(path.join(DIST, "quote", "index.html"), "utf8");
   const quoteDom = new JSDOM(quote);
-  t.ok(/googletagmanager\.com\/gtag\/js/.test(quoteDom.window.document.head.innerHTML), "quote head carries the tag (gclid has to be readable on the quote page)");
+  t.ok((/googletagmanager\.com\/gtag\/js/.test(quoteDom.window.document.head.innerHTML)) === !!cfg.id, "quote head carries the tag only when an id is configured");
   t.ok(!/googletagmanager|HL_GOOGLE_ADS|gtag\(/.test(quoteDom.window.document.body.innerHTML), "quote body is unchanged by the tag");
   const privacy = fs.readFileSync(path.join(DIST, "privacy", "index.html"), "utf8");
-  t.ok(/Google Ads \(Google LLC/.test(privacy) && /policies\.google\.com\/privacy/.test(privacy) && /without receiving the contents of the form/.test(privacy), "privacy page discloses Google Ads next to Formspree");
+  const cookies = fs.readFileSync(path.join(DIST, "cookie-policy", "index.html"), "utf8");
+  t.ok(/Google Ads tags \(Google LLC/.test(privacy) && /policies\.google\.com\/privacy/.test(privacy) && /does not receive the contents of any form/.test(privacy), "privacy page discloses Google Ads next to Formspree");
+  t.ok(privacy.includes("advertising cookies are off by default") && cookies.includes("advertising cookies are off by default"), "privacy and cookie pages say advertising cookies are off by default");
   t.ok(!/Content-Security-Policy/i.test(fs.readFileSync(path.join(DIST, "_headers"), "utf8")), "_headers still has no Content-Security-Policy");
   for (const rel of ["robots.txt", "sitemap.xml", "llms.txt", "_headers", "_redirects"]) {
-    t.ok(!/googletagmanager|HL_GOOGLE_ADS|kU_YCJexqsUdEPms8KtF/.test(fs.readFileSync(path.join(DIST, rel), "utf8")), rel + " has no Google Ads tag");
+    const body = fs.readFileSync(path.join(DIST, rel), "utf8");
+    t.ok(!/googletagmanager|HL_GOOGLE_ADS/.test(body) && !(cfg.label && body.includes(cfg.label)), rel + " has no Google Ads tag");
   }
   const quoteJs = fs.readFileSync(path.join(DIST, "js", "quote-page.js"), "utf8");
-  t.ok(/reportQuoteConversion/.test(quoteJs) && !quoteJs.includes(AW) && !quoteJs.includes(LABEL), "quote handler calls the conversion and does not embed the id or label");
+  t.ok(/transaction_id/.test(quoteJs) && /reportQuoteConversion/.test(quoteJs) && !quoteJs.includes("analytics_storage"), "quote handler sends a transaction_id and does not set analytics_storage");
+  if (cfg.id) t.ok(!quoteJs.includes(cfg.id) && !(cfg.label && quoteJs.includes(cfg.label)), "quote handler does not embed the configured id or label");
 }
 
 /* ---------- snippet: async loader, consent, preview guard ---------- */
@@ -87,7 +99,7 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   t.ok(consentAt > 0 && consentAt < scriptAt && scriptAt < jsAt && jsAt < configAt, "consent default is queued before the loader, gtag('js'), and gtag('config')");
   t.ok(tag.includes('ad_storage:"denied"') && tag.includes('ad_user_data:"denied"') && tag.includes('ad_personalization:"denied"'), "all three ad consent types have a denied default");
   t.ok(tag.includes('ad_storage:"granted"') && tag.includes('ad_user_data:"granted"') && tag.includes('ad_personalization:"granted"'), "the same three types are granted outside the region list");
-  t.ok(!tag.includes("analytics_storage"), "analytics_storage is unset (this tag is not Google Analytics)");
+  t.ok(!tag.includes("analytics_storage"), "analytics_storage stays unset because this site has no GA4 tag");
   t.ok(tag.includes("globalPrivacyControl===true") && tag.includes(googleAds.SKIP_EXPR), "GPC check and the shared preview guard are in the snippet");
   t.ok(tag.includes('sendTo:"' + SEND_TO + '"') && (tag.match(new RegExp(LABEL, "g")) || []).length === 1, "conversion label appears once, only as send_to");
   googleAds.EEA_UK_CH.forEach((code) => { t.ok(tag.includes('"' + code + '"'), "region list includes " + code); });
@@ -191,6 +203,12 @@ function arm(win) {
 function conversions(calls) {
   return calls.filter((c) => c[0] === "event" && c[1] === "conversion");
 }
+function payloadOk(call) {
+  const p = call && call[2];
+  if (!p) return false;
+  const keys = Object.keys(p).sort().join(",");
+  return keys === "send_to,transaction_id" && p.send_to === SEND_TO && /^[a-f0-9]{32}$/.test(p.transaction_id);
+}
 function prepareQuote(win) {
   win.HLQuote.add("fairway-golf-cap", 200);
   win.HLQuote.setDetail("name", "Paul Laurent");
@@ -212,8 +230,17 @@ function prepareQuote(win) {
   await flush();
   const fired = conversions(calls);
   t.ok(sent.length === 1 && sent[0].type === "quote", "a double click sends one Formspree request");
-  t.ok(fired.length === 1 && fired[0][2] && Object.keys(fired[0][2]).join(",") === "send_to" && fired[0][2].send_to === SEND_TO, "one conversion, send_to only, after a 2xx");
-  t.ok(!JSON.stringify(fired).includes("paul@grandriviera.com") && !JSON.stringify(fired).includes("Grand Riviera") && !JSON.stringify(calls).includes("paul@grandriviera.com"), "the conversion payload has no email, property, or other form fields");
+  t.ok(fired.length === 1 && payloadOk(fired[0]), "one conversion after a 2xx, send_to plus a random transaction_id (" + (fired[0] && fired[0][2] ? fired[0][2].transaction_id : "") + ")");
+  t.ok(!JSON.stringify(fired).includes("paul@grandriviera.com") && !JSON.stringify(fired).includes("Grand Riviera") && !JSON.stringify(fired).includes("HLQ-"), "the conversion payload has no email, property, quote reference, or other form fields");
+  const firstId = fired[0] && fired[0][2] ? fired[0][2].transaction_id : "";
+  if (firstId) {
+    click(win, doc.getElementById("btnReset"));
+    prepareQuote(win);
+    click(win, doc.getElementById("btnSubmit"));
+    await flush();
+    const again = conversions(calls);
+    t.ok(again.length === 2 && payloadOk(again[1]) && again[1][2].transaction_id !== firstId, "a second successful submit gets a new transaction_id");
+  }
   t.ok(doc.getElementById("quoteMount").textContent.includes("Your selections have been sent to your project lead."), "quote success state still renders");
 }
 {
@@ -233,7 +260,7 @@ function prepareQuote(win) {
   sent.mode = "ok";
   click(win, doc.getElementById("btnSubmit"));
   await flush();
-  t.ok(conversions(calls).length === 1 && conversions(calls)[0][2].send_to === SEND_TO, "retry after a failure fires exactly one conversion");
+  t.ok(conversions(calls).length === 1 && payloadOk(conversions(calls)[0]), "retry after a failure fires exactly one conversion, with its own transaction_id");
 }
 {
   const dom = catalogDom("#/quote");
@@ -327,7 +354,9 @@ function prepareQuote(win) {
         t.ok(!/googletagmanager|Content-Security-Policy|kU_YCJexqsUdEPms8KtF/i.test(body), rel + " has no Google Ads tag and no new CSP");
       }
       const privacy = fs.readFileSync(path.join(out, "privacy", "index.html"), "utf8");
-      t.ok(/Google Ads \(Google LLC/.test(privacy), "empty-id build still renders the privacy sentence");
+      const cookies = fs.readFileSync(path.join(out, "cookie-policy", "index.html"), "utf8");
+      t.ok(/Google Ads tags \(Google LLC/.test(privacy) && /advertising cookies are off by default/.test(privacy), "empty-id build still renders the privacy sentence");
+      t.ok(cookies.includes("advertising cookies are off by default"), "empty-id build still renders the cookie sentence");
     }
   } finally {
     fs.writeFileSync(ID_FILE, original);
@@ -335,8 +364,7 @@ function prepareQuote(win) {
     else process.env.GOOGLE_ADS_ON_PREVIEW = prev;
     fs.rmSync(out, { recursive: true, force: true });
   }
-  const restored = googleAds.readConfig(ROOT);
-  t.ok(restored.id === AW && restored.label === LABEL, "empty id was not left in config/google-ads.id");
+  t.ok(fs.readFileSync(ID_FILE).equals(original), "config/google-ads.id was restored after the empty build");
 }
 
 t.done();

@@ -10,7 +10,7 @@ categories: bags, hats, leather-goods, accessories, bottles
 published: 2026-10-21
 updated: 2026-10-21
 summary: Room drops and welcome kits that look like the property, carry the program quietly, and fit an incentive group's size and timeline.
-answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround varies by item and is confirmed with your quote.
+answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
 
 # Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs
@@ -50,13 +50,13 @@ Incentive groups typically run 50 to 250 qualifiers plus partners and staff, whi
 
 ## Timeline for a program date
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to the property. Working backwards from the arrival date:
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit to the property. Working backwards from the arrival date:
 
 | Milestone | What happens | Timing before arrival |
 | --- | --- | --- |
 | Brief | Kit and drop contents, qualifier count, colorway, both logos in vector form, property delivery address | 10–12 weeks |
 | Mockup and proof | Logo hierarchy, placements, and threads approved | Confirmed with the quote |
-| Production | Pieces held to our quality standard before they ship | timing varies by item and is confirmed with your quote |
+| Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Delivery and staging | Individually wrapped pieces delivered to the property; drops assembled on site by the DMC or the concierge | 1–2 weeks |
 
 For a short lead time, pieces that use the property's existing crest with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.
@@ -85,7 +85,7 @@ The property's crest takes the standard position and the sponsor's mark sits sma
 
 ### How far ahead should an incentive program brief its gifts?
 
-Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. Pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing crest proof fastest.
 
 ### Who assembles the room drops?
 

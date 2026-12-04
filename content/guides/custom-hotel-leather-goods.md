@@ -7,7 +7,7 @@ keywords: custom hotel leather goods, debossed leather valet tray, hotel luggage
 published: 2026-10-20
 updated: 2026-10-20
 summary: The six suite pieces, how debossing works, and how to build a coordinated in-room collection from 100 units.
-answer: Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, serving trays, cable snaps, tissue box covers, and bathroom boxes, produced in a property's colors to finish a room. Hotel Luxury Supply offers six pieces from 100 units with four quantity tiers. Turnaround varies by item and is confirmed with your quote. Debossing presses the logo into the surface for a quiet, tactile mark that suits a suite better than print.
+answer: Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, serving trays, cable snaps, tissue box covers, and bathroom boxes, produced in a property's colors to finish a room. Hotel Luxury Supply offers six pieces from 100 units with four quantity tiers. Turnaround is typically 20 to 30 days. Debossing presses the logo into the surface for a quiet, tactile mark that suits a suite better than print.
 ---
 
 # Custom Leather Goods for Hotels & Suites: The Complete Buyer's Guide
@@ -61,7 +61,7 @@ Leather pieces start at **100 units**. Quantity tiers and unit prices are on eac
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. For a renovation or an opening, brief the leather program alongside the interiors so the color can be matched to finishes early. The [process page](page:process) shows each milestone; share the handover date in the quote notes.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. For a renovation or an opening, brief the leather program alongside the interiors so the color can be matched to finishes early. The [process page](page:process) shows each milestone; share the handover date in the quote notes.
 
 ## Durability and care
 
@@ -113,4 +113,4 @@ We match to your Pantone references and send a proof or physical sample for appr
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery to the property. Gift packaging is available and quoted with the pieces.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. Gift packaging is available and quoted with the pieces.

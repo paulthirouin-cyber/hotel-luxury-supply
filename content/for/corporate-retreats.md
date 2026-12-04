@@ -10,7 +10,7 @@ categories: bags, bottles, hats, accessories, leather-goods
 published: 2026-10-20
 updated: 2026-10-21
 summary: Kits for the groups a property hosts, built from its own collection so they feel like the property, carry the group quietly, and survive the flight home.
-answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. Hotel Luxury Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround varies by item and is confirmed with your quote.
+answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. Hotel Luxury Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
 
 # Custom Welcome Kits for Groups and Retreats at Your Property
@@ -41,13 +41,13 @@ Retreat and event groups typically run 50 to 300 people, which sits at or just a
 
 ## Timeline for an event date
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. Working backwards from the event:
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit. Working backwards from the event:
 
 | Milestone | What happens | Timing before the event |
 | --- | --- | --- |
 | Brief | Kit contents, group size, colorway, both logos in vector form, delivery address | 10–12 weeks |
 | Mockup and proof | Logo hierarchy, placements, and threads approved | Confirmed with the quote |
-| Production | Pieces held to our quality standard before they ship | timing varies by item and is confirmed with your quote |
+| Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Delivery and assembly | Individually wrapped pieces delivered to the property; kits assembled on site or by request | 1–2 weeks |
 
 For a short lead time, pieces that use the property's existing crest (no new digitizing) proof fastest; a Signature tote and a Lumière bottle in the group color can be the fastest kit in the catalog.
@@ -72,7 +72,7 @@ Yes. The property's crest takes the standard position and the group's mark sits 
 
 ### How far ahead should an event kit be ordered?
 
-Brief 10 to 12 weeks before the event. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. Pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before the event. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing crest proof fastest.
 
 ### Which pieces do guests actually keep?
 
