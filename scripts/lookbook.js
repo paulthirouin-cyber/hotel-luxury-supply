@@ -72,7 +72,7 @@ function build(data) {
   const facts = [
     ["Minimums", "Hats and leather goods from 100 units; bags and bottles from 200; flip-flops from 500; slippers from 1,000 pairs; accessories 100–250; pet pieces 100–200. Quantity tiers are on each piece."],
     ["Pricing", "Confirmed by the design studio at quote review, after artwork and customization are settled. Build a quote on the website and a project lead replies with direction."],
-    ["Lead time", "Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
+    ["Lead time", "Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus delivery. Share the opening, season, or event date and the schedule is planned to it."],
     ["Logo methods", "Embroidery (textiles), debossing (leather), laser etching (steel, acetate, wood), print and woven labels. Placement and scale are confirmed on the proof."],
     ["Bespoke", "Adapt any piece or develop a new one: dimensions, materials, colors, trims, packaging. Start at " + SITE + "/bespoke/."]
   ];
@@ -162,7 +162,7 @@ function build(data) {
   const steps = [
     ["01  Select", "Choose pieces from the catalog, a collection, or a guide. Add them to a quote on the website with quantities and notes, or send the brief to a project lead."],
     ["02  Customize", "Colors, logo method and placement, trims, packaging. The design studio prepares a mockup, then a proof on the confirmed material; nothing is produced before the proof is approved."],
-    ["03  Produce", "Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote. Every piece is held to our quality standard before it ships and individually wrapped; custom gift packaging is quoted alongside the goods."],
+    ["03  Produce", "Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Every piece is held to our quality standard before it ships and individually wrapped; custom gift packaging is quoted alongside the goods."],
     ["04  Deliver", "Shipped to the property, staged by season or program where needed. Your project lead stays on the project through delivery."]
   ];
   for (const [k, v] of steps) {

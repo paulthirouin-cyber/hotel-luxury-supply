@@ -65,7 +65,9 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   t.ok(/googletagmanager\.com\/gtag\/js/.test(quoteDom.window.document.head.innerHTML), "quote head carries the tag (gclid has to be readable on the quote page)");
   t.ok(!/googletagmanager|HL_GOOGLE_ADS|gtag\(/.test(quoteDom.window.document.body.innerHTML), "quote body is unchanged by the tag");
   const privacy = fs.readFileSync(path.join(DIST, "privacy", "index.html"), "utf8");
-  t.ok(/Google Ads \(Google LLC/.test(privacy) && /policies\.google\.com\/privacy/.test(privacy) && /without receiving the contents of the form/.test(privacy), "privacy page discloses Google Ads next to Formspree");
+  const cookies = fs.readFileSync(path.join(DIST, "cookie-policy", "index.html"), "utf8");
+  t.ok(/Google Ads tags \(Google LLC/.test(privacy) && /policies\.google\.com\/privacy/.test(privacy) && /does not receive the contents of any form/.test(privacy), "privacy page discloses Google Ads next to Formspree");
+  t.ok(privacy.includes("advertising cookies are off by default") && cookies.includes("advertising cookies are off by default"), "privacy and cookie pages say advertising cookies are off by default");
   t.ok(!/Content-Security-Policy/i.test(fs.readFileSync(path.join(DIST, "_headers"), "utf8")), "_headers still has no Content-Security-Policy");
   for (const rel of ["robots.txt", "sitemap.xml", "llms.txt", "_headers", "_redirects"]) {
     t.ok(!/googletagmanager|HL_GOOGLE_ADS|kU_YCJexqsUdEPms8KtF/.test(fs.readFileSync(path.join(DIST, rel), "utf8")), rel + " has no Google Ads tag");
@@ -327,7 +329,7 @@ function prepareQuote(win) {
         t.ok(!/googletagmanager|Content-Security-Policy|kU_YCJexqsUdEPms8KtF/i.test(body), rel + " has no Google Ads tag and no new CSP");
       }
       const privacy = fs.readFileSync(path.join(out, "privacy", "index.html"), "utf8");
-      t.ok(/Google Ads \(Google LLC/.test(privacy), "empty-id build still renders the privacy sentence");
+      t.ok(/Google Ads tags \(Google LLC/.test(privacy) && /advertising cookies are off by default/.test(privacy), "empty-id build still renders the privacy sentence");
     }
   } finally {
     fs.writeFileSync(ID_FILE, original);
