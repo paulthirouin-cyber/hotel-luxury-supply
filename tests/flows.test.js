@@ -105,7 +105,7 @@ function leadSpy(win) { return spyFormspree(win); }
   const leads = leadSpy(win);
   const events = []; win.plausible = (n, o) => events.push([n, o]);
   const bm = doc.getElementById("bespokeMount");
-  t.ok(bm.querySelector("h1").textContent === "Bespoke Hotel Products and Custom Guest Goods" && bm.querySelectorAll(".bcap").length === 8, "bespoke page renders");
+  t.ok(bm.querySelector("h1").textContent === "Bespoke Hotel Products and Custom Hotel Supplies" && bm.querySelectorAll(".bcap").length === 8, "bespoke page renders");
   click(win, doc.getElementById("bfSubmit"));
   t.ok(!doc.getElementById("bfError").hidden, "bespoke form validates");
   type(win, doc.getElementById("bf-name"), "Paul");

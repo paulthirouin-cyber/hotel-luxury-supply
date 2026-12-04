@@ -14,7 +14,7 @@ const ORG = {
   name: "HL Supply",
   alternateName: "Hotel Luxury Supply",
   url: SITE + "/",
-  description: "Bespoke product design, development, and supply for luxury hospitality: guest goods designed around the identity of hotels, resorts, private clubs, spas, and destination events.",
+  description: "Bespoke product design and supply for luxury hospitality: custom hotel supplies for hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
   telephone: "+1-302-203-9882",
   address: { "@type": "PostalAddress", streetAddress: "24a Trolley Sq. Unit #4143", addressLocality: "Wilmington", addressRegion: "DE", postalCode: "19806", addressCountry: "US" },
@@ -304,7 +304,7 @@ function llmsTxt(CATS, PRODS, extra) {
   const lines = [
     "# HL Supply",
     "",
-    "> HL Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded guest goods — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
+    "> HL Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
     "",
     "Essence: We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.",
     "",

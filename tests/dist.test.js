@@ -60,7 +60,7 @@ function auditPage(url) {
 
   t.ok(doc.documentElement.hasAttribute("data-static"), ctx + " html[data-static]");
   const title = doc.title;
-  t.ok(title && title.length <= 75 && /HL Supply/.test(title), ctx + " title present ≤75 chars with brand: " + title);
+  t.ok(title && title.length <= 75 && (url === "/" || /HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
   t.ok(!titles.has(title), ctx + " title unique (dup of " + titles.get(title) + ")");
   titles.set(title, url);
   const desc = doc.querySelector('meta[name="description"]');
@@ -956,6 +956,29 @@ for (const p of PRODS) {
   }
   const logos = [...staticDom("/").window.document.querySelectorAll("#clients .logo-box img")].map((img) => img.getAttribute("src").split("?")[0].split("/").pop());
   t.ok(logos.join(",") === "four-seasons.webp,relais-chateaux.webp,conrad-hotels.webp,montage.webp,loews-hotels.webp,the-ned-london.webp,coupa.webp", "homepage client-logo strip unchanged");
+  const homeDoc = staticDom("/").window.document;
+  t.ok(homeDoc.title === "Custom Hotel Supplies & Amenities | Hotel Luxury Supply", "homepage title");
+  t.ok(homeDoc.querySelector('meta[property="og:title"]').getAttribute("content") === homeDoc.title && homeDoc.querySelector('meta[name="twitter:title"]').getAttribute("content") === homeDoc.title, "homepage og and twitter titles match");
+  t.ok(!/guest[-\s]+goods/i.test([homeDoc.title, homeDoc.querySelector("h1").textContent, homeDoc.querySelector('meta[name="description"]').content, homeDoc.querySelector('meta[property="og:title"]').content, homeDoc.querySelector('meta[property="og:description"]').content, homeDoc.querySelector('meta[name="twitter:title"]').content, homeDoc.querySelector('meta[name="twitter:description"]').content].join("\n")), "homepage head has no guest goods");
+}
+
+{
+  function walkAll(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkAll(p, acc);
+      else acc.push(p);
+    }
+    return acc;
+  }
+  const hits = [];
+  for (const file of walkAll(DIST, [])) {
+    const ext = path.extname(file).toLowerCase();
+    if (![".html", ".js", ".css", ".txt", ".xml", ".json", ".svg", ""].includes(ext) && !/(_headers|_redirects)$/.test(file)) continue;
+    const text = fs.readFileSync(file, "utf8");
+    if (/guest[-\s]+goods/i.test(text)) hits.push(path.relative(DIST, file));
+  }
+  t.ok(hits.length === 0, "dist has no guest goods (" + hits.slice(0, 8).join(", ") + ")");
 }
 
 /* ---------- performance invariants ---------- */

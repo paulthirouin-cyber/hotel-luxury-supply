@@ -1,6 +1,6 @@
 ---
-title: Custom Guest Goods for Hotel Openings and Renovations
-metaTitle: Custom Guest Goods for Hotel Openings & Renovations | HL Supply
+title: Custom Hotel Supplies for Hotel Openings and Renovations
+metaTitle: Custom Hotel Supplies for Openings & Renovations | HL Supply
 description: How a new or renovated hotel commissions its first branded collection: suite leather set, slippers, bottles, totes, and boutique pieces briefed with the interiors.
 type: usecase
 audience: openings and renovations
@@ -10,10 +10,10 @@ categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
 updated: 2026-10-20
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
-answer: A hotel opening collection is the first set of branded guest goods a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround varies by item and is confirmed with your quote. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
+answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround varies by item and is confirmed with your quote. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---
 
-# Custom Guest Goods for Hotel Openings and Renovations
+# Custom Hotel Supplies for Hotel Openings and Renovations
 
 An opening is the one moment a property specifies everything at once, and the one moment the branded goods can be designed with the interiors rather than after them. The valet tray can match the headboard because the headboard fabric is on the same desk; the slipper can match the bath stone because the sample is in the same room. This page covers what new and renovated properties commission from HL Supply, how to brief it alongside the interiors, and how to schedule it to the handover.
 
@@ -63,7 +63,7 @@ Openings are where bespoke pieces usually begin: a key fob, a do-not-disturb sig
 
 ## Frequently asked questions
 
-### How far before opening should guest goods be ordered?
+### How far before opening should custom hotel supplies be ordered?
 
 Brief 14 to 16 weeks before the first guest. Production begins once you approve the proof, and turnaround varies by item and is confirmed with your quote. An opening has many pieces to mock up and proof first.
 

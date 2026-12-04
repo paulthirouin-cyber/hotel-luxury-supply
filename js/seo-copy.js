@@ -3,8 +3,8 @@
 // One place for the copy team. build.js reads this file, and the pages
 // apply it at render time, so a wording change here is the change that ships.
 //
-// Titles include the " | HL Supply" suffix and must be 60 characters or fewer.
-// Meta descriptions must be 155 characters or fewer.
+// Titles must be 60 characters or fewer. Meta descriptions must be 155 or fewer.
+// Most titles end in " | HL Supply". The homepage ends in " | Hotel Luxury Supply".
 // Leave title or description off a page to keep the wording already in the
 // catalog data. h1 is the visible heading; it does not rename the product
 // or the category card.
@@ -22,21 +22,21 @@
 
   var pages = {
     "/": {
-      title: "Custom Branded Guest Goods for Luxury Hotels | HL Supply",
+      title: "Custom Hotel Supplies & Amenities | Hotel Luxury Supply",
       description: "Custom woven and canvas totes, slippers, flip-flops, hats, bottles and leather goods for luxury hotels and resorts, designed around your property.",
-      h1: "Custom Branded Guest Goods for Luxury Hotels and Resorts",
-      taglineHtml: "Products worthy of carrying <em>your</em> name.",
+      h1: "Custom products worthy of carrying your name.",
+      h1Html: "Custom products worthy of carrying <em>your</em> name.",
       inCopy: "A day at the beach is often briefed as {category:flip-flops|custom hotel flip-flops} together with the {collection:beach-club|beach club collection}, while {category:accessories|hotel guest accessories} cover the umbrella and the sunglasses, and the {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} sets out how the bag itself is chosen."
     },
     "/products/": {
-      title: "Custom Hotel Guest Goods: Totes, Slippers & More | HL Supply",
-      description: "Custom guest goods for hotels and resorts: totes and beach bags, hats, bottles, flip-flops, slippers, leather goods and accessories. MOQs and tiers shown.",
-      h1: "Custom Guest Goods Catalog for Hotels and Resorts",
+      title: "Custom Hotel Supplies: Totes, Slippers & More | HL Supply",
+      description: "Custom hotel supplies: totes and beach bags, hats, bottles, flip-flops, slippers, leather goods and accessories. MOQs and tiers shown.",
+      h1: "Custom Hotel Supplies Catalog for Hotels and Resorts",
       inCopy: "It runs from {category:flip-flops|custom hotel flip-flops} and {category:accessories|hotel guest accessories} to the {collection:beach-club|beach club collection}, and the {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} is there when a tote program is the brief."
     },
     "/products/bags/": {
       title: "Custom Hotel Tote Bags & Resort Beach Bags | HL Supply",
-      description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. MOQ 200 units, 4\u20136 weeks.",
+      description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. Starts at 200 units.",
       h1: "Custom Hotel Tote Bags and Resort Beach Bags",
       inCopy: "Beach clubs usually order these beside {category:flip-flops|custom hotel flip-flops} from the {collection:beach-club|beach club collection}, with {category:accessories|hotel guest accessories} in the same colors. The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} covers materials, minimums, and where the embroidery sits."
     },
@@ -67,9 +67,9 @@
       h1: "Custom Hotel Guest Accessories with Logo"
     },
     "/bespoke/": {
-      title: "Bespoke Hotel Products & Custom Guest Goods | HL Supply",
+      title: "Bespoke Hotel Products & Custom Hotel Supplies | HL Supply",
       description: "Bespoke hotel products developed from your brief: custom dimensions, materials, colors, trims, packaging and logo treatments. Start a bespoke project.",
-      h1: "Bespoke Hotel Products and Custom Guest Goods"
+      h1: "Bespoke Hotel Products and Custom Hotel Supplies"
     },
     "/collections/beach-club/": {
       title: "Beach Club Collection: Custom Resort Beach Bags | HL Supply",
@@ -260,10 +260,10 @@
     var page = pages["/"];
     if (!page || !doc || !doc.querySelector) return;
     var h1 = doc.querySelector(".hero h1");
-    if (h1 && page.h1) h1.textContent = page.h1;
-    if (page.taglineHtml && h1 && !doc.querySelector(".hero__tagline")) {
-      h1.insertAdjacentHTML("afterend", '<p class="hero__tagline">' + page.taglineHtml + "</p>");
-    }
+    if (h1 && page.h1Html) h1.innerHTML = page.h1Html;
+    else if (h1 && page.h1) h1.textContent = page.h1;
+    var staleTagline = doc.querySelector(".hero__tagline");
+    if (staleTagline) staleTagline.remove();
     var host = doc.querySelector(".statement__copy");
     if (host && page.inCopy && !host.querySelector("[data-seo-links]")) {
       host.insertAdjacentHTML("beforeend", ' <span data-seo-links>' + expand(page.inCopy) + "</span>");

@@ -387,7 +387,7 @@ function build() {
   }
 
   emit("index.html", renderHome(), HOME_META);
-  emit("products/index.html", renderCatalogPage("#/products", { ...LANDING_META, keywords: ["custom hospitality products", "hotel guest goods catalog"] },
+  emit("products/index.html", renderCatalogPage("#/products", { ...LANDING_META, keywords: ["custom hospitality products", "custom hotel supplies catalog"] },
     { view: "viewLanding", ld: () => seo.landingLd(LANDING_META, CATS) }), LANDING_META);
 
   for (const c of CATS) {
@@ -411,7 +411,7 @@ function build() {
 
   // collections: cross-category curation rendered by catalog.js into the page view
   {
-    const colsMeta = { title: "Collections: Custom Guest Goods by Property Moment | HL Supply", description: "Five curated collections from the HL Supply catalog: poolside, beach club, spa suite, golf and club, sports and wellness. One guest moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
+    const colsMeta = { title: "Custom Hotel Supplies by Property Moment | HL Supply", description: "Five curated collections from the HL Supply catalog: poolside, beach club, spa suite, golf and club, sports and wellness. One guest moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
     emit("collections/index.html", renderCatalogPage("#/collections", colsMeta,
       { view: "viewPage", ld: () => seo.collectionsIndexLd(colsMeta, COLS) }), colsMeta);
     for (const c of COLS) {
@@ -476,7 +476,7 @@ function build() {
       }), meta);
       GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
     }
-    const forMeta = { title: "Custom Guest Goods by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, hosted groups, and incentive programs commission from HL Supply, with the quantities and timelines that fit each.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
+    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, hosted groups, and incentive programs commission from HL Supply, with the quantities and timelines that fit each.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
     emit("for/index.html", renderCatalogPage("#/for", forMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderUseCasesIndex(data); },
@@ -501,7 +501,7 @@ function build() {
         }), meta);
         GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
       }
-      const workMeta = { title: "Work: Custom Guest Goods Projects | HL Supply", description: "Case studies from the HL Supply design studio: branded guest goods programs and collections produced for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
+      const workMeta = { title: "Work: Custom Hotel Supplies Projects | HL Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
       emit("work/index.html", renderCatalogPage("#/work", workMeta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderWorkIndex(data); },
@@ -509,7 +509,7 @@ function build() {
       }), workMeta);
     }
 
-    const glMeta = { title: "Hospitality Customization Glossary | HL Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom branded guest goods: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
+    const glMeta = { title: "Hospitality Customization Glossary | HL Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
     emit("glossary/index.html", renderCatalogPage("#/glossary", glMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGlossary(data); },

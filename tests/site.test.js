@@ -26,7 +26,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   const faqTotal = Object.keys(COPY.faqs).reduce((n, key) => n + COPY.faqs[key].length, 0);
   t.ok(faqTotal === 51, "catalog copy ships 51 FAQs (" + faqTotal + ")");
   const seo = require("../js/seo-copy");
-  t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. MOQ 200 units, 4\u20136 weeks.", "bags meta description left unchanged");
+  t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. Starts at 200 units.", "bags meta is the #19 wording, without a blanket lead time");
   const flopMeta = seo.pages["/products/flip-flops/"].description;
   t.ok(flopMeta.length <= 155 && /500 pairs/.test(flopMeta) && !/units/.test(flopMeta), "flip-flops meta says pairs and stays within 155 (" + flopMeta.length + ")");
   t.ok(/500 pairs/.test(COPY.categories["flip-flops"].intro) && !/units/.test(COPY.categories["flip-flops"].intro), "flip-flops intro says pairs");
@@ -78,8 +78,8 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
   t.ok(!/\$--|MOQ|Quantity Pricing|Add to Quote/.test(doc.body.textContent), "homepage is pricing-free");
-  t.ok(doc.querySelectorAll("h1").length === 1 && doc.querySelector("h1").textContent === "Custom Branded Guest Goods for Luxury Hotels and Resorts", "homepage h1 is the keyword phrase");
-  t.ok(doc.querySelector(".hero__tagline") && doc.querySelector(".hero__tagline").tagName === "P" && doc.querySelector(".hero__tagline").textContent === "Products worthy of carrying your name.", "brand line stays visible as a tagline");
+  t.ok(doc.querySelectorAll("h1").length === 1 && doc.querySelector("h1").textContent === "Custom products worthy of carrying your name.", "homepage h1");
+  t.ok(doc.querySelector("h1 em") && doc.querySelector("h1 em").textContent === "your" && !doc.querySelector(".hero__tagline"), "homepage h1 italicizes your and has no separate tagline");
   const logos = [...doc.querySelectorAll("#clients .logo-box img")].map((img) => img.getAttribute("src"));
   t.ok(logos.join(",") === "assets/clients/four-seasons.webp,assets/clients/relais-chateaux.webp,assets/clients/conrad-hotels.webp,assets/clients/montage.webp,assets/clients/loews-hotels.webp,assets/clients/the-ned-london.webp,assets/clients/coupa.webp", "homepage client-logo strip unchanged");
   t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(302\) 203-9882/.test(doc.body.textContent) && /Wilmington, DE 19806/.test(doc.body.textContent), "real contact in footer (email, phone, address)");
