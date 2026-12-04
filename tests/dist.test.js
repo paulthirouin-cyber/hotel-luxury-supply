@@ -205,6 +205,48 @@ for (const url of PAGES) {
 }
 console.log("dist links audited:", links);
 
+/* ---------- slipper studio cross-link (followed, one per footer) ---------- */
+{
+  const STUDIO = "https://customhotelslippers.com/";
+  function walkHtml(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkHtml(p, acc);
+      else if (ent.name.endsWith(".html")) acc.push(p);
+    }
+    return acc;
+  }
+  const htmlFiles = walkHtml(DIST, []);
+  let footers = 0;
+  htmlFiles.forEach((file) => {
+    const rel = path.relative(DIST, file).split(path.sep).join("/");
+    const doc = new JSDOM(fs.readFileSync(file, "utf8")).window.document;
+    const footer = doc.querySelector("footer.footer");
+    if (!footer) return;
+    footers++;
+    const links = [...footer.querySelectorAll("a")].filter((a) => a.getAttribute("href") === STUDIO);
+    t.ok(links.length === 1, rel + ": footer has exactly one link to the slipper studio (" + links.length + ")");
+    if (links.length !== 1) return;
+    const a = links[0];
+    const relAttr = (a.getAttribute("rel") || "").toLowerCase();
+    t.ok(!/\bnofollow\b|\bsponsored\b|\bugc\b/.test(relAttr) && !a.hasAttribute("target"), rel + ": slipper studio link is followed and opens in the same tab");
+    t.ok(a.textContent === "Custom Hotel Slippers" && /Our slipper studio:/.test(a.parentElement.textContent), rel + ": slipper studio line uses the fine-print wording");
+    t.ok(a.closest(".footer__fine") && !a.closest(".btn, .footer__legal"), rel + ": slipper studio link sits in the fine print, not a button or legal row");
+  });
+  t.ok(footers >= 80, "slipper studio link checked on every built footer (" + footers + ")");
+  const slipDoc = staticDom("/products/slippers/").window.document;
+  const introLink = slipDoc.querySelector('#categoryIntro a[href="' + STUDIO + '"]');
+  t.ok(introLink && introLink.textContent === "Custom Hotel Slippers" && /For slipper-only programs, see our dedicated studio,/.test(slipDoc.getElementById("categoryIntro").textContent) && !/\bnofollow\b|\bsponsored\b/.test((introLink.getAttribute("rel") || "").toLowerCase()), "slippers category: one followed sentence at the end of the intro");
+  const slipOutside = [...slipDoc.querySelectorAll('a[href="' + STUDIO + '"]')].filter((a) => !a.closest("footer.footer"));
+  t.ok(slipOutside.length === 1, "slippers page: the studio sentence is the only link outside the footer");
+  t.ok(/Embroidered slippers for spa, suite and wellness programs/.test(slipDoc.getElementById("categoryIntro").textContent), "slippers intro copy is unchanged ahead of the studio sentence");
+  CATS.filter((c) => c.slug !== "slippers").forEach((c) => {
+    const doc = staticDom("/products/" + c.slug + "/").window.document;
+    const outside = [...doc.querySelectorAll('a[href="' + STUDIO + '"]')].filter((a) => !a.closest("footer.footer"));
+    t.ok(outside.length === 0 && !/dedicated studio/.test(doc.getElementById("categoryIntro").textContent), c.slug + ": no slipper-studio sentence");
+  });
+}
+
 /* ---------- 3. hydration: scripts on top of pre-rendered pages ---------- */
 function liveDom(url, opts) {
   opts = opts || {};
