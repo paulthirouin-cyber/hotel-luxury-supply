@@ -272,10 +272,14 @@ window.HLLeads = (function () {
 
   // Custom events (Phase 9.3). The analytics snippet is injected at build only
   // when config/site.json enables it, so this is a no-op everywhere else.
+  // Google Ads also defines gtag(), but only for one conversion event fired from
+  // the quote page after a confirmed submit. These events carry a product slug
+  // or a quote reference, so they are not forwarded unless the GA4 snippet set
+  // window.HL_GA4 (config/site.json analytics.provider "ga4").
   function track(name, props) {
     try {
       if (typeof window.plausible === "function") window.plausible(name, props ? { props: props } : undefined);
-      else if (typeof window.gtag === "function") window.gtag("event", name, props || {});
+      else if (window.HL_GA4 === true && typeof window.gtag === "function") window.gtag("event", name, props || {});
     } catch (e) { /* analytics must never break the UI */ }
   }
 

@@ -484,6 +484,7 @@ for (const slug of PAGE_SLUGS) {
   const doc = catalogDom("#/privacy").window.document;
   const html = doc.getElementById("pageMount").innerHTML;
   t.ok(/Privacy Policy/.test(doc.getElementById("pageMount").textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(doc.getElementById("pageMount").textContent), "privacy policy is the ported legal page and names Formspree");
+  t.ok(/Google Ads \(Google LLC/.test(html) && /https:\/\/policies\.google\.com\/privacy/.test(html) && /without receiving the contents of the form/.test(html) && /Sharing With Third Parties/.test(doc.getElementById("pageMount").textContent), "privacy policy discloses Google Ads conversion measurement in the same third-party list as Formspree");
 }
 {
   // Phase 9.5: scheduling link is config-driven

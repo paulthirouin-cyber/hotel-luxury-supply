@@ -1,0 +1,6 @@
+# Google Ads conversion ID (AW- and digits). One uncommented ID line.
+# The next uncommented line is the conversion label for "HLS Quote request".
+# send_to is ID/label. Delete the ID line and leave only these comments to ship no tag.
+# The tag does not run on *.pages.dev or localhost unless the build has GOOGLE_ADS_ON_PREVIEW=1.
+AW-18614064761
+kU_YCJexqsUdEPms8KtF
