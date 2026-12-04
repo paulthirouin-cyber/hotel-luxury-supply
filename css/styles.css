@@ -181,7 +181,8 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 }
 
 /* Button rows: every button in a row is the same size (the widest sets the width) and they sit on one line,
-   left-aligned with the text above them; below 640px they stack full width in the same order. */
+   left-aligned with the text above them; below 640px they stack full width in the same order.
+   Product detail stacks .pd__ctas again from 901px: the info column is the remaining ~38% (catalog.css). */
 .btn-row,
 .pd__ctas {
   display: grid;
