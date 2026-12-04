@@ -69,8 +69,9 @@ function auditPage(url) {
   const canon = doc.querySelector('link[rel="canonical"]');
   t.ok(canon && canon.getAttribute("href") === "https://hotelluxurysupply.com" + (url === "/404.html" ? "/404.html" : url), ctx + " canonical matches URL");
   t.ok(doc.querySelector('meta[property="og:title"]') && doc.querySelector('meta[property="og:image"]'), ctx + " open graph tags");
-  const icon = doc.querySelector('link[rel="icon"]');
-  t.ok(icon && icon.getAttribute("href") === "/favicon.svg" && fs.existsSync(path.join(DIST, "favicon.svg")), ctx + " favicon");
+  const icons = [...doc.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute("href"));
+  t.ok(icons.includes("/favicon.ico") && icons.includes("/assets/icons/favicon.svg") && icons.includes("/assets/icons/icon-192.png") && doc.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]') && doc.querySelector('link[rel="manifest"][href="/site.webmanifest"]'), ctx + " favicon set (ico, png, svg, apple touch, manifest)");
+  t.ok(doc.querySelectorAll('link[rel="icon"]').length === 5 && doc.querySelectorAll('link[rel="manifest"]').length === 1, ctx + " favicon tags not duplicated");
   const robots = doc.querySelector('meta[name="robots"]');
   if (url === "/quote/" || url === "/404.html" || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
   else t.ok(!robots, ctx + " indexable");
@@ -424,6 +425,15 @@ for (const c of CATS) {
   PRODS.forEach((p) => { const u = "/products/" + p.category + "/" + p.slug + "/"; const n = inbound[u] ? inbound[u].size : 0; t.ok(n >= 3, p.slug + ": >= 3 inbound internal links (" + n + ")"); });
   const pd = staticDom("/products/hats/riviera-bucket-hat/").window.document;
   t.ok(pd.querySelector('.pd__guide a[href="/guides/custom-hotel-hats/"]'), "product page links its category guide");
+  { // favicon files: ico container, circular PNGs, Apple square, manifest that resolves
+    const ico = fs.readFileSync(path.join(DIST, "favicon.ico"));
+    t.ok(ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 3, "favicon.ico is an icon container with 16/32/48 entries");
+    const man = JSON.parse(readDist("site.webmanifest"));
+    t.ok(man.theme_color === "#11224B" && man.icons.length === 3 && man.icons.every((i) => distExists(i.src)) && man.icons.some((i) => i.purpose === "maskable"), "web manifest: brand colours, three icons that exist, one maskable");
+    t.ok(distExists("/apple-touch-icon.png") && distExists("/assets/icons/favicon.svg") && readDist("assets/icons/favicon.svg").includes("<clipPath") && distExists("/assets/icons/icon-512.png"), "root apple-touch-icon, circular SVG favicon and 512px icon present");
+    const org = JSON.parse(staticDom("/").window.document.querySelector('script[type="application/ld+json"]').textContent)["@graph"].find((n) => n["@type"] === "Organization");
+    t.ok(org.logo && /icon-512\.png$/.test(org.logo.url), "Organization schema carries the logo");
+  }
   const sm = readDist("sitemap.xml");
   t.ok(sm.includes("/guides/custom-hotel-hats/") && sm.includes("/glossary/"), "sitemap includes guides + glossary");
   { // image sitemap: every listed image exists in dist and carries a descriptive filename (no cat- prefixes, no bare slugs)

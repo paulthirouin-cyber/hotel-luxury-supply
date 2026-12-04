@@ -394,3 +394,7 @@ h2 { letter-spacing: 0.012em; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* homepage header wordmark spells the full name (2026-12-04): a touch smaller and tighter so it keeps one line beside the nav */
+.wordmark--long { font-size: 20.5px; letter-spacing: 0.12em; }
+@media (max-width: 640px) { .wordmark--long { font-size: 16.5px; letter-spacing: 0.1em; } }
