@@ -1051,6 +1051,7 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     "4 to 6 Week Window"
   ];
   function leadTimeHits(file, text) {
+    file = file.replace(/\\/g, "/"); // Windows walks dist with backslashes; the path tests below are written with slashes
     if (legalPage.test(file)) return [];
     if (/\/js\/pages\.js$/.test(file)) legalSourcePhrases.forEach((s) => { text = text.split(s).join(""); });
     allowedPhrases.forEach((s) => { text = text.split(s).join(""); });
