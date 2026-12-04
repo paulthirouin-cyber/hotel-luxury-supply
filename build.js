@@ -124,7 +124,14 @@ function headHTML(meta) {
     meta.keywords && meta.keywords.length ? `<meta name="keywords" content="${esc(meta.keywords.join(", "))}" />` : "",
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta name="theme-color" content="#11224B" />`,
+    // favicon set (2026-12-04): circular HLS monogram. ico for legacy + Windows, PNG sizes for tabs and Android, SVG wrapper for browsers that prefer vector slots, Apple touch and maskable squares, web manifest.
+    `<link rel="icon" href="/favicon.ico" sizes="32x32" />`,
+    `<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png" />`,
+    `<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png" />`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />`,
     `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`,
+    `<link rel="manifest" href="/site.webmanifest" />`,
     `<meta property="og:site_name" content="HL Supply" />`,
     `<meta property="og:type" content="${meta.ogType || "website"}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
@@ -207,7 +214,7 @@ function withStatic(html) {
 
 function replaceHead(doc, meta) {
   const head = doc.head;
-  ["title", 'meta[name="description"]', 'link[rel="canonical"]', 'meta[name="robots"]', 'link[rel="icon"]'].forEach((sel) => {
+  ["title", 'meta[name="description"]', 'link[rel="canonical"]', 'meta[name="robots"]', 'link[rel="icon"]', 'link[rel="apple-touch-icon"]', 'link[rel="manifest"]'].forEach((sel) => {
     head.querySelectorAll(sel).forEach((n) => n.remove());
   });
   const marker = head.querySelector('meta[name="viewport"]');
@@ -367,6 +374,16 @@ function build() {
   fs.mkdirSync(OUT, { recursive: true });
   STATIC_DIRS.forEach((d) => copyDir(path.join(ROOT, d), path.join(OUT, d)));
   fs.copyFileSync(path.join(ROOT, "favicon.svg"), path.join(OUT, "favicon.svg"));
+  fs.copyFileSync(path.join(ROOT, "assets", "icons", "favicon.ico"), path.join(OUT, "favicon.ico")); // root ico: browsers and crawlers request /favicon.ico unprompted
+  fs.copyFileSync(path.join(ROOT, "assets", "icons", "apple-touch-icon.png"), path.join(OUT, "apple-touch-icon.png")); // iOS requests the root path when a page has no tag
+  fs.writeFileSync(path.join(OUT, "site.webmanifest"), JSON.stringify({
+    name: "Hotel Luxury Supply", short_name: "HL Supply", description: "Bespoke product design for luxury hospitality.", start_url: "/", display: "browser", background_color: "#FCF8EE", theme_color: "#11224B",
+    icons: [
+      { src: "/assets/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/assets/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/assets/icons/icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+    ]
+  }, null, 2) + "\n");
   versionAssetUrlsInScripts();
 
   const pages = [];
@@ -556,6 +573,12 @@ function build() {
     "  Cache-Control: public, max-age=31536000, immutable",
     "/favicon.svg",
     "  Cache-Control: public, max-age=604800",
+    "/favicon.ico",
+    "  Cache-Control: public, max-age=604800",
+    "/apple-touch-icon.png",
+    "  Cache-Control: public, max-age=604800",
+    "/site.webmanifest",
+    "  Cache-Control: public, max-age=86400",
     "/downloads/*",
     "  Cache-Control: public, max-age=86400",
     "  X-Robots-Tag: noindex",

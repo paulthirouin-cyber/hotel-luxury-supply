@@ -14,6 +14,8 @@ const ORG = {
   url: SITE + "/",
   description: "Bespoke product design, development, and supply for luxury hospitality: guest goods designed around the identity of hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
+  logo: { "@type": "ImageObject", url: SITE + "/assets/icons/icon-512.png", width: 512, height: 512 },
+  image: SITE + "/assets/icons/icon-512.png",
   telephone: "+1-302-203-9882",
   address: { "@type": "PostalAddress", streetAddress: "24a Trolley Sq. Unit #4143", addressLocality: "Wilmington", addressRegion: "DE", postalCode: "19806", addressCountry: "US" },
   contactPoint: [{
