@@ -14,7 +14,7 @@ const ORG = {
   name: "HL Supply",
   alternateName: "Hotel Luxury Supply",
   url: SITE + "/",
-  description: "Bespoke product design and supply for luxury hospitality: custom hotel supplies for hotels, resorts, private clubs, spas, and destination events.",
+  description: "Bespoke product design and supply for luxury hospitality: custom products for hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
   telephone: "+1-302-203-9882",
   address: { "@type": "PostalAddress", streetAddress: "24a Trolley Sq. Unit #4143", addressLocality: "Wilmington", addressRegion: "DE", postalCode: "19806", addressCountry: "US" },
