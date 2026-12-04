@@ -33,7 +33,14 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(COPY.faqs["flip-flops"].every((f) => !/units/.test(f.a + f.q)) && /500 pairs/.test(COPY.faqs["flip-flops"].map((f) => f.a).join(" ")), "flip-flops FAQs say pairs, not units");
   t.ok(PRODS.filter((p) => p.category === "flip-flops").every((p) => p.unitLabel === "units" && p.moq === 500), "flip-flop label stays units and the minimum stays 500");
   t.ok(PRODS.filter((p) => p.category === "slippers").every((p) => p.unitLabel === "pairs"), "slippers use the pairs label");
-  t.ok(PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === "Confirmed with your quote"), "every product spec lead time is confirmed with the quote");
+  function isWovenTote(p) {
+    const tote = p.category === "bags" || /tote/i.test(p.name || "") || /tote/i.test(p.type || "") || /tote/i.test(p.slug || "");
+    const woven = /woven/i.test([p.name, p.type, p.material, p.slug].join(" "));
+    return tote && woven;
+  }
+  const wovenTotes = ALL_PRODS.filter(isWovenTote);
+  t.ok(wovenTotes.length === 1 && wovenTotes[0].slug === "atelier-woven-tote", "the Atelier is the only woven tote");
+  t.ok(ALL_PRODS.every((p) => (p.specifications.find((s) => s.label === "Lead time") || {}).value === (isWovenTote(p) ? "About 60 days" : "20 to 30 days")), "every product spec lead time is 20 to 30 days, or About 60 days for a woven tote");
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
     if (!page || !page.title) return;
@@ -198,6 +205,9 @@ for (const p of PRODS) {
   t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + " name renders");
   t.ok(p.image ? pd.querySelector(".pd__ph img.ph__img") : pd.querySelector(".pd__ph .ph__cap"), p.slug + " main catalog photo (or draft placeholder)");
   t.ok(pd.textContent.includes(p.description.slice(0, 40)), p.slug + " catalog description");
+  const leadTime = (p.specifications.find((s) => s.label === "Lead time") || {}).value;
+  const approvedLead = p.slug === "atelier-woven-tote" ? "About 60 days" : "20 to 30 days";
+  t.ok((leadTime === "20 to 30 days" || leadTime === "About 60 days") && leadTime === approvedLead && pd.querySelector(".pd__specs").textContent.includes(leadTime), p.slug + " page shows the approved lead time");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
   const qtyInput = pd.querySelector('[data-qty-for="' + p.slug + '"]');
   const dec = pd.querySelector('.qty-stepper [data-qty-step="-1"]');
@@ -458,10 +468,10 @@ for (const slug of PAGE_SLUGS) {
 }
 {
   const doc = catalogDom("#/process").window.document;
-  t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /Turnaround/.test(doc.querySelector(".facts").textContent) && /varies by item, confirmed with your quote/.test(doc.querySelector(".facts").textContent), "process: 4 steps, timeline table, turnaround fact");
-  t.ok(/Production begins once you approve the proof/.test(doc.getElementById("pageMount").textContent) && /Production: timing varies by item and is confirmed with your quote/.test(doc.getElementById("pageMount").textContent), "process: make step and production timeline");
+  t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /Turnaround/.test(doc.querySelector(".facts").textContent) && /typically 20 to 30 days; woven totes about 60 days/.test(doc.querySelector(".facts").textContent), "process: 4 steps, timeline table, turnaround fact");
+  t.ok(/Production begins once you approve the proof/.test(doc.getElementById("pageMount").textContent) && /Typically 20 to 30 days; woven totes about 60 days\./.test(doc.getElementById("pageMount").textContent), "process: make step and production timeline");
   t.ok(doc.querySelectorAll("#pageMount .page-faq .faq__item").length === COPY.faqs["process-bespoke"].length, "process: FAQ count matches catalog copy");
-  t.ok(/Turnaround varies by item/.test(doc.querySelector("#pageMount .page-faq").textContent), "process FAQ uses the v2 turnaround line");
+  t.ok(/Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes/.test(doc.querySelector("#pageMount .page-faq").textContent), "process FAQ states 20 to 30 days, and about 60 days for woven totes");
 }
 {
   const dom = catalogDom("#/contact"); const win = dom.window, doc = win.document;

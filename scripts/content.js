@@ -132,7 +132,16 @@ function factsHTML(prods, cat) {
   prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
   const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
   const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
-  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Turnaround", "varies by item, confirmed with your quote"]];
+  const leadValues = new Set(prods.map((p) => {
+    const spec = (p.specifications || []).find((s) => s.label === "Lead time");
+    return spec ? spec.value : "";
+  }));
+  const turnaround = leadValues.has("About 60 days") && leadValues.has("20 to 30 days")
+    ? "typically 20 to 30 days; woven totes about 60 days"
+    : leadValues.has("About 60 days")
+      ? "about 60 days"
+      : "typically 20 to 30 days";
+  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Turnaround", turnaround]];
   return '<dl class="facts" aria-label="At a glance">' + cells.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
 }
 

@@ -7,7 +7,7 @@ keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, 
 published: 2026-10-20
 updated: 2026-10-20
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
-answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. Hotel Luxury Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and five quantity tiers. Turnaround varies by item and is confirmed with your quote. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
+answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. Hotel Luxury Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and five quantity tiers. Turnaround is typically 20 to 30 days. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
 ---
 
 # Custom Hotel & Resort Hats: The Complete Buyer's Guide
@@ -75,7 +75,7 @@ Hat styles start at **100 units**, the lowest minimum in the catalog alongside l
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit. For a tournament or a season opening, work backwards from the date: the brief and artwork first, the mockup and proof next, then production. The [process page](page:process) lays out each milestone. Share the event date in the quote notes so a project lead can plan around it.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. For a tournament or a season opening, work backwards from the date: the brief and artwork first, the mockup and proof next, then production. The [process page](page:process) lays out each milestone. Share the event date in the quote notes so a project lead can plan around it.
 
 ## Merchandising a hat program
 
@@ -123,4 +123,4 @@ We match to your Pantone references and send a proof or physical sample for appr
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus delivery to the property. Tournament and season dates can be noted in the quote so timing is built into the production plan.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. Tournament and season dates can be noted in the quote so timing is built into the production plan.
