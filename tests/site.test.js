@@ -484,7 +484,9 @@ for (const slug of PAGE_SLUGS) {
   const doc = catalogDom("#/privacy").window.document;
   const html = doc.getElementById("pageMount").innerHTML;
   t.ok(/Privacy Policy/.test(doc.getElementById("pageMount").textContent) && /Formspree/.test(html) && /formspree\.io\/legal\/privacy-policy/.test(html) && /project lead/.test(doc.getElementById("pageMount").textContent), "privacy policy is the ported legal page and names Formspree");
-  t.ok(/Google Ads \(Google LLC/.test(html) && /https:\/\/policies\.google\.com\/privacy/.test(html) && /without receiving the contents of the form/.test(html) && /Sharing With Third Parties/.test(doc.getElementById("pageMount").textContent), "privacy policy discloses Google Ads conversion measurement in the same third-party list as Formspree");
+  t.ok(/Google Ads tags \(Google LLC/.test(html) && /https:\/\/policies\.google\.com\/privacy/.test(html) && /does not receive the contents of any form/.test(html) && /Sharing With Third Parties/.test(doc.getElementById("pageMount").textContent), "privacy policy discloses Google Ads measurement in the same third-party list as Formspree");
+  const cookieHtml = catalogDom("#/cookie-policy").window.document.getElementById("pageMount").innerHTML;
+  t.ok(html.includes("advertising cookies are off by default") && cookieHtml.includes("advertising cookies are off by default"), "privacy and cookie pages say advertising cookies are off by default");
 }
 {
   // Phase 9.5: scheduling link is config-driven
