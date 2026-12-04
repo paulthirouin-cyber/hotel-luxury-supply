@@ -124,7 +124,7 @@
 .footer__legal a { color: var(--navy, #11224B); border-bottom: 1px solid transparent; }
 .footer__legal a:hover { border-color: currentColor; color: var(--terracotta-text, #B5410F); }
 .footer__copy { font-size: 12.5px; letter-spacing: 0.02em; color: var(--chrome-text, #56617A); margin-top: 2px; }
-.footer__fine { font-size: 12px; letter-spacing: 0.02em; color: var(--chrome-text, #56617A); opacity: 0.85; }
+.footer__fine { font-size: 12px; letter-spacing: 0.02em; color: var(--chrome-text, #56617A); } /* no opacity: at 0.85 this 12px line fell to 4.35:1 on chalk, under WCAG AA */
 .page-body--legal ul { max-width: 70ch; margin: 0 0 14px 20px; padding: 0; }
 .page-body--legal li { font-size: 15.5px; line-height: 1.7; color: var(--navy-soft); margin: 0 0 8px; }
 .page-body--legal li strong { font-weight: 500; color: var(--navy); }
@@ -205,10 +205,44 @@
 /* ---- footer: four columns ---- */
 /* footer grid: owned by styles.css (five divided columns, 2026-12-03) */
 
-/* Phase 9: contact actions, lookbook */
+/* Phase 9: contact actions */
 .contact-actions { margin: 0 0 28px; } /* layout: shared button-row rules in styles.css */
 .contact-actions small { flex-basis: 100%; font-size: 13px; color: var(--chrome-text); }
-.lookbook-samples { border-top: 1px solid var(--hairline); margin-top: 24px; padding-top: 18px; }
-.lookbook-samples h3 { font-size: 19.4px; font-weight: 600; margin-bottom: 6px; }
-.lookbook-samples p { font-size: 15px; color: var(--navy-soft); margin-bottom: 12px; max-width: 52ch; }
+
+/* ---- catalog download (/catalog/) ---- */
+/* A miniature of the PDF cover: the same ribbon, monogram, photograph and title. */
+.catalog-cover {
+  width: min(100%, 264px);
+  aspect-ratio: 8.5 / 11;
+  margin: 0 0 30px;
+  padding: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--ivory);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.catalog-cover__ribbon {
+  flex: none;
+  width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--navy) 0 11px, var(--cream) 11px 22px, var(--terracotta) 22px 33px, var(--cream) 33px 44px);
+}
+.catalog-cover__mark { flex: none; width: 30px; height: 30px; margin: 16px 0 14px; }
+.catalog-cover__photo { flex: 1 1 auto; min-height: 0; width: 62%; display: block; background: #F1ECE6; }
+.catalog-cover__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.catalog-cover__title { flex: none; margin-top: 16px; font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1.1; color: var(--navy); }
+.catalog-cover__sub { flex: none; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--terracotta); font-size: 9.5px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-text); }
+.catalog-card h2 { margin-bottom: 16px; }
+.catalog-next { margin-top: 22px; }
+.catalog-next a, .catalog-grid .qnote a, .catalog-card .page-note a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
+.catalog-grid .qd-form .qaction, .catalog-grid .qd-form .qnote, .catalog-grid .qd-form .qerror { grid-column: 1 / -1; } /* the button and its note each take the full row; beside each other the note's height stretched the button */
+.catalog-grid .qd-form .qnote { margin-top: 0; line-height: 1.6; }
+.catalog-grid .qsuccess { padding: 6px 0 0; }
+/* two long labels side by side were wider than the card: one button per row, same width */
+.catalog-grid .qsuccess .btn-row { grid-auto-flow: row; grid-auto-columns: auto; width: 100%; max-width: 400px; }
+.catalog-grid .qsuccess .btn-row .btn { width: 100%; }
+/* on a phone the form comes before the description of what is inside */
+@media (max-width: 860px) { .catalog-grid .contact-form { order: -1; } }
 .work-related { margin-top: clamp(28px, 4vw, 44px); }

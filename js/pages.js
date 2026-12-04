@@ -1,5 +1,5 @@
 // Hotel Luxury Supply — Phase 3: trust & entity pages.
-// /about/, /process/, /contact/, /lookbook/ and the legal pages (/privacy/, /terms/, /cookie-policy/, /disclaimers/, /accessibility/, /refund-return-policy/) — content lives here
+// /about/, /process/, /contact/, /catalog/ (the product catalog PDF, behind a name-and-email form) and the legal pages (/privacy/, /terms/, /cookie-policy/, /disclaimers/, /accessibility/, /refund-return-policy/) — content lives here
 // (brand voice from docs/BRAND-BRIEF.md), rendered by the catalog router in
 // SPA mode and pre-rendered by build.js in static mode. Each page declares
 // its own SEO meta so the build and sitemap stay generic.
@@ -301,126 +301,119 @@ window.HL_PAGES = (function () {
     });
   }
 
-  /* ================= LOOKBOOK (Phase 9.2: lead magnet) ================= */
+  /* ================= CATALOG (the product catalog PDF, behind a name-and-email form) ================= */
 
-  var LOOKBOOK_PDF = "downloads/hl-supply-lookbook.pdf";
+  // scripts/catalog-pdf.js builds the file into /downloads/ on every build. Its address is put on the
+  // page only after the visitor's details have been sent, so the pre-rendered HTML carries no link to it.
+  var CATALOG_PDF = "downloads/hotel-luxury-supply-catalog.pdf";
+  var CATALOG_FILENAME = "Hotel-Luxury-Supply-Catalog.pdf";
 
-  function lookbookHTML() {
+  function catalogHTML() {
     var live = (window.HL_CATEGORIES || []).filter(function (c) { return !c.comingSoon; });
     var cats = live.map(function (c) { return c.name; });
     var n = (window.HL_PRODUCTS || []).filter(function (p) { return live.some(function (c) { return c.slug === p.category; }); }).length;
     return (
-      crumbs("Lookbook") +
-      hero("Hotel Luxury Supply / Lookbook", "The Collection Lookbook",
-        "The whole catalog as a PDF: every piece with materials, logo methods, minimums, and quantity tiers, plus the five collections and how a project runs. Enter your details and the download opens immediately.") +
-      '<div class="contact-grid lookbook-grid">' +
-      '  <aside class="contact-card">' +
-      "    <h2>What\u2019s inside</h2>" +
+      crumbs("Catalog") +
+      hero("Hotel Luxury Supply / The Collection", "The product catalog and price guide.",
+        "Every piece in the collection in one PDF, with its photograph, materials, customization, minimum order and quantity pricing. Tell us who is asking and the download starts.") +
+      '<div class="contact-grid catalog-grid">' +
+      '  <aside class="contact-card catalog-card">' +
+      '    <figure class="catalog-cover">' +
+      '      <span class="catalog-cover__ribbon" aria-hidden="true"></span>' +
+      '      <img class="catalog-cover__mark" src="' + A("assets/icons/icon-96.png") + '" alt="Hotel Luxury Supply monogram" width="96" height="96" loading="lazy" decoding="async" />' +
+      '      <span class="catalog-cover__photo"><img src="' + A("assets/catalog/hotel-boutique-custom-tote-bag-display.jpg") + '" alt="Cover of the catalog: a navy woven tote on a hotel boutique counter" loading="lazy" decoding="async" /></span>' +
+      '      <span class="catalog-cover__title">The Collection</span>' +
+      '      <span class="catalog-cover__sub">Product Catalog &amp; Price Guide</span>' +
+      "    </figure>" +
+      "    <h2>What’s inside</h2>" +
       '    <ul class="contact-card__list">' +
       "      <li>" + n + " pieces across " + cats.length + " categories: " + esc(cats.join(", ")) + "</li>" +
-      "      <li>Materials, customization methods, and minimum order quantities for every piece</li>" +
-      "      <li>The five collections: poolside, beach club, spa suite, golf and club, sports and wellness</li>" +
-      "      <li>How a project runs from brief to delivery, and how bespoke development works</li>" +
+      "      <li>Each piece with its photograph, materials, logo method, minimum order and the unit price at every quantity tier</li>" +
+      "      <li>A price index of the whole collection on two pages</li>" +
+      "      <li>How a project runs, the five collections, and the route to a bespoke piece</li>" +
       "    </ul>" +
-      '    <p class="page-note">No prices: pricing is confirmed by the design studio at quote review. Quantity tiers are shown on every <a href="' + U("#/products") + '">product page</a>.</p>' +
+      '    <p class="page-note">The prices are the tier prices on each <a href="' + U("#/products") + '">product page</a>. Final pricing is confirmed with your quote.</p>' +
       "  </aside>" +
-      '  <section class="qcard contact-form" aria-labelledby="lookbookFormTitle">' +
-      '    <h2 id="lookbookFormTitle">Download the lookbook</h2>' +
-      '    <form id="lookbookForm" class="qd-form" novalidate>' +
-      '      <div class="qd-field" data-field="name"><label for="lb-name">Name</label><input id="lb-name" name="name" type="text" autocomplete="name" required /></div>' +
-      '      <div class="qd-field" data-field="email"><label for="lb-email">Work email</label><input id="lb-email" name="email" type="email" autocomplete="email" required /></div>' +
-      '      <div class="qd-field qd-field--wide" data-field="property"><label for="lb-property">Property / Company <span class="qd-optional">(optional)</span></label><input id="lb-property" name="property" type="text" autocomplete="organization" /></div>' +
-      '      <input type="text" name="website" id="lb-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
-      '      <div class="qerror" id="lbError" role="alert" hidden></div>' +
-      '      <button type="submit" class="btn btn--solid qaction" id="lbSubmit">Send Me the Lookbook</button>' +
-      '      <p class="qnote">Yours to download. No newsletter, and no follow-up unless you ask.</p>' +
+      '  <section class="qcard contact-form" aria-labelledby="catalogFormTitle">' +
+      '    <h2 id="catalogFormTitle">Download the catalog</h2>' +
+      '    <form id="catalogForm" class="qd-form" novalidate>' +
+      '      <div class="qd-field" data-field="name"><label for="cat-name">Name</label><input id="cat-name" name="name" type="text" autocomplete="name" required /></div>' +
+      '      <div class="qd-field" data-field="email"><label for="cat-email">Work email</label><input id="cat-email" name="email" type="email" autocomplete="email" required /></div>' +
+      '      <div class="qd-field qd-field--wide" data-field="property"><label for="cat-property">Property / Company <span class="qd-optional">(optional)</span></label><input id="cat-property" name="property" type="text" autocomplete="organization" /></div>' +
+      '      <input type="text" name="website" id="cat-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
+      '      <div class="qerror" id="catError" role="alert" hidden></div>' +
+      '      <button type="submit" class="btn btn--solid qaction" id="catSubmit">Download the Catalog</button>' +
+      '      <p class="qnote">The PDF downloads as soon as your details are sent. A project lead may follow up to see whether a mockup or a quote would help. No newsletter. <a href="' + U("#/privacy") + '">Privacy Policy</a>.</p>' +
       "    </form>" +
-      '    <div class="qsuccess contact-success" id="lookbookSuccess" hidden>' +
+      '    <div class="qsuccess contact-success" id="catalogSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
-      "      <h2>Your lookbook is ready.</h2>" +
-      '      <div class="btn-row"><a class="btn btn--solid" id="lbDownload" href="' + A(LOOKBOOK_PDF) + '" download="HL-Supply-Lookbook.pdf">Download the Lookbook (PDF)</a><a class="btn" href="' + U("#/products") + '">Explore the Catalog</a></div>' +
-      '      <div class="lookbook-samples" id="lbSamples">' +
-      "        <h3>Prefer to hold the materials?</h3>" +
-      "        <p>The sample kit brings canvas, leather, slipper textures, and a bottle finish to your desk. Request it and your project lead will reply the same business day.</p>" +
-      '        <button type="button" class="btn" id="lbSampleKit">Request the Sample Kit</button>' +
-      "      </div>" +
+      "      <h2>Your catalog is ready.</h2>" +
+      "      <p>The download has started. If it has not, use the button below.</p>" +
+      '      <div class="btn-row"><a class="btn btn--solid" id="catDownload" download="' + CATALOG_FILENAME + '">Download the Catalog (PDF)</a><a class="btn" href="' + U("#/products") + '">Explore the Collection</a></div>' +
+      '      <p class="page-note catalog-next">Have a piece in mind? <a href="' + U("#/quote") + '">Build a quote</a> or <a href="' + U("#/contact") + '">talk to a project lead</a>.</p>' +
       "    </div>" +
       "  </section>" +
       "</div>"
     );
   }
 
-  function bindLookbook(root) {
-    var form = root.querySelector("#lookbookForm");
+  function bindCatalog(root) {
+    var form = root.querySelector("#catalogForm");
     if (!form || form.__bound) return;
     form.__bound = true;
-    var details = null;
     var HL = window.HLLeads;
+    var dl = root.querySelector("#catDownload");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var err = root.querySelector("#lbError");
-      if (form.querySelector("#lbSubmit").disabled) return;
-      var name = form.querySelector("#lb-name"), email = form.querySelector("#lb-email");
+      var err = root.querySelector("#catError");
+      if (form.querySelector("#catSubmit").disabled) return;
+      var name = form.querySelector("#cat-name"), email = form.querySelector("#cat-email");
       var missing = [];
       [name, email].forEach(function (el) {
         var field = el.closest(".qd-field");
-        var bad = !el.value.trim() || (el === email && el.value.indexOf("@") === -1);
+        var bad = !el.value.trim() || (el === email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
         if (field) field.classList.toggle("is-invalid", bad);
         if (bad) missing.push(field ? field.querySelector("label").textContent.replace(/\(optional\)/, "").trim() : el.id);
       });
-      if (missing.length) { err.textContent = "Please complete: " + missing.join(", ") + "."; err.hidden = false; return; }
+      if (missing.length) {
+        err.textContent = "Please complete: " + missing.join(", ") + ".";
+        err.hidden = false;
+        return;
+      }
       HL.clearFailure(err);
-      details = {
+      var payload = {
         name: name.value.trim(), email: email.value.trim(),
-        property: (form.querySelector("#lb-property").value || "").trim(),
-        website: (form.querySelector("#lb-website") || {}).value || ""
+        property: (form.querySelector("#cat-property").value || "").trim(),
+        request: "Product catalog (PDF)",
+        website: (form.querySelector("#cat-website") || {}).value || ""
       };
-      var btn = form.querySelector("#lbSubmit");
+      var btn = form.querySelector("#catSubmit");
       HL.busy(btn, true);
-      HL.send("lookbook", details).then(function (res) {
+      HL.send("catalog", payload).then(function (res) {
         HL.busy(btn, false);
         if (!res.ok) { HL.showFailure(err, res); return; }
-        if (HL.track) HL.track("Lookbook Request");
+        if (HL.track) HL.track("Catalog Request");
+        var url = A(CATALOG_PDF);
+        dl.setAttribute("href", url);
         form.hidden = true;
-        var ok = root.querySelector("#lookbookSuccess");
+        var ok = root.querySelector("#catalogSuccess");
         ok.hidden = false;
         var h = ok.querySelector("h2");
         if (h) { h.setAttribute("tabindex", "-1"); try { h.focus(); } catch (x) { /* ignore */ } }
+        // Start the download. window.HL_DOWNLOAD lets tests and previews observe it; a browser that
+        // refuses a download it did not see a click for still has the button.
+        try {
+          if (typeof window.HL_DOWNLOAD === "function") window.HL_DOWNLOAD(url, CATALOG_FILENAME);
+          else dl.click();
+        } catch (x) { /* the button remains */ }
       });
     });
     form.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
       if (field) field.classList.remove("is-invalid");
     });
-    var dl = root.querySelector("#lbDownload");
     if (dl) dl.addEventListener("click", function () {
-      if (window.HLLeads && window.HLLeads.track) window.HLLeads.track("Lookbook Download");
-    });
-    var kit = root.querySelector("#lbSampleKit");
-    if (kit) kit.addEventListener("click", function () {
-      if (kit.disabled) return;
-      var payload = details || {};
-      payload = {
-        name: payload.name || "", email: payload.email || "", property: payload.property || "",
-        request: "sample kit", website: payload.website || ""
-      };
-      var box = root.querySelector("#lbSamples");
-      var kerr = box && box.querySelector(".qerror");
-      if (box && !kerr) {
-        kerr = document.createElement("div");
-        kerr.className = "qerror";
-        kerr.setAttribute("role", "alert");
-        kerr.hidden = true;
-        box.appendChild(kerr);
-      }
-      HL.clearFailure(kerr);
-      HL.busy(kit, true);
-      HL.send("sample-kit", payload).then(function (res) {
-        HL.busy(kit, false);
-        if (!res.ok) { HL.showFailure(kerr, res); return; }
-        if (HL.track) HL.track("Sample Kit Request");
-        if (box) box.innerHTML = "<h3>Sample kit requested.</h3><p>Your project lead will be in touch the same business day to confirm the kit and the delivery address.</p>";
-      });
+      if (HL && HL.track) HL.track("Catalog Download");
     });
   }
 
@@ -705,15 +698,15 @@ window.HL_PAGES = (function () {
       render: contactHTML,
       bind: bindContact
     },
-    lookbook: {
-      path: "/lookbook/",
-      title: "The Hotel Luxury Supply Lookbook: Custom Hotel Amenities PDF",
-      description: "Download the Hotel Luxury Supply lookbook: custom hotel supplies across eight categories and five collections, with minimums, methods, and lead times.",
-      keywords: ["hotel amenities lookbook", "custom hotel products catalog pdf", "hotel merchandise catalog"],
+    catalog: {
+      path: "/catalog/",
+      title: "Custom Hotel Supplies Catalog (PDF) | Hotel Luxury Supply",
+      description: "Download the Hotel Luxury Supply catalog (PDF): every custom hotel supply in the collection, with photographs, materials, minimum orders and quantity pricing.",
+      keywords: ["custom hotel supplies catalog", "hotel amenities catalog pdf", "hotel supplies price list"],
       schemaType: "WebPage",
-      crumb: "Lookbook",
-      render: lookbookHTML,
-      bind: bindLookbook
+      crumb: "Catalog",
+      render: catalogHTML,
+      bind: bindCatalog
     },
     privacy: {
       path: "/privacy/",
@@ -771,11 +764,6 @@ window.HL_PAGES = (function () {
     }
   };
 
-  // 2026-12-03: the lookbook PDF is parked until after launch. The page, its form and the generator stay in the repo;
-  // flip LOOKBOOK_LIVE (here, in build.js and in the two test suites) to bring it back.
-  var LOOKBOOK_LIVE = false;
-  if (!LOOKBOOK_LIVE) delete PAGES.lookbook;
-
   // Render a page into the shared mount. Static build: skip when pre-rendered.
   function render(slug, mount) {
     var page = PAGES[slug];
@@ -809,6 +797,7 @@ window.HL_PAGES = (function () {
 
   PAGES.__render = render;
   PAGES.__renderContent = renderContent;
+  PAGES.__steps = STEPS; // the catalog PDF prints the same four steps (scripts/catalog-pdf.js)
   PAGES.__list = function () {
     return Object.keys(PAGES).filter(function (k) { return k.indexOf("__") !== 0; });
   };

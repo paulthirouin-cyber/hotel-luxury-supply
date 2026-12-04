@@ -27,14 +27,15 @@ a job, every job is measured, and measurements feed the next content cycle.
 
 Zero frameworks. Source files are a hash-routed SPA (`index.html`,
 `products.html`, `js/`, `css/`); **`node build.js` pre-renders every route
-into `dist/`** (92 pages, 88 indexable) by running the same renderers in
-jsdom under `<html data-static>`. Cloudflare Pages builds `dist/` from
-`main` (production) and `dev` (preview). `npm test` = build + preview +
-four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
+into `dist/`** (88 pages, 80 indexable) by running the same renderers in
+jsdom under `<html data-static>`, and writes the catalog PDF. Cloudflare Pages
+builds `dist/` from `main` (production) and `dev` (preview). `npm test` =
+build + preview + eight suites (site, flows, dist, catalog-pdf, formspree,
+lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
 
 - URLs: `/`, `/products/`, `/products/:cat/` ×8, `/products/:cat/:slug/` ×45,
   `/collections/` + 5 collections, `/bespoke/`, `/quote/` (noindex),
-  `/about/`, `/process/`, `/contact/`, legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
+  `/about/`, `/process/`, `/contact/`, `/catalog/` (the catalog PDF download), legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
   `/guides/` + 13 guides (8 buying guides, 5 comparisons),
   `/for/` + 6 program pages (golf-resorts, beach-clubs, spa-wellness,
   hotel-openings, corporate-retreats, incentive-travel), `/glossary/`,
@@ -72,18 +73,31 @@ four suites (site, flows, dist, lead); `npm run lighthouse` enforces ≥ 95.
   generated defaults on products.
 - Leads: every form calls `HLLeads.send(type, payload)` → POST to Formspree
   (`js/leads.js`; form ids live only in `FORM_IDS`). Types: contact, concierge,
-  quote, bespoke, mockup, lookbook, sample-kit. `functions/api/lead.js`
+  quote, bespoke, mockup, catalog (lookbook and sample-kit are retired; their
+  mapping stays for the rollback function). `functions/api/lead.js`
   (Resend) stays in the repo as an unused rollback and is not the live path.
   `HLLeads.track(name, props)` emits Plausible/GA4 custom events (Add to
   Quote, Instant Quote PDF, Quote Submit, Bespoke Submit, Mockup Request,
-  Contact/Concierge Submit, Lookbook Request/Download, Sample Kit Request);
+  Contact/Concierge Submit, Catalog Request/Download);
   a no-op unless the analytics snippet is enabled.
-- Lookbook (Phase 9.2, PARKED 2026-12-03 via LOOKBOOK_LIVE=false in js/pages.js, build.js and both
-  suites; no page, PDF or links until Paul reopens it): `scripts/lookbook.js` + `scripts/pdf.js` (zero-dep
-  PDF writer) build `dist/downloads/hl-supply-lookbook.pdf` from the same
-  data (no prices; JPEG cutouts `<slug>-print.jpg` from `npm run images`);
-  `/lookbook/` (js/pages.js) gates the download behind an email lead and
-  offers the sample kit. `/downloads/` is noindex + robots-disallowed.
+- Catalog PDF (2026-12-04; replaces the parked lookbook): every build writes
+  `dist/downloads/hotel-luxury-supply-catalog.pdf` (35 US Letter pages, ~7 MB)
+  from the live data, so its prices can never differ from the site.
+  `scripts/catalog-pdf.js` is the layout (cover, welcome, contents, a chapter
+  opener per category, two pieces to a page with photo, story, specifications
+  and the full quantity ladder, a two-page price index, process, collections
+  and bespoke, contact). `scripts/pdf.js` is the zero-dependency writer and
+  `scripts/pdf-font.js` the TrueType shaper/subsetter (kerning, ligatures, the
+  long-tailed Q). Type is the site's own: static Cormorant Garamond and Hanken
+  Grotesk instances in `scripts/fonts/` (OFL; not published). Photos are
+  `assets/catalog/<file>-print.jpg` (full resolution, q92, from `npm run
+  images`, which also refuses a product photo fitted tighter than a 10%
+  margin). Copy that does not fit its box throws and fails the build.
+  `/catalog/` (js/pages.js) asks for name + email (lead type `catalog`), then
+  starts the download; the file's address is not in the page HTML before that.
+  Footer link on every page: “Download the Catalog (PDF)”. `/downloads/` is
+  noindex + robots-disallowed. `tests/catalog-pdf.test.js` reads the PDF back
+  and checks every piece, price, photo, page number and link against the data.
 - Case studies (Phase 9.1): `content/work/*.md` (type work; see
   `content/work/_README.md`). The `/work/` section, footer link, and
   “Related projects” blocks on /for/ and collection pages exist only when a
@@ -161,7 +175,9 @@ link audit, pricing/tier interactions, info pages), `flows.test.js` (quote,
 bespoke, drawer and preview click-throughs, lead POST payloads) and
 `dist.test.js` (every URL exists, per-page SEO head, JSON-LD, sitemap/robots/
 llms, performance invariants, hydration without re-render, content pages,
-inbound-link mesh, orphan crawl, lookbook PDF, case-study fixture build) and
+inbound-link mesh, orphan crawl, catalog download page, case-study fixture build),
+`catalog-pdf.test.js` (the PDF read back: every piece, tier price, photograph,
+page number, link, embedded font; the shaper against frozen values) and
 `lead.test.js` (the Pages Function: validation, honeypot, delivery,
 auto-reply). `npm run lighthouse` audits dist/ with a
 ≥ 95 budget (needs Chrome; not part of `npm test`). **No phase is complete
@@ -183,7 +199,7 @@ straight live"). The site on `main` is the full site, not a coming-soon page.
 
 - Work on the current working branch (`copy-fixes` while the copy pass runs, otherwise
   `dev`). Commit and push it after every change with every suite green (`npm test`:
-  site, flows, dist, formspree, lead, contrast).
+  site, flows, dist, catalog-pdf, formspree, lead, contrast, google-ads).
 - **Then publish the same change immediately**: fetch, merge `origin/main` into the working
   branch if it moved (other people merge PRs to main), re-run `npm test` on the merged
   result, push the working branch, fast-forward `main` to it (`git push origin HEAD:main`),

@@ -131,6 +131,7 @@ function sizesFor(img) {
   if (img.classList.contains("hero__img")) return "100vw";
   if (img.closest(".at-card--small")) return "(max-width: 900px) 100vw, 260px";
   if (img.closest(".at-card")) return "(max-width: 900px) 100vw, 540px";
+  if (img.closest(".catalog-cover")) return "170px"; // the miniature catalog cover on /catalog/ (62% of a 264px card)
   return "(max-width: 900px) 100vw, 50vw";
 }
 

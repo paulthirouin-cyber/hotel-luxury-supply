@@ -1,6 +1,6 @@
 // HL Supply: lead delivery through Formspree.
-// Every form (concierge, contact, quote submit, bespoke, mockup, lookbook,
-// sample kit) calls HLLeads.send(type, payload, opts). The request is POSTed as
+// Every form (concierge, contact, quote submit, bespoke, mockup, catalog
+// download) calls HLLeads.send(type, payload, opts). The request is POSTed as
 // multipart FormData to the Formspree form that serves that lead type, with
 // Accept: application/json, so real logo / inspiration files travel with it.
 //
@@ -24,7 +24,8 @@ window.HLLeads = (function () {
     mockup: "xoedgglz",
     contact: "mgakggzj",  // "HLS Contact & Concierge"
     concierge: "mgakggzj",
-    lookbook: "mvkaeeqe",  // "HLS Lookbook & Samples"
+    catalog: "mvkaeeqe",   // "HLS Lookbook & Samples": the catalog PDF download (/catalog/)
+    lookbook: "mvkaeeqe",  // retired with the lookbook page; the mapping stays for the rollback function
     "sample-kit": "mvkaeeqe"
   };
   var FORMSPREE_ENDPOINTS = {};
@@ -32,7 +33,7 @@ window.HLLeads = (function () {
 
   var SUBJECT_LABEL = {
     quote: "Quote", bespoke: "Bespoke request", mockup: "Mockup request", contact: "Contact message",
-    concierge: "Project lead request", lookbook: "Lookbook request", "sample-kit": "Sample kit request"
+    concierge: "Project lead request", catalog: "Catalog download", lookbook: "Lookbook request", "sample-kit": "Sample kit request"
   };
 
   var CONTACT_EMAIL = "info@hotelluxurysupply.com";
@@ -166,7 +167,7 @@ window.HLLeads = (function () {
     var email = emailOf(payload);
     var who = nameOf(payload);
     var subject = "HL Supply \u2014 " + (SUBJECT_LABEL[type] || "Request") + (ref ? " " + ref : "");
-    if ((type === "contact" || type === "concierge") && who) subject += " from " + who;
+    if ((type === "contact" || type === "concierge" || type === "catalog") && who) subject += " from " + who;
     if (opts && opts.subject) subject = opts.subject;
     var skip = { website: 1, email: 1, subject: 1 };
     fd.append("email", email);            // Formspree sets Reply-To from this

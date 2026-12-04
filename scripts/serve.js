@@ -11,7 +11,7 @@ const MIME = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
-  ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon"
+  ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon", ".pdf": "application/pdf"
 };
 
 function serve(dir, port) {

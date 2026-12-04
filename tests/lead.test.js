@@ -32,6 +32,9 @@ const t = harness("LEAD SUITE");
   t.ok(res.status === 200 && calls.length === 2 && /HLQ-2026-0042/.test(calls[1].body.text) && /Your HL Supply request/.test(calls[1].body.subject), "quote lead: nested email found, reference echoed in the auto-reply");
 
   calls.length = 0;
+  res = await post(lead("catalog", { name: "Paul", email: "paul@grandriviera.com", property: "Grand Riviera" }), ENV);
+  t.ok(res.status === 200 && calls.length === 2 && /The catalog downloaded from the page/.test(calls[1].body.text) && /Property: Grand Riviera|property: Grand Riviera/i.test(calls[0].body.text), "catalog type accepted with a catalog-specific reply");
+  calls.length = 0;
   res = await post(lead("lookbook", { name: "Paul", email: "paul@grandriviera.com" }), ENV);
   t.ok(res.status === 200 && calls.length === 2 && /lookbook/.test(calls[1].body.text), "lookbook type accepted with a lookbook-specific reply");
   calls.length = 0;

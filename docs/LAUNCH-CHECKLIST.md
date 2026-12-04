@@ -39,7 +39,7 @@ info@hotelluxurysupply.com:
 
 - Quote, bespoke, and mockup → `xoedgglz` (HLS Quote & Bespoke)
 - Contact and concierge → `mgakggzj` (HLS Contact & Concierge)
-- Lookbook and sample kit → `mvkaeeqe` (HLS Lookbook & Samples)
+- Catalog PDF download (`/catalog/`) → `mvkaeeqe` (the form is still named “HLS Lookbook & Samples” in Formspree; rename it to “HLS Catalog Downloads” there if you like, the id stays the same)
 
 In the Formspree project, allow every host that will submit:
 `dev.hotel-luxury-supply.pages.dev`, `hotelluxurysupply.com`, and

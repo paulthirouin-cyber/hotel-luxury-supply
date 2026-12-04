@@ -30,8 +30,7 @@ const distExists = (url) => fs.existsSync(distFile(url));
 const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 
 /* ---------- 1. every expected URL exists ---------- */
-const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook parked (no page, no PDF, no links)
-const PAGES = ["/about/", "/process/", "/contact/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
+const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
@@ -589,40 +588,46 @@ for (const c of COLS) {
   t.ok(staticDom("/products/hats/").window.document.querySelectorAll(".footer .footer__grid > div").length === 5, "footer has exactly five columns (duplicate Resources column removed)");
 }
 
-/* ---------- Phase 9: lookbook, case studies, auto-reply, contact CTA ---------- */
-if (LOOKBOOK_LIVE) {
-  const pdfPath = path.join(DIST, "downloads", "hl-supply-lookbook.pdf");
-  t.ok(fs.existsSync(pdfPath), "lookbook PDF built into dist/downloads/");
+/* ---------- Phase 9: catalog PDF download, case studies, auto-reply, contact CTA ---------- */
+{
+  // The file itself (every piece, price, photograph and link) is read back in tests/catalog-pdf.test.js.
+  const pdfPath = path.join(DIST, "downloads", "hotel-luxury-supply-catalog.pdf");
+  t.ok(fs.existsSync(pdfPath), "catalog PDF built into dist/downloads/");
   const pdf = fs.readFileSync(pdfPath);
-  const s = pdf.toString("latin1");
-  const pages = (s.match(/\/Type \/Page\b/g) || []).length;
-  t.ok(s.startsWith("%PDF-1.4") && /%%EOF\s*$/.test(s) && pdf.length > 500000, "lookbook: valid PDF container (" + (pdf.length / 1024 | 0) + " KB)");
-  t.ok(pages >= CATS.length + 3 && pages <= 40, "lookbook: one or more pages per category + cover, facts, process (" + pages + ")");
-  const nonStream = s.replace(/stream[\s\S]*?endstream/g, "");
-  t.ok(!/\$--|\$\d/.test(nonStream), "lookbook: carries no prices");
-  t.ok((s.match(/\/Subtype \/Image/g) || []).length >= PRODS.filter((p) => p.image).length, "lookbook: embeds a JPEG for every photographed piece");
-  // xref offsets resolve
-  const startxref = Number(s.slice(s.lastIndexOf("startxref") + 9).trim().split(/\s/)[0]);
-  const rows = s.slice(startxref, s.indexOf("trailer", startxref)).split("\n").filter((l) => /^\d{10} \d{5} n/.test(l));
-  t.ok(rows.length > 50 && rows.every((l, i) => s.slice(Number(l.slice(0, 10)), Number(l.slice(0, 10)) + 12).startsWith((i + 1) + " 0 obj")), "lookbook: xref table offsets resolve");
+  t.ok(pdf.subarray(0, 8).toString("latin1") === "%PDF-1.4" && /%%EOF\s*$/.test(pdf.subarray(-16).toString("latin1")) && pdf.length > 3 * 1048576 && pdf.length < 12 * 1048576, "catalog: a PDF of a sensible size for an attachment (" + (pdf.length / 1048576).toFixed(1) + " MB)");
+  t.ok(fs.readdirSync(path.join(DIST, "downloads")).length === 1 && !distExists("/lookbook/"), "catalog: the only download; the retired lookbook has no page");
   const h = readDist("_headers");
-  t.ok(/\/downloads\/\*\s+Cache-Control: public, max-age=86400\s+X-Robots-Tag: noindex/.test(h) && /Disallow: \/downloads\//.test(readDist("robots.txt")), "lookbook: downloads noindex + short cache, robots disallow");
-  t.ok(staticDom("/").window.document.querySelector('.footer a[href="/lookbook/"]') && staticDom("/products/").window.document.querySelector('.catalog-note a[href="/lookbook/"]'), "lookbook: linked from footer + catalog landing");
-  // static lookbook flow: gate, lead POST, download link resolves
+  t.ok(/\/downloads\/\*\s+Cache-Control: public, max-age=86400\s+X-Robots-Tag: noindex/.test(h) && /Disallow: \/downloads\//.test(readDist("robots.txt")), "catalog: downloads noindex + one-day cache, robots disallow");
+  t.ok(!readDist("sitemap.xml").includes("/downloads/") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/catalog/</loc>"), "catalog: the page is in the sitemap, the file is not");
+  // the footer of every template offers it
+  for (const u of ["/", "/products/", "/products/hats/", "/products/hats/riviera-bucket-hat/", "/bespoke/", "/quote/", "/about/", "/guides/", "/for/golf-resorts/", "/collections/poolside/"]) {
+    const a = staticDom(u).window.document.querySelector('.footer a[href="/catalog/"]');
+    t.ok(a && a.textContent === "Download the Catalog (PDF)", "catalog: footer link on " + u);
+  }
+  // pre-rendered page: the copy and the form are in the source, the file's address is not
+  const src = readDist("catalog/index.html");
+  const sdoc = staticDom("/catalog/").window.document;
+  t.ok(sdoc.querySelector("#pageMount h1").textContent === "The product catalog and price guide." && sdoc.getElementById("catalogForm") && sdoc.getElementById("cat-name").required && sdoc.getElementById("cat-email").required && sdoc.getElementById("catalogSuccess").hidden, "static catalog: headline and form in the source, success state hidden");
+  t.ok(sdoc.getElementById("pageMount").textContent.includes(PRODS.length + " pieces across " + CATS.length + " categories: " + CATS.map((c) => c.name).join(", ")), "static catalog: says what is inside, from the live data");
+  t.ok(!/catalog\.pdf"|href="[^"]*\/downloads\//.test(src) && !sdoc.getElementById("catDownload").hasAttribute("href"), "static catalog: no link to the PDF in the HTML before the form is sent");
+  const cover = sdoc.querySelector(".catalog-cover__photo img");
+  t.ok(cover && /hotel-boutique-custom-tote-bag-display-\d+\.webp\?v=/.test(cover.getAttribute("src")) && cover.getAttribute("sizes") === "170px" && cover.getAttribute("srcset").split(",").length >= 4, "static catalog: cover miniature is a responsive WebP sized for its slot");
+  t.ok(ldOf("/catalog/").types.includes("BreadcrumbList"), "static catalog: WebPage + BreadcrumbList schema");
+  // hydrated flow: form, lead POST, download
   let formBefore;
-  const dom = liveDom("/lookbook/", { before(win) { formBefore = win.document.getElementById("lookbookForm"); win.__posts = spyFormspree(win); } });
+  const dom = liveDom("/catalog/", { before(win) { formBefore = win.document.getElementById("catalogForm"); win.__posts = spyFormspree(win); win.__dl = []; win.HL_DOWNLOAD = (url, name) => win.__dl.push([url, name]); } });
   const win = dom.window, doc = win.document;
-  t.ok(doc.getElementById("lookbookForm") === formBefore, "lookbook page NOT re-rendered by JS");
-  type(win, doc.getElementById("lb-name"), "Paul");
-  type(win, doc.getElementById("lb-email"), "paul@grandriviera.com");
-  type(win, doc.getElementById("lb-property"), "Grand Riviera");
-  click(win, doc.getElementById("lbSubmit"));
+  t.ok(doc.getElementById("catalogForm") === formBefore, "catalog page NOT re-rendered by JS");
+  click(win, doc.getElementById("catSubmit"));
+  t.ok(!doc.getElementById("catError").hidden && win.__posts.length === 0 && win.__dl.length === 0, "static catalog: nothing is handed over without a name and an email");
+  type(win, doc.getElementById("cat-name"), "Paul");
+  type(win, doc.getElementById("cat-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cat-property"), "Grand Riviera");
+  click(win, doc.getElementById("catSubmit"));
   await flush();
-  t.ok(!doc.getElementById("lookbookSuccess").hidden && win.__posts.length === 1 && win.__posts[0].type === "lookbook" && win.__posts[0].fields.Property === "Grand Riviera", "static lookbook: submit → Formspree POST (lookbook)");
-  t.ok(doc.getElementById("lbDownload").getAttribute("href") === "/downloads/hl-supply-lookbook.pdf" && fs.existsSync(pdfPath), "static lookbook: download link resolves to the built PDF");
-  click(win, doc.getElementById("lbSampleKit"));
-  await flush();
-  t.ok(win.__posts.length === 2 && win.__posts[1].type === "sample-kit" && win.__posts[1].url === "https://formspree.io/f/mvkaeeqe", "static lookbook: sample kit request → Formspree POST (sample-kit)");
+  t.ok(!doc.getElementById("catalogSuccess").hidden && win.__posts.length === 1 && win.__posts[0].type === "catalog" && win.__posts[0].url === "https://formspree.io/f/mvkaeeqe" && win.__posts[0].fields.Property === "Grand Riviera" && win.__posts[0].fields.page === "https://hotelluxurysupply.com/catalog/", "static catalog: submit \u2192 Formspree POST (catalog)");
+  const href = doc.getElementById("catDownload").getAttribute("href");
+  t.ok(href === "/downloads/hotel-luxury-supply-catalog.pdf" && distExists(href) && win.__dl.length === 1 && win.__dl[0][0] === href && win.__dl[0][1] === "Hotel-Luxury-Supply-Catalog.pdf", "static catalog: the download starts and the button resolves to the built PDF");
 }
 {
   // contact CTA (9.5): tel CTA always; call-back fallback until a scheduling URL is configured
@@ -1070,8 +1075,8 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     const hits = leadTimeHits(file, fs.readFileSync(file, "utf8"));
     if (hits.length) blanket.push(path.relative(DIST, file) + " (" + hits.slice(0, 3).join("; ") + ")");
   });
-  const lookbookHits = leadTimeHits("scripts/lookbook.js", fs.readFileSync(path.join(ROOT, "scripts/lookbook.js"), "utf8"));
-  if (lookbookHits.length) blanket.push("scripts/lookbook.js (" + lookbookHits.join("; ") + ")");
+  const catalogHits = leadTimeHits("scripts/catalog-pdf.js", fs.readFileSync(path.join(ROOT, "scripts/catalog-pdf.js"), "utf8"));
+  if (catalogHits.length) blanket.push("scripts/catalog-pdf.js (" + catalogHits.join("; ") + ")");
   t.ok(blanket.length === 0, "no blanket week-range outside legal pages, the bags meta, and the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
 }
 

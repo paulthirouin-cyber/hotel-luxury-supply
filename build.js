@@ -7,6 +7,8 @@
 //   /products/:category/              8 category pages
 //   /products/:category/:slug/        45 product pages
 //   /bespoke/                         bespoke design studio
+//   /catalog/                         catalog PDF download (name + email, then the file)
+//   /downloads/hotel-luxury-supply-catalog.pdf   the product catalog, from the same data
 //   /quote/                           quote cart (noindex)
 //   /404.html                         not found
 //   /products.html, /category.html, /product.html   legacy redirect shims
@@ -25,12 +27,11 @@ const seo = require("./scripts/seo");
 const seoCopy = require("./js/seo-copy");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
-const lookbook = require("./scripts/lookbook");
+const catalogPdf = require("./scripts/catalog-pdf");
 const indexablePages = require("./scripts/indexable-pages");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
 const googleAds = require("./scripts/google-ads");
-const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook PDF and /lookbook/ parked until after launch (see js/pages.js)
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -446,12 +447,14 @@ function build() {
 
   emit("bespoke/index.html", renderCatalogPage("#/bespoke", BESPOKE_META,
     { view: "viewBespoke", ld: (win) => seo.bespokeLd(BESPOKE_META, win.HLBespokePage.FAQS) }), BESPOKE_META);
-  // info pages (about, process, contact, legal) declared in js/pages.js
+  // info pages (about, process, contact, catalog download, legal) declared in js/pages.js
+  let PROCESS_STEPS = [];
   {
     const probe = new JSDOM(withStatic(read("products.html")), { runScripts: "outside-only", url: SITE + "/" });
     stub(probe.window);
     ["js/routes.js", "js/pages.js"].forEach((f) => probe.window.eval(read(f)));
     const PAGES = probe.window.HL_PAGES;
+    PROCESS_STEPS = PAGES.__steps.map((s) => s.slice()); // the catalog PDF prints the same four steps
     for (const slug of PAGES.__list()) {
       const pg = PAGES[slug];
       const meta = { title: pg.title, description: pg.description, keywords: pg.keywords, path: pg.path, noindex: !!pg.noindex };
@@ -550,11 +553,10 @@ function build() {
     }
   }), NOT_FOUND_META);
 
-  // lookbook PDF from the same data (gated behind /lookbook/ by email, not by robots alone). Parked 2026-12-03 (LOOKBOOK_LIVE).
-  if (LOOKBOOK_LIVE) {
-    fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
-    fs.writeFileSync(path.join(OUT, "downloads", "hl-supply-lookbook.pdf"), lookbook.build({ CATS, PRODS, COLS, root: ROOT }));
-  }
+  // The product catalog PDF, from the same data as the pages above (scripts/catalog-pdf.js). /catalog/ hands it over
+  // after a name and an email; /downloads/ is noindex and robots-disallowed (see _headers and robots.txt below).
+  fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "downloads", catalogPdf.PDF_FILE), catalogPdf.build({ CATS, PRODS, COLS, STEPS: PROCESS_STEPS, root: ROOT }));
 
   write("products.html", PRODUCTS_SHIM);
   write("category.html", CATEGORY_SHIM);

@@ -97,27 +97,24 @@ function fillContact(win, doc) {
     const total = HL.takeFiles([], [chunk, chunk, chunk, chunk, chunk]);
     t.ok(total.files.length === 4 && total.rejected.reason === "too-big" && total.rejected.html.includes("Together, these files are over 95 MB. Please remove one or two, or send the larger files to ") && total.rejected.html.includes('href="mailto:info@hotelluxurysupply.com"'), "combined files stay under the 95 MB request cap");
   }
-  /* honeypots on the forms that did not used to carry one through.
-     The lookbook page is parked; the Formspree mapping and honeypot still apply. */
+  /* honeypots on the forms that did not used to carry one through: the catalog download */
   {
-    const win = catalogDom("#/lookbook").window, doc = win.document;
+    const win = catalogDom("#/catalog").window, doc = win.document;
     const sent = spyFormspree(win);
-    const form = doc.getElementById("lb-name");
-    if (form) {
-      type(win, form, "Bot");
-      type(win, doc.getElementById("lb-email"), "bot@spam.test");
-      doc.getElementById("lb-website").value = "http://spam.example";
-      click(win, doc.getElementById("lbSubmit"));
-      await flush();
-      t.ok(sent.length === 0 && !doc.getElementById("lookbookSuccess").hidden && doc.body.textContent.includes("Request it and your project lead will reply the same business day.") && doc.body.textContent.includes("Yours to download. No newsletter, and no follow-up unless you ask."), "lookbook honeypot: success shown, nothing sent");
-      click(win, doc.getElementById("lbSampleKit"));
-      await flush();
-      t.ok(sent.length === 0 && doc.getElementById("lbSamples").textContent.includes("Your project lead will be in touch the same business day to confirm the kit and the delivery address.") && !/confirmation sent|confirms by email|check your inbox|we've emailed/i.test(doc.getElementById("lbSamples").textContent), "sample kit keeps the honeypot and promises a same-day reply, not a confirmation email");
-    } else {
-      await win.HLLeads.send("lookbook", { name: "Bot", email: "bot@spam.test", website: "http://spam.example" });
-      await win.HLLeads.send("sample-kit", { name: "Bot", email: "bot@spam.test", website: "http://spam.example" });
-      t.ok(sent.length === 0 && win.HLLeads.endpoint("lookbook") === "https://formspree.io/f/mvkaeeqe" && win.HLLeads.endpoint("sample-kit") === "https://formspree.io/f/mvkaeeqe", "parked lookbook: honeypot sends nothing and both types still map to Formspree");
-    }
+    const downloads = []; win.HL_DOWNLOAD = (url) => downloads.push(url);
+    t.ok(doc.getElementById("cat-website") && doc.getElementById("cat-website").classList.contains("hp-field"), "catalog form carries the website honeypot");
+    type(win, doc.getElementById("cat-name"), "Bot");
+    type(win, doc.getElementById("cat-email"), "bot@spam.test");
+    doc.getElementById("cat-website").value = "http://spam.example";
+    click(win, doc.getElementById("catSubmit"));
+    await flush();
+    t.ok(sent.length === 0 && !doc.getElementById("catalogSuccess").hidden, "catalog honeypot: success shown, nothing sent");
+    const note = doc.querySelector("#catalogForm .qnote").textContent;
+    t.ok(note.includes("A project lead may follow up") && note.includes("No newsletter") && !/confirmation sent|check your inbox|we've emailed/i.test(doc.getElementById("pageMount").textContent), "catalog form says a project lead may follow up and promises no email it does not send");
+    // the two retired lookbook types still map to their form (functions/api/lead.js accepts them as well)
+    await win.HLLeads.send("lookbook", { name: "Bot", email: "bot@spam.test", website: "http://spam.example" });
+    await win.HLLeads.send("sample-kit", { name: "Bot", email: "bot@spam.test", website: "http://spam.example" });
+    t.ok(sent.length === 0 && win.HLLeads.endpoint("lookbook") === "https://formspree.io/f/mvkaeeqe" && win.HLLeads.endpoint("sample-kit") === "https://formspree.io/f/mvkaeeqe", "retired lookbook types: honeypot sends nothing and both still map to Formspree");
   }
   {
     const win = catalogDom("#/contact").window, doc = win.document;
@@ -174,6 +171,7 @@ function fillContact(win, doc) {
       mockup: "https://formspree.io/f/xoedgglz",
       contact: "https://formspree.io/f/mgakggzj",
       concierge: "https://formspree.io/f/mgakggzj",
+      catalog: "https://formspree.io/f/mvkaeeqe",
       lookbook: "https://formspree.io/f/mvkaeeqe",
       "sample-kit": "https://formspree.io/f/mvkaeeqe"
     };

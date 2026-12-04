@@ -9,8 +9,7 @@ const COPY = JSON.parse(read("data/catalog-copy.json"));
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
 const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
-const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook parked (no page, no PDF, no links)
-const PAGE_SLUGS = ["about", "process", "contact", "privacy", "terms", "cookie-policy", "disclaimers", "accessibility", "refund-return-policy"];
+const PAGE_SLUGS = ["about", "process", "contact", "catalog", "privacy", "terms", "cookie-policy", "disclaimers", "accessibility", "refund-return-policy"];
 
 /* ---------- 1. data integrity (catalog as source of truth) ---------- */
 t.ok(ALL_PRODS.length === 45, "45 products in the data");
@@ -124,7 +123,7 @@ function auditDoc(doc, ctx) {
       return;
     }
     if (href.startsWith("products.html") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-    if (href === "downloads/hl-supply-lookbook.pdf") return; // built artefact, verified by the dist suite
+    if (href === "downloads/hotel-luxury-supply-catalog.pdf") return; // on the page only after the catalog form is sent; the file itself is checked by the dist and catalog suites
     if (href.startsWith("index.html")) {
       const j = href.indexOf("#");
       if (j > -1 && !homeIds.has(href.slice(j + 1))) t.ok(false, ctx + " missing home anchor: " + href);
@@ -494,24 +493,53 @@ for (const slug of PAGE_SLUGS) {
   const html = win.HL_PAGES.contact.render();
   t.ok(/href="https:\/\/cal\.example\.com\/hl-supply\/20min"[^>]*>Book a Call</.test(html) && !/Request a Call Back/.test(html), "contact: configured scheduling URL renders Book a Call");
 }
-if (LOOKBOOK_LIVE) {
-  // Phase 9.2: lookbook gate (SPA mode) + 9.3 events
-  const dom = catalogDom("#/lookbook"); const win = dom.window, doc = win.document;
+{
+  // Catalog PDF: the download is handed over only after a name and an email have been sent (SPA mode)
+  const dom = catalogDom("#/catalog"); const win = dom.window, doc = win.document;
   const events = []; win.plausible = (n, o) => events.push([n, o]);
+  const downloads = []; win.HL_DOWNLOAD = (url, name) => downloads.push([url, name]);
   const sent = spyFormspree(win);
-  click(win, doc.getElementById("lbSubmit"));
-  t.ok(!doc.getElementById("lbError").hidden && doc.getElementById("lookbookSuccess").hidden, "lookbook: gated until details are entered");
-  type(win, doc.getElementById("lb-name"), "Paul");
-  type(win, doc.getElementById("lb-email"), "paul@grandriviera.com");
-  click(win, doc.getElementById("lbSubmit"));
+  const m = doc.getElementById("pageMount"), dl = doc.getElementById("catDownload");
+  t.ok(/39 pieces across 7 categories/.test(m.textContent) && m.querySelector(".catalog-cover img[alt]") && doc.title === win.HL_PAGES.catalog.title, "catalog: page states what is inside, from the live data");
+  t.ok(!dl.hasAttribute("href") && !/hotel-luxury-supply-catalog\.pdf/.test(m.innerHTML), "catalog: no link to the PDF before the details are sent");
+  click(win, doc.getElementById("catSubmit"));
+  t.ok(!doc.getElementById("catError").hidden && /Name, Work email/.test(doc.getElementById("catError").textContent) && doc.getElementById("catalogSuccess").hidden && sent.length === 0, "catalog: name and email are required");
+  type(win, doc.getElementById("cat-name"), "Paul Laurent");
+  type(win, doc.getElementById("cat-email"), "paul@grandriviera");
+  click(win, doc.getElementById("catSubmit"));
+  t.ok(!doc.getElementById("catError").hidden && doc.getElementById("catalogSuccess").hidden && sent.length === 0 && !dl.hasAttribute("href"), "catalog: an address without a domain is refused");
+  type(win, doc.getElementById("cat-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cat-property"), "Grand Riviera");
+  click(win, doc.getElementById("catSubmit"));
+  t.ok(doc.getElementById("catSubmit").disabled && doc.getElementById("catSubmit").textContent === "Sending\u2026", "catalog: button shows Sending\u2026 while the details travel");
   await flush();
-  t.ok(!doc.getElementById("lookbookSuccess").hidden && doc.getElementById("lookbookForm").hidden && doc.getElementById("lbDownload").getAttribute("href") === "downloads/hl-supply-lookbook.pdf", "lookbook: success state with download link");
-  t.ok(sent.length === 1 && sent[0].type === "lookbook" && sent[0].url === "https://formspree.io/f/mvkaeeqe" && sent[0].fields.email === "paul@grandriviera.com", "lookbook: lead POSTed");
-  click(win, doc.getElementById("lbDownload"));
-  click(win, doc.getElementById("lbSampleKit"));
+  t.ok(!doc.getElementById("catalogSuccess").hidden && doc.getElementById("catalogForm").hidden && doc.getElementById("catError").hidden, "catalog: success state replaces the form");
+  t.ok(sent.length === 1 && sent[0].type === "catalog" && sent[0].url === "https://formspree.io/f/mvkaeeqe" && sent[0].fields.email === "paul@grandriviera.com" && sent[0].fields.Name === "Paul Laurent" && sent[0].fields.Property === "Grand Riviera" && sent[0].fields.subject === "HL Supply \u2014 Catalog download from Paul Laurent", "catalog: lead POSTed with name, email, property and a subject that names the sender");
+  t.ok(dl.getAttribute("href") === "downloads/hotel-luxury-supply-catalog.pdf" && dl.getAttribute("download") === "Hotel-Luxury-Supply-Catalog.pdf" && downloads.length === 1 && downloads[0][0] === "downloads/hotel-luxury-supply-catalog.pdf", "catalog: the download starts and the button carries the file");
+  dl.addEventListener("click", (e) => e.preventDefault()); // jsdom does not download
+  click(win, dl);
+  t.ok(events.map((e) => e[0]).join(",") === "Catalog Request,Catalog Download", "catalog: analytics events in order (" + events.map((e) => e[0]).join(",") + ")");
+  auditDoc(doc, "[catalog:sent]");
+}
+{
+  // a failed send keeps the form, the entries and the gate
+  const dom = catalogDom("#/catalog"); const win = dom.window, doc = win.document;
+  const downloads = []; win.HL_DOWNLOAD = (url) => downloads.push(url);
+  const sent = spyFormspree(win); sent.mode = "500";
+  type(win, doc.getElementById("cat-name"), "Paul");
+  type(win, doc.getElementById("cat-email"), "paul@grandriviera.com");
+  click(win, doc.getElementById("catSubmit"));
   await flush();
-  t.ok(sent.length === 2 && sent[1].type === "sample-kit" && sent[1].url === "https://formspree.io/f/mvkaeeqe" && sent[1].fields.email === "paul@grandriviera.com" && /Sample kit requested/.test(doc.getElementById("lbSamples").textContent), "lookbook: sample kit request POSTed with the same details");
-  t.ok(events.map((e) => e[0]).join(",") === "Lookbook Request,Lookbook Download,Sample Kit Request", "lookbook: analytics events in order (" + events.map((e) => e[0]).join(",") + ")");
+  t.ok(sent.length === 1 && doc.getElementById("catalogSuccess").hidden && !doc.getElementById("catalogForm").hidden && !doc.getElementById("catError").hidden && /didn't reach us/.test(doc.getElementById("catError").textContent) && doc.getElementById("cat-name").value === "Paul" && !doc.getElementById("catDownload").hasAttribute("href") && downloads.length === 0, "catalog: a failed send shows the failure copy, keeps the entries, and hands over nothing");
+  sent.mode = "ok";
+  click(win, doc.getElementById("catSubmit"));
+  await flush();
+  t.ok(sent.length === 2 && !doc.getElementById("catalogSuccess").hidden && downloads.length === 1, "catalog: the retry succeeds and the download starts");
+}
+{
+  // both footers offer the catalog
+  t.ok(homeDom().window.document.querySelector('.footer a[href="products.html#/catalog"]') && catalogDom("#/products").window.document.querySelector('.footer a[href="products.html#/catalog"]'), "footer links the catalog download on the homepage and the catalog template");
+  t.ok(/Download the Catalog \(PDF\)/.test(homeDom().window.document.querySelector('.footer a[href="products.html#/catalog"]').textContent), "footer link says what it is");
 }
 {
   // SPA-mode navigation to an info page from a nav link

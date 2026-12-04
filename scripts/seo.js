@@ -322,6 +322,7 @@ function llmsTxt(CATS, PRODS, extra) {
     "",
     `- [Homepage](${SITE}/)`,
     `- [Product catalog](${SITE}/products/)`,
+    `- [Product catalog and price guide (PDF)](${SITE}/catalog/): every piece with its photograph, materials, minimum order, and unit price at each quantity tier, in one download`,
     `- [Bespoke Design Studio](${SITE}/bespoke/): adapt a catalog piece or develop a new product`,
     `- [About Hotel Luxury Supply](${SITE}/about/)`,
     `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,

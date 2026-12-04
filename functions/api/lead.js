@@ -10,18 +10,20 @@
 // the submission is simply not forwarded (the browser keeps a local copy).
 
 const MAX_BODY = 64 * 1024;
-const TYPES = new Set(["contact", "concierge", "quote", "bespoke", "mockup", "lookbook", "sample-kit"]);
+const TYPES = new Set(["contact", "concierge", "quote", "bespoke", "mockup", "catalog", "lookbook", "sample-kit"]);
 const SITE = "https://hotelluxurysupply.com";
 
 // Phase 9.4: auto-reply to the sender (LEAD_AUTOREPLY=off disables it)
-const TYPE_LABEL = { contact: "message", concierge: "project lead request", quote: "quote", bespoke: "bespoke request", mockup: "mockup request", lookbook: "lookbook request", "sample-kit": "sample kit request" };
+const TYPE_LABEL = { contact: "message", concierge: "project lead request", quote: "quote", bespoke: "bespoke request", mockup: "mockup request", catalog: "catalog request", lookbook: "lookbook request", "sample-kit": "sample kit request" };
 function autoReply(lead, email) {
   const label = TYPE_LABEL[lead.type] || "request";
   const ref = lead.payload.ref || lead.payload.reference || "";
   const name = String(lead.payload.name || lead.payload.details?.name || "").trim();
   const greet = name ? `Dear ${esc(name.split(" ")[0])},` : "Hello,";
   const refLine = ref ? ` Your reference is <strong>${esc(ref)}</strong>; quote it in any reply.` : "";
-  const next = lead.type === "lookbook"
+  const next = lead.type === "catalog"
+    ? `The catalog downloaded from the page you submitted from; if you need it again, write back and we will send the PDF. If a piece caught your eye, build a quote at <a href="${SITE}/products/">${SITE}/products/</a> and a project lead replies with direction.`
+    : lead.type === "lookbook"
     ? `The lookbook opened on the page you submitted from; if you need it again, write back and we will send the PDF. If a piece caught your eye, build a quote at <a href="${SITE}/products/">${SITE}/products/</a> and a project lead replies with direction.`
     : lead.type === "sample-kit"
       ? "Your project lead will be in touch the same business day to confirm the kit and the delivery address."
