@@ -434,7 +434,10 @@
   box-shadow: 0 0 0 1px var(--green, #1D4E9E);
 }
 
-.pd__ctas { margin-bottom: 14px; } /* layout: shared button-row rules in styles.css */
+/* Product CTAs (2026-12-04): the info column is a third of the page, so three buttons side by side wrapped their labels.
+   They stack instead: one column, identical width, labels on one line, Add to Quote on top. */
+.pd__ctas { margin-bottom: 14px; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 420px; gap: 10px; }
+.pd__ctas .btn { width: 100%; white-space: nowrap; }
 
 .pd__logonote {
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
