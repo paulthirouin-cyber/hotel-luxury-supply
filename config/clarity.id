@@ -1,3 +1,4 @@
-# Paste the Clarity project id on its own line (letters and digits only).
-# Leave this file as comments and the build ships no Clarity tag.
-# The tag does not run on *.pages.dev or localhost unless that build has CLARITY_ON_PREVIEW=1.
+# Project id from clarity.microsoft.com (Settings → Overview). One uncommented line.
+# Delete that line and leave only these comments to ship no Clarity tag.
+# The tag does not run on *.pages.dev or localhost unless the build has CLARITY_ON_PREVIEW=1.
+znm3p9l74k

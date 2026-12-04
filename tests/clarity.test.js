@@ -1,5 +1,6 @@
-// Clarity is off until config/clarity.id holds a project id. This suite checks the
-// committed (empty) dist, the snippet itself, and a second build with a dummy id.
+// Clarity ships only when config/clarity.id holds a project id. This suite checks
+// the committed id (znm3p9l74k) in dist, the snippet, an empty file, and a
+// second build with a dummy id.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -12,6 +13,7 @@ const t = harness("CLARITY SUITE");
 const DIST = path.join(ROOT, "dist");
 const ID_FILE = path.join(ROOT, "config", "clarity.id");
 const DUMMY = "abcd123456";
+const PROJECT = "znm3p9l74k";
 
 function walk(dir, acc) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -32,17 +34,27 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   t.done();
 }
 
-/* ---------- empty id: no tag anywhere in dist ---------- */
+/* ---------- committed id: one guarded tag per HTML page ---------- */
 {
-  const committed = fs.readFileSync(ID_FILE, "utf8");
-  t.ok(clarity.readProjectId(ROOT) === "", "committed config/clarity.id does not yield a project id");
-  t.ok(!/^[a-z0-9]{7,32}$/im.test(committed.split("\n").filter((l) => l.trim() && l.trim().charAt(0) !== "#").join("\n")), "committed clarity.id has no uncommented project id");
-  const hits = [];
-  for (const file of textFiles(DIST)) {
+  t.ok(clarity.readProjectId(ROOT) === PROJECT, "committed config/clarity.id is " + PROJECT);
+  const html = textFiles(DIST).filter((p) => p.endsWith(".html"));
+  const bad = [];
+  for (const file of html) {
     const body = fs.readFileSync(file, "utf8");
-    if (/clarity\.ms|consentv2|CLARITY_ON_PREVIEW/.test(body)) hits.push(path.relative(DIST, file));
+    const n = (body.match(/https:\/\/www\.clarity\.ms\/tag\//g) || []).length;
+    const idN = (body.match(new RegExp('"' + PROJECT + '"', "g")) || []).length;
+    if (n !== 1 || idN !== 1 || !body.includes("t.async=1") || !body.includes("consentv2") || !body.includes('ad_Storage:"denied"') || body.includes('"granted"') || !body.includes("pages.dev")) {
+      bad.push(path.relative(DIST, file) + " n=" + n + " id=" + idN);
+    }
   }
-  t.ok(hits.length === 0, "empty id: no Clarity tag in dist (" + hits.join(", ") + ")");
+  t.ok(html.length > 80 && bad.length === 0, "dist has one async guarded tag per page (" + html.length + " html, " + bad.slice(0, 6).join("; ") + ")");
+  const leaks = [];
+  for (const file of textFiles(DIST)) {
+    if (file.endsWith(".html")) continue;
+    const body = fs.readFileSync(file, "utf8");
+    if (/clarity\.ms|consentv2/.test(body)) leaks.push(path.relative(DIST, file));
+  }
+  t.ok(leaks.length === 0, "tag is not copied into non-HTML dist files (" + leaks.join(", ") + ")");
   const privacy = fs.readFileSync(path.join(DIST, "privacy", "index.html"), "utf8");
   t.ok(/Microsoft Clarity \(Microsoft Corporation/.test(privacy) && /https:\/\/privacy\.microsoft\.com\/en-us\/privacystatement/.test(privacy) && /form fields masked/.test(privacy) && /improve the site/.test(privacy), "privacy page discloses Clarity next to Formspree");
   const contact = fs.readFileSync(path.join(DIST, "contact", "index.html"), "utf8");
@@ -182,7 +194,7 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
     fs.writeFileSync(ID_FILE, original);
     fs.rmSync(out, { recursive: true, force: true });
   }
-  t.ok(clarity.readProjectId(ROOT) === "", "dummy id was not left in config/clarity.id");
+  t.ok(clarity.readProjectId(ROOT) === PROJECT, "dummy id was not left in config/clarity.id");
 }
 
 t.done();
