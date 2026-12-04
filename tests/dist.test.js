@@ -69,7 +69,7 @@ function auditPage(url) {
   t.ok(canon && canon.getAttribute("href") === "https://hotelluxurysupply.com" + (url === "/404.html" ? "/404.html" : url), ctx + " canonical matches URL");
   t.ok(doc.querySelector('meta[property="og:title"]') && doc.querySelector('meta[property="og:image"]'), ctx + " open graph tags");
   const icons = [...doc.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute("href"));
-  t.ok(icons.includes("/favicon.ico") && icons.includes("/favicon.svg") && icons.includes("/assets/icons/icon-192.png") && doc.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]') && doc.querySelector('link[rel="manifest"][href="/site.webmanifest"]'), ctx + " favicon set (ico, png, svg, apple touch, manifest)");
+  t.ok(icons.includes("/favicon.ico") && icons.includes("/assets/icons/favicon.svg") && icons.includes("/assets/icons/icon-192.png") && doc.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]') && doc.querySelector('link[rel="manifest"][href="/site.webmanifest"]'), ctx + " favicon set (ico, png, svg, apple touch, manifest)");
   t.ok(doc.querySelectorAll('link[rel="icon"]').length === 5 && doc.querySelectorAll('link[rel="manifest"]').length === 1, ctx + " favicon tags not duplicated");
   const robots = doc.querySelector('meta[name="robots"]');
   if (url === "/quote/" || url === "/404.html" || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
@@ -422,7 +422,7 @@ for (const c of CATS) {
     t.ok(ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 3, "favicon.ico is an icon container with 16/32/48 entries");
     const man = JSON.parse(readDist("site.webmanifest"));
     t.ok(man.theme_color === "#11224B" && man.icons.length === 3 && man.icons.every((i) => distExists(i.src)) && man.icons.some((i) => i.purpose === "maskable"), "web manifest: brand colours, three icons that exist, one maskable");
-    t.ok(distExists("/apple-touch-icon.png") && distExists("/favicon.svg") && readDist("favicon.svg").includes("<clipPath") && distExists("/assets/icons/icon-512.png"), "root apple-touch-icon, circular SVG favicon and 512px icon present");
+    t.ok(distExists("/apple-touch-icon.png") && distExists("/assets/icons/favicon.svg") && readDist("assets/icons/favicon.svg").includes("<clipPath") && distExists("/assets/icons/icon-512.png"), "root apple-touch-icon, circular SVG favicon and 512px icon present");
     const org = JSON.parse(staticDom("/").window.document.querySelector('script[type="application/ld+json"]').textContent)["@graph"].find((n) => n["@type"] === "Organization");
     t.ok(org.logo && /icon-512\.png$/.test(org.logo.url), "Organization schema carries the logo");
   }

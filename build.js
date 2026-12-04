@@ -129,7 +129,7 @@ function headHTML(meta) {
     `<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png" />`,
     `<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png" />`,
     `<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />`,
-    `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
+    `<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />`, // new path on purpose: the old /favicon.svg sat in CDN caches for 7 days
     `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`,
     `<link rel="manifest" href="/site.webmanifest" />`,
     `<meta property="og:site_name" content="HL Supply" />`,
@@ -373,7 +373,6 @@ function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   STATIC_DIRS.forEach((d) => copyDir(path.join(ROOT, d), path.join(OUT, d)));
-  fs.copyFileSync(path.join(ROOT, "favicon.svg"), path.join(OUT, "favicon.svg"));
   fs.copyFileSync(path.join(ROOT, "assets", "icons", "favicon.ico"), path.join(OUT, "favicon.ico")); // root ico: browsers and crawlers request /favicon.ico unprompted
   fs.copyFileSync(path.join(ROOT, "assets", "icons", "apple-touch-icon.png"), path.join(OUT, "apple-touch-icon.png")); // iOS requests the root path when a page has no tag
   fs.writeFileSync(path.join(OUT, "site.webmanifest"), JSON.stringify({
@@ -571,8 +570,6 @@ function build() {
     "  Cache-Control: public, max-age=31536000, immutable",
     "/js/*",
     "  Cache-Control: public, max-age=31536000, immutable",
-    "/favicon.svg",
-    "  Cache-Control: public, max-age=604800",
     "/favicon.ico",
     "  Cache-Control: public, max-age=604800",
     "/apple-touch-icon.png",
