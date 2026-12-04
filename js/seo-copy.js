@@ -136,6 +136,69 @@
     },
     "/products/hats/fairway-golf-cap/": {
       title: "Golf Cap for Resorts & Clubs, Custom Logo | HL Supply"
+    },
+    "/products/hats/regent-classic-cap/": {
+      title: "Structured Cotton Twill Cap, Custom Embroidered | HL Supply"
+    },
+    "/products/hats/heritage-dad-hat/": {
+      title: "Washed Cotton Dad Hat for Resorts, Custom Logo | HL Supply"
+    },
+    "/products/hats/aero-sports-cap/": {
+      title: "Performance Sports Cap for Hotels, Custom Logo | HL Supply"
+    },
+    "/products/hats/summit-trucker-hat/": {
+      title: "Mesh-Back Trucker Hat for Resorts, Custom Logo | HL Supply"
+    },
+    "/products/bottles/aura-bottle/": {
+      title: "Insulated Stainless Steel Bottle with Flush Lid | HL Supply"
+    },
+    "/products/bottles/vanguard-bottle/": {
+      title: "Rugged Insulated Hotel Bottle with Swing Handle | HL Supply"
+    },
+    "/products/bottles/lumiere-bottle/": {
+      title: "Slim Insulated Travel Bottle with Wrist Strap | HL Supply"
+    },
+    "/products/flip-flops/essential-flip-flop/": {
+      title: "High-Density Foam Hotel Flip-Flops, Footbed Logo | HL Supply"
+    },
+    "/products/flip-flops/signature-flip-flop/": {
+      title: "Soft-Strap Flip-Flops, Dual Logo Placement | HL Supply"
+    },
+    "/products/flip-flops/canvas-flip-flop/": {
+      title: "Printed Canvas Footbed Flip-Flops for Resorts | HL Supply"
+    },
+    "/products/leather-goods/wayfarer-luggage-tag/": {
+      title: "Vegan Leather Luggage Tag, Custom Debossed | HL Supply"
+    },
+    "/products/leather-goods/link-cable-snap/": {
+      title: "Vegan Leather Cable Organizer, Custom Debossed | HL Supply"
+    },
+    "/products/leather-goods/hideaway-tissue-box-cover/": {
+      title: "Vegan Leather Tissue Box Cover, Custom Debossed | HL Supply"
+    },
+    "/products/leather-goods/vanity-bathroom-box/": {
+      title: "Vegan Leather Bathroom Storage Box for Suites | HL Supply"
+    },
+    "/products/accessories/pilot-aviator-sunglasses/": {
+      title: "Polarized Aviator Sunglasses, Laser-Etched Logo | HL Supply"
+    },
+    "/products/accessories/icon-classic-sunglasses/": {
+      title: "Classic Acetate Sunglasses, Laser-Etched Logo | HL Supply"
+    },
+    "/products/accessories/avant-modern-sunglasses/": {
+      title: "Matte Acetate Sunglasses, Laser-Etched Logo | HL Supply"
+    },
+    "/products/accessories/canopy-premium-umbrella/": {
+      title: "Windproof Hotel Umbrella with Wood Grip | HL Supply"
+    },
+    "/products/accessories/clarity-lens-cloth/": {
+      title: "Microfiber Lens Cloth with Travel Pouch | HL Supply"
+    },
+    "/products/accessories/solace-sleeping-mask/": {
+      title: "Light-Blocking Sleep Mask, Custom Embroidered | HL Supply"
+    },
+    "/products/accessories/zenith-yoga-mat/": {
+      title: "Extra-Thick Non-Slip Yoga Mat, Laser-Etched Logo | HL Supply"
     }
   };
 

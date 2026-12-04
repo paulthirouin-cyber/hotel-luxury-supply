@@ -44,7 +44,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 
 const CATALOG_SCRIPTS = [
   "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
-  "js/collections.js", "js/seo-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
+  "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
 const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"];
@@ -52,9 +52,16 @@ const STATIC_DIRS = ["css", "js", "assets"];
 
 /* ---------------- data ---------------- */
 
+let COPY_DATA = null;
+function primeCopy(win) {
+  if (!COPY_DATA) COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  win.HL_CATALOG_COPY_DATA = COPY_DATA;
+}
+
 function loadData() {
   const dom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
-  ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js", "js/seo-copy.js"].forEach((f) => dom.window.eval(read(f)));
+  primeCopy(dom.window);
+  ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js"].forEach((f) => dom.window.eval(read(f)));
   // A category flagged comingSoon stays in the data (the homepage shows its card) but gets no pages,
   // no product pages, no guide, no sitemap or llms entries, and nothing links to it.
   const CATS = dom.window.HL_CATEGORIES.filter((c) => !c.comingSoon);
@@ -247,6 +254,7 @@ function renderCatalogPage(route, meta, opts) {
   });
   const win = dom.window, doc = win.document;
   stub(win);
+  primeCopy(win);
   CATALOG_SCRIPTS.forEach((f) => win.eval(read(f)));
 
   const activeView = opts.view;
@@ -436,6 +444,7 @@ function build() {
   {
     const probe = new JSDOM(withStatic(read("products.html")), { runScripts: "outside-only", url: SITE + "/" });
     stub(probe.window);
+    primeCopy(probe.window);
     CATALOG_SCRIPTS.forEach((f) => probe.window.eval(read(f)));
     const PAGES = probe.window.HL_PAGES;
     const helpers = { cardHTML: probe.window.HLCatalog.cardHTML };

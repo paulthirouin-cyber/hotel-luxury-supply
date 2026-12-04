@@ -5,6 +5,7 @@ const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormsp
 const t = harness("SITE SUITE");
 (async () => {
 const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
+const COPY = JSON.parse(read("data/catalog-copy.json"));
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
 const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
@@ -15,6 +16,23 @@ const PAGE_SLUGS = ["about", "process", "contact", "privacy", "terms", "cookie-p
 t.ok(ALL_PRODS.length === 45, "45 products in the data");
 t.ok(ALL_CATS.length === 8, "8 categories in the data");
 t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug === "pets").comingSoon, "pets is coming soon: 7 live categories, 39 live products");
+{
+  const banned = ["Four Seasons", "Relais", "Chateaux", "Châteaux", "Conrad", "Montage", "Loews", "The Ned", "Coupa", "Chanler", "Half Moon", "KFAS", "Wailea", "Maui", "Oahu", "O\u2019ahu", "Lanai", "Palm Beach", "Fraser", "Fairmont", "Anguilla", "China"];
+  const blob = JSON.stringify(COPY).toLowerCase();
+  banned.forEach((name) => t.ok(!blob.includes(name.toLowerCase()), "catalog copy has no " + name));
+  t.ok(!/\[NEEDS PAUL\]/i.test(blob) && !/4[\u2013-]6/.test(blob), "catalog copy has no [NEEDS PAUL] marker or blanket 4–6 week lead time");
+  t.ok(!/kids-amenities|woven pouch|hand-woven vegan leather pouch/i.test(blob), "catalog copy has no kids-amenities or pouch product");
+  t.ok(Object.keys(COPY.categories).length === 7 && Object.keys(COPY.products).length === 39, "catalog copy is the 7 categories and 39 products");
+  const faqTotal = Object.keys(COPY.faqs).reduce((n, key) => n + COPY.faqs[key].length, 0);
+  t.ok(faqTotal === 51, "catalog copy ships 51 FAQs (" + faqTotal + ")");
+  const seo = require("../js/seo-copy");
+  t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. MOQ 200 units, 4\u20136 weeks.", "bags meta description left unchanged");
+  PRODS.forEach((p) => {
+    const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
+    if (!page || !page.title) return;
+    t.ok(page.title.length <= 60 && page.title.endsWith(" | HL Supply"), p.slug + " SEO title is within 60 (" + page.title.length + ")");
+  });
+}
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
 // draft pieces (no catalog photography yet) render the designed tint placeholder instead of a photo
 const DRAFT_CATS = new Set(["pets"]);
@@ -151,6 +169,11 @@ for (const c of CATS) {
   t.ok(doc.querySelector("#categoryHero h1") && doc.querySelector("#categoryHero h1").textContent === (c.h1 || c.name), c.slug + " hero title");
   t.ok(c.image ? doc.querySelector("#categoryHero img.ph__img") : doc.querySelector("#categoryHero .ph__cap"), c.slug + " hero uses real lifestyle image (or draft placeholder)");
   t.ok(doc.getElementById("categoryHero").textContent.includes(c.tagline), c.slug + " shows catalog tagline");
+  const intro = doc.querySelector("#categoryHero .page-hero__intro");
+  t.ok(intro && intro.textContent === c.catalogSubtitle && intro.textContent === COPY.categories[c.slug].intro, c.slug + " intro under the H1");
+  const answer = doc.getElementById("categoryAnswer");
+  t.ok(answer && (answer.textContent.match(/\./g) || []).length === 1 && !/4[\u2013-]6/.test(answer.textContent), c.slug + " direct answer is one sentence without a blanket lead time");
+  t.ok(doc.querySelectorAll("#categoryFaq .faq__item").length === COPY.faqs[c.slug].length, c.slug + " FAQ count matches catalog copy");
   const cards = doc.querySelectorAll("#categoryGrid .pcard");
   t.ok(cards.length === COUNTS[c.slug], c.slug + " product count");
   cards.forEach((card) => {
@@ -177,6 +200,11 @@ for (const p of PRODS) {
   else t.ok(/\$\d+\.\d{2}/.test(pd.textContent) && !pd.textContent.includes("Request a quote"), p.slug + " shows its unit price");
   t.ok(pd.querySelector('[data-add="' + p.slug + '"]') && pd.querySelector('[data-mockup="' + p.slug + '"]') && pd.querySelector('[data-bespoke="' + p.slug + '"]'), p.slug + " CTAs");
   t.ok(pd.textContent.includes("Product Specifications") && pd.textContent.includes(p.ref), p.slug + " specifications + ref");
+  const story = pd.querySelector(".pd__story");
+  const grid = pd.querySelector(".pd__grid");
+  t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + " long-form section follows the grid");
+  t.ok(pd.querySelectorAll(".pd__faq .faq__item").length === (COPY.faqs[p.slug] || []).length, p.slug + " product FAQ count");
+  t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + " long-form has no [NEEDS PAUL]");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + " 3 related");
   auditDoc(doc, "[prod:" + p.slug + "]");
 }
@@ -423,6 +451,8 @@ for (const slug of PAGE_SLUGS) {
 {
   const doc = catalogDom("#/process").window.document;
   t.ok(doc.querySelectorAll(".pstep").length === 4 && doc.querySelector(".ptable") && /4\u20136 weeks/.test(doc.getElementById("pageMount").textContent), "process: 4 steps + timeline table");
+  t.ok(doc.querySelectorAll("#pageMount .page-faq .faq__item").length === COPY.faqs["process-bespoke"].length, "process: FAQ count matches catalog copy");
+  t.ok(/Turnaround varies by item/.test(doc.querySelector("#pageMount .page-faq").textContent), "process FAQ uses the v2 turnaround line");
 }
 {
   const dom = catalogDom("#/contact"); const win = dom.window, doc = win.document;

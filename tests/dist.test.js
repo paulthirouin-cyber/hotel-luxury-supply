@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
+const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"), "utf8"));
 
 const t = harness("DIST SUITE");
 (async () => {
@@ -185,6 +186,12 @@ for (const url of PAGES) {
 {
   const doc = staticDom("/contact/").window.document;
   t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13022039882"]'), "contact: form + NAP in source");
+}
+{
+  const proc = ldOf("/process/");
+  t.ok(!proc.types.includes("FAQPage"), "process: no FAQPage schema");
+  t.ok(proc.doc.querySelectorAll(".page-faq .faq__item").length === COPY.faqs["process-bespoke"].length, "process: FAQ count matches catalog copy");
+  t.ok(proc.doc.querySelectorAll("h1").length === 1, "process: one h1");
 }
 {
   const doc = staticDom("/").window.document;
@@ -777,17 +784,25 @@ for (const c of CATS) {
   t.ok(list.numberOfItems === COUNTS[c.slug] && list.itemListElement.every((li) => distExists(li.url.replace("https://hotelluxurysupply.com", ""))), c.slug + ": ItemList products resolve");
   const faq = graph.find((n) => n["@type"] === "FAQPage");
   const rendered = doc.querySelectorAll("#categoryFaq .faq__item");
-  t.ok(rendered.length >= 4 && rendered.length <= 6, c.slug + ": 4–6 FAQ items rendered (" + rendered.length + ")");
+  t.ok(rendered.length === COPY.faqs[c.slug].length, c.slug + ": FAQ count matches catalog copy (" + rendered.length + ")");
   t.ok(faq.mainEntity.length === rendered.length, c.slug + ": FAQPage matches rendered FAQ count");
   t.ok(faq.mainEntity.every((q, i) => rendered[i].querySelector(".faq__q").textContent === q.name && rendered[i].querySelector(".faq__a").textContent === q.acceptedAnswer.text), c.slug + ": FAQ schema text equals visible text");
+  const intro = doc.querySelector("#categoryHero .page-hero__intro");
+  t.ok(intro && intro.textContent === COPY.categories[c.slug].intro && intro.textContent.length > 120 && /\d/.test(intro.textContent), c.slug + ": intro under the H1 in the built HTML");
   const answer = doc.getElementById("categoryAnswer");
-  t.ok(answer && answer.textContent.length > 120 && /\d/.test(answer.textContent), c.slug + ": direct-answer paragraph with a number");
+  t.ok(answer && (answer.textContent.match(/\./g) || []).length === 1 && !/4[\u2013-]6/.test(answer.textContent), c.slug + ": direct answer trimmed to one sentence");
   t.ok(answer.compareDocumentPosition(doc.querySelector("#categoryGrid")) & 4, c.slug + ": direct answer precedes the product grid");
 }
 for (const p of PRODS) {
   const url = "/products/" + p.category + "/" + p.slug + "/";
-  const { graph, types } = ldOf(url);
+  const { graph, types, doc } = ldOf(url);
   t.ok(types.includes("Product") && types.includes("BreadcrumbList") && types.includes("ItemPage"), p.slug + ": Product + BreadcrumbList + ItemPage");
+  t.ok(!types.includes("FAQPage"), p.slug + ": no FAQPage schema");
+  const story = doc.querySelector("#productDetail .pd__story");
+  const grid = doc.querySelector("#productDetail .pd__grid");
+  t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + ": long-form is in the built HTML, below the grid");
+  t.ok(doc.querySelectorAll("#productDetail .pd__faq .faq__item").length === (COPY.faqs[p.slug] || []).length, p.slug + ": product FAQ count matches catalog copy");
+  t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + ": long-form has no [NEEDS PAUL]");
   const prod = graph.find((n) => n["@type"] === "Product");
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
@@ -970,6 +985,19 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   t.ok(imgs.every((i) => Number(i.getAttribute("width")) > 0 && Number(i.getAttribute("height")) > 0), ctx + " every image has width/height");
   const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img");
   if (hero) t.ok(!hero.hasAttribute("loading") && hero.getAttribute("fetchpriority") === "high", ctx + " LCP image eager + high priority");
+}
+
+{
+  function walkDist(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkDist(p, acc);
+      else if (/\.(html|js|css|txt|xml)$/.test(ent.name)) acc.push(p);
+    }
+    return acc;
+  }
+  const hits = walkDist(DIST, []).filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
+  t.ok(hits.length === 0, "dist has no [NEEDS PAUL] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

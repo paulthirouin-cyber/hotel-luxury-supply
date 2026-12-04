@@ -567,7 +567,7 @@
         '  <span class="eyebrow">The Collection</span>' +
         "  <h1>" + esc(cat.h1 || cat.name) + "</h1>" +
         (cat.tagline ? '<p class="page-hero__tagline">' + esc(cat.tagline) + "</p>" : "") +
-        "  <p>" + esc(cat.catalogSubtitle || cat.line) + "</p>" +
+        '  <p class="page-hero__intro">' + esc(cat.catalogSubtitle || cat.line) + "</p>" +
         '  <a class="btn btn--solid" href="#categoryGrid">See the ' + esc(cat.name) + "</a>" +
         "</div>";
     }
@@ -641,6 +641,22 @@
       '  <div class="rel-grid">' + cards + "</div>" +
       "</section>"
     );
+  }
+
+  function productStoryHTML(product) {
+    var api = window.HLCatalogCopy;
+    if (!api || !api.ready) return "";
+    var html = api.storyHTML(api.productCopy(product.slug));
+    if (!html) return "";
+    return '<section class="pd__story" aria-label="About this piece">' + html + "</section>";
+  }
+
+  function productFaqHTML(product) {
+    var api = window.HLCatalogCopy;
+    if (!api || !api.ready) return "";
+    var faqs = api.faqsFor(product.slug);
+    if (!faqs.length) return "";
+    return '<div class="pd__faq">' + faqHTML(faqs, "Questions about " + product.name) + "</div>";
   }
 
   function renderProduct(slug) {
@@ -721,6 +737,8 @@
         : "") +
       "  </div>" +
       "</div>" +
+      productStoryHTML(product) +
+      productFaqHTML(product) +
       relatedHTML(product);
   }
 

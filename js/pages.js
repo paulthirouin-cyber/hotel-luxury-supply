@@ -133,6 +133,15 @@ window.HL_PAGES = (function () {
       "Transit quoted to your destination"]
   ];
 
+  function processFaqHTML() {
+    var api = window.HLCatalogCopy;
+    var catalog = window.HLCatalog;
+    if (!api || !api.ready || !catalog || !catalog.faqHTML) return "";
+    var faqs = api.faqsFor("process-bespoke");
+    if (!faqs.length) return "";
+    return '<div class="page-faq">' + catalog.faqHTML(faqs, "Questions about the process") + "</div>";
+  }
+
   function processHTML() {
     var steps = STEPS.map(function (s) {
       return (
@@ -172,6 +181,7 @@ window.HL_PAGES = (function () {
       "<p>Every product carries quantity pricing tiers, listed on its product page. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. Where the first published price starts above the minimum, quantities in between are confirmed with the quote. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
+      processFaqHTML() +
       conciergeCTA("Start with a conversation.", "Send the brief, the date, and the quantity you have in mind. A project lead replies with product direction and next steps.")
     );
   }
