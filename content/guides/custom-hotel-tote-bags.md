@@ -1,18 +1,18 @@
 ---
 title: Custom Hotel Tote Bags: The Complete Buyer's Guide
-metaTitle: Custom Hotel Tote Bags: Buyer's Guide | HL Supply
+metaTitle: Custom Hotel Tote Bags: Buyer's Guide | Hotel Luxury Supply
 description: How to commission custom tote bags for a hotel, resort, or beach club: canvas, woven, and leather-trim styles, sizes, embroidery, 200-unit minimums, and timelines.
 category: bags
 keywords: custom hotel tote bags, branded resort totes, custom beach bags for resorts, hotel boutique tote
 published: 2026-10-20
 updated: 2026-10-20
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
-answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. HL Supply offers eight tote styles from 200 units, each with quantity tiers on the product page, produced in 4 to 6 weeks after proof approval. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
+answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. Hotel Luxury Supply offers eight tote styles from 200 units, each with quantity tiers on the product page. Turnaround varies by item and is confirmed with your quote. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---
 
 # Custom Hotel Tote Bags: The Complete Buyer's Guide
 
-The tote is the most-photographed object a resort will ever put its name on. It leaves the property every morning, sits beside a lounger all afternoon, rides a yacht transfer, and goes home in a suitcase. For that reason it deserves more thought than a logo on a stock bag. This guide walks through the decisions a hotel, resort, private club, or beach club makes when commissioning custom tote bags, with the facts from the HL Supply catalog where they apply.
+The tote is the most-photographed object a resort will ever put its name on. It leaves the property every morning, sits beside a lounger all afternoon, rides a yacht transfer, and goes home in a suitcase. For that reason it deserves more thought than a logo on a stock bag. This guide walks through the decisions a hotel, resort, private club, or beach club makes when commissioning custom tote bags, with the facts from the Hotel Luxury Supply catalog where they apply.
 
 ## Who buys custom hotel totes, and why
 
@@ -24,7 +24,7 @@ Three programs account for almost every tote project.
 
 The same style can serve two programs at once. A property often runs a canvas amenity tote and a premium woven retail tote in the same colorway, so the guest sees one identity whether the bag was gifted or bought.
 
-## The eight HL Supply tote styles
+## The eight Hotel Luxury Supply tote styles
 
 Every bag in the collection is produced in any custom color and finished with an embroidered logo. The differences are body material, shape, and trim.
 
@@ -43,7 +43,7 @@ Every bag in the collection is produced in any custom color and finished with an
 
 **Cotton canvas** is the default for a reason. It is durable, natural in hand, takes custom dyeing and embroidery cleanly, and reads as resort rather than promotional. Within canvas there are still choices: the Signature's classic weight for everyday use, the Pavilion's heavy-duty structured canvas that stands on its own, and the Nomad's softer, breathable canvas that cinches closed for a spa or gym bag.
 
-**Hand-woven vegan leather** moves the tote into the boutique tier. The Atelier is the largest bag in the collection at 20 inches wide, with a hand-crafted weave that photographs beautifully and holds a deep custom color. Properties use it as the anchor of a retail collection, priced and merchandised as a fashion object.
+**Hand-woven vegan leather** moves the tote into the boutique tier. The Atelier is the widest bag in the collection at 20 inches wide, with a hand-crafted weave that photographs beautifully and holds a deep custom color. Properties use it as the anchor of a retail collection, priced and merchandised as a fashion object.
 
 **Leather trim on canvas** is the middle path. The Sovereign pairs a cotton canvas body with genuine leather straps, so the bag gains the weight and patina of leather handles without a full leather price. The Envoy achieves a similar lift with contrast accent straps in a second brand color.
 
@@ -77,13 +77,13 @@ Every tote style starts at **200 units**. Quantity tiers and unit prices are on 
 
 ## Timelines
 
-Plan on **4 to 6 weeks of production after proof approval**, plus transit to the property. The proof is the gate: artwork delays are the usual reason a tote program misses an opening. A realistic schedule for a seasonal launch looks like this.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to the property. The proof is the gate: artwork delays are the usual reason a tote program misses an opening. A realistic schedule for a seasonal launch looks like this.
 
 | Milestone | What happens | Timing |
 | --- | --- | --- |
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Embroidery digitized, placement and thread colors approved | Confirmed with the quote |
-| Production | Cutting, sewing, embroidery, quality review | 4–6 weeks after proof approval |
+| Production | Cutting, sewing, embroidery, quality review | timing varies by item and is confirmed with your quote |
 | Delivery | Individually wrapped, with custom gift packaging if specified | Transit quoted per destination |
 
 Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
@@ -100,7 +100,7 @@ A retail tote has to earn its price on a shelf next to fashion brands. That argu
 
 Cotton canvas is a natural fiber that ages well and is easy to repair, which matters more to guests than any claim printed on a tag. Vegan leather avoids animal hide and gives consistent color across a run. For properties with stricter sourcing standards, the Bespoke Design Studio can explore alternative fabrics and finishes; share the standard in the brief so it is evaluated against feasibility and quantity from the start.
 
-## Working with the HL Supply catalog
+## Working with the Hotel Luxury Supply catalog
 
 The catalog is a starting point, not a limit. Most tote projects begin with one of the eight styles and adjust a detail or two; some become something new. Either way, the process is the same: brief, mockup and proof, production, delivery. Browse the [full bags collection](category:bags), add styles to a quote, or open the [Bespoke Design Studio](bespoke) with a sketch.
 
@@ -108,11 +108,11 @@ The catalog is a starting point, not a limit. Most tote projects begin with one 
 
 ### What is the minimum order for custom hotel tote bags?
 
-Every HL Supply tote style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
+Every Hotel Luxury Supply tote style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
 
 ### How long do custom totes take to produce?
 
-Allow 4 to 6 weeks of production after proof approval, plus transit to your property. Artwork readiness is the biggest factor in the overall schedule, so share logo files with the quote.
+Production begins once you approve the proof. Turnaround varies by item and is confirmed with your quote, plus transit to your property. Artwork readiness is the biggest factor in the overall schedule, so share logo files with the quote.
 
 ### Which tote is best for a hotel boutique?
 

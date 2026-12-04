@@ -1,4 +1,4 @@
-// HL Supply — Phase 8
+// Hotel Luxury Supply — Phase 8
 // Product-page drawers: "Make It Bespoke" and "Request Mockup".
 // Both auto-fill product context, trap focus, close on Escape/overlay,
 // validate, and store structured submissions via window.HLBespoke.
@@ -151,7 +151,7 @@ window.HLBespokeDrawers = (function () {
       '  <div class="bdr__inner">' +
       '    <div class="bdr__top">' +
       "      <div>" +
-      '        <span class="cbell-drawer__eyebrow bdr__eyebrow">HL Supply / Bespoke</span>' +
+      '        <span class="cbell-drawer__eyebrow bdr__eyebrow">Hotel Luxury Supply / Bespoke</span>' +
       '        <h2 id="bdrTitle"></h2>' +
       '        <p class="bdr__sub" id="bdrSub"></p>' +
       "      </div>" +

@@ -1,4 +1,4 @@
-// HL Supply — Phase 6
+// Hotel Luxury Supply — Phase 6
 // Catalog renderer for products.html, category.html, and product.html.
 // Reads window.HL_CATEGORIES + window.HL_PRODUCTS, uses window.HLPricing
 // and window.HLQuote. Exposed as window.HLCatalog so a preview shell or
@@ -553,11 +553,11 @@
       if (faqM) faqM.innerHTML = "";
       if (guideM) guideM.innerHTML = "";
       if (heroM) heroM.innerHTML = notFoundHTML("Category");
-      document.title = "Category not found \u2014 HL Supply";
+      document.title = "Category not found \u2014 Hotel Luxury Supply";
       return;
     }
 
-    if (!STATIC) document.title = cat.metaTitle || (cat.name + " \u2014 HL Supply");
+    if (!STATIC) document.title = cat.metaTitle || (cat.name + " \u2014 Hotel Luxury Supply");
 
     var hero = document.getElementById("categoryHero");
     if (hero) {
@@ -567,7 +567,7 @@
         '  <span class="eyebrow">The Collection</span>' +
         "  <h1>" + esc(cat.h1 || cat.name) + "</h1>" +
         (cat.tagline ? '<p class="page-hero__tagline">' + esc(cat.tagline) + "</p>" : "") +
-        "  <p>" + esc(cat.catalogSubtitle || cat.line) + "</p>" +
+        '  <p class="page-hero__intro">' + esc(cat.catalogSubtitle || cat.line) + "</p>" +
         '  <a class="btn btn--solid" href="#categoryGrid">See the ' + esc(cat.name) + "</a>" +
         "</div>";
     }
@@ -643,19 +643,35 @@
     );
   }
 
+  function productStoryHTML(product) {
+    var api = window.HLCatalogCopy;
+    if (!api || !api.ready) return "";
+    var html = api.storyHTML(api.productCopy(product.slug));
+    if (!html) return "";
+    return '<section class="pd__story" aria-label="About this piece">' + html + "</section>";
+  }
+
+  function productFaqHTML(product) {
+    var api = window.HLCatalogCopy;
+    if (!api || !api.ready) return "";
+    var faqs = api.faqsFor(product.slug);
+    if (!faqs.length) return "";
+    return '<div class="pd__faq">' + faqHTML(faqs, "Questions about " + product.name) + "</div>";
+  }
+
   function renderProduct(slug) {
     var product = prodBySlug(slug);
     var mountNF = document.getElementById("productDetail");
     if (!product) {
       if (mountNF) mountNF.innerHTML = notFoundHTML("Product");
-      document.title = "Product not found \u2014 HL Supply";
+      document.title = "Product not found \u2014 Hotel Luxury Supply";
       return;
     }
     var cat = catBySlug(product.category);
     var moq = product.moq;
     var res = P.resolve(product, moq);
 
-    if (!STATIC) document.title = product.metaTitle || (product.name + " \u2014 HL Supply");
+    if (!STATIC) document.title = product.metaTitle || (product.name + " \u2014 Hotel Luxury Supply");
 
     var mount = document.getElementById("productDetail");
     if (!mount) return;
@@ -721,6 +737,8 @@
         : "") +
       "  </div>" +
       "</div>" +
+      productStoryHTML(product) +
+      productFaqHTML(product) +
       relatedHTML(product);
   }
 
@@ -747,11 +765,11 @@
   }
 
   function renderCollectionsIndex(mount) {
-    if (!STATIC) document.title = "Collections \u2014 HL Supply";
+    if (!STATIC) document.title = "Collections \u2014 Hotel Luxury Supply";
     mount.setAttribute("data-page", "collections");
     mount.innerHTML =
       crumbsHTML([{ name: "Home", href: HOME() }, { name: "Collections" }]) +
-      '<header class="page-intro"><span class="eyebrow">HL Supply / Collections</span><h1>Collections built around the way guests move through a property</h1>' +
+      '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Collections</span><h1>Collections built around the way guests move through a property</h1>' +
       '<p class="page-intro__lede">Five curated sets drawn from across the catalog: poolside, beach club, spa suite, golf and club, and sports and wellness. Each lists the catalog pieces that belong to one guest moment, in one colorway, with a bespoke path for what the catalog does not yet hold.</p></header>' +
       '<div class="gcards gcards--index' + (COLS.length === 5 ? " gcards--five" : COLS.length === 6 ? " gcards--six" : "") + '">' + COLS.map(collectionCardHTML).join("") + "</div>" +
       '<section class="page-section page-section--tint"><h2>Browse by category instead</h2><p>Every piece in a collection lives in one of the eight product categories, where quantity tiers, specifications, and the buying guide sit beside it.</p>' +
@@ -762,10 +780,10 @@
     var col = colBySlug(slug);
     if (!col) {
       mount.innerHTML = notFoundHTML("Collection");
-      document.title = "Collection not found \u2014 HL Supply";
+      document.title = "Collection not found \u2014 Hotel Luxury Supply";
       return;
     }
-    if (!STATIC) document.title = col.metaTitle || (col.title + " \u2014 HL Supply");
+    if (!STATIC) document.title = col.metaTitle || (col.title + " \u2014 Hotel Luxury Supply");
     var prods = col.products.map(prodBySlug).filter(Boolean);
     var cats = [];
     prods.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
@@ -851,7 +869,7 @@
 
     if (seg[0] === "bespoke") {
       showView("viewBespoke");
-      if (!STATIC) document.title = (seoPage("/bespoke/") && seoPage("/bespoke/").title) || "Bespoke Design Studio \u2014 HL Supply";
+      if (!STATIC) document.title = (seoPage("/bespoke/") && seoPage("/bespoke/").title) || "Bespoke Design Studio \u2014 Hotel Luxury Supply";
       if (window.HLBespokePage) window.HLBespokePage.render(query);
       scrollTop();
       return;
@@ -894,7 +912,7 @@
 
     if (seg[0] === "quote") {
       showView("viewQuote");
-      if (!STATIC) document.title = "Quote Cart \u2014 HL Supply";
+      if (!STATIC) document.title = "Quote Cart \u2014 Hotel Luxury Supply";
       if (window.HLQuotePage) window.HLQuotePage.render();
       scrollTop();
       return;
@@ -912,7 +930,7 @@
       if (!prerendered("viewCategory")) renderCategory(seg[1]);
     } else {
       showView("viewLanding");
-      if (!STATIC) document.title = (seoPage("/products/") && seoPage("/products/").title) || "The Collection \u2014 HL Supply";
+      if (!STATIC) document.title = (seoPage("/products/") && seoPage("/products/").title) || "The Collection \u2014 Hotel Luxury Supply";
       if (!prerendered("viewLanding")) renderLanding();
     }
     scrollTop();

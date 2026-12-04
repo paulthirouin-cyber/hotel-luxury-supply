@@ -1,4 +1,4 @@
-// HL Supply — content engine (Phase 4): guides + glossary rendered at build.
+// Hotel Luxury Supply — content engine (Phase 4): guides + glossary rendered at build.
 // Reads content/guides/*.md and content/glossary.json, resolves internal
 // link shorthands against the live data, and returns page HTML + schema
 // inputs for build.js. Everything here runs in Node only.
@@ -132,7 +132,7 @@ function factsHTML(prods, cat) {
   prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
   const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
   const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
-  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Production", "4\u20136 weeks after proof"]];
+  const cells = [["Minimum", minimum], ["Quantity tiers", tierLabel], ["Logo", methods.slice(0, 3).join(" \u00b7 ") || "Confirmed on proof"], ["Colors", "Any custom color"], ["Turnaround", "varies by item, confirmed with your quote"]];
   return '<dl class="facts" aria-label="At a glance">' + cells.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
 }
 
@@ -221,7 +221,7 @@ function renderGuide(guide, data, helpers) {
     "<h1>" + esc(meta.title) + "</h1>" +
     '<p class="guide-meta"><span>Published <time datetime="' + esc(meta.published) + '">' + esc(fmtDate(meta.published)) + "</time></span>" +
     (meta.updated && meta.updated !== meta.published ? '<span>Updated <time datetime="' + esc(meta.updated) + '">' + esc(fmtDate(meta.updated)) + "</time></span>" : "") +
-    "<span>" + readingTime(r.words) + " min read</span><span>By HL Supply</span></p>" +
+    "<span>" + readingTime(r.words) + " min read</span><span>By Hotel Luxury Supply</span></p>" +
     "</header>" +
     (meta.answer ? '<p class="category-answer">' + esc(meta.answer) + "</p>" : "") +
     (isWork ? "" : factsHTML(prods, cat)) +
@@ -239,7 +239,7 @@ function renderGuidesIndex(data) {
   const comparisons = GUIDES.filter((g) => g.meta.type === "comparison");
   const usecases = data.USECASES || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides" }]) +
-    '<header class="page-intro"><span class="eyebrow">HL Supply / Guides</span><h1>Buying guides for custom hospitality products</h1>' +
+    '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Guides</span><h1>Buying guides for custom hospitality products</h1>' +
     '<p class="page-intro__lede">What to specify, what it costs to get wrong, and how the design studio produces it: one guide per category, written for the people who commission custom hotel supplies for hotels, resorts, clubs, and spas.</p></header>' +
     '<div class="gcards gcards--index">' + buying.map(guideCard).join("") + "</div>" +
     (comparisons.length ? '<section class="page-section"><div class="section-head"><span class="eyebrow">Comparisons</span><h2>Side by side</h2></div><div class="gcards' + gridClass(comparisons.length) + '">' + comparisons.map(guideCard).join("") + "</div></section>" : "") +
@@ -270,7 +270,7 @@ function renderGlossary(data) {
     ? md.render(GLOSSARY.note, { resolver: resolver, terms: [], maxAutoLinks: 0 }).html
     : "";
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides", href: "/guides/" }, { name: "Glossary" }]) +
-    '<header class="page-intro"><span class="eyebrow">HL Supply / Glossary</span><h1>' + esc(GLOSSARY.title) + "</h1>" +
+    '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Glossary</span><h1>' + esc(GLOSSARY.title) + "</h1>" +
     '<p class="page-intro__lede">' + esc(GLOSSARY.intro) + "</p>" + note + "</header>" +
     '<nav class="glossary-index" aria-label="Alphabetical index">' + letters.map((L) => '<a href="#letter-' + L.toLowerCase() + '">' + L + "</a>").join("") + "</nav>" +
     letters.map((L) =>
@@ -286,7 +286,7 @@ function renderGlossary(data) {
 function renderUseCasesIndex(data) {
   const usecases = data.USECASES || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "For" }]) +
-    '<header class="page-intro"><span class="eyebrow">HL Supply / Programs</span><h1>Custom hotel supplies by property and event</h1>' +
+    '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Programs</span><h1>Custom hotel supplies by property and event</h1>' +
     '<p class="page-intro__lede">Golf resorts, beach clubs, spas, openings, the groups a property hosts, and the incentive programs that arrive each ask something different of a branded collection. These pages show what properties commission for each, built from the catalog, with the quantities and timelines that fit.</p></header>' +
     '<div class="gcards gcards--index' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + "</div>" +
     '<section class="page-section page-section--tint"><h2>Buying guides and comparisons</h2><p>Materials, minimums, logo methods, and timelines by category, plus side-by-side comparisons of the decisions buyers ask about most.</p><p><a class="tlink" href="/guides/">Read the guides</a></p></section>';
@@ -295,7 +295,7 @@ function renderUseCasesIndex(data) {
 function renderWorkIndex(data) {
   const WORK = data.WORK || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "Work" }]) +
-    '<header class="page-intro"><span class="eyebrow">HL Supply / Work</span><h1>Projects from the design studio</h1>' +
+    '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Work</span><h1>Projects from the design studio</h1>' +
     '<p class="page-intro__lede">Programs and collections produced for properties, written up with the brief, the pieces, and what the property learned. Each is a real project; names appear only with the property\u2019s permission.</p></header>' +
     '<div class="gcards gcards--index">' + WORK.map(guideCard).join("") + "</div>" +
     '<section class="page-section page-section--tint"><h2>Start your own</h2><p>Every project begins with a brief: the guest moment, the pieces, the colors, the quantity, the date.</p><p><a class="tlink" href="/contact/">Talk to a project lead</a></p></section>';
