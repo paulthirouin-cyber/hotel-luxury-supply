@@ -5,8 +5,10 @@
 // Consent Mode v2 defaults, before any config or event command:
 //   https://developers.google.com/tag-platform/security/guides/consent
 // The conversion event is not in this snippet. quote-page.js calls
-//   gtag('event', 'conversion', { send_to })
-// only after Formspree returns 2xx for a /quote/ submit. No form fields, no enhanced conversions.
+//   gtag('event', 'conversion', { send_to, transaction_id })
+// only after Formspree returns 2xx for a /quote/ submit. transaction_id is a
+// random client id for dedupe. No form fields, no enhanced conversions.
+// analytics_storage is intentionally unset: there is no GA4 tag on this site.
 //
 // No banner. ad_storage, ad_user_data, and ad_personalization are denied for the EEA, UK, and
 // Switzerland (region-scoped default) and granted elsewhere. Global Privacy Control denies all
