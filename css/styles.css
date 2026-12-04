@@ -114,7 +114,7 @@ h2 { font-size: clamp(32.4px, 3.9vw, 49.7px); font-weight: 500; }
    Neither family ships a 700, so bold always resolves to 500 (no faux-bold). */
 h3 { font-weight: 600; }
 h4, h5, h6, b, strong, th { font-weight: 500; }
-.hero h1 em, .display-accent { font-style: italic; font-weight: 500; }
+.hero h1 em, .hero__tagline em, .display-accent { font-style: italic; font-weight: 500; }
 
 .section-head p {
   margin-top: 18px;
@@ -427,9 +427,17 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
 }
 
 .hero h1 {
-  font-size: clamp(45.4px, 6vw, 77.8px); font-weight: 500;
-  line-height: 1.06;
-  margin-bottom: 26px;
+  font-size: clamp(36px, 4.6vw, 56px); font-weight: 500;
+  line-height: 1.08;
+  margin-bottom: 12px;
+}
+
+.hero__tagline {
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.2;
+  margin: 0 0 22px;
 }
 
 .hero__sub {

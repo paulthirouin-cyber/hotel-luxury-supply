@@ -54,6 +54,10 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
   t.ok(!/\$--|MOQ|Quantity Pricing|Add to Quote/.test(doc.body.textContent), "homepage is pricing-free");
+  t.ok(doc.querySelectorAll("h1").length === 1 && doc.querySelector("h1").textContent === "Custom Branded Guest Goods for Luxury Hotels and Resorts", "homepage h1 is the keyword phrase");
+  t.ok(doc.querySelector(".hero__tagline") && doc.querySelector(".hero__tagline").tagName === "P" && doc.querySelector(".hero__tagline").textContent === "Products worthy of carrying your name.", "brand line stays visible as a tagline");
+  const logos = [...doc.querySelectorAll("#clients .logo-box img")].map((img) => img.getAttribute("src"));
+  t.ok(logos.join(",") === "assets/clients/four-seasons.webp,assets/clients/relais-chateaux.webp,assets/clients/conrad-hotels.webp,assets/clients/montage.webp,assets/clients/loews-hotels.webp,assets/clients/the-ned-london.webp,assets/clients/coupa.webp", "homepage client-logo strip unchanged");
   t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(302\) 203-9882/.test(doc.body.textContent) && /Wilmington, DE 19806/.test(doc.body.textContent), "real contact in footer (email, phone, address)");
   t.ok(/\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(read("css/styles.css")), "[hidden] overlay guard present");
 }
@@ -136,6 +140,7 @@ auditDoc(homeDom().window.document, "[home]");
 {
   const doc = catalogDom("#/products").window.document;
   t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === CATS.length, "landing: one card per live category (" + CATS.length + ")");
+  t.ok(doc.getElementById("catTitle").textContent === require("../js/seo-copy").categoryCountHeading(doc.querySelectorAll("#catalogCategories .ccard").length), "landing: category count matches the cards rendered");
   t.ok(doc.querySelectorAll("#catalogCategories .ccard img.ph__img").length === CATS.filter((c) => c.image).length, "landing: real category images for every photographed category");
   auditDoc(doc, "[landing]");
 }
@@ -143,7 +148,7 @@ for (const c of CATS) {
   const doc = catalogDom("#/products/" + c.slug).window.document;
   t.ok(!doc.getElementById("viewCategory").hidden, "category view visible: " + c.slug);
   t.ok(c.guide && exists("content/guides/" + c.guide + ".md") && doc.querySelector('#categoryGuide a[href="products.html#/guides/' + c.guide + '"]'), c.slug + ": links its buying guide");
-  t.ok(doc.querySelector("#categoryHero h1") && doc.querySelector("#categoryHero h1").textContent === c.name, c.slug + " hero title");
+  t.ok(doc.querySelector("#categoryHero h1") && doc.querySelector("#categoryHero h1").textContent === (c.h1 || c.name), c.slug + " hero title");
   t.ok(c.image ? doc.querySelector("#categoryHero img.ph__img") : doc.querySelector("#categoryHero .ph__cap"), c.slug + " hero uses real lifestyle image (or draft placeholder)");
   t.ok(doc.getElementById("categoryHero").textContent.includes(c.tagline), c.slug + " shows catalog tagline");
   const cards = doc.querySelectorAll("#categoryGrid .pcard");
@@ -159,7 +164,7 @@ for (const c of CATS) {
 for (const p of PRODS) {
   const doc = catalogDom("#/products/" + p.category + "/" + p.slug).window.document;
   const pd = doc.getElementById("productDetail");
-  t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === p.name, p.slug + " name renders");
+  t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + " name renders");
   t.ok(p.image ? pd.querySelector(".pd__ph img.ph__img") : pd.querySelector(".pd__ph .ph__cap"), p.slug + " main catalog photo (or draft placeholder)");
   t.ok(pd.textContent.includes(p.description.slice(0, 40)), p.slug + " catalog description");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
@@ -487,7 +492,7 @@ COLS.forEach((c) => c.products.forEach((s) => t.ok(prodBy[s] && prodBy[s].collec
 for (const c of COLS) {
   const doc = catalogDom("#/collections/" + c.slug).window.document;
   const m = doc.getElementById("pageMount");
-  t.ok(m.querySelector("h1") && m.querySelector("h1").textContent === c.title, c.slug + ": collection h1");
+  t.ok(m.querySelector("h1") && m.querySelector("h1").textContent === (c.h1 || c.title), c.slug + ": collection h1");
   t.ok(m.querySelectorAll(".pcard").length === c.products.length && !m.querySelector(".pt-tier") && !m.querySelector("[data-add]"), c.slug + ": product cards without pricing UI");
   t.ok(m.querySelector(".category-answer") && /\d/.test(m.querySelector(".category-answer").textContent), c.slug + ": direct answer with a number");
   t.ok(m.querySelector('.collection-hook a[href="products.html#/bespoke?collection=' + c.slug + '"]'), c.slug + ": bespoke hook link");

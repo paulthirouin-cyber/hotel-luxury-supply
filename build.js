@@ -22,6 +22,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const seo = require("./scripts/seo");
+const seoCopy = require("./js/seo-copy");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const lookbook = require("./scripts/lookbook");
@@ -43,17 +44,17 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 
 const CATALOG_SCRIPTS = [
   "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
-  "js/collections.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
+  "js/collections.js", "js/seo-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
-const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/category-section.js"];
+const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"];
 const STATIC_DIRS = ["css", "js", "assets"];
 
 /* ---------------- data ---------------- */
 
 function loadData() {
   const dom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
-  ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js"].forEach((f) => dom.window.eval(read(f)));
+  ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js", "js/seo-copy.js"].forEach((f) => dom.window.eval(read(f)));
   // A category flagged comingSoon stays in the data (the homepage shows its card) but gets no pages,
   // no product pages, no guide, no sitemap or llms entries, and nothing links to it.
   const CATS = dom.window.HL_CATEGORIES.filter((c) => !c.comingSoon);
@@ -66,20 +67,20 @@ function loadData() {
 /* ---------------- page meta ---------------- */
 
 const HOME_META = {
-  title: "Bespoke Product Design for Luxury Hospitality | HL Supply",
-  description: "HL Supply is a bespoke product design studio for luxury hotels, resorts, private clubs and spas: guest goods designed and produced around one property’s identity.",
+  title: seoCopy.pages["/"].title,
+  description: seoCopy.pages["/"].description,
   path: "/",
   image: "/assets/catalog/luxury-hotel-suite-bespoke-guest-amenities.jpg"
 };
 const LANDING_META = {
-  title: "Custom Hospitality Products Catalog | HL Supply",
-  description: "Guest goods for hotels, resorts and private clubs: bags, hats, bottles, flip-flops, leather goods, slippers and accessories, each a starting point for your property.",
+  title: seoCopy.pages["/products/"].title,
+  description: seoCopy.pages["/products/"].description,
   path: "/products/",
   image: "/assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"
 };
 const BESPOKE_META = {
-  title: "Bespoke Hospitality Products & Custom Guest Goods | HL Supply",
-  description: "Custom dimensions, materials, colors, trims, packaging, and logo treatments for hospitality goods that need to feel completely your own. Start a bespoke project.",
+  title: seoCopy.pages["/bespoke/"].title,
+  description: seoCopy.pages["/bespoke/"].description,
   path: "/bespoke/",
   image: "/assets/catalog/custom-leather-hotel-suite-amenities.jpg"
 };

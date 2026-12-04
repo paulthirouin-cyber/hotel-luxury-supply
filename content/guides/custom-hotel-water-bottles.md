@@ -42,6 +42,8 @@ Both sizes are available on every style, and most programs choose by setting rat
 
 Properties running both a suite amenity and a fitness program often specify the same style in both sizes so the identity stays consistent.
 
+A bottle for a day outside is usually ordered with the rest of that day: the [beach club collection](collection:beach-club), [custom hotel flip-flops](category:flip-flops), and [hotel guest accessories](category:accessories), with the [custom hotel tote bags buyer's guide](guide:custom-hotel-tote-bags) used when the carryall is part of the same brief.
+
 ## Insulation and materials
 
 All four bottles use vacuum insulation: a vacuum between inner and outer walls that slows heat transfer so water stays cold and coffee stays hot for hours. The Marquis and the Aura specify triple-wall construction; the Aura is built from 304 stainless steel, the food-grade alloy that resists corrosion and does not hold flavors. The Vanguard is built for knocks with a rugged body and a stainless swing handle; the Lumière trades bulk for a slim profile with an accent wrist strap.

@@ -1,6 +1,8 @@
 // HL Supply — SEO artefacts generated at build time (Phase 2).
 // JSON-LD graphs per page type, sitemap.xml, robots.txt, llms.txt.
-// Rule: never emit data we do not have (no offers/prices until pricing lands).
+// Rule: never emit data we do not have. Product offers are AggregateOffer
+// nodes built from the quantity-tier prices already shown on the page.
+// No review and no aggregateRating: none are published.
 
 const SITE = "https://hotelluxurysupply.com";
 const ORG_ID = SITE + "/#organization";
@@ -23,7 +25,7 @@ const ORG = {
     telephone: "+1-302-203-9882",
     availableLanguage: ["English"]
   }],
-  knowsAbout: ["custom hotel amenities", "branded resort merchandise", "bespoke hospitality products", "hotel pet amenities", "embroidery", "debossing", "laser etching"]
+  knowsAbout: ["custom hotel amenities", "branded resort merchandise", "bespoke hospitality products", "embroidery", "debossing", "laser etching"]
 };
 
 const WEBSITE = {
@@ -120,6 +122,21 @@ function categoryLd(meta, cat, prods) {
   ]);
 }
 
+// Visible quantity-tier unit prices only. A product with no numeric tier
+// price gets no offers node, so we never publish a price the page does not show.
+function aggregateOffer(p) {
+  const priced = (p.tiers || []).filter((t) => typeof t.price === "number");
+  if (!priced.length) return null;
+  const prices = priced.map((t) => t.price);
+  return {
+    "@type": "AggregateOffer",
+    priceCurrency: "USD",
+    lowPrice: Math.min.apply(null, prices),
+    highPrice: Math.max.apply(null, prices),
+    offerCount: priced.length
+  };
+}
+
 function productLd(meta, p, cat) {
   const spec = (label) => { const s = (p.specifications || []).find((x) => x.label === label); return s ? s.value : null; };
   const moq = p.moq != null ? p.moq : (p.tiers && p.tiers[0] ? p.tiers[0].qty : null);
@@ -142,8 +159,9 @@ function productLd(meta, p, cat) {
       spec("Dimensions") ? { "@type": "PropertyValue", name: "Dimensions", value: spec("Dimensions") } : null,
       spec("Lead time") ? { "@type": "PropertyValue", name: "Lead time", value: spec("Lead time") } : null
     ].filter(Boolean)
-    // NO offers / price: pricing is quote-based and not yet published.
   };
+  const offer = aggregateOffer(p);
+  if (offer) product.offers = offer;
   return graph([
     webPage(meta, { "@type": "ItemPage", mainEntity: { "@id": product["@id"] } }),
     product,
@@ -286,14 +304,14 @@ function llmsTxt(CATS, PRODS, extra) {
   const lines = [
     "# HL Supply",
     "",
-    "> HL Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded guest goods — bags, hats, bottles, flip-flops, leather goods, slippers, accessories, and pet amenities — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
+    "> HL Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded guest goods — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
     "",
     "Essence: We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.",
     "",
     "## Key facts",
     "",
     "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), custom packaging, bespoke dimensions and materials.",
-    "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item, pet pieces 100–200 depending on item.",
+    "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item.",
     "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
     "- Lead time: 4–6 weeks after proof approval, plus delivery.",
     "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882 · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806",
@@ -331,4 +349,4 @@ function llmsTxt(CATS, PRODS, extra) {
   return lines.join("\n");
 }
 
-module.exports = { SITE, homeLd, landingLd, categoryLd, productLd, collectionLd, collectionsIndexLd, bespokeLd, pageLd, articleLd, glossaryLd, simpleLd, sitemapXml, robotsTxt, llmsTxt };
+module.exports = { SITE, aggregateOffer, homeLd, landingLd, categoryLd, productLd, collectionLd, collectionsIndexLd, bespokeLd, pageLd, articleLd, glossaryLd, simpleLd, sitemapXml, robotsTxt, llmsTxt };

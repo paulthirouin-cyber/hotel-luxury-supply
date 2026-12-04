@@ -266,9 +266,12 @@ function renderGlossary(data) {
     return '<a href="' + esc(resolver(kind, slug)) + '">' + esc(labelFor(ref, data)) + "</a>";
   }).join("");
 
+  const note = GLOSSARY.note
+    ? md.render(GLOSSARY.note, { resolver: resolver, terms: [], maxAutoLinks: 0 }).html
+    : "";
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides", href: "/guides/" }, { name: "Glossary" }]) +
     '<header class="page-intro"><span class="eyebrow">HL Supply / Glossary</span><h1>' + esc(GLOSSARY.title) + "</h1>" +
-    '<p class="page-intro__lede">' + esc(GLOSSARY.intro) + "</p></header>" +
+    '<p class="page-intro__lede">' + esc(GLOSSARY.intro) + "</p>" + note + "</header>" +
     '<nav class="glossary-index" aria-label="Alphabetical index">' + letters.map((L) => '<a href="#letter-' + L.toLowerCase() + '">' + L + "</a>").join("") + "</nav>" +
     letters.map((L) =>
       '<section class="glossary-group" id="letter-' + L.toLowerCase() + '"><h2>' + L + "</h2><dl>" +

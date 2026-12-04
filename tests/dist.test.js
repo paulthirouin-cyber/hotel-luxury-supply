@@ -128,6 +128,7 @@ function auditPage(url) {
 {
   const doc = auditPage("/products/");
   t.ok(doc.querySelectorAll("#catalogCategories .ccard").length === CATS.length, "landing: one card per live category in source (" + CATS.length + ")");
+  t.ok(doc.getElementById("catTitle").textContent === require("../js/seo-copy").categoryCountHeading(doc.querySelectorAll("#catalogCategories .ccard").length), "landing: category count text matches the cards rendered");
   t.ok(!/\.ccard:nth-child\(n \+ 5\)/.test(doc.querySelector("head style").textContent), "landing: symmetric 4x2 category grid (no span-4 tail rule)");
   t.ok(doc.getElementById("viewLanding").hasAttribute("data-prerendered"), "landing: marked prerendered");
   t.ok(!doc.getElementById("viewCategory") && !doc.getElementById("viewProduct") && !doc.getElementById("viewQuote"), "landing: other views stripped");
@@ -137,7 +138,7 @@ function qty(n) { return Number(n).toLocaleString("en-US"); }
 
 for (const c of CATS) {
   const doc = auditPage("/products/" + c.slug + "/");
-  t.ok(doc.querySelector("#categoryHero h1").textContent === c.name, c.slug + ": h1 in source");
+  t.ok(doc.querySelector("#categoryHero h1").textContent === (c.h1 || c.name), c.slug + ": h1 in source");
   t.ok(doc.querySelectorAll("#categoryGrid .pcard").length === COUNTS[c.slug], c.slug + ": product cards in source");
   t.ok(doc.querySelector('.cat-bespoke a[href="/bespoke/?category=' + c.slug + '"]'), c.slug + ": bespoke CTA prefill link");
   t.ok(!doc.querySelector(".pt-tier"), c.slug + ": no pricing UI on category page");
@@ -162,7 +163,7 @@ for (const p of PRODS) {
   const url = "/products/" + p.category + "/" + p.slug + "/";
   const doc = auditPage(url);
   const pd = doc.getElementById("productDetail");
-  t.ok(pd.querySelector("h1").textContent === p.name, p.slug + ": h1 in source");
+  t.ok(pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + ": h1 in source");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
@@ -223,7 +224,7 @@ function liveDom(url, opts) {
   t.ok(win.HLRoutes.isStatic && win.HLCatalog.isStatic, "static mode detected");
   t.ok(doc.querySelector("#productDetail h1") === h1Before, "product page NOT re-rendered by JS (same h1 node)");
   t.ok(doc.querySelectorAll("#productDetail h1").length === 1 && doc.querySelectorAll(".pt-tier").length === 5, "no duplicate markup after hydration");
-  t.ok(doc.title === "Custom Fairway Golf Cap for Hotels | HL Supply", "JS leaves the SEO title alone");
+  t.ok(doc.title === require("../js/seo-copy").pages[url].title, "JS leaves the SEO title alone");
   const input = doc.querySelector('[data-qty-for="fairway-golf-cap"]');
   const active = () => { const e = doc.querySelector(".pt-tier.is-active .pt-tier__qty"); return e && e.textContent; };
   type(win, input, "999"); t.ok(active() === "500", "static: qty 999 -> 500 tier");
@@ -529,7 +530,7 @@ for (const c of COLS) {
   const url = "/collections/" + c.slug + "/";
   const doc = auditPage(url);
   const m = doc.getElementById("pageMount");
-  t.ok(m.querySelector("h1").textContent === c.title && doc.title === c.metaTitle, c.slug + ": h1 + metaTitle in source");
+  t.ok(m.querySelector("h1").textContent === (c.h1 || c.title) && doc.title === c.metaTitle, c.slug + ": h1 + metaTitle in source");
   t.ok(m.querySelectorAll(".pcard").length === c.products.length && !m.querySelector(".pt-tier") && !/\$--/.test(m.textContent), c.slug + ": product cards, no pricing");
   t.ok(m.querySelector(".category-answer") && m.querySelector(".category-answer").compareDocumentPosition(m.querySelector(".pgrid")) & 4, c.slug + ": direct answer precedes the grid");
   t.ok(m.querySelector('.collection-hook a[href="/bespoke/?collection=' + c.slug + '"]'), c.slug + ": bespoke hook CTA");
@@ -741,7 +742,9 @@ function ldOf(url) {
   let graph = [];
   try { const j = JSON.parse(blocks[0].textContent); t.ok(j["@context"] === "https://schema.org" && Array.isArray(j["@graph"]), "[" + url + "] JSON-LD graph"); graph = j["@graph"]; }
   catch (e) { t.ok(false, "[" + url + "] JSON-LD parses: " + e.message); }
-  t.ok(!/"offers"|"price"|"priceCurrency"/.test(blocks[0].textContent), "[" + url + "] no fake prices in schema");
+  const isProductUrl = /^\/products\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(url);
+  t.ok(!/"review"|"aggregateRating"/.test(blocks[0].textContent), "[" + url + "] no review or aggregateRating in schema");
+  if (!isProductUrl) t.ok(!/"offers"|"priceCurrency"/.test(blocks[0].textContent), "[" + url + "] no prices in schema");
   const types = graph.map((n) => n["@type"]);
   t.ok(types.includes("Organization") && types.includes("WebSite"), "[" + url + "] Organization + WebSite present");
   const org = graph.find((n) => n["@type"] === "Organization");
@@ -755,8 +758,10 @@ function ldOf(url) {
 }
 
 {
-  const { types } = ldOf("/");
+  const { graph, types } = ldOf("/");
   t.ok(types.includes("WebPage"), "home: WebPage node");
+  const org = graph.find((n) => n["@type"] === "Organization");
+  t.ok(org && Array.isArray(org.knowsAbout) && !org.knowsAbout.some((k) => /pet/i.test(k)), "organization knowsAbout has no pet amenities");
 }
 {
   const { graph, types } = ldOf("/products/");
@@ -787,7 +792,19 @@ for (const p of PRODS) {
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
-  t.ok(!("offers" in prod), p.slug + ": no offers until pricing exists");
+  const priced = p.tiers.filter((tier) => typeof tier.price === "number");
+  if (!priced.length) {
+    t.ok(!("offers" in prod), p.slug + ": no offers without a visible tier price");
+  } else {
+    const prices = priced.map((tier) => tier.price);
+    const low = Math.min.apply(null, prices);
+    const high = Math.max.apply(null, prices);
+    const offer = prod.offers;
+    t.ok(offer && offer["@type"] === "AggregateOffer" && offer.priceCurrency === "USD" && offer.lowPrice === low && offer.highPrice === high && offer.offerCount === priced.length, p.slug + ": AggregateOffer from visible tiers (" + low + "–" + high + ", " + priced.length + ")");
+    const visible = staticDom(url).window.document.body.textContent;
+    t.ok(visible.includes(money(low)) && visible.includes(money(high)), p.slug + ": offer prices are shown on the page");
+  }
+  t.ok(!("review" in prod) && !("aggregateRating" in prod), p.slug + ": no review or aggregateRating");
   t.ok(prod.additionalProperty.some((a) => a.name === "Minimum order quantity" && a.value === p.moq), p.slug + ": MOQ property");
 }
 {
@@ -868,6 +885,60 @@ for (const p of PRODS) {
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
   PRODS.forEach((p) => t.ok(llms.includes("/products/" + p.category + "/" + p.slug + "/") && llms.includes(p.ref), "llms.txt lists " + p.slug));
   t.ok(/MOQ|Minimum order/.test(llms) && /4–6 weeks/.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
+  t.ok(!/pet amenit/i.test(llms) && !/pet pieces/i.test(llms), "llms.txt has no pet-amenity wording");
+}
+
+/* ---------- seo copy limits, single h1, contextual links ---------- */
+{
+  const seoCopy = require("../js/seo-copy");
+  function walk(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p, acc);
+      else if (ent.name.endsWith(".html")) acc.push(p);
+    }
+    return acc;
+  }
+  const pages = walk(DIST, []).map((file) => {
+    const rel = path.relative(DIST, file).split(path.sep).join("/");
+    return rel === "index.html" ? "/" : rel.endsWith("/index.html") ? "/" + rel.slice(0, -"index.html".length) : "/" + rel;
+  }).filter((url) => !/^\/(products|category|product)\.html$/.test(url));
+  for (const url of pages) {
+    const doc = staticDom(url).window.document;
+    const h1s = [...doc.querySelectorAll("h1")];
+    t.ok(h1s.length === 1, url + ": exactly one h1 (" + h1s.length + ")");
+    const spec = seoCopy.pages[url];
+    if (!spec) continue;
+    const desc = doc.querySelector('meta[name="description"]');
+    t.ok(doc.title.length <= seoCopy.limits.title, url + ": title ≤" + seoCopy.limits.title + " (" + doc.title.length + ") " + doc.title);
+    t.ok(desc && desc.content.length <= seoCopy.limits.description, url + ": meta ≤" + seoCopy.limits.description + " (" + (desc ? desc.content.length : 0) + ")");
+    if (spec.title) {
+      t.ok(doc.title === spec.title, url + ": title from seo-copy");
+      t.ok(doc.querySelector('meta[property="og:title"]').getAttribute("content") === spec.title, url + ": og:title matches title");
+      t.ok(doc.querySelector('meta[name="twitter:title"]').getAttribute("content") === spec.title, url + ": twitter:title matches title");
+    }
+    if (spec.description) t.ok(desc.content === spec.description, url + ": meta from seo-copy");
+    if (spec.h1) t.ok(h1s[0].textContent === spec.h1, url + ": h1 from seo-copy");
+  }
+  Object.keys(seoCopy.pages).forEach((url) => t.ok(pages.includes(url), "seo-copy page is built: " + url));
+
+  const sources = ["/", "/products/", "/products/bags/", "/products/bags/atelier-woven-tote/", "/glossary/", "/guides/canvas-vs-woven-leather-tote/", "/guides/custom-hotel-water-bottles/"];
+  const targets = [
+    ["/products/flip-flops/", "custom hotel flip-flops"],
+    ["/products/accessories/", "hotel guest accessories"],
+    ["/guides/custom-hotel-tote-bags/", "custom hotel tote bags buyer's guide"],
+    ["/collections/beach-club/", "beach club collection"]
+  ];
+  for (const src of sources) {
+    const doc = staticDom(src).window.document;
+    for (const [href, anchor] of targets) {
+      const hit = [...doc.querySelectorAll("a[href]")].some((a) => a.getAttribute("href").split("#")[0] === href && a.textContent.trim() === anchor);
+      t.ok(hit, src + " links to " + href + " as “" + anchor + "”");
+      t.ok(distExists(href), src + " target exists: " + href);
+    }
+  }
+  const logos = [...staticDom("/").window.document.querySelectorAll("#clients .logo-box img")].map((img) => img.getAttribute("src").split("?")[0].split("/").pop());
+  t.ok(logos.join(",") === "four-seasons.webp,relais-chateaux.webp,conrad-hotels.webp,montage.webp,loews-hotels.webp,the-ned-london.webp,coupa.webp", "homepage client-logo strip unchanged");
 }
 
 /* ---------- performance invariants ---------- */
