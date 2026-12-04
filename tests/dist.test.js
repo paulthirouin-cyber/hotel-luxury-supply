@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
+const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"), "utf8"));
 
 const t = harness("DIST SUITE");
 (async () => {
@@ -59,7 +60,7 @@ function auditPage(url) {
 
   t.ok(doc.documentElement.hasAttribute("data-static"), ctx + " html[data-static]");
   const title = doc.title;
-  t.ok(title && title.length <= 75 && (url === "/" || /HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
+  t.ok(title && title.length <= 75 && (url === "/" || /Hotel Luxury Supply|HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
   t.ok(!titles.has(title), ctx + " title unique (dup of " + titles.get(title) + ")");
   titles.set(title, url);
   const desc = doc.querySelector('meta[name="description"]');
@@ -186,6 +187,12 @@ for (const url of PAGES) {
 {
   const doc = staticDom("/contact/").window.document;
   t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13022039882"]'), "contact: form + NAP in source");
+}
+{
+  const proc = ldOf("/process/");
+  t.ok(!proc.types.includes("FAQPage"), "process: no FAQPage schema");
+  t.ok(proc.doc.querySelectorAll(".page-faq .faq__item").length === COPY.faqs["process-bespoke"].length, "process: FAQ count matches catalog copy");
+  t.ok(proc.doc.querySelectorAll("h1").length === 1, "process: one h1");
 }
 {
   const doc = staticDom("/").window.document;
@@ -771,6 +778,7 @@ function ldOf(url) {
   const { graph, types } = ldOf("/");
   t.ok(types.includes("WebPage"), "home: WebPage node");
   const org = graph.find((n) => n["@type"] === "Organization");
+  t.ok(org && org.name === "Hotel Luxury Supply" && org.alternateName === "HL Supply", "organization name with HL Supply as the short alternate");
   t.ok(org && Array.isArray(org.knowsAbout) && !org.knowsAbout.some((k) => /pet/i.test(k)), "organization knowsAbout has no pet amenities");
 }
 {
@@ -787,19 +795,29 @@ for (const c of CATS) {
   t.ok(list.numberOfItems === COUNTS[c.slug] && list.itemListElement.every((li) => distExists(li.url.replace("https://hotelluxurysupply.com", ""))), c.slug + ": ItemList products resolve");
   const faq = graph.find((n) => n["@type"] === "FAQPage");
   const rendered = doc.querySelectorAll("#categoryFaq .faq__item");
-  t.ok(rendered.length >= 4 && rendered.length <= 6, c.slug + ": 4–6 FAQ items rendered (" + rendered.length + ")");
+  t.ok(rendered.length === COPY.faqs[c.slug].length, c.slug + ": FAQ count matches catalog copy (" + rendered.length + ")");
   t.ok(faq.mainEntity.length === rendered.length, c.slug + ": FAQPage matches rendered FAQ count");
   t.ok(faq.mainEntity.every((q, i) => rendered[i].querySelector(".faq__q").textContent === q.name && rendered[i].querySelector(".faq__a").textContent === q.acceptedAnswer.text), c.slug + ": FAQ schema text equals visible text");
+  const intro = doc.querySelector("#categoryHero .page-hero__intro");
+  t.ok(intro && intro.textContent === COPY.categories[c.slug].intro && intro.textContent.length > 120 && /\d/.test(intro.textContent), c.slug + ": intro under the H1 in the built HTML");
   const answer = doc.getElementById("categoryAnswer");
-  t.ok(answer && answer.textContent.length > 120 && /\d/.test(answer.textContent), c.slug + ": direct-answer paragraph with a number");
+  t.ok(answer && (answer.textContent.match(/\./g) || []).length === 1 && !/4[\u2013-]6/.test(answer.textContent), c.slug + ": direct answer trimmed to one sentence");
   t.ok(answer.compareDocumentPosition(doc.querySelector("#categoryGrid")) & 4, c.slug + ": direct answer precedes the product grid");
 }
 for (const p of PRODS) {
   const url = "/products/" + p.category + "/" + p.slug + "/";
-  const { graph, types } = ldOf(url);
+  const { graph, types, doc } = ldOf(url);
   t.ok(types.includes("Product") && types.includes("BreadcrumbList") && types.includes("ItemPage"), p.slug + ": Product + BreadcrumbList + ItemPage");
+  t.ok(!types.includes("FAQPage"), p.slug + ": no FAQPage schema");
+  const story = doc.querySelector("#productDetail .pd__story");
+  const grid = doc.querySelector("#productDetail .pd__grid");
+  t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + ": long-form is in the built HTML, below the grid");
+  t.ok(doc.querySelectorAll("#productDetail .pd__faq .faq__item").length === (COPY.faqs[p.slug] || []).length, p.slug + ": product FAQ count matches catalog copy");
+  t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + ": long-form has no [NEEDS PAUL]");
   const prod = graph.find((n) => n["@type"] === "Product");
-  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "HL Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
+  const lead = (prod.additionalProperty || []).find((a) => a.name === "Lead time");
+  t.ok(lead && lead.value === "Confirmed with your quote" && /Confirmed with your quote/.test(doc.querySelector(".pd__specs").textContent), p.slug + ": lead time is confirmed with the quote, in the spec and the schema");
+  t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "Hotel Luxury Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   const priced = p.tiers.filter((tier) => typeof tier.price === "number");
@@ -891,10 +909,10 @@ for (const p of PRODS) {
     t.ok((robots.match(/^Sitemap: https:\/\/hotelluxurysupply\.com\/sitemap\.xml$/m) || []).length === 1, "robots: one Sitemap line for the apex");
   }
   const llms = readDist("llms.txt");
-  t.ok(llms.startsWith("# HL Supply"), "llms.txt header");
+  t.ok(llms.startsWith("# Hotel Luxury Supply"), "llms.txt header");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
   PRODS.forEach((p) => t.ok(llms.includes("/products/" + p.category + "/" + p.slug + "/") && llms.includes(p.ref), "llms.txt lists " + p.slug));
-  t.ok(/MOQ|Minimum order/.test(llms) && /4–6 weeks/.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
+  t.ok(/MOQ|Minimum order/.test(llms) && /Lead time: varies by item and quantity, and is confirmed with each quote\. Production starts after proof approval\./.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");
   t.ok(!/pet amenit/i.test(llms) && !/pet pieces/i.test(llms), "llms.txt has no pet-amenity wording");
 }
 
@@ -1003,6 +1021,49 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   t.ok(imgs.every((i) => Number(i.getAttribute("width")) > 0 && Number(i.getAttribute("height")) > 0), ctx + " every image has width/height");
   const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img");
   if (hero) t.ok(!hero.hasAttribute("loading") && hero.getAttribute("fetchpriority") === "high", ctx + " LCP image eager + high priority");
+}
+
+{
+  function walkDist(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkDist(p, acc);
+      else if (/\.(html|js|css|txt|xml)$/.test(ent.name)) acc.push(p);
+    }
+    return acc;
+  }
+  const files = walkDist(DIST, []);
+  const hits = files.filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
+  t.ok(hits.length === 0, "dist has no [NEEDS PAUL] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
+  const legalPage = /\/(privacy|terms|cookie-policy|disclaimers|accessibility|refund-return-policy)\/index\.html$/;
+  // Kept on purpose: bags meta (PR #19), opening guidance, and briefing windows that are not a production figure.
+  const allowedPhrases = [
+    "MOQ 200 units, 4\u20136 weeks.",
+    "12 to 16 weeks",
+    "14 to 16 weeks",
+    "14\u201316 weeks",
+    "14-16 weeks",
+    "10 to 12 weeks"
+  ];
+  const legalSourcePhrases = [
+    "approximately 4 to 6 weeks after you approve your sample and pay your deposit",
+    "approximately 4 to 6 weeks is a good-faith estimate",
+    "4 to 6 Week Window"
+  ];
+  function leadTimeHits(file, text) {
+    if (legalPage.test(file)) return [];
+    if (/\/js\/pages\.js$/.test(file)) legalSourcePhrases.forEach((s) => { text = text.split(s).join(""); });
+    allowedPhrases.forEach((s) => { text = text.split(s).join(""); });
+    return text.match(/\b(?:\d+\s+to\s+\d+\s+weeks?|4[\u2013-]6\s+weeks?|4-to-6\s+weeks?)\b/gi) || [];
+  }
+  const blanket = [];
+  files.forEach((file) => {
+    const hits = leadTimeHits(file, fs.readFileSync(file, "utf8"));
+    if (hits.length) blanket.push(path.relative(DIST, file) + " (" + hits.slice(0, 3).join("; ") + ")");
+  });
+  const lookbookHits = leadTimeHits("scripts/lookbook.js", fs.readFileSync(path.join(ROOT, "scripts/lookbook.js"), "utf8"));
+  if (lookbookHits.length) blanket.push("scripts/lookbook.js (" + lookbookHits.join("; ") + ")");
+  t.ok(blanket.length === 0, "no blanket week-range outside legal pages, the bags meta, and the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });
