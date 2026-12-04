@@ -520,6 +520,14 @@ if (LOOKBOOK_LIVE) {
 }
 t.ok(catalogDom("#/products/hats/nope").window.document.getElementById("productDetail").textContent.includes("Product not found"), "product not-found");
 
+/* Product CTAs must fit the ~38% info column. jsdom does not layout, so lock the rule that stacks them. */
+{
+  const css = read("css/catalog.css");
+  t.ok(/grid-template-columns:\s*minmax\(0,\s*1\.65fr\)\s*minmax\(0,\s*1fr\)/.test(css), "product page keeps the wide (~62%) image column");
+  t.ok(/\.pd__media,\s*\.pd__info\s*\{\s*min-width:\s*0/.test(css), "product grid children can shrink (min-width: 0)");
+  t.ok(/@media\s*\(min-width:\s*901px\)\s*\{[^}]*\.pd__ctas\s*\{[^}]*grid-auto-flow:\s*row/.test(css), "product CTAs stack full width inside the narrow info column");
+}
+
 /* ---------- 6. collections (Phase 8.4) ---------- */
 t.ok(COLS.length === 5 && COLS.every((c) => c.products.length >= 5 && c.intro && c.framing && c.directAnswer && c.hook && c.hook.cta), "5 collections with >= 5 pieces, intro, framing, answer, hook");
 COLS.forEach((c) => c.products.forEach((s) => t.ok(prodBy[s] && prodBy[s].collections.includes(c.slug), c.slug + ": member exists + annotated: " + s)));
