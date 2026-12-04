@@ -29,6 +29,7 @@ const lookbook = require("./scripts/lookbook");
 const indexablePages = require("./scripts/indexable-pages");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
+const googleAds = require("./scripts/google-ads");
 const LOOKBOOK_LIVE = false; // 2026-12-03: lookbook PDF and /lookbook/ parked until after launch (see js/pages.js)
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
@@ -109,7 +110,7 @@ function analyticsHTML() {
   if (!a.enabled) return "";
   if (a.provider === "ga4" && a.measurementId) {
     return `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(a.measurementId)}"></script>` +
-      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(a.measurementId)}');</script>`;
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.HL_GA4=true;gtag('js',new Date());gtag('config','${esc(a.measurementId)}');</script>`;
   }
   return `<script defer data-domain="${esc(a.domain || new URL(SITE).host)}" src="https://plausible.io/js/script.js"></script>`;
 }
@@ -151,7 +152,8 @@ function headHTML(meta) {
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${esc(img)}" />`,
     verificationHTML(),
-    meta.noindex ? "" : analyticsHTML()
+    meta.noindex ? "" : analyticsHTML(),
+    googleAds.tagHTML(ROOT)
   ].filter(Boolean).map((l) => "  " + l).join("\n");
 }
 
@@ -318,6 +320,7 @@ function shimPage(title, body, script) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="robots" content="noindex" />
+${googleAds.tagHTML(ROOT)}
 <script src="/js/routes.js"></script>
 <script>${script}</script>
 </head>
