@@ -642,6 +642,10 @@ function build() {
     "/index.html / 301",
     "/for/golf-tournaments/ /for/golf-resorts/ 301",
     "/for/golf-tournaments /for/golf-resorts/ 301",
+    // Renamed before first publish. Both forms, one hop, so a request
+    // without the trailing slash does not miss the rule.
+    "/journal/woven-beach-totes-for-summer-2027-search-interest/ /journal/woven-totes-summer-2027-resort-retail-run/ 301",
+    "/journal/woven-beach-totes-for-summer-2027-search-interest /journal/woven-totes-summer-2027-resort-retail-run/ 301",
     ...legacy.specific,
     // One hop each, straight to /products/. The .html form must not
     // detour through the extensionless path (that would be a second hop

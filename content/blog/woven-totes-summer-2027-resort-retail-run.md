@@ -3,7 +3,7 @@ title: "Woven Totes for Summer 2027: Adding a Small Retail Run Beside the Canvas
 seoTitle: "Woven Totes for Summer 2027 Retail | Hotel Luxury Supply"
 description: "Add a small woven retail run beside the canvas tote program for summer 2027. How to size a 200-piece test, time the 60-day lead, and price it."
 publishDate: 2026-12-16
-slug: woven-beach-totes-for-summer-2027-search-interest
+slug: woven-totes-summer-2027-resort-retail-run
 category: Bags
 tags:
   - woven beach tote

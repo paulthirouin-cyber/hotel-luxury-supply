@@ -14,7 +14,7 @@ image: /assets/catalog/custom-canvas-hotel-tote-bag.webp
 imageAlt: "The Signature Solid Tote, a custom canvas hotel tote shown in a custom color."
 related:
   - /journal/2027-hotel-budgets-amenity-and-merchandise-planning/
-  - /journal/woven-beach-totes-for-summer-2027-search-interest/
+  - /journal/woven-totes-summer-2027-resort-retail-run/
 author: Hotel Luxury Supply
 ---
 
