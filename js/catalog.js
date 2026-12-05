@@ -152,7 +152,7 @@
           ' data-tier-qty="' + t.qty + '" data-tier-for="' + product.slug + '"' +
           ' aria-pressed="' + (active ? "true" : "false") + '"' +
           ' title="Set quantity to ' + P.formatQty(t.qty) + " " + product.unitLabel + '">' +
-          '  <span class="pt-tier__qty">' + P.formatQty(t.qty) + "</span>" +
+          '  <span class="pt-tier__qty">' + P.ladderQtyLabel(product, t) + "</span>" +
           '  <span class="pt-tier__price">' + tierPriceText(t.price) + "</span>" +
           (active ? '<span class="pt-tier__mark">Active tier</span>' : "") +
           "</button>"
@@ -161,10 +161,12 @@
       .join("");
     var n = product.tiers.length;
     var cols = n <= 5 ? n : (n % 3 === 0 ? 3 : 4);
+    var note = P.aboveMaxNote(product);
     return (
       '<div class="pt" data-tiers="' + product.slug + '">' +
       '  <span class="pt__label">Quantity Pricing</span>' +
       '  <div class="pt__rows pt__rows--' + cols + '">' + rows + "</div>" +
+      (note ? '<p class="pt__above">' + esc(note) + "</p>" : "") +
       "</div>"
     );
   }
@@ -205,7 +207,9 @@
       '<span class="pcard__from">From ' + P.formatUnit(first.price) + " at " + P.formatQty(first.qty) + " " + unit + "</span>";
     var last = tiers[tiers.length - 1];
     if (tiers.length > 1 && last && typeof last.price === "number") {
-      html += '<span class="pcard__low">As low as ' + P.formatUnit(last.price) + " at " + P.formatQty(last.qty) + "+</span>";
+      html += '<span class="pcard__low">As low as ' + P.formatUnit(last.price) + " at " + P.ladderQtyLabel(product, last) + "</span>";
+      var note = P.aboveMaxNote(product);
+      if (note) html += '<span class="pcard__above">' + esc(note) + "</span>";
     }
     return html + "</p>";
   }

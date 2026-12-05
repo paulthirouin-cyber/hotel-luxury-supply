@@ -464,6 +464,7 @@ function compose(data, pageOf) {
     draw(doc, up("Quantity pricing"), TX, by + 14.6, S.eyebrow);
     draw(doc, up("USD per " + (x.unitLabel === "pairs" ? "pair" : "unit")), W - M, by + 14.6, st(S.label, { align: "right" }));
     const tiers = x.tiers.filter((t) => typeof t.price === "number");
+    const noted = !!(x.quoteAboveMax && tiers.length);
     const cy = by + 24, ch = 40;
     if (!tiers.length) {
       doc.rect(TX, cy, TW, ch, C.chalk);
@@ -475,7 +476,7 @@ function compose(data, pageOf) {
         const cx = TX + i * (cw + gap);
         doc.rect(cx, cy, cw, ch, C.chalk);
         doc.frame(cx, cy, cw, ch, C.hair, 0.5);
-        const q = qty(t.qty) + (i === tiers.length - 1 && tiers.length > 1 ? "+" : "");
+        const q = qty(t.qty) + (i === tiers.length - 1 && tiers.length > 1 && !x.quoteAboveMax ? "+" : "");
         fit(doc, q, { font: F.serifSemi, size: 12.5 }, cw - 4, x.slug + " tier quantity");
         draw(doc, q, cx + cw / 2, cy + 17, { font: F.serifSemi, size: 12.5, color: C.navy, align: "center" });
         fit(doc, money(t.price), { font: F.medium, size: 8.6 }, cw - 4, x.slug + " tier price");
@@ -483,6 +484,11 @@ function compose(data, pageOf) {
       });
     }
     // under the ladder: the minimum and the lead time of this piece (the product page's own figure), then the link
+    if (noted) {
+      const above = "Above " + qty(tiers[tiers.length - 1].qty) + ": quoted on request";
+      fit(doc, above, S.fine, TW, x.slug + " above-max note");
+      draw(doc, above, TX, cy + ch + 9, S.fine);
+    }
     const my = cy + ch + 15, ly = my + 14;
     let moq = "Minimum order " + qty(x.moq) + " " + x.unitLabel;
     if (tiers.length && tiers[0].qty > x.moq) moq += "; under " + qty(tiers[0].qty) + " priced on your quote";

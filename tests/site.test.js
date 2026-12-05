@@ -597,7 +597,7 @@ for (const c of COLS) {
 }
 t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount").textContent.includes("Collection not found"), "collection not-found");
 
-/* Paul's product rules (2026-12-05): customer-facing copy never offers gift wrap,
+/* The owner's product rules (2026-12-05): customer-facing copy never offers gift wrap,
    states a canvas weight in ounces, or names an embroidery-thread brand. */
 {
   const fs = require("fs");
@@ -644,14 +644,17 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
     t.ok(prodBy[slug].tiers.map((tier) => tier.qty).join() === slipperLadder, slug + " ladder is still 1,000 / 2,500 / 5,000");
   });
   t.ok(prodBy["solace-sleeping-mask"].tiers.map((tier) => tier.qty).join() === "250,500,1000,2000", "sleep mask ladder still ends at 2,000");
+  t.ok(prodBy["atelier-woven-tote"].quoteAboveMax === true && prodBy["sovereign-leather-strap-tote"].quoteAboveMax === true, "only the two totes are flagged from their data");
+  t.ok(higher.every((p) => p.quoteAboveMax !== true) && prodBy["cloud-fleece-slipper"].quoteAboveMax !== true && prodBy["solace-sleeping-mask"].quoteAboveMax !== true, "slippers, the sleep mask and every other higher ladder stay open");
   ["scout-bandana", "voyager-travel-bowl", "harbor-rope-toy"].forEach((slug) => {
     t.ok(prodBy[slug].tiers.map((tier) => tier.qty).join() === "200,500,1000,2500", slug + " draft ladder still includes 2,500");
   });
   higher.forEach((p) => {
     const doc = catalogDom("#/products/" + p.category + "/" + p.slug).window.document;
     const shown = [...doc.querySelectorAll('[data-tier-for="' + p.slug + '"] .pt-tier__qty')].map((el) => el.textContent);
+    const lastQty = p.tiers[p.tiers.length - 1].qty;
     p.tiers.filter((tier) => tier.qty > 1000).forEach((tier) => {
-      const label = tier.qty.toLocaleString("en-US");
+      const label = tier.qty.toLocaleString("en-US") + (tier.qty === lastQty ? "+" : "");
       t.ok(shown.includes(label), p.slug + " still shows the " + label + " tier");
     });
   });
@@ -659,9 +662,32 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
     const p = prodBy[slug];
     t.ok(p.tiers.map((tier) => tier.qty).join() === capped[slug], slug + " ladder still ends at 1,000");
     const doc = catalogDom("#/products/bags/" + slug).window.document;
-    const shown = [...doc.querySelectorAll('[data-tier-for="' + slug + '"] .pt-tier__qty')].map((el) => Number(el.textContent.replace(/,/g, "")));
-    t.ok(shown.join() === "200,500,1000", slug + " page shows 200, 500 and 1,000 only");
+    const shown = [...doc.querySelectorAll('[data-tier-for="' + slug + '"] .pt-tier__qty')].map((el) => el.textContent);
+    t.ok(shown.join() === "200,500,1,000", slug + " page shows 200, 500 and 1,000 with no plus on the ceiling");
+    t.ok(doc.querySelector(".pt__above") && doc.querySelector(".pt__above").textContent === "Above 1,000: quoted on request", slug + ": product page notes the ceiling");
+    const card = catalogDom("#/products/bags").window.document.querySelector('.pcard[data-product="' + slug + '"]');
+    t.ok(card.querySelector(".pcard__low").textContent === "As low as " + (slug === "atelier-woven-tote" ? "$58.99" : "$17.99") + " at 1,000", slug + ": card last tier has no plus");
+    t.ok(card.querySelector(".pcard__above").textContent === "Above 1,000: quoted on request", slug + ": card notes the ceiling");
   });
+  const slipDoc = catalogDom("#/products/slippers/cloud-fleece-slipper").window.document;
+  const slipQty = [...slipDoc.querySelectorAll('[data-tier-for="cloud-fleece-slipper"] .pt-tier__qty')].map((el) => el.textContent);
+  t.ok(slipQty.join() === "1,000,2,500,5,000+", "slipper ladder still ends 5,000+");
+  t.ok(!slipDoc.querySelector(".pt__above"), "slipper page has no ceiling note");
+  const maskDoc = catalogDom("#/products/accessories/solace-sleeping-mask").window.document;
+  const maskQty = [...maskDoc.querySelectorAll('[data-tier-for="solace-sleeping-mask"] .pt-tier__qty')].map((el) => el.textContent);
+  t.ok(maskQty[maskQty.length - 1] === "2,000+", "sleep mask last tier stays 2,000+");
+  const qdom = catalogDom("#/products/bags/atelier-woven-tote");
+  const qwin = qdom.window;
+  qwin.HLQuote.add("atelier-woven-tote", 1500);
+  qwin.HLQuote.add("cloud-fleece-slipper", 5000);
+  qwin.location.hash = "#/quote";
+  qwin.dispatchEvent(new qwin.Event("hashchange"));
+  const quote = qdom.window.document.getElementById("quoteMount");
+  const atLine = quote.querySelector('[data-qline="atelier-woven-tote"]');
+  const slipLine = quote.querySelector('[data-qline="cloud-fleece-slipper"]');
+  t.ok(atLine.textContent.includes("1,000 units") && !atLine.textContent.includes("1,000+") && atLine.textContent.includes("Above 1,000: quoted on request"), "quote hint closes the Atelier at 1,000 and shows the note");
+  t.ok(atLine.querySelector("[data-qline-total] strong").textContent === "$88,485.00", "quote line total maths for 1,500 Atelier units is unchanged");
+  t.ok(slipLine.textContent.includes("5,000+ pairs") && !slipLine.textContent.includes("quoted on request"), "quote hint keeps the slipper tier open");
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

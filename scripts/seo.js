@@ -200,7 +200,10 @@ function productLd(meta, p, cat) {
       moq ? { "@type": "PropertyValue", name: "Minimum order quantity", value: moq, unitText: p.unitLabel } : null,
       { "@type": "PropertyValue", name: "Customization", value: (p.customization || []).join(", ") },
       spec("Dimensions") ? { "@type": "PropertyValue", name: "Dimensions", value: spec("Dimensions") } : null,
-      leadTimeProperty(p)
+      leadTimeProperty(p),
+      p.quoteAboveMax && p.tiers && p.tiers.length
+        ? { "@type": "PropertyValue", name: "Pricing above the last published tier", value: "Above " + Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US") + ": quoted on request" }
+        : null
     ].filter(Boolean)
   };
   const offer = aggregateOffer(p);
@@ -386,7 +389,10 @@ function llmsTxt(CATS, PRODS, extra) {
     lines.push(`## ${c.name}`, "", `- [${c.name} category](${SITE}/products/${c.slug}/): ${c.catalogSubtitle || c.line}`);
     for (const p of byCat(c.slug)) {
       const moq = p.moq != null ? p.moq : p.tiers[0].qty;
-      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}`);
+      const above = p.quoteAboveMax && p.tiers && p.tiers.length
+        ? ` Above ${Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US")}: quoted on request.`
+        : "";
+      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}${above}`);
     }
     lines.push("");
   }

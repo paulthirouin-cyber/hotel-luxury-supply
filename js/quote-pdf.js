@@ -48,7 +48,9 @@ window.HLQuotePDF = (function () {
           "</td>" +
           "<td>" + esc(l.category) + "</td>" +
           "<td>" + esc(l.quantity) + " " + esc(l.unitLabel) + "</td>" +
-          "<td>" + esc(l.tierQty) + "+</td>" +
+          "<td>" + esc(l.tierQty) +
+          (l.aboveNote ? '<div class="qdoc__linenote">' + esc(l.aboveNote) + "</div>" : "") +
+          "</td>" +
           "<td>" + esc(l.unitPrice) + "</td>" +
           "<td>" + esc(l.lineTotal) + "</td>" +
           "<td>" + esc(l.customization) + "</td>" +

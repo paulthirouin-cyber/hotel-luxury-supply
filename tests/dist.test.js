@@ -155,7 +155,11 @@ for (const c of CATS) {
       t.ok(!low, p.slug + ": single tier shows only the From line");
     } else {
       const last = p.tiers[p.tiers.length - 1];
-      t.ok(low && low.textContent === "As low as " + money(last.price) + " at " + qty(last.qty) + "+", p.slug + ": As low as is the last tier");
+      const plus = p.quoteAboveMax ? "" : "+";
+      t.ok(low && low.textContent === "As low as " + money(last.price) + " at " + qty(last.qty) + plus, p.slug + ": As low as is the last tier");
+      const above = card.querySelector(".pcard__above");
+      if (p.quoteAboveMax) t.ok(above && above.textContent === "Above " + qty(last.qty) + ": quoted on request", p.slug + ": card notes the ceiling");
+      else t.ok(!above, p.slug + ": open ladder has no ceiling note");
     }
     t.ok((card.textContent.match(/MOQ/g) || []).length === 1, p.slug + ": MOQ shown once");
     t.ok(!card.textContent.includes("Request a quote"), p.slug + ": priced card does not fall back to a quote");

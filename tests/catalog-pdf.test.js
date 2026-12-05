@@ -147,8 +147,10 @@ for (const p of PRODS) {
   t.ok(lead && f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel + "Lead time " + lead.charAt(0).toLowerCase() + lead.slice(1))), p.slug + ": its own lead time, as on its product page (" + lead + ")");
   t.ok(f.includes(flat("USD PER " + (p.unitLabel === "pairs" ? "PAIR" : "UNIT"))), p.slug + ": prices are labelled per " + (p.unitLabel === "pairs" ? "pair" : "unit"));
   // the ladder, in order: quantity then price, the last quantity marked "+"
-  const ladder = p.tiers.map((tier, i) => qty(tier.qty) + (i === p.tiers.length - 1 && p.tiers.length > 1 ? "+" : "") + money(tier.price)).join("");
+  const ladder = p.tiers.map((tier, i) => qty(tier.qty) + (i === p.tiers.length - 1 && p.tiers.length > 1 && !p.quoteAboveMax ? "+" : "") + money(tier.price)).join("");
   t.ok(f.includes(flat(ladder)), p.slug + ": every quantity tier with its unit price, in order (" + p.tiers.length + ")");
+  if (p.quoteAboveMax) t.ok(f.includes(flat("Above " + qty(p.tiers[p.tiers.length - 1].qty) + ": quoted on request")) && !f.includes("1,000+"), p.slug + ": last tier is closed and the quote-above note is on the piece");
+  else if (p.tiers.length > 1) t.ok(f.includes(qty(p.tiers[p.tiers.length - 1].qty) + "+"), p.slug + ": last tier stays open");
   const url = SITE + "/products/" + p.category + "/" + p.slug + "/";
   t.ok(pg.links.filter((l) => l.uri === url).length === 3, p.slug + ": photograph, name and “View online” link to its page on the site");
 }

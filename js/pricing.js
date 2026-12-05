@@ -183,6 +183,39 @@ window.HLPricing = (function () {
     return Number(qty).toLocaleString("en-US");
   }
 
+  function lastTier(product) {
+    var tiers = (product && product.tiers) || [];
+    return tiers.length ? tiers[tiers.length - 1] : null;
+  }
+
+  /**
+   * The last published tier is open-ended ("1,000+") unless the product
+   * is flagged quoteAboveMax, in which case that tier is a ceiling.
+   * Earlier tiers stay open ("200+") because the next tier is still published.
+   */
+  /** Ladder label: only the last tier of an open ladder carries "+". A single tier has no "+". */
+  function ladderQtyLabel(product, tier) {
+    var tiers = (product && product.tiers) || [];
+    var last = lastTier(product);
+    var plus = tiers.length > 1 && last && tier && tier.qty === last.qty && !(product && product.quoteAboveMax);
+    return formatQty(tier.qty) + (plus ? "+" : "");
+  }
+
+  /** Active-tier hint on the quote: "250+", or "1,000" when that ceiling is quoted on request. */
+  function activeTierLabel(product, tier) {
+    if (!tier) return "";
+    var last = lastTier(product);
+    var closed = !!(product && product.quoteAboveMax && last && tier.qty === last.qty);
+    return formatQty(tier.qty) + (closed ? "" : "+");
+  }
+
+  function aboveMaxNote(product) {
+    if (!product || !product.quoteAboveMax) return "";
+    var last = lastTier(product);
+    if (!last) return "";
+    return "Above " + formatQty(last.qty) + ": quoted on request";
+  }
+
   return {
     moq: moqOf,
     resolve: resolve,
@@ -193,6 +226,9 @@ window.HLPricing = (function () {
     maximumNote: maximumNote,
     formatUnit: formatUnit,
     formatTotal: formatTotal,
-    formatQty: formatQty
+    formatQty: formatQty,
+    ladderQtyLabel: ladderQtyLabel,
+    activeTierLabel: activeTierLabel,
+    aboveMaxNote: aboveMaxNote
   };
 })();
