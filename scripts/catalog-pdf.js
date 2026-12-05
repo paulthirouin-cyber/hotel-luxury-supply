@@ -460,7 +460,8 @@ function compose(data, pageOf) {
       if (!items.length) return;
       draw(doc, up(k), M, sy - 0.4, S.label);
       const lines = wrapItems(doc, items, S.small, IW - LBL);
-      if (lines.length > 2) throw new Error("catalog: " + k.toLowerCase() + " of " + x.slug + " needs more than two lines");
+      const maxLines = k === "Customization" ? 3 : 2;
+      if (lines.length > maxLines) throw new Error("catalog: " + k.toLowerCase() + " of " + x.slug + " needs more than " + (maxLines === 2 ? "two" : "three") + " lines");
       lines.forEach((ln, i) => draw(doc, ln, M + LBL, sy + i * 11.6, st(S.small, { color: C.navy })));
       sy += lines.length * 11.6 + 5.2;
     });
@@ -615,19 +616,21 @@ function compose(data, pageOf) {
     draw(doc, up("Logo methods"), M, y, S.eyebrow);
     y += 12;
     const methods = [
-      ["Embroidery", "Textiles: totes, hats, slippers and the sleep mask. Thread colors are matched to your artwork."],
+      ["Embroidery", "Hats, slippers and the sleep mask. Thread colors are matched to your artwork. Canvas totes may be embroidered on request."],
       ["Debossing", "Leather goods: the mark is pressed into the surface for a quiet, tactile finish."],
       ["Laser etching", "Bottles, sunglasses, the umbrella handle, the lens cloth and the yoga mat: a permanent mark with no printed layer."],
       ["Print and molding", "Flip-flops: printed footbeds and straps, all-over prints, and a custom-molded sand-print outsole."]
     ];
     const mw = (CW - 3 * 20) / 4;
+    let methodBottom = y;
     methods.forEach(([k, v], i) => {
       const mx = M + i * (mw + 20);
       doc.line(mx, y, mx + mw, y, C.navy, 0.6);
       draw(doc, k, mx, y + 20, { font: F.serifSemi, size: 13.5, color: C.navy });
-      para(doc, v, mx, y + 35, mw, S.small, 11.8);
+      const end = para(doc, v, mx, y + 35, mw, S.small, 11.8);
+      if (end > methodBottom) methodBottom = end;
     });
-    if (y + 35 + 5 * 11.8 > 742) throw new Error("catalog: the process page overruns");
+    if (methodBottom > 742) throw new Error("catalog: the process page overruns");
   }
 
   /* ----- 7. collections and bespoke ----- */

@@ -38,7 +38,7 @@ The pet collection uses three finishing families, and the right one follows from
 | Finish | Pieces | Best for | Strengths | Watch for |
 | --- | --- | --- | --- | --- |
 | Laser-etched stainless steel | Companion Bowl | In-room program, repeated washing | Permanent mark, dishwasher-safe, reads as a suite object | Etch shows best on a matte or powder-coat finish; polished steel needs a larger mark |
-| Debossed vegan leather | Promenade Leash handle, Beacon pouch | Boutique retail, VIP arrival kits | Quiet, tactile, matches the suite leather set exactly | Fine detail in a crest can fill; simplify to the wordmark or monogram |
+| Debossed vegan leather | Promenade Leash handle, Beacon pouch | Boutique retail, VIP arrival kits | Quiet, tactile, matches the suite leather set exactly | Fine detail in a mark can fill; simplify to the wordmark or monogram |
 | Printed or embroidered textile | Scout Bandana, Voyager Travel Bowl, Harbor Rope Toy label | Take-home pieces, photographs, retail | Full color, fast, lowest unit cost | Print needs a colorfast finish; embroidery adds weight to a light bandana |
 
 A property rarely needs to choose only one. A full program puts the etched bowl and the rope toy in the room, the debossed lead and pouch in the boutique, and the bandana in both, so the guest meets the collection as an amenity and leaves with a piece of it.
@@ -65,7 +65,7 @@ The two halves of a pet program have different jobs, and the brief should treat 
 
 ## Color, logo, and coordination with the rest of the collection
 
-Every pet piece is produced in any custom color, and the program works best when it is not specified in isolation. Match the bowl to the suite bottle, the leather pieces to the valet tray and luggage tag, and the bandana to the pool-deck stripe or the spa palette. Supply vector artwork and Pantone references with the brief; the design studio produces a mockup showing the mark at bowl, handle-wrap, pouch, bandana, and label scale, then a proof on the confirmed material. The etch on steel and the deboss on leather suit a wordmark or monogram; the print on the bandana can carry a full-color crest. Tone-on-tone treatments read as the most expensive and photograph the most calmly.
+Every pet piece is produced in any custom color, and the program works best when it is not specified in isolation. Match the bowl to the suite bottle, the leather pieces to the valet tray and luggage tag, and the bandana to the pool-deck stripe or the spa palette. Supply vector artwork and Pantone references with the brief; the design studio produces a mockup showing the mark at bowl, handle-wrap, pouch, bandana, and label scale, then a proof on the confirmed material. The etch on steel and the deboss on leather suit a wordmark or monogram; the print on the bandana can carry a full-color mark. Tone-on-tone treatments read as the most expensive and photograph the most calmly.
 
 ## Writing the brief
 
@@ -75,7 +75,7 @@ A complete brief for a pet program covers seven things, and a brief that covers 
 2. **The pet stays.** Declared-pet stays per month, so textile consumption and bowl inventory can be sized.
 3. **The pieces.** Any of the six catalog pieces, with quantities at or above the minimums: bowl, leash, and pouch from 100; bandana, travel bowl, and rope toy from 200.
 4. **Colors.** Pantone references or the matching catalog pieces the program should sit beside.
-5. **Artwork.** Vector logo files and a note on which mark goes where: wordmark on steel and leather, crest on textile.
+5. **Artwork.** Vector logo files and a note on which mark goes where: wordmark on steel and leather, the mark on textile.
 6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
 7. **The date.** A season launch, an opening, or a boutique reset. Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 

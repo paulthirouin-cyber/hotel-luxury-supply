@@ -39,7 +39,7 @@ Every piece is produced in any custom color and finished with a debossed logo. T
 
 A debossed logo is pressed down into the leather, leaving a recessed impression with no ink. In a room full of surfaces that compete for attention, a deboss reads as texture rather than branding: visible when the light rakes across it, invisible from across the room. That restraint is why it is the standard finish across the collection. Three practical notes:
 
-1. **Vector artwork.** The deboss die is cut from the logo paths, so supply AI, EPS, SVG, or vector PDF files. Very fine lines fill in at small scale; the mockup shows how the crest will read at tray or tag size.
+1. **Vector artwork.** The deboss die is cut from the logo paths, so supply AI, EPS, SVG, or vector PDF files. Very fine lines fill in at small scale; the mockup shows how the mark will read at tray or tag size.
 2. **Blind deboss is standard.** No foil, no color. For a bespoke piece, a tonal or foil finish can be explored, and embossing (a raised logo) is possible where the design suits it.
 3. **Placement is confirmed on the proof.** Centered on a tray base, on the tag face, on the box lid, or offset to a corner for a quieter effect.
 
@@ -69,7 +69,7 @@ Vegan leather wipes clean, resists moisture (the Vanity box specifically), and h
 
 ## Packaging and presentation
 
-Pieces ship individually wrapped. For in-room fixtures, packaging is typically minimal and the presentation is the room itself.
+Pieces ship individually wrapped. For in-room fixtures, the presentation is the room itself.
 
 ## Beyond the catalog
 
@@ -77,7 +77,7 @@ A suite-specific size, a second logo, a lined tray, a coordinated set in a new p
 
 ## Writing the brief
 
-A leather brief starts with the room, not the product: which pieces, in which rooms, in what color, matched to which interior finish. List the suite types and the room count per type so quantities fall out naturally, then add spares for housekeeping replacement. Send the logo in vector format and state whether the deboss should be centered or offset, and whether the same crest is used across every piece or a simpler mark is preferred on the smaller ones (the cable snap and the luggage tag have less surface than a tray).
+A leather brief starts with the room, not the product: which pieces, in which rooms, in what color, matched to which interior finish. List the suite types and the room count per type so quantities fall out naturally, then add spares for housekeeping replacement. Send the logo in vector format and state whether the deboss should be centered or offset, and whether the same mark is used across every piece or a simpler mark is preferred on the smaller ones (the cable snap and the luggage tag have less surface than a tray).
 
 Color is the decision most worth taking slowly. Share a Pantone reference or, better, a physical finish sample from the interior scheme: a headboard fabric, a drapery, a wood stain. The proof confirms the match on the actual vegan leather, where matte and sheen can shift a shade. If the program accompanies a renovation, brief it alongside the interiors so the leather color is chosen from the same palette rather than approximated afterwards.
 

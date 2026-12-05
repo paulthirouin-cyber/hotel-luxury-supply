@@ -8,7 +8,7 @@ products: signature-tote, atelier-woven-tote, nautical-striped-tote, sovereign-l
 published: 2026-10-20
 updated: 2026-12-05
 summary: Shape, size, and program fit for all eight tote silhouettes, with a decision table.
-answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven vegan leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are embroidered, produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
+answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven vegan leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
 ---
 
 # Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring
@@ -30,7 +30,7 @@ Material is one axis of a tote decision; silhouette is the other, and the shape 
 
 ## Open totes: Signature, Nautical, Envoy
 
-The open tote is the resort archetype: two handles, one compartment, nothing to fumble. The **Signature** is the pure version, a 16-by-14-inch cotton canvas in any color with the crest embroidered on the front panel; it is the amenity tote most properties start with. The **Nautical** is taller at 18 inches, with contrast stripes in a custom pairing that can match a cabana or an umbrella line, and it carries a rolled towel upright. The **Envoy** keeps the classic proportion and adds contrast accent straps in a second brand color, which makes it the open tote for a two-color palette and a sharper retail look.
+The open tote is the resort archetype: two handles, one compartment, nothing to fumble. The **Signature** is the pure version, a 16-by-14-inch cotton canvas in any color with your logo on the front panel; it is the amenity tote most properties start with. The **Nautical** is taller at 18 inches, with contrast stripes in a custom pairing that can match a cabana or an umbrella line, and it carries a rolled towel upright. The **Envoy** keeps the classic proportion and adds contrast accent straps in a second brand color, which makes it the open tote for a two-color palette and a sharper retail look.
 
 ## Structured: Pavilion
 
@@ -64,17 +64,17 @@ The **Nomad** is the only closed bag: a soft, breathable canvas that cinches wit
 
 ## Building a family
 
-A tote program rarely needs more than three silhouettes: an open amenity tote, a retail piece, and a small or specialized bag. A common pairing is Signature, Atelier, and Petite in one colorway with one crest, which covers the room, the shop, and the VIP arrival. Coastal properties swap the Signature for the Nautical; wellness properties add the Nomad; city hotels lead with the Sovereign or the Pavilion. Quote the family together so the combined quantity reaches a better tier and colors are matched on one proof.
+A tote program rarely needs more than three silhouettes: an open amenity tote, a retail piece, and a small or specialized bag. A common pairing is Signature, Atelier, and Petite in one colorway with one mark, which covers the room, the shop, and the VIP arrival. Coastal properties swap the Signature for the Nautical; wellness properties add the Nomad; city hotels lead with the Sovereign or the Pavilion. Quote the family together so the combined quantity reaches a better tier and colors are matched on one proof.
 
 ## Common to all eight
 
-Every style is embroidered, produced in any custom color (the Nautical and the Envoy in custom pairings and combinations), starts at 200 units with the per-piece tiers shown on its product page, and ships individually wrapped. The published price includes the embroidered logo. The Sovereign and the Atelier are quoted on request above 1,000 units. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Dimensions, pockets, straps, closures, and hardware on any style can be adjusted through the Bespoke Design Studio, and the [full buying guide](guide:custom-hotel-tote-bags) covers materials, logo methods, and timelines in depth.
+Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations), starts at 200 units with the per-piece tiers shown on its product page, and ships individually wrapped. The published price includes your logo. The Sovereign and the Atelier are quoted on request above 1,000 units. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Dimensions, pockets, straps, closures, and hardware on any style can be adjusted through the Bespoke Design Studio, and the [full buying guide](guide:custom-hotel-tote-bags) covers materials, logo methods, and timelines in depth.
 
 ## Frequently asked questions
 
 ### Which tote silhouette is best for an arrival amenity?
 
-The Signature Solid Tote: a classic 16-by-14-inch open canvas tote in any custom color with an embroidered crest. The Envoy is the alternative for a two-color palette.
+The Signature Solid Tote: a classic 16-by-14-inch open canvas tote in any custom color with your logo. The Envoy is the alternative for a two-color palette.
 
 ### Which tote is best for a beach club?
 

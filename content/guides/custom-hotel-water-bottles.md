@@ -54,7 +54,7 @@ Finish is part of the material story. The Marquis's soft-touch finish is matte a
 
 Logos on Hotel Luxury Supply bottles are laser-etched rather than printed. The laser removes or marks the top coating, revealing the steel beneath, so the mark is permanent: it does not chip, scratch off, or fade in a dishwasher, and it needs no ink that could wear away on a bottle used daily. Etching also suits the quiet aesthetic of a luxury property; the logo reads as tone-on-tone metal rather than a printed label. Supply vector artwork; the etch reproduces fine line work well, and the mockup shows scale and placement before the proof locks it.
 
-Placement options include the front of the body at label height, a lower offset for a small mark, or the lid where the design allows. A secondary line (the property name, a wellness program, an event date) can sit beneath the crest.
+Placement options include the front of the body at label height, a lower offset for a small mark, or the lid where the design allows. A secondary line (the property name, a wellness program, an event date) can sit beneath the mark.
 
 ## Color
 
@@ -84,7 +84,7 @@ A bottle in a size outside 350 ml and 500 ml, a different lid, a carry sleeve, o
 
 A bottle brief covers five things: the style (or styles), the size in 350 ml or 500 ml, the body color with a Pantone reference, the logo in vector format with a preferred placement, and the quantity per program with a delivery date. If the bottles serve more than one program, say so; a suite amenity, a spa issue, and a boutique run are often best quoted together so tiers are reached sooner and colors stay consistent across the property. If the program replaces single-use plastic, note the room count and expected replacement rhythm so the first order and any restock can be sized sensibly.
 
-The mockup stage is where a bottle program either looks like an object or like a giveaway. Ask to see the etch at true scale on the chosen body color: a crest that is confident on a white mockup can disappear on a dark matte body, and a wordmark that fits a 500 ml bottle may crowd a 350 ml one. Approve placement and scale on the proof for each size separately.
+The mockup stage is where a bottle program either looks like an object or like a giveaway. Ask to see the etch at true scale on the chosen body color: a mark that is confident on a white mockup can disappear on a dark matte body, and a wordmark that fits a 500 ml bottle may crowd a 350 ml one. Approve placement and scale on the proof for each size separately.
 
 ## Common mistakes, and how to avoid them
 
