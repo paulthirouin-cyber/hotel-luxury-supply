@@ -240,6 +240,62 @@
     );
   }
 
+  // Bag buying guides (content/guides). Titles are the guides' own titles, used as anchor text.
+  // The block on /products/bags/ lists all three. Each bag product page links the one
+  // that matches the decision that piece poses. The map lives here, not on the product
+  // records, so the product array order and the JSON-LD builders stay untouched.
+  var BAG_GUIDES = {
+    "custom-hotel-tote-bags": "Custom Hotel Tote Bags: The Complete Buyer's Guide",
+    "hotel-tote-styles-compared": "Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring",
+    "canvas-vs-woven-leather-tote": "Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?"
+  };
+  var BAG_GUIDE_ORDER = ["custom-hotel-tote-bags", "hotel-tote-styles-compared", "canvas-vs-woven-leather-tote"];
+  // Signature is the plain solid canvas tote, so it points at the buyer's guide.
+  // Atelier is the hand-woven vegan leather piece (material field); the sentence does not rename it or restate that material. It points at the canvas comparison.
+  // Sovereign is canvas with genuine leather straps, the third material in that same comparison.
+  // Nautical, Pavilion, Envoy, Petite, and Nomad differ by silhouette, so they point at the styles comparison.
+  var BAG_PRODUCT_GUIDE = {
+    "signature-tote": { slug: "custom-hotel-tote-bags", before: "Materials, minimums, and timelines for this solid canvas tote are in " },
+    "atelier-woven-tote": { slug: "canvas-vs-woven-leather-tote", before: "How this tote compares with the canvas styles is in " },
+    "sovereign-leather-strap-tote": { slug: "canvas-vs-woven-leather-tote", before: "How canvas with genuine leather straps compares with the other tote materials is in " },
+    "nautical-striped-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "pavilion-squared-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "envoy-accent-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "petite-mini-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "nomad-drawstring-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " }
+  };
+
+  function bagGuidesHTML() {
+    return (
+      '<section class="guide-link bag-guides" id="bagGuides" aria-labelledby="bagGuidesTitle">' +
+      '<h2 id="bagGuidesTitle">Bag buying guides</h2>' +
+      "<ul>" +
+      BAG_GUIDE_ORDER.map(function (slug) {
+        return '<li><a href="' + U("#/guides/" + slug) + '">' + esc(BAG_GUIDES[slug]) + "</a></li>";
+      }).join("") +
+      "</ul></section>"
+    );
+  }
+
+  function clearBagGuides() {
+    var old = document.getElementById("bagGuides");
+    if (old) old.remove();
+  }
+
+  function productGuideHTML(product, cat) {
+    var mapped = BAG_PRODUCT_GUIDE[product.slug];
+    if (product.category === "bags" && mapped && BAG_GUIDES[mapped.slug]) {
+      var title = BAG_GUIDES[mapped.slug];
+      // The canvas comparison's title already ends in a question mark. A second period would read "Boutique?."
+      var stop = /[.?!]$/.test(title) ? "" : ".";
+      return '    <p class="pd__guide">' + esc(mapped.before) + '<a href="' + U("#/guides/" + mapped.slug) + '">' + esc(title) + "</a>" + stop + "</p>";
+    }
+    if (cat && cat.guide) {
+      return '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>";
+    }
+    return "";
+  }
+
   // Guide + glossary pointer (internal-link mesh: category → guide → glossary)
   function guideLinkHTML(cat) {
     if (!cat || !cat.guide) return "";
@@ -549,6 +605,7 @@
   }
 
   function renderCategory(slug) {
+    clearBagGuides();
     var cat = catBySlug(slug);
     if (!cat) {
       var heroM = document.getElementById("categoryHero");
@@ -631,6 +688,11 @@
             '<a class="btn btn--solid" href="' + U("#/bespoke?category=" + cat.slug) + '">' + bc[2] + "</a>" +
             "</div>"
           : "");
+    }
+    // After the product grid, so a use-cases block elsewhere in this section does not share the spot.
+    if (cat.slug === "bags") {
+      var gridEl = document.getElementById("categoryGrid");
+      if (gridEl) gridEl.insertAdjacentHTML("afterend", bagGuidesHTML());
     }
 
     // mark active nav crumb
@@ -752,9 +814,7 @@
       '      <button type="button" class="btn" data-mockup="' + product.slug + '">Request Mockup</button>' +
       "    </div>" +
       '    <p class="pd__logonote">Logo upload happens at quote submission.</p>' +
-      (cat && cat.guide
-        ? '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>"
-        : "") +
+      productGuideHTML(product, cat) +
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"
         : "") +
@@ -1008,22 +1068,63 @@
     toast: toast
   };
 
-  // Product-page loupe: the enlarged image follows the pointer (CSS does the scale; this only moves the origin).
+  // Product-page loupe. CSS scales the photograph 2.2× inside its frame. The hero's srcset
+  // stays sized to the column so the first paint stays small. On a fine pointer, the first
+  // hover fetches the original file (the img src, which is the full master) and lays it over
+  // the hero. Until that file arrives, the zoom uses the sized image already on screen.
+  function loupeFinePointer() {
+    return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }
+  function armLoupe(ph) {
+    if (!ph || ph.getAttribute("data-loupe") || !loupeFinePointer()) return;
+    var img = ph.querySelector(".ph__img");
+    if (!img) return;
+    var full = img.getAttribute("src");
+    if (!full || !img.getAttribute("srcset")) return;
+    ph.setAttribute("data-loupe", "loading");
+    var pre = new Image();
+    pre.onload = function () {
+      if (!ph.querySelector(".ph__loupe")) {
+        var overlay = document.createElement("img");
+        overlay.className = "ph__loupe";
+        overlay.alt = "";
+        overlay.setAttribute("aria-hidden", "true");
+        overlay.style.transformOrigin = img.style.transformOrigin || "50% 50%";
+        overlay.src = full;
+        ph.appendChild(overlay);
+        var show = function () { overlay.classList.add("is-ready"); };
+        if (overlay.decode) overlay.decode().then(show, show);
+        else show();
+      }
+    };
+    pre.onerror = function () { ph.removeAttribute("data-loupe"); };
+    pre.src = full;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
+    if (ph) armLoupe(ph);
+  });
   document.addEventListener("mousemove", function (e) {
     var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
     if (!ph) return;
+    armLoupe(ph);
     var img = ph.querySelector(".ph__img");
     if (!img) return;
     var r = ph.getBoundingClientRect();
     var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
     var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-    img.style.transformOrigin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    var origin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    img.style.transformOrigin = origin;
+    var loupe = ph.querySelector(".ph__loupe");
+    if (loupe) loupe.style.transformOrigin = origin;
   });
   document.addEventListener("mouseout", function (e) {
     var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
     if (!ph || (e.relatedTarget && ph.contains(e.relatedTarget))) return;
     var img = ph.querySelector(".ph__img");
     if (img) img.style.transformOrigin = "50% 50%";
+    var loupe = ph.querySelector(".ph__loupe");
+    if (loupe) loupe.style.transformOrigin = "50% 50%";
   });
 
   init();
