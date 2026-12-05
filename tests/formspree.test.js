@@ -6,8 +6,8 @@ const { catalogDom, harness, click, type, spyFormspree, flush, read, ROOT } = re
 const t = harness("FORMSPREE SUITE");
 
 function fillContact(win, doc) {
-  type(win, doc.getElementById("cf-name"), "Paul");
-  type(win, doc.getElementById("cf-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cf-name"), "Claire");
+  type(win, doc.getElementById("cf-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("cf-message"), "TEST message to keep.");
 }
 
@@ -24,7 +24,7 @@ function fillContact(win, doc) {
     t.ok(doc.getElementById("contactSuccess").hidden && !doc.getElementById("contactForm").hidden, "500: no success state");
     t.ok(!err.hidden && err.textContent.includes("Your request didn't reach us. Please try again in a moment, or write to us at info@hotelluxurysupply.com") && err.textContent.includes("Everything you entered is still here.") && err.querySelector('a[href="mailto:info@hotelluxurysupply.com"]'), "500: failure copy + mailto link");
     t.ok(!/!/.test(err.textContent), "failure copy has no exclamation marks");
-    t.ok(doc.getElementById("cf-message").value === "TEST message to keep." && doc.getElementById("cf-name").value === "Paul", "500: entries intact");
+    t.ok(doc.getElementById("cf-message").value === "TEST message to keep." && doc.getElementById("cf-name").value === "Claire", "500: entries intact");
     t.ok(!btn.disabled && btn.textContent !== "Sending\u2026", "500: button restored");
     sent.mode = "network";
     click(win, btn); await flush();
@@ -43,7 +43,7 @@ function fillContact(win, doc) {
     t.ok(hp && sent.length === 0, "filled website honeypot: nothing is sent");
     hp.value = "";
     click(win, doc.getElementById("cfSubmit")); await flush();
-    t.ok(sent.length === 1 && sent[0].fields._gotcha === "" && sent[0].fields.page !== undefined && sent[0].fields.subject === "HL Supply \u2014 Contact message from Paul" && sent[0].fields.form_type === "contact", "_gotcha present and empty, subject names the sender, form_type + page sent");
+    t.ok(sent.length === 1 && sent[0].fields._gotcha === "" && sent[0].fields.page !== undefined && sent[0].fields.subject === "HL Supply \u2014 Contact message from Claire" && sent[0].fields.form_type === "contact", "_gotcha present and empty, subject names the sender, form_type + page sent");
   }
   /* quote: failure keeps cart + file; oversize file blocked; success uploads */
   {
@@ -53,8 +53,8 @@ function fillContact(win, doc) {
     click(win, doc.querySelector('[data-add="fairway-golf-cap"]'));
     click(win, [...doc.getElementById("hlToast").querySelectorAll("button")].find((b) => b.textContent === "View Quote"));
     await flush(); // let the hashchange render settle
-    type(win, doc.getElementById("pd-name"), "Paul");
-    type(win, doc.getElementById("pd-email"), "paul@grandriviera.com");
+    type(win, doc.getElementById("pd-name"), "Claire");
+    type(win, doc.getElementById("pd-email"), "claire@grandriviera.com");
     type(win, doc.getElementById("pd-property"), "TEST Property");
     type(win, doc.getElementById("pd-phone"), "+1 212 555 0100");
     const sel = doc.getElementById("pd-propertyType"); sel.value = "Hotel / Resort"; sel.dispatchEvent(new win.Event("input", { bubbles: true }));
@@ -80,8 +80,8 @@ function fillContact(win, doc) {
     sent.mode = "ok";
     click(win, doc.getElementById("btnSubmit")); await flush();
     const s = sent[1];
-    t.ok(q.textContent.includes("Your selections have been sent to your project lead.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "paul@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items) && /Notes: Left panel embroidery/.test(s.fields.Items) && s.fields["Details notes"] === "Spring opening, tone on tone", "quote success: logo uploaded, and line notes plus project notes are in the payload");
-    t.ok(!/Confirmation sent/i.test(q.textContent) && !/Project email/.test(q.textContent) && q.textContent.includes("We'll reply to") && q.textContent.includes("paul@grandriviera.com"), "quote success says we'll reply to the email and does not claim a confirmation was sent");
+    t.ok(q.textContent.includes("Your selections have been sent to your project lead.") && s.files.length === 1 && s.files[0].field === "logo" && s.files[0].name === "logo.svg" && s.fields.email === "claire@grandriviera.com" && /^HL Supply \u2014 Quote HLQ-/.test(s.fields.subject) && !("_subject" in s.fields) && s.fields.form_type === "quote" && /quantity: 300/i.test(s.fields.Items) && /Notes: Left panel embroidery/.test(s.fields.Items) && s.fields["Details notes"] === "Spring opening, tone on tone", "quote success: logo uploaded, and line notes plus project notes are in the payload");
+    t.ok(!/Confirmation sent/i.test(q.textContent) && !/Project email/.test(q.textContent) && q.textContent.includes("We'll reply to") && q.textContent.includes("claire@grandriviera.com"), "quote success says we'll reply to the email and does not claim a confirmation was sent");
   }
   /* limits: never queue a file that would make the submission fail */
   {
@@ -141,7 +141,7 @@ function fillContact(win, doc) {
     const sent = spyFormspree(win);
     click(win, doc.querySelector('[data-bespoke="fairway-golf-cap"]'));
     t.ok(doc.getElementById("bd-website"), "bespoke drawer has the website honeypot");
-    type(win, doc.getElementById("bd-name"), "Paul");
+    type(win, doc.getElementById("bd-name"), "Claire");
     type(win, doc.getElementById("bd-email"), "p@g.com");
     type(win, doc.getElementById("bd-property"), "GR");
     doc.getElementById("bd-website").value = "http://spam.example";

@@ -714,7 +714,7 @@
 
     // ---------------------------------------------------------------
     // THE PET COLLECTION (P-001..P-006) — DRAFT, added 2026-10-21.
-    // Specs pending Paul's sourcing confirmation: adjust materials, features,
+    // Specs pending the owner's sourcing confirmation: adjust materials, features,
     // and MOQs freely once samples are confirmed. All pieces are one-size;
     // no beds, collars, or clothing by design. No catalog photography yet
     // (noImage -> designed tint placeholder); on the photography-day shot list.
