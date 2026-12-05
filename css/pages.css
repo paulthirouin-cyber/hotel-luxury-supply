@@ -151,7 +151,7 @@
 .guide-link p { margin: 0 0 6px; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 19.4px; line-height: 1.4; }
 .guide-link p a { color: var(--navy); border-bottom: 1px solid var(--terracotta-text); }
 .guide-link small { font-size: 13.5px; color: var(--chrome-text); }
-.guide-link small a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
+.guide-link small a { color: var(--navy); border-bottom: 1px solid var(--hairline); text-decoration: none; }
 .pd__guide { font-size: 14px; color: var(--chrome-text); margin-top: 10px; }
 .pd__guide a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
 
@@ -176,9 +176,9 @@
 .guide-body p { margin-bottom: 16px; }
 .guide-body ul, .guide-body ol { margin: 0 0 18px 22px; display: grid; gap: 8px; }
 .guide-body strong { color: var(--navy); font-weight: 500; }
-.guide-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 0.18em; }
-.guide-body a:hover { text-decoration-color: var(--terracotta-text); }
-.guide-body a.term-link { text-decoration-style: dotted; }
+.guide-body a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
+.guide-body a:hover { border-color: var(--terracotta-text); }
+.guide-body a.term-link { border-bottom: 1px dotted var(--chrome); }
 .guide-body .table-wrap { overflow-x: auto; margin: 8px 0 24px; }
 .guide-body .table-wrap:focus-visible {
   outline: 2px solid var(--pool-deep);
@@ -212,6 +212,21 @@
 .glossary-related { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; }
 .glossary-related span { color: var(--chrome-text); letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; align-self: center; }
 .glossary-related a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
+/* The hairline (or the terracotta rule on a guide title) is already the
+   non-color indicator. main p/li a:not(.btn) would otherwise add a second
+   underline; :not(.btn) keeps this ahead of that rule. 1.4.1 */
+main .guide-link p a:not(.btn),
+main .guide-link small a:not(.btn),
+main .pd__guide a:not(.btn),
+main .guide-body a:not(.btn),
+main .glossary-related a:not(.btn),
+main .page-body--legal a:not(.btn),
+main .contact-card__nap a:not(.btn),
+main .catalog-next a:not(.btn),
+main .catalog-grid .qnote a:not(.btn),
+main .catalog-card .page-note a:not(.btn) {
+  text-decoration: none;
+}
 
 /* ---- footer: four columns ---- */
 /* footer grid: owned by styles.css (five divided columns, 2026-12-03) */

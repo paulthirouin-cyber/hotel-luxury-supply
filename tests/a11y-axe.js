@@ -1,17 +1,17 @@
-// axe-core on the built site, plus a headless keyboard pass.
-// Serious and critical violations fail the suite. Screenshots of the focused
-// skip link and the quote error state are written to /opt/cursor/artifacts.
+// Opt-in axe pass: npm run test:a11y
+// Not part of npm test. puppeteer-core and @axe-core/puppeteer are not project
+// dependencies; install them locally if you want this script. Exits 0 with a
+// skip note when those packages or Chrome/Chromium are missing.
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
-const puppeteer = require("puppeteer-core");
-const { AxePuppeteer } = require("@axe-core/puppeteer");
 const { serve } = require("../scripts/serve");
 
 const ROOT = path.join(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
-const OUT = "/opt/cursor/artifacts";
-const PORT = 8791;
-const ORIGIN = "http://127.0.0.1:" + PORT;
+const OUT = process.env.A11Y_OUT_DIR || path.join(os.tmpdir(), "hl-a11y");
+let ORIGIN = "";
+let AxePuppeteer = null;
 
 const PAGES = [
   ["/", "home"],
@@ -32,9 +32,30 @@ const QUOTE_STATE = JSON.stringify({
 function log(msg) { console.log(msg); }
 
 function findChrome() {
-  const list = [process.env.CHROME_PATH, process.env.PUPPETEER_EXECUTABLE_PATH, "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome", "/usr/local/bin/google-chrome"];
-  for (let i = 0; i < list.length; i++) if (list[i] && fs.existsSync(list[i])) return list[i];
-  throw new Error("Chrome not found. Set CHROME_PATH to a Chrome or Chromium binary.");
+  const named = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome"];
+  const fromEnv = [process.env.CHROME_PATH, process.env.PUPPETEER_EXECUTABLE_PATH].filter(Boolean);
+  const fromPath = String(process.env.PATH || "").split(path.delimiter).filter(Boolean).flatMap((dir) => named.map((n) => path.join(dir, n)));
+  const list = fromEnv.concat(fromPath);
+  for (let i = 0; i < list.length; i++) {
+    try { if (list[i] && fs.statSync(list[i]).isFile()) return list[i]; } catch (e) { /* missing */ }
+  }
+  return "";
+}
+
+function loadBrowser() {
+  let puppeteer;
+  let axe;
+  try { puppeteer = require("puppeteer-core"); }
+  catch (e) {
+    console.log("skipped: puppeteer-core is not installed. For the opt-in axe pass: npm install --no-save puppeteer-core @axe-core/puppeteer");
+    return null;
+  }
+  try { axe = require("@axe-core/puppeteer"); }
+  catch (e) {
+    console.log("skipped: @axe-core/puppeteer is not installed. For the opt-in axe pass: npm install --no-save puppeteer-core @axe-core/puppeteer");
+    return null;
+  }
+  return { puppeteer: puppeteer, AxePuppeteer: axe.AxePuppeteer || axe };
 }
 
 async function axePage(browser, url) {
@@ -136,10 +157,19 @@ async function shootQuoteError(page, filename) {
 }
 
 (async () => {
+  const chrome = findChrome();
+  if (!chrome) {
+    console.log("skipped: no Chrome");
+    process.exit(0);
+  }
+  const libs = loadBrowser();
+  if (!libs) process.exit(0);
+  AxePuppeteer = libs.AxePuppeteer;
   fs.mkdirSync(OUT, { recursive: true });
-  const server = await serve(DIST, PORT);
-  const browser = await puppeteer.launch({
-    executablePath: findChrome(),
+  const server = await serve(DIST, 0);
+  ORIGIN = "http://127.0.0.1:" + server.address().port;
+  const browser = await libs.puppeteer.launch({
+    executablePath: chrome,
     headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage"]
   });

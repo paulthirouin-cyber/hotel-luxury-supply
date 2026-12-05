@@ -58,7 +58,7 @@ function described(doc, el) {
     t.ok(el.getAttribute("aria-invalid") === "true" && described(doc, el).length > 8, "quote " + id + " aria-invalid + describedby");
   });
   t.ok(doc.activeElement === doc.getElementById("pd-name"), "quote empty submit focuses the first invalid field");
-  type(win, doc.getElementById("pd-name"), "Paul");
+  type(win, doc.getElementById("pd-name"), "Claire");
   type(win, doc.getElementById("pd-property"), "Grand Riviera");
   type(win, doc.getElementById("pd-email"), "not-an-email");
   click(win, doc.getElementById("btnSubmit"));
@@ -80,9 +80,9 @@ function described(doc, el) {
     t.ok(el.getAttribute("aria-invalid") === "true" && described(doc, el).length > 8, "contact " + id + " aria-invalid + describedby");
   });
   t.ok(doc.activeElement === doc.getElementById("cf-name"), "contact empty submit focuses the first invalid field");
-  type(win, doc.getElementById("cf-name"), "Paul");
+  type(win, doc.getElementById("cf-name"), "Claire");
   type(win, doc.getElementById("cf-message"), "Arrival totes.");
-  type(win, doc.getElementById("cf-email"), "paul-at-hotel");
+  type(win, doc.getElementById("cf-email"), "claire-at-hotel");
   click(win, doc.getElementById("cfSubmit"));
   t.ok(/name@domain\.com/.test(err.textContent), "contact invalid email suggests name@domain.com");
   t.ok(doc.activeElement === doc.getElementById("cf-email") && doc.getElementById("cf-email").getAttribute("aria-invalid") === "true", "contact invalid email is marked and focused");
@@ -164,14 +164,12 @@ t.ok(/scroll-padding-top:\s*110px/.test(read("css/styles.css")), "html scroll-pa
   t.ok(glance && glance.getAttribute("tabindex") === "0", "comparison table is named from the nearest heading");
 }
 
-/* ---------- M6: Poolside and Beach Club on /products/bags/ are chip links ---------- */
+/* ---------- M10: collection names stay inline in the sentence ---------- */
 {
   const bags = new JSDOM(fs.readFileSync(path.join(DIST, "products", "bags", "index.html"), "utf8")).window.document;
-  ["poolside", "beach-club"].forEach((slug) => {
-    const a = bags.querySelector('.col-chip[href="/collections/' + slug + '/"]');
-    t.ok(a && /Poolside|Beach Club/.test(a.textContent), "bags page chip links " + slug);
-  });
-  t.ok(/\.col-chip \{[^}]*min-height:\s*24px/.test(read("css/catalog.css")) && /\.col-chips \{[^}]*gap:\s*8px 12px/.test(read("css/catalog.css")), "collection chips are at least 24px with a gap");
+  const line = bags.querySelector(".guide-link__collections");
+  t.ok(line && /Curated in:\s*Poolside,\s*Beach Club/.test(line.textContent.replace(/\s+/g, " ")) && !line.querySelector(".col-chip"), "bags collection links stay inline, with the comma attached");
+  t.ok(/Curated in:[\s\S]*\./.test(line.textContent), "the curated-in sentence keeps its period");
 }
 
 /* ---------- M7: accessibility statement is WCAG 2.2 AA, partial, with a contact route ---------- */
@@ -181,12 +179,16 @@ t.ok(/scroll-padding-top:\s*110px/.test(read("css/styles.css")), "html scroll-pa
   t.ok(/WCAG 2\.2/.test(text) && /partially conforms/.test(text) && /December 5, 2026/.test(text), "statement names WCAG 2.2, partial conformance, and the review date");
   t.ok(/not a certification/.test(text) && !/WCAG 2\.1/.test(text) && !/certified/i.test(text), "statement does not claim certification or WCAG 2.1");
   t.ok(doc.querySelector('a[href="/contact/"]') && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13022039882"]'), "statement keeps a contact route");
-  t.ok(/not a tagged PDF/.test(text) && doc.querySelector('a[href="/catalog/#catalog-html"]'), "statement points at the HTML catalog and names the PDF limit");
+  t.ok(/not a tagged PDF/.test(text) && doc.querySelector('a[href="/catalog/accessible/"]'), "statement points at the HTML catalog and names the PDF limit");
+  t.ok((doc.body.textContent.match(/Last reviewed December 5, 2026/g) || []).length === 1, "statement has one review date");
+  t.ok(!/Effective January 2026/.test(text) && !/screen reader/i.test(text), "statement does not mix in the legal effective date or claim assistive-technology testing");
 }
 {
-  const doc = new JSDOM(fs.readFileSync(path.join(DIST, "catalog", "index.html"), "utf8")).window.document;
-  t.ok(doc.getElementById("catalog-html") && /HTML alternative/.test(doc.getElementById("catalog-html").textContent), "catalog page includes the HTML alternative");
-  t.ok(doc.querySelectorAll("#catalog-html article").length >= 30, "HTML catalog lists the pieces");
+  const catalog = new JSDOM(fs.readFileSync(path.join(DIST, "catalog", "index.html"), "utf8")).window.document;
+  t.ok(!catalog.getElementById("catalog-html") && catalog.querySelector('a[href="/catalog/accessible/"]'), "catalog download page links to the HTML version and does not embed it");
+  const doc = new JSDOM(fs.readFileSync(path.join(DIST, "catalog", "accessible", "index.html"), "utf8")).window.document;
+  t.ok(doc.getElementById("catalog-html") && doc.querySelectorAll("#catalog-html article").length >= 30, "HTML catalog lists the pieces on its own page");
+  t.ok(/noindex/.test((doc.querySelector('meta[name="robots"]') || {}).content || ""), "HTML catalog is noindex");
   ["350ml-vs-500ml-hotel-bottles", "canvas-vs-woven-leather-tote", "hotel-slipper-materials-compared"].forEach((slug) => {
     const guide = new JSDOM(fs.readFileSync(path.join(DIST, "guides", slug, "index.html"), "utf8")).window.document;
     const empty = [...guide.querySelectorAll("th")].filter((th) => !th.textContent.trim());

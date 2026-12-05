@@ -363,7 +363,7 @@ window.HL_PAGES = (function () {
     return (
       '<section class="catalog-html" id="catalog-html" aria-labelledby="catalogHtmlTitle">' +
       '<h2 id="catalogHtmlTitle">The collection, in HTML</h2>' +
-      "<p>This list is the HTML alternative to the catalog PDF. It carries the same pieces, specifications, minimums and quantity prices. Each name links to the product page, where the photograph sits with the same figures. The PDF is laid out for print and is not a tagged document. If you would rather have this read to you, call <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>.</p>" +
+      "<p>This list is the HTML alternative to the catalog PDF. It carries the same pieces, specifications, minimums and quantity prices. Each name links to the product page, where the photograph sits with the same figures. The PDF is laid out for print and is not a tagged document. Call <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> if you need the list another way.</p>" +
       chapters +
       "</section>"
     );
@@ -405,6 +405,7 @@ window.HL_PAGES = (function () {
       '      <div class="qerror" id="catError" role="alert" hidden></div>' +
       '      <button type="submit" class="btn btn--solid qaction" id="catSubmit">Download the Catalog</button>' +
       '      <p class="qnote">The PDF downloads as soon as your details are sent. A project lead may follow up to see whether a mockup or a quote would help. No newsletter. <a href="' + U("#/privacy") + '">Privacy Policy</a>.</p>' +
+      '      <p class="page-note"><a href="' + U("#/catalog/accessible") + '">Accessible HTML version</a> of this catalog, with the same specifications, minimums and prices.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="catalogSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
@@ -414,8 +415,16 @@ window.HL_PAGES = (function () {
       '      <p class="page-note catalog-next">Have a piece in mind? <a href="' + U("#/quote") + '">Build a quote</a> or <a href="' + U("#/contact") + '">talk to a project lead</a>.</p>' +
       "    </div>" +
       "  </section>" +
-      "</div>" +
-      catalogAltHTML()
+      "</div>"
+    );
+  }
+
+  function catalogAccessibleHTML() {
+    return (
+      crumbs("Accessible catalog") +
+      hero("Hotel Luxury Supply / The Collection", "The catalog, in HTML.",
+        "Every piece in the collection, with its specifications, minimum order and quantity prices. This is the HTML alternative to the print PDF.") +
+      '<div class="page-body">' + catalogAltHTML() + "</div>"
     );
   }
 
@@ -682,7 +691,7 @@ window.HL_PAGES = (function () {
     "accessibility": {
       "h1": "Accessibility Statement",
       "lede": "How we aim to meet WCAG 2.2 Level AA, and how to tell us when something gets in the way.",
-      "intro": "<p>Last reviewed December 5, 2026.</p>",
+      "intro": "",
       "sections": [
         [
           "Our Commitment",
@@ -698,7 +707,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "Known limitations",
-          "<p>These are why the status above is partial.</p><ul><li><strong>Catalog PDF.</strong> The downloadable catalog is laid out for print. It is not a tagged PDF, so a screen reader cannot follow its headings or read its photographs. The same pieces, specifications, minimum orders and quantity prices are in <a href=\"" + (U("#/catalog").charAt(0) === "/" ? U("#/catalog") + "#catalog-html" : U("#/catalog")) + "\">the HTML list on the catalog page</a> and on each product page. Call or email us if you would rather have them read to you.</li><li><strong>Coverage.</strong> We have checked representative pages with automated tools and a keyboard, including the homepage, quote, contact, bespoke, a category, a product, a guide and this statement. That is not a pass with every screen reader on every URL, and we have not commissioned a third-party audit.</li></ul>"
+          "<p>These are why the status above is partial.</p><ul><li><strong>Catalog PDF.</strong> The downloadable catalog is laid out for print and is not a tagged PDF. The same pieces, specifications, minimum orders and quantity prices are in the <a href=\"" + U("#/catalog/accessible") + "\">accessible HTML version</a> and on each product page. Call <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> if you need them another way.</li><li><strong>Coverage.</strong> Representative pages were checked with automated tools and a keyboard: the homepage, quote, contact, bespoke, a category, a product, a guide and this statement. This is not a third-party audit, and it is not a claim that every page fully conforms.</li></ul>"
         ],
         [
           "Feedback",
@@ -706,7 +715,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "How we check",
-          "<p>We review the site ourselves: automated checks, keyboard passes on the main paths, contrast checks against the brand palette, and the notes people send us. Last reviewed December 5, 2026.</p>"
+          "<p>We review the site ourselves: automated checks, keyboard passes on the main paths, contrast checks against the brand palette, and the notes people send us.</p>"
         ]
       ]
     },
@@ -754,7 +763,7 @@ window.HL_PAGES = (function () {
       crumbs(PAGES[key].crumb) +
       hero("HL Supply / Legal", pg.h1, pg.lede) +
       '<div class="page-body page-body--legal">' +
-      '<p class="page-note">' + LEGAL_EFFECTIVE + "</p>" +
+      '<p class="page-note">' + (key === "accessibility" ? "Last reviewed December 5, 2026" : LEGAL_EFFECTIVE) + "</p>" +
       (pg.intro || "") +
       body +
       "</div>"
@@ -801,6 +810,15 @@ window.HL_PAGES = (function () {
       crumb: "Catalog",
       render: catalogHTML,
       bind: bindCatalog
+    },
+    "catalog-accessible": {
+      path: "/catalog/accessible/",
+      title: "Accessible HTML Catalog | HL Supply",
+      description: "The Hotel Luxury Supply catalog in HTML: specifications, minimum orders and quantity prices for every piece, without the print PDF.",
+      schemaType: "WebPage",
+      crumb: "Accessible catalog",
+      noindex: true,
+      render: catalogAccessibleHTML
     },
     privacy: {
       path: "/privacy/",

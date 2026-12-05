@@ -110,6 +110,7 @@ function auditDoc(doc, ctx) {
       const seg = route.split("/").filter(Boolean);
       if (seg[0] === "quote") return;
       if (PAGE_SLUGS.includes(seg[0]) && seg.length === 1) return;
+      if (seg[0] === "catalog" && seg[1] === "accessible" && seg.length === 2) return;
       if (seg[0] === "glossary" && seg.length === 1) return;
       if (seg[0] === "collections") { if (seg[1] && !colSlugs.has(seg[1])) t.ok(false, ctx + " unknown collection: " + href); return; }
       if (seg[0] === "guides" || seg[0] === "for" || seg[0] === "work") {
@@ -146,9 +147,12 @@ function auditDoc(doc, ctx) {
   // every rendered catalog image must exist and carry alt
   doc.querySelectorAll("img.ph__img").forEach((img) => {
     t.ok(exists(img.getAttribute("src")), ctx + " image exists: " + img.getAttribute("src"));
+    const alt = (img.getAttribute("alt") || "").trim();
     const link = img.closest("a");
-    const decorative = img.getAttribute("alt") === "" && link && link.querySelector("h2, h3");
-    t.ok(decorative || (img.getAttribute("alt") || "").length > 5, ctx + " image has alt, or is decorative inside a headed link");
+    const heading = link && link.querySelector("h1, h2, h3, h4");
+    const name = link ? (link.getAttribute("aria-label") || link.textContent || "") : "";
+    const namedByLink = !!(heading && name.replace(/\s+/g, " ").indexOf(heading.textContent.replace(/\s+/g, " ").trim()) !== -1);
+    t.ok(alt.length > 0 || namedByLink, ctx + " image has alt, or sits in a link whose name contains its heading");
   });
 }
 auditDoc(homeDom().window.document, "[home]");

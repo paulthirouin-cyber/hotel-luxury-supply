@@ -50,10 +50,9 @@
   }
 
   function colLinksHTML(cols) {
-    return '<span class="col-chips">' + cols.map(function (c, i) {
-      return (i ? '<span class="col-chip__sep" aria-hidden="true">,</span>' : "") +
-        '<a class="col-chip" href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
-    }).join("") + "</span>";
+    return cols.map(function (c) {
+      return '<a href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
+    }).join(", ");
   }
 
   function colBySlug(slug) {
@@ -68,10 +67,9 @@
   }
 
   function colLinksHTML(cols) {
-    return '<span class="col-chips">' + cols.map(function (c, i) {
-      return (i ? '<span class="col-chip__sep" aria-hidden="true">,</span>' : "") +
-        '<a class="col-chip" href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
-    }).join("") + "</span>";
+    return cols.map(function (c) {
+      return '<a href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
+    }).join(", ");
   }
 
   /* ---------------- toast ---------------- */
@@ -904,6 +902,14 @@
     if (window.HL_PAGES && (seg[0] === "guides" || seg[0] === "glossary" || seg[0] === "for" || seg[0] === "work")) {
       showView("viewPage");
       window.HL_PAGES.__renderContent(seg, document.getElementById("pageMount"));
+      scrollTop();
+      return;
+    }
+
+    if (seg[0] === "catalog" && seg[1] === "accessible" && window.HL_PAGES && window.HL_PAGES["catalog-accessible"]) {
+      showView("viewPage");
+      if (!STATIC) document.title = window.HL_PAGES["catalog-accessible"].title;
+      if (!prerendered("viewPage")) window.HL_PAGES.__render("catalog-accessible", document.getElementById("pageMount"));
       scrollTop();
       return;
     }
