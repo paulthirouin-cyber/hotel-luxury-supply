@@ -84,7 +84,7 @@
 
     "/products/bags/atelier-woven-tote/": {
       title: "Atelier Hand-Woven Vegan Leather Tote | Hotel Luxury Supply",
-      description: "The Atelier: a 20-inch hand-woven vegan leather tote, custom-colored, with your logo screen-printed on a patch, for boutique retail and VIP gifts. MOQ 200.",
+      description: "The Atelier: a 20-inch hand-woven vegan leather tote, custom-colored, with a screen-printed logo patch, for boutique retail and VIP gifts. MOQ 200.",
       h1: "The Atelier Hand-Woven Vegan Leather Tote",
       inCopy: "The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} places this woven piece beside the canvas styles. The {collection:beach-club|beach club collection} is the canvas side of that brief, with {category:flip-flops|custom hotel flip-flops} for the sand and {category:accessories|hotel guest accessories} for the deck."
     },

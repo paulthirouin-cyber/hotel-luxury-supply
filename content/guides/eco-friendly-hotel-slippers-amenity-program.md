@@ -104,7 +104,7 @@ The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan 
 
 | The Atelier | 200 bags | 500 bags | 1,000 bags |
 |---|---|---|---|
-| Tier prices include your logo | $69.99 | $60.99 | $58.99 |
+| Tier prices include your branded patch | $69.99 | $60.99 | $58.99 |
 
 Above 1,000 bags, the Atelier is quoted on request. It takes about 60 days after proof approval.
 

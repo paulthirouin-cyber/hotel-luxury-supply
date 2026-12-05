@@ -239,11 +239,13 @@ window.HLPricing = (function () {
   /**
    * The price-ladder line.
    * One of embroidered, laser-etched, or debossed is "the {method} logo."
-   * Screen-printed canvas totes, the Atelier's patch, flip-flops, molded or
-   * sand-print marks, and any other method stay "your logo."
-   * Embroidery on request, and debossing into the Atelier's patch, are not priced.
+   * The Atelier's ladder line is its branded patch. Screen-printed canvas
+   * totes, flip-flops, molded or sand-print marks, and any other method
+   * stay "your logo." Embroidery on request, and debossing into the
+   * Atelier's patch, are not given a separate price.
    */
   function logoIncludedSentence(product) {
+    if (product && product.slug === "atelier-woven-tote") return "Tier prices include your branded patch.";
     var items = (product && product.customization) || [];
     var methods = [];
     function add(method) {

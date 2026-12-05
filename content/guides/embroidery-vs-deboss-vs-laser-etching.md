@@ -8,7 +8,7 @@ products: regent-classic-cap, concierge-valet-tray, marquis-bottle, cloud-fleece
 published: 2026-10-20
 updated: 2026-12-05
 summary: How the three logo methods work, what each suits, and which materials and products call for which.
-answer: Embroidery stitches a logo into fabric, debossing presses it into leather, and laser etching engraves it into metal, acetate, wood, or coated surfaces. Hotel Luxury Supply uses a screen-printed logo on canvas totes, with embroidery available on request; the Atelier's patch is screen-printed, with debossing on request; embroidery on hats, slippers, and the sleep mask; debossing on leather goods; and laser etching on bottles, sunglasses, umbrellas, lens cloths, and yoga mats. The material decides the method.
+answer: Embroidery stitches a logo into fabric, debossing presses it into leather, and laser etching engraves it into metal, acetate, wood, or coated surfaces. Hotel Luxury Supply uses a screen-printed logo on canvas totes, with embroidery available on request; the Atelier carries your brand on a screen-printed patch, with debossing on request; embroidery on hats, slippers, and the sleep mask; debossing on leather goods; and laser etching on bottles, sunglasses, umbrellas, lens cloths, and yoga mats. The material decides the method.
 ---
 
 # Embroidery vs Debossing vs Laser Etching: Which Logo Method for Hotel Products?
@@ -55,11 +55,11 @@ Laser etching uses a focused beam to remove or mark the top layer of a surface, 
 
 ## How to choose
 
-In practice the material usually guides the method. Canvas totes are screen-printed, with embroidery on request; caps, slippers and the sleep mask are embroidered; the Atelier's patch is screen-printed, with debossing on request; leather goods are debossed; hard surfaces are etched. The decisions left to the buyer are about expression rather than method:
+In practice the material usually guides the method. Canvas totes are screen-printed, with embroidery on request; caps, slippers and the sleep mask are embroidered; the Atelier carries your brand on a screen-printed patch, with debossing on request; leather goods are debossed; hard surfaces are etched. The decisions left to the buyer are about expression rather than method:
 
 1. **How loud should the mark be?** Tone-on-tone thread, a blind deboss, and a small etch are the quiet options. Contrast thread, a foil deboss on a bespoke piece, and a large etch on a light body are the loud ones.
 2. **How detailed is the logo?** Etching holds the most detail; embroidery the least on textured fabrics. If the master logo is intricate, prepare a simplified version for stitched products and use the full version where it is etched.
-3. **Is the product used hard?** All three are permanent. Canvas totes are screen-printed, with embroidery on request; the Atelier's patch is screen-printed, with debossing on request. Flip-flop footbeds and the Canvas style's all-over print are printed as well.
+3. **Is the product used hard?** All three are permanent. Canvas totes are screen-printed, with embroidery on request; the Atelier carries your brand on a screen-printed patch, with debossing on request. Flip-flop footbeds and the Canvas style's all-over print are printed as well.
 
 ## Artwork that works for all three
 
@@ -73,7 +73,7 @@ All three are permanent: embroidery is stitched into the fabric, a deboss is pre
 
 ### Can a logo be embroidered on leather or etched on fabric?
 
-The catalog pairs method with material: canvas totes are screen-printed, with embroidery on request; caps, slippers and the sleep mask are embroidered; the Atelier's patch is screen-printed, with debossing on request; leather goods are debossed; hard surfaces are etched. Other combinations can be explored as bespoke requests, evaluated against feasibility and quantity.
+The catalog pairs method with material: canvas totes are screen-printed, with embroidery on request; caps, slippers and the sleep mask are embroidered; the Atelier carries your brand on a screen-printed patch, with debossing on request; leather goods are debossed; hard surfaces are etched. Other combinations can be explored as bespoke requests, evaluated against feasibility and quantity.
 
 ### Why does my logo look simplified on the mockup?
 

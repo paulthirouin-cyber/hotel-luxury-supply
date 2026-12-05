@@ -18,7 +18,7 @@ answer: Buying a spa slipper program means choosing a closed-toe style and a qua
 | Slipper styles | Four closed-toe styles: terry fleece, waffle weave, ribbed knit, natural fiber |
 | Published slipper prices | $2.65 to $3.10 a pair at 1,000 pairs, including the embroidered logo; $1.95 to $2.40 a pair at 5,000+ pairs |
 | Pieces that pair with them | Bags, sleep mask, yoga mat, bottles, lens cloth, leather suite pieces, flip-flops |
-| Logo methods | Embroidery on slippers and the mask; screen printing on canvas totes (tier prices include your logo; embroidery is available on request); the Atelier's patch is screen-printed, with debossing on request (tier prices include your logo); laser etching on bottles and the mat; debossing on leather pieces |
+| Logo methods | Embroidery on slippers and the mask; screen printing on canvas totes (tier prices include your logo; embroidery is available on request); the Atelier carries your brand on a screen-printed patch, with debossing on request (tier prices include your branded patch); laser etching on bottles and the mat; debossing on leather pieces |
 | Colors | Any custom color, matched across materials on one proof |
 | Lead time | Typically 20 to 30 days after proof approval; about 60 days for the woven Atelier tote |
 
@@ -133,7 +133,7 @@ A project lead shows the tiers for each piece side by side before anything is co
 The [spa and wellness program page](for:spa-wellness) covers the one-palette, tone-on-tone approach for a commercial program. When you specify the set, three decisions keep the slipper and its companions together:
 
 - Share Pantone references for the base color and the thread. Every piece is produced in any custom color, and the proof shows the color on each material. Expect very slight variation between materials and dye lots.
-- Let the material decide the method: embroidery on slippers and the mask; screen printing on canvas totes; the Atelier's patch is screen-printed, with debossing on request; laser etching on bottles and the yoga mat; debossing on leather suite pieces. Our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains why.
+- Let the material decide the method: embroidery on slippers and the mask; screen printing on canvas totes; the Atelier carries your brand on a screen-printed patch, with debossing on request; laser etching on bottles and the yoga mat; debossing on leather suite pieces. Our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains why.
 - Keep the slipper’s thread quiet. Tone-on-tone embroidery is the usual choice for a spa. Terry and waffle soften fine lines, so a wordmark or simplified mark stitches more cleanly than a detailed emblem. Supply vector artwork.
 
 A mockup and a proof come before anything is produced, for every piece in the set. Published tier prices include the logo as each live product page states it: embroidery, screen printing on canvas totes, your logo on the Atelier, laser etching, debossing or, on the Essential Flip Flop, a printed footbed mark.

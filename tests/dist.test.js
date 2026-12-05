@@ -210,10 +210,11 @@ for (const c of CATS) {
     t.ok(!card.textContent.includes("Request a quote"), p.slug + ": priced card does not fall back to a quote");
   });
 }
-/* Embroidered, laser-etched, and debossed name the method. Screen print,
-   the Atelier's patch, embroidery on request, print, molding, and anything
-   else stay "your logo." */
+/* Embroidered, laser-etched, and debossed name the method. The Atelier's
+   ladder line is its branded patch. Screen print, embroidery on request,
+   print, molding, and anything else stay "your logo." */
 function logoSentenceFromData(p) {
+  if (p.slug === "atelier-woven-tote") return "Tier prices include your branded patch.";
   const items = p.customization || [];
   const methods = [];
   const add = (m) => { if (!methods.includes(m)) methods.push(m); };
@@ -263,7 +264,7 @@ for (const p of PRODS) {
     "envoy-accent-tote": "Tier prices include your logo.",
     "petite-mini-tote": "Tier prices include your logo.",
     "nomad-drawstring-tote": "Tier prices include your logo.",
-    "atelier-woven-tote": "Tier prices include your logo."
+    "atelier-woven-tote": "Tier prices include your branded patch."
   };
   Object.entries(pinned).forEach(([slug, sentence]) => t.ok(by[slug] === sentence, slug + ": decoration method from customization is " + sentence));
 }
@@ -1696,7 +1697,7 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   const bags = PRODS.filter((p) => p.category === "bags");
   const atelier = bags.find((p) => p.slug === "atelier-woven-tote");
   const canvas = bags.filter((p) => p.slug !== "atelier-woven-tote");
-  t.ok(atelier && atelier.customization.indexOf("Screen-printed logo on a patch") !== -1 && atelier.customization.indexOf("Debossing on request") !== -1 && logoSentenceFromData(atelier) === "Tier prices include your logo.", "atelier ladder line is exactly Tier prices include your logo.");
+  t.ok(atelier && atelier.customization.indexOf("Screen-printed branded patch") !== -1 && atelier.customization.indexOf("Debossing on request") !== -1 && logoSentenceFromData(atelier) === "Tier prices include your branded patch.", "atelier ladder line is exactly Tier prices include your branded patch.");
   canvas.forEach((p) => {
     t.ok(p.customization.indexOf("Screen-printed logo") !== -1 && p.customization.indexOf("Embroidery on request") !== -1 && !p.customization.some((s) => /embroidered logo/i.test(s)), p.slug + ": screen-printed by default, embroidery on request, not priced");
     t.ok(logoSentenceFromData(p) === "Tier prices include your logo.", p.slug + ": ladder line is Tier prices include your logo.");
@@ -1733,14 +1734,14 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     });
   });
   const methodsHtml = fs.readFileSync(distFile("/guides/embroidery-vs-deboss-vs-laser-etching/"), "utf8");
-  t.ok(/screen-printed logo on canvas totes/i.test(methodsHtml) && /the Atelier's patch is screen-printed, with debossing on request/i.test(methodsHtml), "methods guide names screen print and the Atelier patch");
+  t.ok(/screen-printed logo on canvas totes/i.test(methodsHtml) && /the Atelier carries your brand on a screen-printed patch, with debossing on request/i.test(methodsHtml), "methods guide names screen print and the Atelier patch");
   t.ok(!/uses embroidery on bags/i.test(methodsHtml) && !/cotton canvas of/i.test(methodsHtml), "methods guide does not treat canvas totes as embroidered by default");
   const pdfText = pdfPlainText(fs.readFileSync(path.join(DIST, "downloads", "hotel-luxury-supply-catalog.pdf")));
-  t.ok(pdfText.includes("Screen-printed patch") && pdfText.includes("Debossing on request") && pdfText.includes("Screen-printed logo") && pdfText.includes("Canvas totes may be embroidered on request."), "catalog PDF names the screen print, the on-request embroidery, and the Atelier patch");
+  t.ok(pdfText.includes("Branded patch") && pdfText.includes("Debossing on request") && pdfText.includes("Screen-printed logo") && pdfText.includes("Canvas totes may be embroidered on request."), "catalog PDF names the screen print, the on-request embroidery, and the Atelier patch");
   t.ok(!/includes the embroidered logo|embroidery is the standard finish|Textiles: totes, hats/i.test(pdfText), "catalog PDF does not price embroidery or call it the tote standard");
   bags.forEach((p) => t.ok(!/embroid/i.test(p.description) || /on request/i.test(p.description), p.slug + " PDF source description does not embroider the logo by default"));
   const llms = readDist("llms.txt");
-  t.ok(llms.includes("Screen-printed logo") && llms.includes("Screen-printed logo on a patch") && llms.includes("Debossing on request") && llms.includes("Embroidery on request"), "llms.txt follows the tote customization fields");
+  t.ok(llms.includes("Screen-printed logo") && llms.includes("Screen-printed branded patch") && llms.includes("Debossing on request") && llms.includes("Embroidery on request"), "llms.txt follows the tote customization fields");
   bags.forEach((p) => {
     const line = llms.split("\n").find((l) => l.includes("/products/bags/" + p.slug + "/"));
     t.ok(line && !/embroidered logo/i.test(line), "llms.txt " + p.slug + " does not list an embroidered logo");
