@@ -255,11 +255,14 @@ const t = harness("BLOG SUITE");
 
   /* ---------- unpublished journal links are text, and preview-all renders the ten notes ---------- */
   {
-    let threwMain = false, threwUnset = false, threwProd = false;
+    let threwMain = false, threwMainCase = false, threwMaster = false, threwProduction = false, threwUnset = false, threwProd = false;
     try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "main" }); } catch (e) { threwMain = /preview branch/.test(e.message); }
+    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "Main" }); } catch (e) { threwMainCase = /preview branch/.test(e.message); }
+    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "master" }); } catch (e) { threwMaster = /preview branch/.test(e.message); }
+    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "production" }); } catch (e) { threwProduction = /preview branch/.test(e.message); }
     try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1" }); } catch (e) { threwUnset = /preview branch/.test(e.message); }
     try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev", NODE_ENV: "production" }); } catch (e) { threwProd = /preview branch/.test(e.message); }
-    t.ok(threwMain && threwUnset && threwProd && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL only runs for a named preview branch");
+    t.ok(threwMain && threwMainCase && threwMaster && threwProduction && threwUnset && threwProd && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL only runs for a named preview branch");
     const live = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z") });
     const all = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z"), previewAll: true });
     t.ok(live.length === 0, "on December 5 none of the ten notes is released");
@@ -283,6 +286,7 @@ const t = harness("BLOG SUITE");
     const html = blog.unwrapUnpublished('<p>Read the <a href="/journal/later-note/">later note</a> and the <a href="/products/bags/signature-tote/">tote</a>.</p>', new Set(), new Set(["later-note"]));
     t.ok(html === '<p>Read the later note and the <a href="/products/bags/signature-tote/">tote</a>.</p>', "an unpublished journal link is plain text and other links stay");
     t.ok(blog.unwrapUnpublished('<a href="/journal/later-note">later note</a>', new Set(), new Set(["later-note"])) === "later note", "a future note link without a trailing slash is removed");
+    t.ok(blog.unwrapUnpublished('<a href="/Journal/later-note/">later note</a>', new Set(), new Set(["later-note"])) === "later note", "a future note link is matched after the href is lowercased");
     let unknown = false;
     try { blog.unwrapUnpublished('<a href="/journal/not-a-note/">x</a>', new Set(), new Set(["later-note"])); } catch (e) { unknown = /unknown journal link/.test(e.message); }
     t.ok(unknown, "a journal link to a slug that is not a note fails");
