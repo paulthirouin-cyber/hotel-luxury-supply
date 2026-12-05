@@ -193,6 +193,15 @@ t.ok(/scroll-padding-top:\s*110px/.test(read("css/styles.css")), "html scroll-pa
   const doc = new JSDOM(fs.readFileSync(path.join(DIST, "catalog", "accessible", "index.html"), "utf8")).window.document;
   t.ok(doc.getElementById("catalog-html") && doc.querySelectorAll("#catalog-html article").length >= 30, "HTML catalog lists the pieces on its own page");
   t.ok(/noindex/.test((doc.querySelector('meta[name="robots"]') || {}).content || ""), "HTML catalog is noindex");
+  function piece(name) {
+    return [...doc.querySelectorAll("#catalog-html article")].find((a) => (a.querySelector("h4") || {}).textContent && a.querySelector("h4").textContent.indexOf(name) !== -1);
+  }
+  const atelier = piece("Atelier");
+  const sovereign = piece("Sovereign");
+  const slipper = piece("Cloud Fleece");
+  t.ok(atelier && /1,000 at \$58\.99/.test(atelier.textContent) && /Quoted on request/.test(atelier.textContent) && !/1,000\+/.test(atelier.textContent), "Atelier HTML ladder closes at 1,000 and quotes above it");
+  t.ok(sovereign && /1,000 at \$17\.99/.test(sovereign.textContent) && /Quoted on request/.test(sovereign.textContent) && !/1,000\+/.test(sovereign.textContent), "Sovereign HTML ladder closes at 1,000 and quotes above it");
+  t.ok(slipper && /5,000\+ at \$1\.95/.test(slipper.textContent) && !/Quoted on request/.test(slipper.textContent), "other products keep the open top tier");
   ["350ml-vs-500ml-hotel-bottles", "canvas-vs-woven-leather-tote", "hotel-slipper-materials-compared"].forEach((slug) => {
     const guide = new JSDOM(fs.readFileSync(path.join(DIST, "guides", slug, "index.html"), "utf8")).window.document;
     const empty = [...guide.querySelectorAll("th")].filter((th) => !th.textContent.trim());

@@ -344,11 +344,18 @@ window.HL_PAGES = (function () {
         var specs = (p.specifications || []).map(function (s) {
           return "<li><strong>" + esc(s.label) + ":</strong> " + esc(s.value) + "</li>";
         }).join("");
-        var tiers = (p.tiers || []).map(function (tier) {
+        // B-002 (Atelier) and B-004 (Sovereign) stop at the last published tier.
+        // quoteAboveMax on the product decides when that flag is on the data.
+        var closed = p && Object.prototype.hasOwnProperty.call(p, "quoteAboveMax")
+          ? !!p.quoteAboveMax
+          : p.id === "B-002" || p.id === "B-004";
+        var tiers = (p.tiers || []).map(function (tier, i, all) {
           var qty = P ? P.formatQty(tier.qty) : String(tier.qty);
           var price = P ? P.formatUnit(tier.price) : String(tier.price);
-          return qty + "+ at " + price;
+          var open = !(closed && i === all.length - 1);
+          return qty + (open ? "+" : "") + " at " + price;
         }).join("; ");
+        if (closed && (p.tiers || []).length) tiers += "; Quoted on request";
         return (
           "<article>" +
           '<h4><a href="' + U("#/products/" + p.category + "/" + p.slug) + '">' + esc(p.name) + "</a></h4>" +
