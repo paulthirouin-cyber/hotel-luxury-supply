@@ -200,7 +200,10 @@ function productLd(meta, p, cat) {
       moq ? { "@type": "PropertyValue", name: "Minimum order quantity", value: moq, unitText: p.unitLabel } : null,
       { "@type": "PropertyValue", name: "Customization", value: (p.customization || []).join(", ") },
       spec("Dimensions") ? { "@type": "PropertyValue", name: "Dimensions", value: spec("Dimensions") } : null,
-      leadTimeProperty(p)
+      leadTimeProperty(p),
+      p.quoteAboveMax && p.tiers && p.tiers.length
+        ? { "@type": "PropertyValue", name: "Pricing above the last published tier", value: "Above " + Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US") + ": quoted on request" }
+        : null
     ].filter(Boolean)
   };
   const offer = aggregateOffer(p);
@@ -353,9 +356,9 @@ function llmsTxt(CATS, PRODS, extra) {
     "",
     "## Key facts",
     "",
-    "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), custom packaging, bespoke dimensions and materials.",
+    "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), bespoke dimensions and materials.",
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item.",
-    "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
+    "- Each product lists per-piece prices by quantity tier, and the published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price (350 units are priced at the 200 rate). Where the first published tier sits above the minimum, quantities in that gap are confirmed with the quote. The Sovereign and the Atelier are quoted on request above 1,000 units.",
     "- Lead time: most orders typically take 20 to 30 days; woven totes take about 60 days. Production starts after proof approval.",
     "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882 · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806",
     "",
@@ -386,7 +389,10 @@ function llmsTxt(CATS, PRODS, extra) {
     lines.push(`## ${c.name}`, "", `- [${c.name} category](${SITE}/products/${c.slug}/): ${c.catalogSubtitle || c.line}`);
     for (const p of byCat(c.slug)) {
       const moq = p.moq != null ? p.moq : p.tiers[0].qty;
-      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}`);
+      const above = p.quoteAboveMax && p.tiers && p.tiers.length
+        ? ` Above ${Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US")}: quoted on request.`
+        : "";
+      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}${above}`);
     }
     lines.push("");
   }

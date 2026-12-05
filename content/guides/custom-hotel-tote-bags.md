@@ -73,7 +73,7 @@ For a different logo treatment, such as a woven label, a leather patch, or a pri
 
 ## Minimums, tiers, and how pricing works
 
-Every tote style starts at **200 units**. Quantity tiers and unit prices are on each product page; canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the woven Atelier has its own ladder at 200, 500, and 1,000. The unit price applies to the highest tier an order qualifies for, so 480 canvas bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+Every tote style starts at **200 units**. Quantity tiers and per-piece prices are on each product page, and the published price includes the embroidered logo. Canvas styles other than the Sovereign break at 200, 500, 1,000, 2,500, and 5,000. The Sovereign and the Atelier are tiered at 200, 500, and 1,000; quantities above 1,000 are quoted on request. A quantity between two tiers takes the lower tier's per-piece price, so 480 canvas bags are priced at the 200-unit rate and 500 bags at the 500-unit rate. Final pricing is confirmed at quote review. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
 
 ## Timelines
 
@@ -84,13 +84,13 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Embroidery digitized, placement and thread colors approved | Confirmed with the quote |
 | Production | Cutting, sewing, embroidery, quality review | typically 20 to 30 days; woven totes about 60 days |
-| Delivery | Individually wrapped, with custom gift packaging if specified | Transit quoted per destination |
+| Delivery | Individually wrapped | Transit quoted per destination |
 
 Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
 
 ## Packaging and presentation
 
-Totes ship individually wrapped. Custom gift packaging is available on every style and is where an amenity program earns its presentation: a tissue-lined box for a VIP arrival, a branded pouch for a retail sale, a printed card explaining the material. The Petite Mini Tote is itself the packaging in many arrival programs, holding smaller amenities from the accessories collection.
+Totes ship individually wrapped. The Petite Mini Tote holds smaller amenities from the accessories collection in many arrival programs.
 
 ## Retail versus amenity: two briefs, one bag
 
@@ -108,7 +108,7 @@ The catalog is a starting point, not a limit. Most tote projects begin with one 
 
 ### What is the minimum order for custom hotel tote bags?
 
-Every Hotel Luxury Supply tote style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
+Every Hotel Luxury Supply tote style starts at 200 units. Per-piece tiers are on each product page and include the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed at quote review.
 
 ### How long do custom totes take to produce?
 

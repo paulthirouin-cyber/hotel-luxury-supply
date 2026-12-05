@@ -23,6 +23,11 @@ window.HLQuotePage = (function () {
   var PROPERTY_TYPES = ["Hotel / Resort", "Private Club", "Golf Property", "Beach Club",
     "Spa / Wellness", "Destination Event", "Corporate Retreat", "Other"];
 
+  function aboveNoteHTML(product) {
+    var note = P.aboveMaxNote(product);
+    return note ? ' <span class="qline__above">' + esc(note) + "</span>" : "";
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -104,7 +109,7 @@ window.HLQuotePage = (function () {
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
       (res.belowMOQ || !res.tier ? "" :
-      "      <div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
+      "      <div><dt>Active tier</dt><dd>" + P.activeTierLabel(p, res.tier) + " " + esc(p.unitLabel) + aboveNoteHTML(p) + "</dd></div>" +
       "      <div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>") +
       "    </dl>" +
       '    <div class="qline__edit">' +
@@ -144,11 +149,10 @@ window.HLQuotePage = (function () {
       '  <dl class="qsum">' +
       '    <div><dt>Product subtotal</dt><dd id="qsumSubtotal">' + summaryText() + "</dd></div>" +
       "    <div><dt>Customization review</dt><dd>Pending</dd></div>" +
-      "    <div><dt>Setup fees</dt><dd>Pending review</dd></div>" +
       "    <div><dt>Shipping</dt><dd>Calculated after review</dd></div>" +
       '    <div class="qsum__total"><dt>Estimated total</dt><dd id="qsumTotal">' + summaryText() + "</dd></div>" +
       "  </dl>" +
-      '  <p class="qnote">Final quote is confirmed after artwork, customization, shipping, and production review.</p>' +
+      '  <p class="qnote">Final pricing is confirmed at quote review.</p>' +
       "</section>"
     );
   }
@@ -310,7 +314,8 @@ window.HLQuotePage = (function () {
         category: catName(p.category),
         quantity: P.formatQty(item.quantity),
         unitLabel: p.unitLabel,
-        tierQty: res.tier ? P.formatQty(res.tier.qty) : P.formatQty(res.moq),
+        tierQty: res.tier ? P.activeTierLabel(p, res.tier) : P.formatQty(res.moq),
+        aboveNote: P.aboveMaxNote(p),
         unitPrice: L.unitPrice,
         lineTotal: L.lineTotal,
         customization: p.customization.join(", "),
@@ -695,7 +700,7 @@ window.HLQuotePage = (function () {
         "<div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
         "<div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
         (res.belowMOQ || !res.tier ? "" :
-        "<div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
+        "<div><dt>Active tier</dt><dd>" + P.activeTierLabel(p, res.tier) + " " + esc(p.unitLabel) + aboveNoteHTML(p) + "</dd></div>" +
         "<div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>");
     }
   }
@@ -722,7 +727,7 @@ window.HLQuotePage = (function () {
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
       "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
-      '  <p class="qhead__note">Instant quotes are preliminary. Final pricing is confirmed after artwork, customization, shipping, and production review.</p>' +
+      '  <p class="qhead__note">Instant quotes are preliminary and list per-piece prices. The published price includes the logo. Final pricing is confirmed at quote review.</p>' +
       "</header>" +
       '<div class="qgrid">' +
       '  <div class="qgrid__lines" aria-label="Project Selections">' +
@@ -736,7 +741,7 @@ window.HLQuotePage = (function () {
       uploadHTML() +
       "  </aside>" +
       "</div>" +
-      '<p class="qnote qnote--foot">Final pricing is confirmed after artwork and production review.</p>';
+      '<p class="qnote qnote--foot">Published prices are per piece and include the logo. Final pricing is confirmed at quote review.</p>';
 
     renderFileList();
     paintSummary();

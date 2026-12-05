@@ -41,7 +41,7 @@ A bottle in the treatment suite is usually 350 ml, slim and carafe-like; a bottl
 
 ## Quantities and tiers
 
-The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Quantity tiers are on each product page and confirmed at quote review. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; a project lead shows the tiers side by side before anything is confirmed.
+The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Per-piece tiers are on each product page and include the logo. A quantity between two tiers takes the lower tier's per-piece price. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; a project lead shows the tiers side by side before anything is confirmed.
 
 ## Timeline
 
@@ -49,7 +49,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. For retreats and VIP wellness packages, custom gift packaging turns the mask, lens cloth, and a mini tote into a welcome set; the Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
+Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. The Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
 
 ## Beyond the catalog
 

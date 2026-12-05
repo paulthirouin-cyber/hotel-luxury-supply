@@ -433,7 +433,11 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers.map((tier) => tier.qty + ":" + tier.price).join() === "100:14.5,250:13.25,500:12.25,1000:11.25", "valet tray stops at 1,000");
   t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
   t.ok(prodBy["hideaway-tissue-box-cover"].tiers.map((tier) => tier.price).join() === "59,52,45,39" && prodBy["vanity-bathroom-box"].tiers.map((tier) => tier.price).join() === "65,57,49,43", "tissue cover and vanity box ladders");
-  t.ok(prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella has a 200 tier at $23.75");
+  t.ok(prodBy["canopy-premium-umbrella"].moq === 200 && prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella minimum and first price are both 200 at $23.75");
+  t.ok(catalogDom().window.HLPricing.tierGapSentence(prodBy["canopy-premium-umbrella"]) === "Published prices start at the 200-unit minimum ($23.75).", "umbrella pricing sentence is derived from that ladder");
+  const umbrellaCopy = read("dist/guides/custom-hotel-accessories/index.html") + read("dist/products/accessories/index.html");
+  t.ok(umbrellaCopy.includes("Published prices start at the 200-unit minimum ($23.75)."), "accessories guide and category FAQ use the derived umbrella sentence");
+  t.ok(!/prices start at 250|prices start above its minimum|above its 200-unit minimum|\{\{tier-gap:/.test(umbrellaCopy), "umbrella copy does not say prices start above the minimum");
   const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
   t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
   const ladders = {
@@ -461,9 +465,13 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   // "starts at 250" with no following breaks is checked against the first
   // tier; a full list must match every tier. Hat caps, leather 100/250,
   // and the 250-minimum accessories are not ladder-open claims.
+  // Product-rules copy says "tiered at 200, 500, and 1,000" for the
+  // Sovereign and the Atelier. The umbrella fix stays the derived
+  // {{tier-gap}} sentence, which must start at the minimum rather than
+  // above it.
   const NUM = "\\d{1,3}(?:,\\d{3})*";
   const claimRe = new RegExp(
-    "(?:own ladder|published ladder|published prices)\\s+(?:beginning at|starts at|start at|starting at|is|at)\\s+\\**(" + NUM + "(?:\\s*,\\s*(?:and\\s+)?\\**" + NUM + ")*)",
+    "(?:own ladder|published ladder|published prices|tiered)\\s+(?:beginning at|starts at|start at|starting at|is|at)\\s+\\**(" + NUM + "(?:\\s*,\\s*(?:and\\s+)?\\**" + NUM + ")*)",
     "gi"
   );
   const subjects = PRODS.map((p) => ({
@@ -480,6 +488,19 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
       if (!name.endsWith(".md")) continue;
       const file = dir + "/" + name;
       const body = fs.readFileSync(path.join(ROOT, dir, name), "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+      if (/prices start at 250|above its 200-unit minimum/.test(body)) {
+        mismatches.push(file + " still says prices start above the umbrella minimum");
+      }
+      const gapRe = /\{\{tier-gap:([a-z0-9-]+)\}\}/g;
+      let gap;
+      while ((gap = gapRe.exec(body))) {
+        const product = PRODS.find((p) => p.slug === gap[1]);
+        checked.push(gap[1]);
+        const first = product && product.tiers[0];
+        if (!product || !first || first.qty !== product.moq) {
+          mismatches.push(file + " " + gap[1] + " tier-gap would start prices above the minimum");
+        }
+      }
       for (const sentence of body.split(/(?<=[.!?])\s+/)) {
         claimRe.lastIndex = 0;
         let m;
@@ -654,5 +675,101 @@ for (const c of COLS) {
   t.ok(b.getElementById("bf-category").value === "Multiple Categories" && /Sports & Wellness/.test(b.getElementById("bf-notes").value), "bespoke ?collection= prefills category + notes");
 }
 t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount").textContent.includes("Collection not found"), "collection not-found");
+
+/* The owner's product rules (2026-12-05): customer-facing copy never offers gift wrap,
+   states a canvas weight in ounces, or names an embroidery-thread brand. */
+{
+  const fs = require("fs");
+  const path = require("path");
+  const root = path.join(__dirname, "..");
+  const files = [];
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p);
+      else if (/\.(html|md|json|txt)$/.test(ent.name)) files.push(p);
+    }
+  }
+  walk(path.join(root, "content"));
+  walk(path.join(root, "dist"));
+  const rules = [
+    [/gift wrap/i, "gift wrap"],
+    [/gift packaging/i, "gift packaging"],
+    [/\d+\s?oz\b/i, "a weight in ounces"],
+    [/Gunold|Madeira|Isacord|Gütermann|Gutermann|Robison-Anton|\bCoats\b/i, "a thread brand"],
+    [/\$\d[\d,.]*\s*=\s*\$\d/, "an order total (price equals price)"],
+    [/comes to\s+\$\d/i, "an order total (comes to $)"],
+    [/\border of \d[\d,]*[^.\n]{0,80}\$\d/i, "an order total (order of N … $)"]
+  ];
+  const hits = [];
+  for (const file of files) {
+    const text = fs.readFileSync(file, "utf8");
+    for (const [re, label] of rules) {
+      re.lastIndex = 0;
+      if (re.test(text)) hits.push(path.relative(root, file) + " contains " + label);
+    }
+  }
+  t.ok(fs.existsSync(path.join(root, "dist", "index.html")), "built HTML is present for the product-rules scan");
+  t.ok(hits.length === 0, "content and built HTML keep the product rules" + (hits.length ? ": " + hits.slice(0, 6).join("; ") : ""));
+}
+
+/* Quoted above 1,000 applies only to the Sovereign and the Atelier.
+   Every other product keeps, and still shows, its higher tiers. */
+{
+  const capped = { "atelier-woven-tote": "200,500,1000", "sovereign-leather-strap-tote": "200,500,1000" };
+  const higher = ALL_PRODS.filter((p) => !capped[p.slug] && p.tiers.some((tier) => tier.qty > 1000 && typeof tier.price === "number"));
+  t.ok(higher.some((p) => p.slug === "cloud-fleece-slipper") && higher.some((p) => p.slug === "linear-ribbed-slipper") && higher.some((p) => p.slug === "lattice-waffle-slipper") && higher.some((p) => p.slug === "verdant-eco-friendly-slipper"), "all four slippers keep tiers above 1,000");
+  t.ok(higher.some((p) => p.slug === "solace-sleeping-mask"), "the sleep mask keeps its tier above 1,000");
+  const slipperLadder = "1000,2500,5000";
+  ["cloud-fleece-slipper", "linear-ribbed-slipper", "lattice-waffle-slipper", "verdant-eco-friendly-slipper"].forEach((slug) => {
+    t.ok(prodBy[slug].tiers.map((tier) => tier.qty).join() === slipperLadder, slug + " ladder is still 1,000 / 2,500 / 5,000");
+  });
+  t.ok(prodBy["solace-sleeping-mask"].tiers.map((tier) => tier.qty).join() === "250,500,1000,2000", "sleep mask ladder still ends at 2,000");
+  t.ok(prodBy["atelier-woven-tote"].quoteAboveMax === true && prodBy["sovereign-leather-strap-tote"].quoteAboveMax === true, "only the two totes are flagged from their data");
+  t.ok(higher.every((p) => p.quoteAboveMax !== true) && prodBy["cloud-fleece-slipper"].quoteAboveMax !== true && prodBy["solace-sleeping-mask"].quoteAboveMax !== true, "slippers, the sleep mask and every other higher ladder stay open");
+  ["scout-bandana", "voyager-travel-bowl", "harbor-rope-toy"].forEach((slug) => {
+    t.ok(prodBy[slug].tiers.map((tier) => tier.qty).join() === "200,500,1000,2500", slug + " draft ladder still includes 2,500");
+  });
+  higher.forEach((p) => {
+    const doc = catalogDom("#/products/" + p.category + "/" + p.slug).window.document;
+    const shown = [...doc.querySelectorAll('[data-tier-for="' + p.slug + '"] .pt-tier__qty')].map((el) => el.textContent);
+    const lastQty = p.tiers[p.tiers.length - 1].qty;
+    p.tiers.filter((tier) => tier.qty > 1000).forEach((tier) => {
+      const label = tier.qty.toLocaleString("en-US") + (tier.qty === lastQty ? "+" : "");
+      t.ok(shown.includes(label), p.slug + " still shows the " + label + " tier");
+    });
+  });
+  Object.keys(capped).forEach((slug) => {
+    const p = prodBy[slug];
+    t.ok(p.tiers.map((tier) => tier.qty).join() === capped[slug], slug + " ladder still ends at 1,000");
+    const doc = catalogDom("#/products/bags/" + slug).window.document;
+    const shown = [...doc.querySelectorAll('[data-tier-for="' + slug + '"] .pt-tier__qty')].map((el) => el.textContent);
+    t.ok(shown.join() === "200,500,1,000", slug + " page shows 200, 500 and 1,000 with no plus on the ceiling");
+    t.ok(doc.querySelector(".pt__above") && doc.querySelector(".pt__above").textContent === "Above 1,000: quoted on request", slug + ": product page notes the ceiling");
+    const card = catalogDom("#/products/bags").window.document.querySelector('.pcard[data-product="' + slug + '"]');
+    t.ok(card.querySelector(".pcard__low").textContent === "As low as " + (slug === "atelier-woven-tote" ? "$58.99" : "$17.99") + " at 1,000", slug + ": card last tier has no plus");
+    t.ok(card.querySelector(".pcard__above").textContent === "Above 1,000: quoted on request", slug + ": card notes the ceiling");
+  });
+  const slipDoc = catalogDom("#/products/slippers/cloud-fleece-slipper").window.document;
+  const slipQty = [...slipDoc.querySelectorAll('[data-tier-for="cloud-fleece-slipper"] .pt-tier__qty')].map((el) => el.textContent);
+  t.ok(slipQty.join() === "1,000,2,500,5,000+", "slipper ladder still ends 5,000+");
+  t.ok(!slipDoc.querySelector(".pt__above"), "slipper page has no ceiling note");
+  const maskDoc = catalogDom("#/products/accessories/solace-sleeping-mask").window.document;
+  const maskQty = [...maskDoc.querySelectorAll('[data-tier-for="solace-sleeping-mask"] .pt-tier__qty')].map((el) => el.textContent);
+  t.ok(maskQty[maskQty.length - 1] === "2,000+", "sleep mask last tier stays 2,000+");
+  const qdom = catalogDom("#/products/bags/atelier-woven-tote");
+  const qwin = qdom.window;
+  qwin.HLQuote.add("atelier-woven-tote", 1500);
+  qwin.HLQuote.add("cloud-fleece-slipper", 5000);
+  qwin.location.hash = "#/quote";
+  qwin.dispatchEvent(new qwin.Event("hashchange"));
+  const quote = qdom.window.document.getElementById("quoteMount");
+  const atLine = quote.querySelector('[data-qline="atelier-woven-tote"]');
+  const slipLine = quote.querySelector('[data-qline="cloud-fleece-slipper"]');
+  t.ok(atLine.textContent.includes("1,000 units") && !atLine.textContent.includes("1,000+") && atLine.textContent.includes("Above 1,000: quoted on request"), "quote hint closes the Atelier at 1,000 and shows the note");
+  t.ok(atLine.querySelector("[data-qline-total] strong").textContent === "$88,485.00", "quote line total maths for 1,500 Atelier units is unchanged");
+  t.ok(slipLine.textContent.includes("5,000+ pairs") && !slipLine.textContent.includes("quoted on request"), "quote hint keeps the slipper tier open");
+}
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

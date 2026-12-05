@@ -44,7 +44,7 @@ Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, 
 
 ## Quantities and tiers
 
-Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses at 250, and the umbrella at 200. Quantity tiers are on each product page. Issued programs are sized to cabana count and season length (flip-flops restock fastest); retail runs are sized per colorway. Quoting issue and retail together often moves a style into the next tier, and pricing is confirmed at quote review once colors, artwork, and sizes are set.
+Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses at 250, and the umbrella at 200. Per-piece tiers are on each product page and include the logo. A quantity between two tiers takes the lower tier's per-piece price. Issued programs are sized to cabana count and season length (flip-flops restock fastest); retail runs are sized per colorway. Quoting issue and retail together often moves a style into the next tier, and pricing is confirmed at quote review once colors and sizes are set.
 
 ## Timeline for a season opening
 
@@ -52,7 +52,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Issued pieces ship individually wrapped; a simple branded paper band suits a locker pair of flip-flops better than a box. Retail pieces take custom gift packaging: a pouch for sunglasses (the Pilot includes a carry case), a hangtag on the tote, a card explaining the sand print. Cabana welcome sets, a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth, are assembled from individually wrapped pieces.
+Issued pieces ship individually wrapped; a simple branded paper band suits a locker pair of flip-flops better than a box. The Pilot includes a carry case. Cabana welcome sets, a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth, are assembled from individually wrapped pieces.
 
 ## Beyond the catalog
 

@@ -58,7 +58,7 @@ Every style is produced in any custom color. White and ivory read as clean and m
 
 ## Minimums, tiers, and sizing a program
 
-Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are listed on each product page. The minimum reflects how slippers are used: as a property-wide amenity replaced each stay. A simple way to size the first order is keys multiplied by expected stays over the restocking period, plus spa issuance. A 150-key resort at 70% occupancy with three-night average stays replaces roughly 1,000 pairs a month in suites alone, which is why most programs order above the minimum and schedule staged deliveries. Pricing is confirmed at quote review once texture, color, and embroidery are set.
+Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are listed on each product page. The minimum reflects how slippers are used: as a property-wide amenity replaced each stay. A simple way to size the first order is keys multiplied by expected stays over the restocking period, plus spa issuance. A 150-key resort at 70% occupancy with three-night average stays replaces roughly 1,000 pairs a month in suites alone, which is why most programs order above the minimum and schedule staged deliveries. The published per-piece price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once texture, color, and embroidery are set.
 
 ## Timelines and staged deliveries
 
@@ -66,7 +66,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Packaging and presentation
 
-Slippers ship individually wrapped, which is the standard turndown presentation. Custom gift packaging, a pouch or a band in the property's identity, is available and is the usual upgrade for VIP suites, spa retail, or a coordinated suite set with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
+Slippers ship individually wrapped, which is the standard turndown presentation. A coordinated suite set often pairs them with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
 
 ## Sustainability
 

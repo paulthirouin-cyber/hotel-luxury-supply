@@ -263,12 +263,12 @@ function compose(data, pageOf) {
     const makeStep = STEPS.find((s) => s[1] === "Make");
     const leadTime = makeStep ? makeStep[3] : "Production begins once you approve the proof. Turnaround is confirmed with your quote.";
     const facts = [
-      ["Quantity pricing", "Each piece lists its unit price at every quantity tier, in US dollars. A quantity between two tiers takes the lower tier: 750 units are priced at the 500 tier."],
+      ["Quantity pricing", "Each tier is a per-piece price and includes the logo. Between tiers, 750 units are priced per piece at the 500 tier."],
       ["Minimum order", "The smallest quantity we produce for a piece, printed beside its pricing. Minimums run from 100 units for hats and leather goods to 1,000 pairs for slippers."],
       ["Customization", "Every piece is made in any custom color. The logo method listed for each piece is confirmed on your proof, with placement and scale."],
-      ["Final pricing", "Confirmed after artwork, customization and production review. Shipping and any applicable duties are quoted separately with your quote."],
+      ["Final pricing", "Final pricing is confirmed at quote review. Shipping and any applicable duties are quoted separately with your quote."],
       ["Lead time", leadTime],
-      ["Packaging", "Pieces ship individually wrapped. Custom gift packaging is available and quoted with the pieces."]
+      ["Packaging", "Pieces ship individually wrapped."]
     ];
     const gw = (CW - 2 * 26) / 3;
     facts.forEach(([k, v], i) => {
@@ -464,6 +464,7 @@ function compose(data, pageOf) {
     draw(doc, up("Quantity pricing"), TX, by + 14.6, S.eyebrow);
     draw(doc, up("USD per " + (x.unitLabel === "pairs" ? "pair" : "unit")), W - M, by + 14.6, st(S.label, { align: "right" }));
     const tiers = x.tiers.filter((t) => typeof t.price === "number");
+    const noted = !!(x.quoteAboveMax && tiers.length);
     const cy = by + 24, ch = 40;
     if (!tiers.length) {
       doc.rect(TX, cy, TW, ch, C.chalk);
@@ -475,7 +476,7 @@ function compose(data, pageOf) {
         const cx = TX + i * (cw + gap);
         doc.rect(cx, cy, cw, ch, C.chalk);
         doc.frame(cx, cy, cw, ch, C.hair, 0.5);
-        const q = qty(t.qty) + (i === tiers.length - 1 && tiers.length > 1 ? "+" : "");
+        const q = qty(t.qty) + (i === tiers.length - 1 && tiers.length > 1 && !x.quoteAboveMax ? "+" : "");
         fit(doc, q, { font: F.serifSemi, size: 12.5 }, cw - 4, x.slug + " tier quantity");
         draw(doc, q, cx + cw / 2, cy + 17, { font: F.serifSemi, size: 12.5, color: C.navy, align: "center" });
         fit(doc, money(t.price), { font: F.medium, size: 8.6 }, cw - 4, x.slug + " tier price");
@@ -483,7 +484,14 @@ function compose(data, pageOf) {
       });
     }
     // under the ladder: the minimum and the lead time of this piece (the product page's own figure), then the link
-    const my = cy + ch + 15, ly = my + 14;
+    const noteDrop = noted ? 12 : 0;
+    if (noted) {
+      const above = "Above " + qty(tiers[tiers.length - 1].qty) + ": quoted on request";
+      fit(doc, above, S.fine, TW, x.slug + " above-max note");
+      draw(doc, above, TX, cy + ch + 11, S.fine);
+    }
+    const my = cy + ch + 15 + noteDrop, ly = my + 14;
+    if (noted && ly > y0 + MOD + 8) throw new Error("catalog: the pricing block of " + x.slug + " runs past its piece");
     let moq = "Minimum order " + qty(x.moq) + " " + x.unitLabel;
     if (tiers.length && tiers[0].qty > x.moq) moq += "; under " + qty(tiers[0].qty) + " priced on your quote";
     const fact = st(S.small, { color: C.navy });
@@ -523,7 +531,7 @@ function compose(data, pageOf) {
         doc.bookmark("Price index", 0);
         draw(doc, up("Every piece, every tier"), M, 86, S.eyebrow);
         draw(doc, "Price index", M, 126, { font: F.serif, size: 38, color: C.navy });
-        draw(doc, "Unit prices in US dollars by quantity tier. Final pricing is confirmed after artwork, customization and production review.", M, 146, S.small);
+        draw(doc, "Unit prices in US dollars by quantity tier. Final pricing is confirmed at quote review.", M, 146, S.small);
         y = 166;
         first = false;
       } else {
@@ -560,9 +568,10 @@ function compose(data, pageOf) {
       });
       y += 10;
     });
-    draw(doc, "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. Slippers are priced per pair.", M, y + 10, S.fine);
+    const footnote = "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. The Sovereign Leather Strap Tote and the Atelier Woven Leather Tote are quoted above 1,000 units. Slippers are priced per pair.";
+    const footnoteEnd = para(doc, footnote, M, y + 10, CW, S.fine, 10);
     // the next step, in the chalk panel the site uses for a pointer
-    const ny = y + 44, nh = 104;
+    const ny = Math.max(footnoteEnd + 14, y + 44), nh = 104;
     if (ny + nh > 738) throw new Error("catalog: the price index has no room for its closing panel");
     doc.rect(M, ny, CW, nh, C.chalk);
     doc.frame(M, ny, CW, nh, C.hair, 0.5);

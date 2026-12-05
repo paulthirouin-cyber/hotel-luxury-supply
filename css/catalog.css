@@ -836,6 +836,31 @@
   color: var(--chrome-text, #56617A);
 }
 
+.pt__logo {
+  margin: 10px 0 0;
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--navy-soft, #2A3A66);
+}
+
+.pcard__above,
+.pt__above,
+.qline__above {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--chrome-text, #56617A);
+}
+
+.qline__above { display: inline; margin-top: 0; margin-left: 8px; }
+
 /* category cards: single View Details CTA */
 .pcard__ctas--single { justify-content: flex-start; }
 

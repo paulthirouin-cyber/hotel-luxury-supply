@@ -25,9 +25,9 @@
   // qty, then USD unit price. moq is set only when it is not the first tier.
   var PUBLISHED = {
     "signature-tote": { tiers: [[200, 14.99], [500, 11.99], [1000, 9.99], [2500, 8.2], [5000, 7.5]] },
-    "atelier-woven-tote": { moq: 200, tiers: [[200, 69.99], [500, 60.99], [1000, 58.99]] },
+    "atelier-woven-tote": { moq: 200, quoteAboveMax: true, tiers: [[200, 69.99], [500, 60.99], [1000, 58.99]] },
     "nautical-striped-tote": { tiers: [[200, 19.99], [500, 15.99], [1000, 12.99], [2500, 10.99], [5000, 9.5]] },
-    "sovereign-leather-strap-tote": { tiers: [[200, 26.99], [500, 21.99], [1000, 17.99]] },
+    "sovereign-leather-strap-tote": { quoteAboveMax: true, tiers: [[200, 26.99], [500, 21.99], [1000, 17.99]] },
     "pavilion-squared-tote": { tiers: [[200, 14.99], [500, 11.99], [1000, 9.99], [2500, 8.2], [5000, 7.5]] },
     "envoy-accent-tote": { tiers: [[200, 22.99], [500, 17.99], [1000, 14.99], [2500, 12.5], [5000, 10.99]] },
     "petite-mini-tote": { tiers: [[200, 17.99], [500, 14.99], [1000, 11.99], [2500, 9.99], [5000, 8.5]] },
@@ -88,7 +88,7 @@
       { label: "Material", value: o.material },
       { label: "Dimensions", value: o.dimensions || "Confirmed at proofing" },
       { label: "Features", value: o.features.join(" \u00b7 ") },
-      { label: "Packaging", value: "Individual wrap; custom gift packaging available" },
+      { label: "Packaging", value: "Individually wrapped" },
       { label: "Lead time", value: isWovenTote(o) ? "About 60 days" : "20 to 30 days" }
     ];
     return {
@@ -104,6 +104,7 @@
       features: o.features,
       moq: moq,
       tiers: tiers,
+      quoteAboveMax: !!(pub && pub.quoteAboveMax),
       specifications: specs,
       image: o.noImage ? null : asset("assets/catalog/" + (o.imageFile || o.slug) + ".webp"), // imageFile: SEO filename (2026-12-03); the slug stays the URL
       imageLabel: o.alt,

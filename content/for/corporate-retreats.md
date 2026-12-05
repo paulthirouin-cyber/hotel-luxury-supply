@@ -37,7 +37,7 @@ The same kits serve destination weddings, milestone celebrations, and family gat
 
 ## Quantities and tiers
 
-Retreat and event groups typically run 50 to 300 people, which sits at or just above the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For groups below a minimum, the property's standard collection is the answer: order the pieces at the minimum, use what the event needs, and keep the rest for the boutique or the next group. Properties hosting several events a season often order at the next tier and personalize each kit with a card. Pricing is confirmed at quote review once artwork and colors are set.
+Retreat and event groups typically run 50 to 300 people, which sits at or just above the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For groups below a minimum, the property's standard collection is the answer: order the pieces at the minimum, use what the event needs, and keep the rest for the boutique or the next group. Properties hosting several events a season often order at the next tier and personalize each kit with a card. The published per-piece price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once colors are set.
 
 ## Timeline for an event date
 
@@ -54,7 +54,7 @@ For a short lead time, pieces that use the property's existing crest (no new dig
 
 ## Presentation
 
-Kits are assembled from individually wrapped pieces; custom gift packaging is available for the keepsake and the mini tote. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
+Kits are assembled from individually wrapped pieces. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
 
 ## Beyond the catalog
 

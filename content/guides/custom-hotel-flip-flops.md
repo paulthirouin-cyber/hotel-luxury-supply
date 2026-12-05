@@ -57,7 +57,7 @@ Every style is produced in any custom color, with strap and sole colors specifie
 
 ## Minimums, tiers, and pricing
 
-Every flip-flop style starts at **500 units**, with quantity pricing tiers at 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for. Pricing is confirmed at quote review once artwork, colors, sizes, and any tooling (for the Impression) are settled. A spa amenity program typically sits at the 500 to 1,000 tier; a retail run is sized per colorway at the same tiers.
+Every flip-flop style starts at **500 units**, with per-piece tiers at 500, 1,000, and 2,500. The published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once artwork, colors, sizes, and any tooling (for the Impression) are settled. A spa amenity program typically sits at the 500 to 1,000 tier; a retail run is sized per colorway at the same tiers.
 
 ## Timelines
 
@@ -69,7 +69,7 @@ A spa amenity pair is issued, worn for a day, and often taken home; it should be
 
 ## Sustainability
 
-The Essential is produced in premium high-density foam, which makes it the right base for a program that will be restocked season after season. Packaging is individual wrap with custom gift packaging available; a simple paper band often suits an amenity pair better than a box.
+The Essential is produced in premium high-density foam, which makes it the right base for a program that will be restocked season after season. Pairs ship individually wrapped; a simple paper band often suits an amenity pair better than a box.
 
 ## Beyond the catalog
 
