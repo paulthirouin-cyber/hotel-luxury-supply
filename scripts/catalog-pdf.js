@@ -263,12 +263,12 @@ function compose(data, pageOf) {
     const makeStep = STEPS.find((s) => s[1] === "Make");
     const leadTime = makeStep ? makeStep[3] : "Production begins once you approve the proof. Turnaround is confirmed with your quote.";
     const facts = [
-      ["Quantity pricing", "Each piece lists its unit price at every quantity tier, in US dollars. A quantity between two tiers takes the lower tier: 750 units are priced at the 500 tier."],
+      ["Quantity pricing", "Each tier is a per-piece price and includes the logo. Between tiers, 750 units are priced per piece at the 500 tier."],
       ["Minimum order", "The smallest quantity we produce for a piece, printed beside its pricing. Minimums run from 100 units for hats and leather goods to 1,000 pairs for slippers."],
       ["Customization", "Every piece is made in any custom color. The logo method listed for each piece is confirmed on your proof, with placement and scale."],
       ["Final pricing", "Confirmed after artwork, customization and production review. Shipping and any applicable duties are quoted separately with your quote."],
       ["Lead time", leadTime],
-      ["Packaging", "Pieces ship individually wrapped. Custom gift packaging is available and quoted with the pieces."]
+      ["Packaging", "Pieces ship individually wrapped."]
     ];
     const gw = (CW - 2 * 26) / 3;
     facts.forEach(([k, v], i) => {
@@ -560,9 +560,10 @@ function compose(data, pageOf) {
       });
       y += 10;
     });
-    draw(doc, "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. Slippers are priced per pair.", M, y + 10, S.fine);
+    const footnote = "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. The Sovereign Leather Strap Tote and the Atelier Woven Leather Tote are quoted above 1,000 units. Slippers are priced per pair.";
+    const footnoteEnd = para(doc, footnote, M, y + 10, CW, S.fine, 10);
     // the next step, in the chalk panel the site uses for a pointer
-    const ny = y + 44, nh = 104;
+    const ny = Math.max(footnoteEnd + 14, y + 44), nh = 104;
     if (ny + nh > 738) throw new Error("catalog: the price index has no room for its closing panel");
     doc.rect(M, ny, CW, nh, C.chalk);
     doc.frame(M, ny, CW, nh, C.hair, 0.5);

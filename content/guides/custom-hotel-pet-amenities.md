@@ -83,7 +83,7 @@ Put the pieces in the [quote cart](quote) with notes on each, and a project lead
 
 ## Common mistakes
 
-- **Branding clothing.** Coats and sweaters need sizes and fit; a one-size bandana does the same job in photographs with none of the inventory.
+- **Branding clothing.** Jackets and sweaters need sizes and fit; a one-size bandana does the same job in photographs with none of the inventory.
 - **Choosing a bowl by look alone.** A polished bowl without a non-slip base slides on stone and marks timber; housekeeping notices before the guest does.
 - **Mixing colorways between room and shop.** The guest who met a navy bowl in the suite does not connect it to a terracotta lead in the boutique.
 - **Skipping the proof on textile.** A print that is not colorfast fades on the first wash; approve the finish on the proof, not the mockup.

@@ -55,7 +55,7 @@ A renovation is an opening for part of the property, and the same logic applies:
 
 ## Presentation on opening day
 
-Suite pieces are placed, not packaged; the room is the presentation. Arrival gifts take custom packaging: the Petite with a card, or the Signature tote folded on the bed. The boutique's first pieces take hangtags and pouches. A short printed card in the room naming the materials (debossed leather, terry cotton, 304 stainless steel) tells the opening story quietly.
+Suite pieces are placed in the room. Arrival gifts are the Petite or the Signature tote folded on the bed. A short printed card in the room naming the materials (debossed leather, terry cotton, 304 stainless steel) tells the opening story quietly.
 
 ## Beyond the catalog
 

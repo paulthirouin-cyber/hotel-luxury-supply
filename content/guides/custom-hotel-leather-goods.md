@@ -57,7 +57,7 @@ The pieces are designed to be specified together. A standard suite set is the Co
 
 ## Minimums, tiers, and pricing
 
-Leather pieces start at **100 units**. Quantity tiers and unit prices are on each product page, beginning at that minimum. That low minimum is deliberate: a suite program is sized to a room count, and a boutique property with 60 keys can specify a full set without over-ordering. The unit price follows the highest tier an order qualifies for, and pricing is confirmed at quote review once the deboss artwork and color are approved. A 120-key property typically orders at the 100 or 250 tier per piece with spares for replacement.
+Leather pieces start at **100 units**. Quantity tiers and unit prices are on each product page, beginning at that minimum. That low minimum is deliberate: a suite program is sized to a room count, and a boutique property with 60 keys can specify a full set without over-ordering. The published per-piece price includes the logo. A quantity between two tiers takes the lower tier's per-piece price, and pricing is confirmed at quote review once the deboss artwork and color are approved. A 120-key property typically orders at the 100 or 250 tier per piece with spares for replacement.
 
 ## Timelines
 
@@ -69,7 +69,7 @@ Vegan leather wipes clean, resists moisture (the Vanity box specifically), and h
 
 ## Packaging and presentation
 
-Pieces ship individually wrapped; custom gift packaging is available and is the usual choice for luggage tags and cable snaps given as arrival or VIP gifts. For in-room fixtures, packaging is typically minimal and the presentation is the room itself.
+Pieces ship individually wrapped. For in-room fixtures, the presentation is the room itself.
 
 ## Beyond the catalog
 
@@ -113,4 +113,4 @@ We match to your Pantone references and send a proof or physical sample for appr
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. Gift packaging is available and quoted with the pieces.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property.

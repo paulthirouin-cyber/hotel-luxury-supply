@@ -74,7 +74,7 @@ window.HLBespokePage = (function () {
     ["Color", "Match property colors, seasonal palettes, cabana stripes, Pantone references, or custom combinations.", "swatch-pool"],
     ["Logo Treatment", "Embroidery, debossing, laser etching, printed logos, molded details, all-over artwork, and more.", "swatch-navy"],
     ["Trim & Hardware", "Customize straps, closures, buckles, snaps, handles, edging, woven labels, and finish details.", "swatch-chrome"],
-    ["Packaging", "Add gift packaging, welcome presentation, retail hangtags, tissue, belly bands, or property-specific finishing.", "swatch-terra"],
+    ["Packaging", "Retail hangtags and property-specific finishing, confirmed on the proof.", "swatch-terra"],
     ["Collections", "Build coordinated sets for poolside, spa, golf, beach club, suite, arrival, or retail moments.", "swatch-green"],
     ["Production Review", "Our team reviews artwork, material, quantity, timing, and feasibility before confirming production.", "swatch-stone"]
   ];
@@ -192,7 +192,7 @@ window.HLBespokePage = (function () {
       '      <span class="bpath__num">I</span>' +
       "      <h3>Adapt a Signature Product</h3>" +
       "      <p>Begin with an existing Hotel Luxury Supply item and adjust the details to suit your property, event, or brand standards.</p>" +
-      '      <ul><li>Change dimensions</li><li>Match a Pantone color</li><li>Select alternate fabric or material</li><li>Adjust logo placement</li><li>Change strap, trim, or hardware</li><li>Add custom packaging</li></ul>' +
+      '      <ul><li>Change dimensions</li><li>Match a Pantone color</li><li>Select alternate fabric or material</li><li>Adjust logo placement</li><li>Change strap, trim, or hardware</li></ul>' +
       '      <a class="tlink" href="' + U("#/products") + '">Browse Products</a>' +
       "    </article>" +
       '    <article class="bpath">' +

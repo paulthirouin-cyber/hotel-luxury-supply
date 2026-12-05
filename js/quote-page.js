@@ -722,7 +722,7 @@ window.HLQuotePage = (function () {
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
       "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
-      '  <p class="qhead__note">Instant quotes are preliminary. Final pricing is confirmed after artwork, customization, shipping, and production review.</p>' +
+      '  <p class="qhead__note">Instant quotes are preliminary and list per-piece prices. The published price includes the logo. Final pricing is confirmed after shipping and production review.</p>' +
       "</header>" +
       '<div class="qgrid">' +
       '  <div class="qgrid__lines" aria-label="Project Selections">' +
@@ -736,7 +736,7 @@ window.HLQuotePage = (function () {
       uploadHTML() +
       "  </aside>" +
       "</div>" +
-      '<p class="qnote qnote--foot">Final pricing is confirmed after artwork and production review.</p>';
+      '<p class="qnote qnote--foot">Published prices are per piece and include the logo. Final pricing is confirmed after production review.</p>';
 
     renderFileList();
     paintSummary();

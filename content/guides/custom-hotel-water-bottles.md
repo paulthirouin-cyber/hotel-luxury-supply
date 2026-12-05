@@ -62,11 +62,11 @@ Every style is produced in any custom color: a matte neutral that recedes into a
 
 ## Minimums, tiers, and pricing
 
-Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for, so it is often worth rounding a 450-unit suite program up to 500. Pricing is confirmed by the design studio at quote review once size, color, etch artwork, and any packaging requirements are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
+Every bottle style starts at **200 units**, with per-piece tiers at 200, 500, 1,000, and 2,500. The published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price, so 450 units are priced at the 200-unit rate and 500 units at the 500-unit rate. Pricing is confirmed by the design studio at quote review once size and color are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone.
 
 ## Packaging and the suite presentation
 
@@ -118,4 +118,4 @@ Yes. Every style is produced in any custom color. Share Pantone references with 
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. Custom gift packaging is available and quoted alongside the bottles.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit.

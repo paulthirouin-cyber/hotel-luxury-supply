@@ -45,7 +45,7 @@ All hats and bags carry an embroidered mark. For a club crest, three decisions m
 
 ## Quantities and tiers
 
-A pro shop season, a member program, and an amenity restock each sit on the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles start at 200. Quantity tiers are on each product page. The caps are tiered at 100, 250, 500, 1,000, and 2,500. A club with 300 members typically orders caps at the 250 tier (shop plus gifts), tags at 100, and totes and bottles at 200 with cart stock included. The unit price follows the highest tier reached, so combining the shop order, the member gift, and the amenity restock into one run usually reaches the next price break. Pricing is confirmed at quote review once artwork and colors are set.
+A pro shop season, a member program, and an amenity restock each sit on the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles start at 200. Quantity tiers are on each product page. The caps are tiered at 100, 250, 500, 1,000, and 2,500. A club with 300 members typically orders caps at the 250 tier (shop plus gifts), tags at 100, and totes and bottles at 200 with cart stock included. The published per-piece price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price, so combining the shop order, the member gift, and the amenity restock into one run usually reaches the next price break. Pricing is confirmed at quote review once colors are set.
 
 ## Timeline for a golf season
 
@@ -62,7 +62,7 @@ Share the opening date or renewal date in the quote notes and a project lead pla
 
 ## Presentation
 
-Shop pieces arrive individually wrapped with a hangtag on request. Member gifts take custom gift packaging: a box for the tag or the tray, a card carrying the member's name or the season. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a gift into a keepsake. Amenity pieces ship without retail packaging so the locker room and the cart fleet restock quickly.
+Shop pieces arrive individually wrapped. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a member gift into a keepsake. Amenity pieces ship individually wrapped so the locker room and the cart fleet restock quickly.
 
 ## Beyond the catalog
 

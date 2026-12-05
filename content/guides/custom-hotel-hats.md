@@ -71,7 +71,7 @@ Every style is offered in any custom color, including two-tone combinations: a c
 
 ## Minimums, tiers, and pricing
 
-Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods. The caps are tiered at 100, 250, 500, 1,000, and 2,500. The bucket hat has its own ladder on the product page. The unit price follows the highest tier an order qualifies for. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
+Hat styles start at **100 units**, the lowest minimum in the catalog alongside leather goods. The caps are tiered at 100, 250, 500, 1,000, and 2,500. The bucket hat has its own ladder on the product page. The published per-piece price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed by the design studio at quote review once embroidery and color are set. A pro shop opening order is often two styles at 250 each; a tournament run is frequently a single style at 100 to 250.
 
 ## Timelines
 
@@ -96,14 +96,14 @@ Two things shorten the proofing cycle. First, decide the thread colors before th
 - **Too many styles at once.** A wall of six silhouettes in four colors dilutes the program and leaves styles that sit. Start with three silhouettes in two colorways and add a seasonal style later.
 - **Detail that cannot be stitched.** Gradients, hairline type, and photographic marks lose definition in thread. The mockup will show the simplification; approve it rather than fighting it.
 - **Ignoring climate.** A structured twill cap sells on a golf course and sits unsold on a tropical beach. Match fabric and silhouette to where the hat will be worn.
-- **Ordering below the next tier.** At 240 units a program is priced at the 100 tier; at 250 it reaches the next break. Round up when the difference is a handful of caps.
+- **Ordering below the next tier.** At 240 units a program is priced per piece at the 100-unit rate; at 250 it reaches the next break. Round up when the difference is a handful of caps.
 - **Late artwork.** Production time is counted from proof approval. Sending vector files with the brief, not after the quote, is the single biggest schedule saver.
 
 ## Frequently asked questions
 
 ### What is the minimum order for custom resort hats?
 
-Hat styles start at 100 units. The caps are tiered at 100, 250, 500, 1,000, and 2,500. The bucket hat has its own ladder on the product page. Pricing is confirmed at quote review once the embroidery and color details are set.
+Hat styles start at 100 units. The caps are tiered at 100, 250, 500, 1,000, and 2,500. The bucket hat has its own ladder on the product page. The published per-piece price includes the embroidered logo, and a quantity between two tiers takes the lower tier's rate. Pricing is confirmed at quote review once the embroidery and color details are set.
 
 ### Which cap is best for a golf pro shop?
 

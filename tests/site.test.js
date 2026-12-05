@@ -597,4 +597,71 @@ for (const c of COLS) {
 }
 t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount").textContent.includes("Collection not found"), "collection not-found");
 
+/* Paul's product rules (2026-12-05): customer-facing copy never offers gift wrap,
+   states a canvas weight in ounces, or names an embroidery-thread brand. */
+{
+  const fs = require("fs");
+  const path = require("path");
+  const root = path.join(__dirname, "..");
+  const files = [];
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p);
+      else if (/\.(html|md|json|txt)$/.test(ent.name)) files.push(p);
+    }
+  }
+  walk(path.join(root, "content"));
+  walk(path.join(root, "dist"));
+  const rules = [
+    [/gift wrap/i, "gift wrap"],
+    [/gift packaging/i, "gift packaging"],
+    [/\d+\s?oz canvas/i, "a canvas weight in ounces"],
+    [/Madeira|Isacord|Gütermann|Gutermann|Robison-Anton|\bCoats\b/i, "a thread brand"]
+  ];
+  const hits = [];
+  for (const file of files) {
+    const text = fs.readFileSync(file, "utf8");
+    for (const [re, label] of rules) {
+      re.lastIndex = 0;
+      if (re.test(text)) hits.push(path.relative(root, file) + " contains " + label);
+    }
+  }
+  t.ok(fs.existsSync(path.join(root, "dist", "index.html")), "built HTML is present for the product-rules scan");
+  t.ok(hits.length === 0, "content and built HTML keep the product rules" + (hits.length ? ": " + hits.slice(0, 6).join("; ") : ""));
+}
+
+/* Quoted above 1,000 applies only to the Sovereign and the Atelier.
+   Every other product keeps, and still shows, its higher tiers. */
+{
+  const capped = { "atelier-woven-tote": "200,500,1000", "sovereign-leather-strap-tote": "200,500,1000" };
+  const higher = ALL_PRODS.filter((p) => !capped[p.slug] && p.tiers.some((tier) => tier.qty > 1000 && typeof tier.price === "number"));
+  t.ok(higher.some((p) => p.slug === "cloud-fleece-slipper") && higher.some((p) => p.slug === "linear-ribbed-slipper") && higher.some((p) => p.slug === "lattice-waffle-slipper") && higher.some((p) => p.slug === "verdant-eco-friendly-slipper"), "all four slippers keep tiers above 1,000");
+  t.ok(higher.some((p) => p.slug === "solace-sleeping-mask"), "the sleep mask keeps its tier above 1,000");
+  const slipperLadder = "1000,2500,5000";
+  ["cloud-fleece-slipper", "linear-ribbed-slipper", "lattice-waffle-slipper", "verdant-eco-friendly-slipper"].forEach((slug) => {
+    t.ok(prodBy[slug].tiers.map((tier) => tier.qty).join() === slipperLadder, slug + " ladder is still 1,000 / 2,500 / 5,000");
+  });
+  t.ok(prodBy["solace-sleeping-mask"].tiers.map((tier) => tier.qty).join() === "250,500,1000,2000", "sleep mask ladder still ends at 2,000");
+  ["scout-bandana", "voyager-travel-bowl", "harbor-rope-toy"].forEach((slug) => {
+    t.ok(prodBy[slug].tiers.map((tier) => tier.qty).join() === "200,500,1000,2500", slug + " draft ladder still includes 2,500");
+  });
+  higher.forEach((p) => {
+    const doc = catalogDom("#/products/" + p.category + "/" + p.slug).window.document;
+    const shown = [...doc.querySelectorAll('[data-tier-for="' + p.slug + '"] .pt-tier__qty')].map((el) => el.textContent);
+    p.tiers.filter((tier) => tier.qty > 1000).forEach((tier) => {
+      const label = tier.qty.toLocaleString("en-US");
+      t.ok(shown.includes(label), p.slug + " still shows the " + label + " tier");
+    });
+  });
+  Object.keys(capped).forEach((slug) => {
+    const p = prodBy[slug];
+    t.ok(p.tiers.map((tier) => tier.qty).join() === capped[slug], slug + " ladder still ends at 1,000");
+    const doc = catalogDom("#/products/bags/" + slug).window.document;
+    const shown = [...doc.querySelectorAll('[data-tier-for="' + slug + '"] .pt-tier__qty')].map((el) => Number(el.textContent.replace(/,/g, "")));
+    t.ok(shown.join() === "200,500,1000", slug + " page shows 200, 500 and 1,000 only");
+  });
+}
+
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

@@ -46,7 +46,7 @@ Two marks on one object need a hierarchy, and incentive programs usually have th
 
 ## Quantities and tiers
 
-Incentive groups typically run 50 to 250 qualifiers plus partners and staff, which sits at or near the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For a group below a minimum, the property's standard collection is the answer: the property orders at the minimum, the program uses what it needs, and the property keeps the remainder for the boutique or the next group. Agencies running several programs a year at the same property often order the shared pieces at the next tier and personalize each program with the card and the color. Pricing is confirmed at quote review once artwork and colors are set.
+Incentive groups typically run 50 to 250 qualifiers plus partners and staff, which sits at or near the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For a group below a minimum, the property's standard collection is the answer: the property orders at the minimum, the program uses what it needs, and the property keeps the remainder for the boutique or the next group. Agencies running several programs a year at the same property often order the shared pieces at the next tier and personalize each program with the card and the color. The published per-piece price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once colors are set.
 
 ## Timeline for a program date
 
@@ -63,7 +63,7 @@ For a short lead time, pieces that use the property's existing crest with no new
 
 ## Presentation
 
-Every piece arrives individually wrapped; custom gift packaging is available for the keepsake pieces and the Petite can be tissue-lined on request. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
+Every piece arrives individually wrapped. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
 
 ## Beyond the catalog
 
@@ -89,4 +89,4 @@ Brief 10 to 12 weeks before arrival. Production begins once you approve the proo
 
 ### Who assembles the room drops?
 
-Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site. Custom gift packaging and tissue-lined Petites are quoted alongside the goods.
+Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site.
