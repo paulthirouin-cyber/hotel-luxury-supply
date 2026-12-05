@@ -115,7 +115,7 @@ function imageDims(doc, distDir) {
 
 // The largest above-the-fold image must not be lazy-loaded (LCP).
 function eagerHero(doc) {
-  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img");
+  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img, .journal-hero img");
   if (!hero) return;
   hero.removeAttribute("loading");
   hero.setAttribute("fetchpriority", "high");
@@ -182,7 +182,8 @@ function responsiveImages(doc, distDir) {
       candidates.sort((a, b) => a.width - b.width);
       img.setAttribute("srcset", candidates.map((v) => v.url + " " + v.width + "w").join(", "));
       const main = img.closest(".pd__ph");
-      img.setAttribute("sizes", main ? PRODUCT_HERO_SIZES : "(max-width: 600px) 90vw, 400px");
+const journalHero = img.closest(".journal-hero");
+      img.setAttribute("sizes", main ? PRODUCT_HERO_SIZES : journalHero ? "(max-width: 900px) 100vw, 820px" : "(max-width: 600px) 90vw, 400px");
     }
   });
 }

@@ -41,7 +41,7 @@ const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/catalog/accessible/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/_redirects", ...PAGES];
-expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
+expected.push("/guides/", "/glossary/", "/journal/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
 const USECASES = ["golf-resorts", "beach-clubs", "spa-wellness", "hotel-openings", "corporate-retreats", "incentive-travel"];
 expected.push("/for/", ...COMPARISONS.map((s) => "/guides/" + s + "/"), ...USECASES.map((s) => "/for/" + s + "/"));
@@ -297,6 +297,10 @@ for (const url of PAGES) {
 {
   const doc = auditPage("/404.html");
   t.ok(/not found/i.test(doc.body.textContent) && doc.querySelector('a[href="/products/"]'), "404: message + catalog link");
+}
+{
+  const doc = auditPage("/journal/");
+  t.ok(doc.querySelector("#pageMount h1") && doc.querySelector('link[rel="alternate"][type="application/rss+xml"]'), "journal hub pre-rendered with its feed");
 }
 console.log("dist links audited:", links);
 

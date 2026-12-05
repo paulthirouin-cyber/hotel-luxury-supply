@@ -28,6 +28,8 @@ const seo = require("./scripts/seo");
 const seoCopy = require("./js/seo-copy");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
+const blog = require("./scripts/blog");
+const journalConfig = require("./js/journal");
 const catalogPdf = require("./scripts/catalog-pdf");
 const indexablePages = require("./scripts/indexable-pages");
 const freshness = require("./scripts/freshness");
@@ -49,12 +51,12 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const CATALOG_SCRIPTS = [
-  "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
+  "js/routes.js", "js/journal.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
   "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
 const HOME_SCRIPTS = [
-  "js/routes.js", "js/homepage-scenes.js", "js/guest-journey.js",
+  "js/routes.js", "js/journal.js", "js/homepage-scenes.js", "js/guest-journey.js",
   "js/categories.js", "js/seo-copy.js", "js/category-section.js"
 ];
 const STATIC_DIRS = ["css", "js", "assets"];
@@ -149,6 +151,7 @@ function headHTML(meta) {
     meta.noindex ? `<meta name="robots" content="noindex,follow" />` : "",
     meta.keywords && meta.keywords.length ? `<meta name="keywords" content="${esc(meta.keywords.join(", "))}" />` : "",
     `<link rel="canonical" href="${esc(url)}" />`,
+    meta.rss ? `<link rel="alternate" type="application/rss+xml" title="${esc(meta.rssTitle || "RSS")}" href="${esc(meta.rss)}" />` : "",
     `<meta name="theme-color" content="#11224B" />`,
     // favicon set (2026-12-04): circular HLS monogram. ico for legacy + Windows, PNG sizes for tabs and Android, SVG wrapper for browsers that prefer vector slots, Apple touch and maskable squares, web manifest.
     `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />`,
@@ -384,6 +387,16 @@ function build() {
   );
   const WORK = content.loadWork();
   WORK_LIVE = WORK.length > 0;
+  const JOURNAL = journalConfig.JOURNAL;
+  const blogDir = process.env.HL_BLOG_DIR ? path.resolve(ROOT, process.env.HL_BLOG_DIR) : path.join(ROOT, "content", "blog");
+  let blogNow = new Date();
+  if (process.env.HL_NOW) {
+    blogNow = new Date(process.env.HL_NOW);
+    if (Number.isNaN(blogNow.getTime())) throw new Error("HL_NOW is not a valid date: " + process.env.HL_NOW);
+  }
+  const previewAll = blog.previewAllEnabled();
+  const ALL_POSTS = blog.loadPosts({ dir: blogDir, now: blogNow, previewAll: true });
+  const POSTS = previewAll ? ALL_POSTS : ALL_POSTS.filter((p) => blog.isReleased(p.publishDate, blogNow));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   STATIC_DIRS.forEach((d) => copyDir(path.join(ROOT, d), path.join(OUT, d)));
@@ -404,7 +417,7 @@ function build() {
 
   function emit(rel, html, meta) {
     pages.push(write(rel, html));
-    // lastmod is omitted on noindex pages (they are not in the sitemap).
+// lastmod is omitted on noindex pages (they are not in the sitemap).
     // Indexable pages resolve a content or source-file date; never the clock.
     const lastmod = meta.noindex ? null : freshness.lastmodFor(meta);
     routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex, image: meta.image || null, lastmod }); // image feeds the image sitemap (Google Images)
@@ -477,7 +490,7 @@ function build() {
     const GUIDES = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category)); // a coming-soon category's guide waits with it
     const USECASES = content.loadUseCases();
     const GLOSSARY = content.loadGlossary();
-    const data = { CATS, PRODS, COLS, GUIDES, USECASES, WORK, PAGES, GLOSSARY, PARKED };
+    const data = { CATS, PRODS, COLS, GUIDES, USECASES, WORK, PAGES, GLOSSARY, PARKED, POSTS, JOURNAL };
     GUIDES.forEach((g) => { const c = CATS.find((x) => x.slug === g.meta.category); g.categoryName = c ? c.name : ""; });
     // every category must point at an existing guide and vice versa
     CATS.forEach((c) => { if (c.guide && !GUIDES.find((g) => g.slug === c.guide)) throw new Error("category " + c.slug + " points at missing guide " + c.guide); });
@@ -541,6 +554,57 @@ function build() {
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGlossary(data); },
       ld: () => seo.glossaryLd(glMeta, GLOSSARY)
     }), glMeta);
+
+    // The Turndown: published notes only. Future notes are already filtered out of POSTS.
+    const resolver = content.makeResolver(data);
+    const terms = GLOSSARY.terms.map((t) => ({ slug: t.slug, term: t.term, pattern: t.pattern }));
+    const ctx = { published: POSTS, known: ALL_POSTS, resolver, terms };
+    const relBase = JOURNAL.slug.replace(/^\/+|\/+$/g, "");
+    const latestNote = POSTS.reduce((max, p) => (p.lastmod > max ? p.lastmod : max), "");
+    const hubMeta = {
+      title: JOURNAL.title,
+      description: JOURNAL.description,
+      path: JOURNAL.slug,
+      rss: JOURNAL.slug + "rss.xml",
+      rssTitle: JOURNAL.rssTitle,
+      // A published note dates the hub. With none yet, freshness.js dates it
+      // from the shared shell in config/source-dates.json, never the build clock.
+      updated: latestNote || undefined,
+      contentDates: POSTS.map((p) => p.lastmod)
+    };
+    emit(relBase + "/index.html", renderCatalogPage("#/" + relBase, hubMeta, {
+      view: "viewPage",
+      mutate(doc) {
+        const mount = doc.getElementById("pageMount");
+        mount.innerHTML = blog.renderHub(POSTS);
+        const s = doc.createElement("script");
+        s.textContent = blog.FILTER_SCRIPT;
+        mount.appendChild(s);
+        mount.setAttribute("data-page", "journal");
+      },
+      ld: () => seo.blogIndexLd(hubMeta, JOURNAL, POSTS)
+    }), hubMeta);
+    for (const post of POSTS) {
+      const meta = {
+        title: post.metaTitle,
+        description: post.description,
+        path: post.path,
+        image: post.imageAbs,
+        ogType: "article",
+        updated: post.lastmod
+      };
+      emit(relBase + "/" + post.slug + "/index.html", renderCatalogPage("#/" + relBase + "/" + post.slug, meta, {
+        view: "viewPage",
+        mutate(doc) {
+          const mount = doc.getElementById("pageMount");
+          mount.innerHTML = blog.renderPost(post, ctx);
+          mount.setAttribute("data-page", "journal-post");
+        },
+        ld: () => seo.blogPostLd(meta, post, JOURNAL)
+      }), meta);
+    }
+    write(relBase + "/rss.xml", blog.rssXml(POSTS, JOURNAL));
+    write(relBase + "/index.json", blog.indexJson(POSTS));
   }
 
   // quote cart is user state: ship the empty state, the client renders the real cart
@@ -620,7 +684,7 @@ function build() {
   }
   write("sitemap.xml", seo.sitemapXml(sitemapRoutes));
   write("robots.txt", seo.robotsTxt());
-  write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS }));
+  write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS, journal: JOURNAL, posts: POSTS }));
   write("build-manifest.json", JSON.stringify({ builtAt: new Date().toISOString(), site: SITE, routes }, null, 2));
 
   console.log(`built ${pages.length} pages into ${path.relative(ROOT, OUT) || "."}/ (${builtPages.filter((p) => p.indexable).length} indexable)`);

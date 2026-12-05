@@ -84,6 +84,11 @@ function makeResolver(data) {
       if (!(data.WORK || []).find((g) => g.slug === slug)) throw new Error("unknown work link: " + slug);
       return "/work/" + slug + "/";
     }
+    if (kind === "blog") {
+      if (!(data.POSTS || []).find((p) => p.slug === slug)) throw new Error("unknown blog link: " + slug);
+      const base = (data.JOURNAL && data.JOURNAL.slug) || "/journal/";
+      return base + slug + "/";
+    }
     if (kind === "glossary") {
       if (!GLOSSARY.terms.find((t) => t.slug === slug)) throw new Error("unknown glossary link: " + slug);
       return "/glossary/#" + slug;
@@ -108,6 +113,7 @@ function labelFor(ref, data) {
   if (kind === "for") { const g = (data.USECASES || []).find((x) => x.slug === slug); return g ? g.meta.title : slug; }
   if (kind === "for") { const g = (data.USECASES || []).find((x) => x.slug === slug); return g ? g.meta.title : slug; }
   if (kind === "collection") { const c = (data.COLS || []).find((x) => x.slug === slug); return c ? c.title : slug; }
+  if (kind === "blog") { const p = (data.POSTS || []).find((x) => x.slug === slug); return p ? p.title : slug; }
   if (kind === "glossary") { const t = data.GLOSSARY.terms.find((x) => x.slug === slug); return t ? t.term : slug; }
   if (slug === "quote") return "Quote cart";
   if (slug === "bespoke") return "Bespoke Design Studio";
@@ -339,4 +345,4 @@ function renderWorkIndex(data) {
     '<section class="page-section page-section--tint"><h2>Start your own</h2><p>Every project begins with a brief: the guest moment, the pieces, the colors, the quantity, the date.</p><p><a class="tlink" href="/contact/">Talk to a project lead</a></p></section>';
 }
 
-module.exports = { loadGuides, loadUseCases, loadWork, loadCollection, loadGlossary, makeResolver, renderGuide, renderGuidesIndex, renderUseCasesIndex, renderWorkIndex, renderGlossary, relatedWorkHTML, readingTime };
+module.exports = { loadGuides, loadUseCases, loadWork, loadCollection, loadGlossary, makeResolver, renderGuide, renderGuidesIndex, renderUseCasesIndex, renderWorkIndex, renderGlossary, relatedWorkHTML, readingTime, crumbs, fmtDate };
