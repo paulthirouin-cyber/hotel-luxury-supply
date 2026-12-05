@@ -44,7 +44,7 @@ The bag carries the other pieces and is the one used in public after checkout. L
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | Cotton canvas with genuine leather straps, 15″ W × 16″ H | Suite arrival or returning-guest set | $26.99 at 200; $21.99 at 500; $17.99 at 1,000; above 1,000 quoted on request |
 | [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | Hand-woven vegan leather, 20″ W × 13″ H | The VIP arrival set; also a boutique piece | $69.99 at 200; $60.99 at 500; $58.99 at 1,000; above 1,000 quoted on request |
 
-Every bag is produced in any custom color, and the embroidered logo is included in the published price. The Atelier takes about 60 days; canvas styles typically take 20 to 30 days. See [embroidered canvas totes for hotels](guide:embroidered-canvas-totes-for-hotels), [what custom hotel tote bags cost](guide:custom-hotel-tote-bag-cost), and the [bags page](category:bags).
+Every bag is produced in any custom color. On the canvas totes, the published price includes your screen-printed logo; the Sovereign and Atelier pages each list an embroidered logo. Embroidery on a canvas tote is available on request, and your project lead confirms it in the quote. The Atelier takes about 60 days; canvas styles typically take 20 to 30 days. See [embroidered canvas totes for hotels](guide:embroidered-canvas-totes-for-hotels), [what custom hotel tote bags cost](guide:custom-hotel-tote-bag-cost), and the [bags page](category:bags).
 
 **A note on size.** The Petite is published at 10″ W × 8″ H. Its live page lists a sleep mask, a lens cloth or a small bottle as what it holds. Slipper dimensions are not published; they are confirmed at proofing, so this guide does not say whether a pair fits in the Petite. When slippers are meant to go home, the [Nomad](product:nomad-drawstring-tote) is the catalog bag described as a shoe bag, or the slippers can stay beside the bed and the Petite can carry the smaller pieces.
 
@@ -75,7 +75,7 @@ A spa set is handed over during the visit and carried out. The bag matters here,
 
 | Piece | Why it is in the set | Logo method | Published per-piece price, logo included |
 |---|---|---|---|
-| [The Nomad Drawstring Tote](product:nomad-drawstring-tote) | The carrier. The live page describes it carrying shoes, a towel or wet swimwear, then traveling on as a shoe bag | Embroidered | $13.99 at 200; $10.99 at 500; $9.50 at 1,000; $8.20 at 2,500; $7.50 at 5,000+ |
+| [The Nomad Drawstring Tote](product:nomad-drawstring-tote) | The carrier. The live page describes it carrying shoes, a towel or wet swimwear, then traveling on as a shoe bag | Screen-printed logo | $13.99 at 200; $10.99 at 500; $9.50 at 1,000; $8.20 at 2,500; $7.50 at 5,000+ |
 | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | Breathable waffle-weave cotton; the live page places it in spa changing rooms | Embroidered | $2.95 a pair at 1,000 pairs; $2.45 at 2,500; $2.25 at 5,000+ |
 | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | Plush terry cotton fleece, machine washable, for spas that launder and reissue pairs | Embroidered | $2.65 a pair at 1,000 pairs; $2.15 at 2,500; $1.95 at 5,000+ |
 | [The Marquis Bottle](product:marquis-bottle) | Triple-wall vacuum-insulated stainless steel, 350 ml or 500 ml, for the treatment lounge and the walk out | Laser-etched | $17.99 at 200; $15.49 at 500; $14.25 at 1,000; $12.99 at 2,500+ |
@@ -105,7 +105,7 @@ Placement, thread colors and size are confirmed on a mockup and a proof. Final p
 
 ## How do you keep the room set in one color?
 
-Every piece placed in the room is produced in any custom color and matched on one proof. On the Petite, a compact embroidered mark keeps its shape. The mark method for each material, across a whole spa order, is set out in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). Expect very slight variation between materials and dye lots.
+Every piece placed in the room is produced in any custom color and matched on one proof. On the Petite, a compact mark keeps its shape. The mark method for each material, across a whole spa order, is set out in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). Expect very slight variation between materials and dye lots.
 
 ## How long does a turndown or spa-arrival set take?
 
@@ -138,7 +138,7 @@ Objects the guest uses during the stay and keeps after it. A matched set of slip
 
 ### Is the logo included in the published prices?
 
-Yes. Every published tier price includes the logo: embroidery on the bags, slippers and sleep mask, debossing on the vegan leather pieces, and laser etching on the bottle and lens cloth. Placement, thread colors and size are confirmed on a mockup and a proof before production.
+Yes. Every published tier price includes the logo: screen printing on the canvas totes, embroidery on the slippers and sleep mask (and on the Sovereign and Atelier, as their product pages state), debossing on the vegan leather pieces, and laser etching on the bottle and lens cloth. Embroidery on a canvas tote is available on request, and your project lead confirms it in the quote. Placement, colors and size are confirmed on a mockup and a proof before production.
 
 ### Can a set be quoted as one price?
 

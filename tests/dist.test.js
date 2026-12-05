@@ -481,9 +481,9 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
       t.ok(prices.every((p) => text.includes(p)) && qtys.every((q) => text.includes(q)), slug + ": Verdant tiers " + qtys.join("/") + " at " + prices.join("/") + " are on the page");
     }
   });
-  t.ok(staticDom("/products/bags/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?") && staticDom("/products/bags/").window.document.body.textContent.includes("Embroidered Canvas Tote Bags for Hotels: What to Specify"), "bags category FAQs link the two tote guides");
+  t.ok(staticDom("/products/bags/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?") && staticDom("/products/bags/").window.document.body.textContent.includes("Custom Canvas Tote Bags for Hotels: Logo Options"), "bags category FAQs link the two tote guides");
   t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 200") && !staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 250"), "tote buyer's guide: Atelier ladder begins at 200");
-  ["How Much Do Custom Hotel Tote Bags Cost?", "Embroidered Canvas Tote Bags for Hotels: What to Specify"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
+  ["How Much Do Custom Hotel Tote Bags Cost?", "Custom Canvas Tote Bags for Hotels: Logo Options"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
   const slippers = staticDom("/products/slippers/").window.document.body.textContent;
   t.ok(slippers.includes("Buying a Spa Slipper Program") && slippers.includes("Natural-Fiber Hotel Slippers"), "slippers category FAQs link the spa and natural-fiber guides");
   const slipGuide = staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent;

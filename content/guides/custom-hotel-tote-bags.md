@@ -71,7 +71,7 @@ Embroidery is the finish across the entire tote collection. It is the premium ch
 
 For a different logo treatment, such as a woven label, a leather patch, or a printed interior, start a bespoke request from the product page and the design studio will advise what is feasible at your quantity.
 
-For placement, size, thread color and how the canvas styles differ, see [Embroidered Canvas Tote Bags for Hotels: What to Specify](guide:embroidered-canvas-totes-for-hotels).
+For logo options, placement, size, color and how the canvas styles differ, see [Custom Canvas Tote Bags for Hotels: Logo Options](guide:embroidered-canvas-totes-for-hotels).
 
 ## Minimums, tiers, and how pricing works
 
