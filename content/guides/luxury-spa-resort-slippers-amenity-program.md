@@ -4,7 +4,6 @@ metaTitle: Hotel Spa Slippers in Amenity Programs | Hotel Luxury Supply
 description: How to pair hotel spa slippers with bags, sleep masks, bottles and yoga mats in one matched spa amenity program, with published prices and lead times.
 category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, nomad-drawstring-tote, solace-sleeping-mask, marquis-bottle, zenith-yoga-mat, essential-flip-flop, concierge-valet-tray, vanity-bathroom-box, aura-bottle
-image: /assets/guides/hls-spa-set-flatlay-leather-alt.jpg
 keywords: hotel spa slippers, spa hotel slippers, spa amenity program, resort spa amenities
 published: 2026-12-05
 updated: 2026-12-05
@@ -13,10 +12,6 @@ answer: Hotel spa slippers work best as the first piece of a matched set. Pair e
 ---
 
 # Luxury Spa and Resort Slippers in a Full Amenity Program: What to Pair Them With
-
-![A flat lay on pale stone: a pair of white closed-toe waffle-weave slippers, a beige canvas drawstring tote, a grey sleep mask, and a dark-green square valet tray.](/assets/guides/hls-spa-set-flatlay-leather-alt.jpg)
-
-A spa-day set from the catalog, photographed together: the Lattice waffle slipper, the Nomad drawstring tote, the Solace sleeping mask and the Concierge valet tray.
 
 | At a glance | |
 |---|---|

@@ -463,17 +463,15 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
       if (/order total|set total|per guest/i.test(s) && /\$\s*\d/.test(s) && !denies.test(s)) t.ok(false, slug + ": order total: " + s);
       if (slug === "eco-friendly-hotel-slippers-amenity-program" && CLAIM.test(s) && /verdant|our slippers|the slipper/i.test(s) && !denies.test(s) && !/\?\s*$/.test(s)) t.ok(false, slug + ": Verdant environmental claim: " + s);
     });
-    if (slug === "turndown-spa-arrival-amenity-sets") {
-      const img = doc.querySelector(".guide-body img.guide-hero");
-      const src = (img && img.getAttribute("src") || "").split("?")[0];
-      const set = img && img.getAttribute("srcset") || "";
-      t.ok(img && !img.hasAttribute("loading") && img.getAttribute("fetchpriority") === "high" && img.getAttribute("width") && img.getAttribute("height") && (img.getAttribute("alt") || "").length > 20 && src.endsWith("hls-turndown-arrival-flatlay.webp") && /hls-turndown-arrival-flatlay-1200\.webp/.test(set) && img.getAttribute("sizes"), slug + ": hero is eager, sized, and responsive");
-      t.ok(!/gift\s*wrap|gift packaging/i.test(text) && !/per guest|set total|order total/i.test(text), slug + ": no gift wrap and no set or per-guest totals");
+    if (slug === "turndown-spa-arrival-amenity-sets" || slug === "luxury-spa-resort-slippers-amenity-program") {
+      const categoryPhoto = slug === "turndown-spa-arrival-amenity-sets" ? "custom-hotel-tote-bags-woven-resort.jpg" : "custom-hotel-slippers-spa-suite.jpg";
+      const og = doc.querySelector('meta[property="og:image"]').getAttribute("content");
+      const art = graph.find((n) => n["@type"] === "Article");
+      t.ok(!doc.querySelector(".guide-body img") && ![...doc.querySelectorAll("img")].some((img) => (img.getAttribute("src") || "").includes("/assets/guides/")), slug + ": no guide photograph in the page");
+      t.ok(og.includes("/assets/catalog/" + categoryPhoto) && art.image.endsWith("/assets/catalog/" + categoryPhoto), slug + ": open graph and Article image are the category photograph");
     }
-    if (slug === "luxury-spa-resort-slippers-amenity-program") {
-      const img = doc.querySelector(".guide-body img");
-      const src = (img.getAttribute("src") || "").split("?")[0];
-      t.ok(img && img.getAttribute("loading") === "lazy" && img.getAttribute("width") && img.getAttribute("height") && (img.getAttribute("alt") || "").length > 20 && src.endsWith("hls-spa-set-flatlay-leather-alt.webp"), slug + ": below-the-fold WebP with alt and dimensions");
+    if (slug === "turndown-spa-arrival-amenity-sets") {
+      t.ok(!/gift\s*wrap|gift packaging/i.test(text) && !/per guest|set total|order total/i.test(text), slug + ": no gift wrap and no set or per-guest totals");
     }
     if (slug === "eco-friendly-hotel-slippers-amenity-program") {
       const verdant = PRODS.find((p) => p.slug === "verdant-eco-friendly-slipper");

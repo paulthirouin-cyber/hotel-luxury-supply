@@ -4,7 +4,6 @@ metaTitle: Turndown and Spa-Arrival Amenity Sets | Hotel Luxury Supply
 description: Build hotel welcome gifts as matched sets: slippers, a sleep mask, a canvas tote and a vegan leather valet tray, with per-piece prices and lead times.
 category: bags
 products: petite-mini-tote, cloud-fleece-slipper, solace-sleeping-mask, concierge-valet-tray, nomad-drawstring-tote, signature-tote, sovereign-leather-strap-tote, atelier-woven-tote, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, clarity-lens-cloth, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
-image: /assets/guides/hls-turndown-arrival-flatlay.jpg
 keywords: hotel welcome gifts, turndown amenities, spa arrival amenities, hotel turndown gifts, VIP welcome amenity
 published: 2026-12-05
 updated: 2026-12-05
@@ -13,10 +12,6 @@ answer: The hotel welcome gifts guests keep are matched sets, not single treats.
 ---
 
 # Turndown and Spa-Arrival Sets: Pairing Slippers with Sleep Masks, Totes and Leather Trays
-
-![A flat lay on warm hotel bed linen: a beige canvas mini tote with dark handles, a pair of white closed-toe terry fleece slippers, a grey sleep mask, and a dark-green square vegan leather valet tray.](/assets/guides/hls-turndown-arrival-flatlay.jpg)
-
-A turndown arrival set from the catalog, photographed together: the Petite Mini Tote, the Cloud fleece slipper, the Solace sleeping mask and the Concierge valet tray.
 
 | At a glance | |
 |---|---|
