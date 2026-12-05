@@ -1,6 +1,6 @@
 ---
 title: Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
-metaTitle: Hotel Slipper Materials: Terry, Waffle, Knit, Fiber | HL Supply
+metaTitle: Hotel Slipper Materials Compared | Hotel Luxury Supply
 description: Terry, waffle weave, ribbed knit, and a natural-fiber sole compared for hotel slippers: feel, climate, laundering, embroidery, and which to specify where.
 type: comparison
 keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, natural fiber hotel slippers

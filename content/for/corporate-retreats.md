@@ -1,7 +1,7 @@
 ---
 title: Custom Welcome Kits for Groups and Retreats at Your Property
-metaTitle: Groups & Retreats at Your Property: Welcome Kits | HL Supply
-description: Welcome kits for the groups a property hosts: retreats, board meetings, weddings, and gatherings. Totes, bottles, caps, sleep masks, and leather tags from 100 units.
+metaTitle: Welcome Kits for Groups & Retreats | Hotel Luxury Supply
+description: Welcome kits for groups a property hosts: retreats, board meetings, weddings, and gatherings. Totes, bottles, caps, sleep masks, and leather tags.
 type: usecase
 audience: groups and retreats at the property
 keywords: corporate retreat welcome kit, hotel group welcome gifts, destination wedding welcome bags, executive retreat merchandise

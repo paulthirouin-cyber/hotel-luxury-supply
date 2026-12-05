@@ -818,6 +818,7 @@
       "<h1>" + esc(col.h1 || col.title) + "</h1>" +
       '<p class="page-intro__lede">' + esc(col.intro) + "</p></header>" +
       '<p class="category-answer">' + esc(col.directAnswer) + "</p>" +
+      (col.bagsCaption ? "<p>" + esc(col.bagsCaption).replace("resort beach bags", '<a href="' + U("#/products/bags") + '">resort beach bags</a>') + "</p>" : "") +
       '<p class="collection-framing"><span class="eyebrow">Who it is for</span>' + esc(col.framing) + "</p>" +
       '<section class="guide-products collection-products" aria-labelledby="colProductsTitle">' +
       '<div class="section-head"><span class="eyebrow">The pieces</span><h2 id="colProductsTitle">' + prods.length + " catalog pieces, one colorway</h2></div>" +

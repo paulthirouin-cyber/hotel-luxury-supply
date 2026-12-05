@@ -782,8 +782,8 @@ window.HL_PAGES = (function () {
   var PAGES = {
     about: {
       path: "/about/",
-      title: "About Hotel Luxury Supply: Bespoke Design Studio",
-      description: "Hotel Luxury Supply designs custom products for luxury hotels, resorts, private clubs, and spas.",
+      title: "About the Design Studio | Hotel Luxury Supply",
+      description: "Hotel Luxury Supply designs custom products for luxury hotels, resorts, private clubs, and spas: totes, headwear, bottles, slippers, and leather goods.",
       keywords: ["bespoke hospitality products", "luxury hotel merchandise supplier", "hotel product design studio"],
       schemaType: "AboutPage",
       crumb: "About",
@@ -791,7 +791,7 @@ window.HL_PAGES = (function () {
     },
     process: {
       path: "/process/",
-      title: "How It Works: Begin, Design, Make, Deliver | HL Supply",
+      title: "How It Works: Begin to Deliver | Hotel Luxury Supply",
       description: "How Hotel Luxury Supply makes custom hotel products: brief, mockup and proof, then 20 to 30 days, or about 60 days for woven totes.",
       keywords: ["custom hotel products process", "how to order custom hotel amenities", "custom merchandise lead time"],
       schemaType: "WebPage",
@@ -811,7 +811,7 @@ window.HL_PAGES = (function () {
     catalog: {
       path: "/catalog/",
       title: "Custom Hotel Supplies Catalog (PDF) | Hotel Luxury Supply",
-      description: "Download the Hotel Luxury Supply catalog (PDF): every custom hotel supply in the collection, with photographs, materials, minimum orders and quantity pricing.",
+      description: "Download the Hotel Luxury Supply catalog (PDF): every piece in the collection, with photographs, materials, minimum orders, and quantity prices.",
       keywords: ["custom hotel supplies catalog", "hotel amenities catalog pdf", "hotel supplies price list"],
       schemaType: "WebPage",
       crumb: "Catalog",
@@ -820,7 +820,7 @@ window.HL_PAGES = (function () {
     },
     "catalog-accessible": {
       path: "/catalog/accessible/",
-      title: "Accessible HTML Catalog | HL Supply",
+      title: "Accessible HTML Catalog | Hotel Luxury Supply",
       description: "The Hotel Luxury Supply catalog in HTML: specifications, minimum orders and quantity prices for every piece, without the print PDF.",
       schemaType: "WebPage",
       crumb: "Accessible catalog",
@@ -829,7 +829,7 @@ window.HL_PAGES = (function () {
     },
     privacy: {
       path: "/privacy/",
-      title: "Privacy Policy | HL Supply",
+      title: "Privacy Policy | Hotel Luxury Supply",
       description: "How HL Supply LLC collects, uses, and protects personal information when you request quotes, mockups, and custom hotel supplies on hotelluxurysupply.com.",
       schemaType: "WebPage",
       crumb: "Privacy Policy",
@@ -838,7 +838,7 @@ window.HL_PAGES = (function () {
     },
     terms: {
       path: "/terms/",
-      title: "Terms of Service | HL Supply",
+      title: "Terms of Service | Hotel Luxury Supply",
       description: "Terms for custom hotel supply orders from HL Supply LLC: approvals, deposits, cancellations, quality claims, color standards, shipping, and governing law.",
       schemaType: "WebPage",
       crumb: "Terms of Service",
@@ -847,7 +847,7 @@ window.HL_PAGES = (function () {
     },
     "cookie-policy": {
       path: "/cookie-policy/",
-      title: "Cookie Policy | HL Supply",
+      title: "Cookie Policy | Hotel Luxury Supply",
       description: "How hotelluxurysupply.com uses cookies and browser storage, the choices and controls available to you, and how we honor Global Privacy Control signals.",
       schemaType: "WebPage",
       crumb: "Cookie Policy",
@@ -856,8 +856,8 @@ window.HL_PAGES = (function () {
     },
     disclaimers: {
       path: "/disclaimers/",
-      title: "Legal Disclaimers | HL Supply",
-      description: "Legal disclaimers for HL Supply LLC: origin transparency, pricing and shipping, color and placement variance, timelines, product classification, and liability.",
+      title: "Legal Disclaimers | Hotel Luxury Supply",
+      description: "Legal disclaimers for HL Supply LLC: pricing and shipping, color and placement variance, timelines, product classification, and liability.",
       schemaType: "WebPage",
       crumb: "Disclaimers",
       noindex: true,
@@ -865,8 +865,8 @@ window.HL_PAGES = (function () {
     },
     accessibility: {
       path: "/accessibility/",
-      title: "Accessibility Statement | HL Supply",
-      description: "HL Supply LLC's commitment to digital accessibility for hotelluxurysupply.com: WCAG 2.1 AA conformance goals, measures taken, known limitations, and how to reach us.",
+      title: "Accessibility Statement | Hotel Luxury Supply",
+      description: "HL Supply LLC's commitment to digital accessibility on hotelluxurysupply.com: WCAG 2.1 AA goals, measures taken, known limitations, and how to reach us.",
       schemaType: "WebPage",
       crumb: "Accessibility",
       noindex: true,
@@ -874,7 +874,7 @@ window.HL_PAGES = (function () {
     },
     "refund-return-policy": {
       path: "/refund-return-policy/",
-      title: "Refund & Return Policy | HL Supply",
+      title: "Refund & Return Policy | Hotel Luxury Supply",
       description: "Deposits, cancellations, and quality claims on custom hotel supplies: approval before deposit, reporting windows, defects, and remedies.",
       schemaType: "WebPage",
       crumb: "Refund & Return Policy",

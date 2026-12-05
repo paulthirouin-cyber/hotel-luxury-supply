@@ -1,7 +1,7 @@
 ---
 title: Custom Hotel Guest Accessories: The Complete Buyer's Guide
-metaTitle: Custom Hotel Accessories with Logo: Buyer's Guide | HL Supply
-description: How to commission custom guest accessories for a hotel: sunglasses, umbrellas, sleep masks, lens cloths, and yoga mats; etching and embroidery; minimums from 100 units.
+metaTitle: Custom Hotel Accessories Guide | Hotel Luxury Supply
+description: How to commission custom guest accessories: sunglasses, umbrellas, sleep masks, lens cloths, and yoga mats, with etching and embroidery.
 category: accessories
 keywords: custom hotel accessories, branded resort accessories, hotel guest amenities with logo, custom resort sunglasses
 published: 2026-10-20

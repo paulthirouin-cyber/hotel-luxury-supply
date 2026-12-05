@@ -45,7 +45,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
     if (!page || !page.title) return;
-    t.ok(page.title.length <= 60 && / \| (HL Supply|Hotel Luxury Supply)$/.test(page.title), p.slug + " SEO title is within 60 (" + page.title.length + ")");
+    t.ok(page.title.length <= 60 && / \| Hotel Luxury Supply$/.test(page.title), p.slug + " SEO title is within 60 (" + page.title.length + ")");
   });
 }
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
@@ -229,7 +229,7 @@ for (const c of CATS) {
     t.ok(/about 60 days for woven totes\./.test(COPY.categories.bags.intro) && !/including the Atelier/.test(COPY.categories.bags.intro), "bags intro lead time is unchanged");
     t.ok(!/guest goods/i.test(doc.body.textContent), "bags page has no guest goods");
     const bagSeo = require("../js/seo-copy").pages["/products/bags/"];
-    t.ok(bagSeo.title === "Custom Hotel Tote Bags & Resort Beach Bags | HL Supply" && bagSeo.h1 === "Custom Hotel Tote Bags and Resort Beach Bags", "bags title and h1 unchanged");
+    t.ok(bagSeo.title === "Custom Hotel Tote Bags & Beach Bags | Hotel Luxury Supply" && bagSeo.h1 === "Custom Hotel Tote Bags and Resort Beach Bags", "bags title uses the full brand suffix and the h1 is unchanged");
     t.ok(/They are used as hotel beach bags, resort tote bags, boutique retail pieces and VIP gifts\.$/.test(bagSeo.inCopy), "bags inCopy names the uses");
   } else {
     t.ok(!doc.getElementById("categoryUseCases").textContent.trim(), c.slug + " has no use-cases block");

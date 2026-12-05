@@ -1,7 +1,7 @@
 ---
 title: Custom Hotel & Resort Hats: The Complete Buyer's Guide
-metaTitle: Custom Resort Hats & Caps: Buyer's Guide | HL Supply
-description: How to commission custom caps and hats for a hotel, golf club, or beach club: six silhouettes, structured vs unstructured, embroidery, 100-unit minimums, timelines.
+metaTitle: Custom Resort Hats Buyer's Guide | Hotel Luxury Supply
+description: How to commission custom caps and hats for a hotel, golf club, or beach club: six silhouettes, structured or unstructured, with embroidery.
 category: hats
 keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, custom bucket hat for resorts
 published: 2026-10-20

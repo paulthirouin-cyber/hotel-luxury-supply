@@ -81,6 +81,7 @@ function harness(name) {
   let failures = 0;
   return {
     ok(cond, msg) { if (!cond) { failures++; console.log("FAIL:", msg); } },
+    warn(msg) { console.log("WARN:", msg); },
     done() {
       console.log(failures === 0 ? `\n${name}: ALL PASSED` : `\n${name}: ${failures} FAILURES`);
       process.exit(failures ? 1 : 0);

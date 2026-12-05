@@ -104,7 +104,7 @@ window.HL_CATEGORIES = [
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Custom molded outsoles add tooling time, which a project lead confirms in the quote." }
     ],
-    metaTitle: "Custom Hotel & Resort Flip-Flops with Logo | HL Supply",
+    metaTitle: "Custom Hotel Flip-Flops with Logo | Hotel Luxury Supply",
     metaDescription: "Custom flip-flops for hotels, spas, and beach clubs in your property colors, with logo straps and sand-print soles. Guest amenity and retail ready, quote-based.",
     keywords: ["custom hotel flip flops","branded resort flip flops","spa flip flops with logo"],
     tagline: "Made for Sand, Deck and Spa",
@@ -132,7 +132,7 @@ window.HL_CATEGORIES = [
       { q: "Can we match a leather color to our interiors?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days." }
     ],
-    metaTitle: "Custom Leather Goods for Hotels & Suites | HL Supply",
+    metaTitle: "Custom Hotel Leather Goods | Hotel Luxury Supply",
     metaDescription: "Debossed leather valet trays, luggage tags, tissue box covers, and suite details for luxury hotels. Hand-finished vegan leather, custom colors, quote-based pricing.",
     keywords: ["custom hotel leather goods","debossed leather valet tray","hotel luggage tags with logo"],
     tagline: "Hand-Finished Vegan Leather",
@@ -189,7 +189,7 @@ window.HL_CATEGORIES = [
       { q: "Can accessories be coordinated as a guest collection?", a: "Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and umbrellas for the pool deck, and yoga mats for wellness programs. A project lead can quote a coordinated set in one project." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days." }
     ],
-    metaTitle: "Custom Hotel Guest Accessories with Logo | HL Supply",
+    metaTitle: "Custom Hotel Accessories with Logo | Hotel Luxury Supply",
     metaDescription: "Custom umbrellas, sunglasses, sleep masks, yoga mats, and lens cloths for luxury hotels and resorts, finished with your logo. Quote-based, bespoke colors.",
     keywords: ["custom hotel accessories","branded resort accessories","hotel guest amenities with logo"],
     tagline: "The Details That Complete a Stay",
