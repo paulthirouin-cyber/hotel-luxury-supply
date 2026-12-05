@@ -1,7 +1,9 @@
 // Image rendering in scripts/markdown.js. Pages without an image keep the
 // same HTML they had before images were supported.
+const fs = require("fs");
+const path = require("path");
 const { render } = require("../scripts/markdown");
-const { harness } = require("./helpers");
+const { harness, ROOT } = require("./helpers");
 const t = harness("MARKDOWN");
 
 const plain = render("---\ntitle: T\n---\n\n# T\n\nPara with [a link](quote) and **bold**.\n\n- one\n- two\n");
@@ -41,5 +43,10 @@ const faq = render("## Frequently asked questions\n\n### What is included?\n\nSe
 });
 t.ok(faq.faqs.length === 1 && faq.faqs[0].q === "What is included?" && faq.faqs[0].a === "See the spa page for the journey.", "FAQ schema uses the visible words, not the markdown link: " + JSON.stringify(faq.faqs));
 t.ok(faq.html.includes('href="/for/spa-wellness/"') && faq.html.includes(">spa page</a>"), "the FAQ link is still a link on the page");
+
+["custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "luxury-spa-resort-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "eco-friendly-hotel-slippers-amenity-program", "turndown-spa-arrival-amenity-sets"].forEach((slug) => {
+  const src = fs.readFileSync(path.join(ROOT, "content", "guides", slug + ".md"), "utf8");
+  t.ok(!/crest/i.test(src), slug + ": does not use crest");
+});
 
 t.done();

@@ -134,7 +134,7 @@ The [spa and wellness program page](for:spa-wellness) covers the one-palette, to
 
 - Share Pantone references for the base color and the thread. Every piece is produced in any custom color, and the proof shows the color on each material. Expect very slight variation between materials and dye lots.
 - Let the material decide the method: embroidery on slippers and the mask; screen printing on canvas totes; laser etching on bottles and the yoga mat; debossing on leather suite pieces. Our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains why.
-- Keep the slipper’s thread quiet. Tone-on-tone embroidery is the usual choice for a spa. Terry and waffle soften fine lines, so a wordmark or simplified crest stitches more cleanly than a detailed emblem. Supply vector artwork.
+- Keep the slipper’s thread quiet. Tone-on-tone embroidery is the usual choice for a spa. Terry and waffle soften fine lines, so a wordmark or simplified mark stitches more cleanly than a detailed emblem. Supply vector artwork.
 
 A mockup and a proof come before anything is produced, for every piece in the set. Published tier prices include the logo as each live product page states it: embroidery, screen printing on canvas totes, laser etching, debossing or, on the Essential Flip Flop, a printed footbed mark.
 

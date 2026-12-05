@@ -67,7 +67,7 @@ We judge the cloth on the proof or a physical sample, not on a number. If your b
 
 ## Where should your logo go, and how big should it be?
 
-Centered on the front panel is the standard placement. Offset or near-handle placements suit smaller marks and striped bodies, where a centered crest would fight the stripe. Placement, colors and size are always confirmed on a mockup and a proof before production.
+Centered on the front panel is the standard placement. Offset or near-handle placements suit smaller marks and striped bodies, where a centered mark would fight the stripe. Placement, colors and size are always confirmed on a mockup and a proof before production.
 
 Practical consequences for a hotel mark, whichever method you use:
 
@@ -111,7 +111,7 @@ Embroidery is sewn with thread of a fixed thickness, so very fine detail has a l
 
 *These figures are industry guidance, not Hotel Luxury Supply specifications. Your mockup shows exactly how your mark will stitch, and that is the authority for the order.*
 
-If you choose embroidery, the logo is digitized: converted into a stitch file that tells the machine the path, density and order of every stitch. Solid filled areas add stitches much faster than outlines, so a wordmark or an outlined crest usually sews cleaner, and lies flatter on canvas, than a large solid badge. Ask for embroidery in your quote request, and your project lead will confirm it in the quote; we do not publish an embroidery price.
+If you choose embroidery, the logo is digitized: converted into a stitch file that tells the machine the path, density and order of every stitch. Solid filled areas add stitches much faster than outlines, so a wordmark or an outlined mark usually sews cleaner, and lies flatter on canvas, than a large solid badge. Ask for embroidery in your quote request, and your project lead will confirm it in the quote; we do not publish an embroidery price.
 
 ## How do custom canvas totes hold up to sand, sun and washing?
 
