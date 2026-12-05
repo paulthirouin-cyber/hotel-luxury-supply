@@ -73,7 +73,7 @@ For a different logo treatment, such as a woven label, a leather patch, or a pri
 
 ## Minimums, tiers, and how pricing works
 
-Every tote style starts at **200 units**. Quantity tiers and unit prices are on each product page; canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the woven Atelier has its own ladder beginning at 250. The unit price applies to the highest tier an order qualifies for, so 480 canvas bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+Every tote style starts at **200 units**. Quantity tiers and unit prices are on each product page; canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the woven Atelier has its own ladder at 200, 500, and 1,000. The unit price applies to the highest tier an order qualifies for, so 480 canvas bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
 
 ## Timelines
 

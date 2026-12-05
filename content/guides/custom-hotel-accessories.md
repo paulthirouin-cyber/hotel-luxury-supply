@@ -71,7 +71,7 @@ Specifying a set in one quote keeps colors, logos, and delivery aligned; the [qu
 
 ## Minimums, tiers, and pricing
 
-Minimums depend on the item: the yoga mat starts at **100** units, the umbrella at **200**, and the sunglasses, lens cloth, and sleep mask at **250**. Quantity tiers are on each product page (the sunglasses, for example, at 250, 500, 1,000, and 2,500), and the unit price follows the highest tier an order qualifies for. The umbrella’s published prices start at 250, above its 200-unit minimum; quantities in between are confirmed with the quote. Pricing is confirmed at quote review once colors, artwork, and packaging are set. A coordinated set is quoted as one project so tiers are easy to compare across pieces.
+Minimums depend on the item: the yoga mat starts at **100** units, the umbrella at **200**, and the sunglasses, lens cloth, and sleep mask at **250**. Quantity tiers are on each product page (the sunglasses, for example, at 250, 500, 1,000, and 2,500), and the unit price follows the highest tier an order qualifies for. The umbrella’s published ladder is 200, 500, and 1,000. Pricing is confirmed at quote review once colors, artwork, and packaging are set. A coordinated set is quoted as one project so tiers are easy to compare across pieces.
 
 ## Timelines
 
