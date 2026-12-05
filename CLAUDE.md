@@ -124,9 +124,12 @@ lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
   use thousands separators. The MOQ row stays as it is and is not repeated in
   the price lines. A product with no tiers, or a null first price, shows
   "Request a quote". Every live product has a ladder, including the three
-  sunglasses and the Wayfarer tag, Estate tray, and Link cable snap. Schema
-  has no `offers`; the number on the page is a preliminary tier, confirmed
-  on the quote.
+  sunglasses and the Wayfarer tag, Estate tray, and Link cable snap. Product
+  JSON-LD `offers` repeats those published USD tiers (an AggregateOffer with
+  `price` at the minimum quantity, `lowPrice`/`highPrice`, `offerCount`,
+  `priceCurrency`, `availability`, `url`, and one Offer per tier). A product
+  with no numeric tier price gets no Product node. No `review` and no
+  `aggregateRating`.
 
 ## Brand system (non-negotiable)
 
