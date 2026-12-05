@@ -1,25 +1,25 @@
 ---
-title: Custom Canvas Tote Bags for Hotels: Logo Options
-metaTitle: Custom Canvas Tote Bags for Hotels | Hotel Luxury Supply
+title: Custom Canvas Tote Bags for Hotels: Screen Print or Embroidery
+metaTitle: Custom Canvas Tote Bags with Your Logo | Hotel Luxury Supply
 description: Logo options for custom hotel canvas tote bags: screen printing as the usual method, embroidery on request, styles, placement and a 200-unit minimum.
 category: bags
 products: signature-tote, pavilion-squared-tote, nautical-striped-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote
 keywords: custom embroidered canvas tote bags, custom embroidered tote bags, canvas bags embroidered, custom canvas tote bags for hotels, screen printed canvas tote bags for hotels
 published: 2026-12-05
 updated: 2026-12-05
-summary: Logo options for custom hotel canvas totes: screen printing as the usual method, embroidery available on request, style, placement, the 200-unit minimum, and tier prices that include your logo.
-answer: A custom canvas tote for a hotel is a cotton canvas bag in the property's color with your logo. At Hotel Luxury Supply the usual method is screen printing, included in the tier price; embroidery is available on request. Every style starts at 200 units, from $13.99 to $26.99 per piece, and takes 20 to 30 days after proof approval.
+summary: Logo options for custom hotel canvas totes: screen printing as the usual method, embroidery on request, style, placement, the 200-unit minimum and prices that include your logo.
+answer: A custom canvas tote is a cotton canvas bag in the property's color with your logo. At Hotel Luxury Supply the published tier price includes your logo. Screen printing is the usual method; embroidery is available on request and is never priced. Every style starts at 200 units, from $13.99 to $26.99, in 20 to 30 days after approval.
 ---
 
-# Custom Canvas Tote Bags for Hotels: Logo Options
+# Custom Canvas Tote Bags for Hotels: Screen Print or Embroidery
 
 | Key fact | What we publish |
 |---|---|
 | Canvas styles | Seven: Signature, Pavilion, Nautical, Envoy, Petite, Nomad and Sovereign ([see the bags collection](category:bags)) |
 | Minimum order | 200 units for every bag style |
 | Quantity tiers | Between published tiers, the lower tier’s per-piece price applies. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above. The Sovereign, above 1,000 units, is quoted on request |
-| Published price at 200 units | $13.99 (Nomad) to $26.99 (Sovereign) per piece. On canvas totes, tier prices include your logo |
-| Logo method | Screen printing is the usual method on our canvas totes, including the Sovereign. Tier prices include your logo. Embroidery is available on request; your project lead confirms it in the quote |
+| Published price at 200 units | $13.99 (Nomad) to $26.99 (Sovereign) per piece. Each published tier includes your logo |
+| Logo method | Screen printing is the usual method on our canvas totes. A later section covers embroidery, which we confirm in the quote and do not price |
 | Colors | Any custom color, or a color pairing on striped and trimmed styles, matched to your Pantone references |
 | Approval | Placement, colors and size confirmed on a mockup and a proof before anything is produced |
 | Lead time | Typically 20 to 30 days after proof approval, plus transit to your property |
@@ -41,7 +41,7 @@ The test we suggest is simple: would a guest carry this bag if it had no logo on
 
 ## Which canvas tote style suits which hotel program?
 
-All seven canvas styles, including the Sovereign, share the same minimum and the same typical lead time. The usual method is screen printing. Tier prices include your logo. Embroidery is available on request. They differ in shape, cloth and job.
+All seven canvas styles share the same minimum, the same typical lead time, and the same usual logo method: screen printing, with the published tier including your logo. They differ in shape, cloth and job.
 
 | Style | Size (W × H) | Canvas, as published | From, at 200 units | Best suited to |
 |---|---|---|---|---|
@@ -53,9 +53,9 @@ All seven canvas styles, including the Sovereign, share the same minimum and the
 | [The Nomad Drawstring Tote](product:nomad-drawstring-tote) | 14″ × 17″ | Soft breathable canvas | $13.99 | Spa, gym, trail; later a shoe bag in the guest's luggage |
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | 15″ × 16″ | Premium cotton canvas with genuine leather straps | $26.99 | Mid-tier boutique piece; guests who notice how a handle feels |
 
-Prices are the published 200-unit per-piece prices on each product page. On canvas totes, including the Sovereign, tier prices include your logo. Embroidery is available on request. Final pricing is confirmed after artwork, customization and production review. Quantities between published tiers are priced at the lower tier’s per-piece price: 480 units of a canvas style, for example, are priced at the 200-unit per-piece price. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above — for the Nomad, Signature and Pavilion, that is $7.50 a piece. The Sovereign and the Atelier, above 1,000 units, are quoted on request. The full tier ladders are in [the tote cost guide](guide:custom-hotel-tote-bag-cost).
+Prices are the published 200-unit per-piece prices on each product page. The published tier price includes your logo. Final pricing is confirmed after artwork, customization and production review. Quantities between published tiers are priced at the lower tier’s per-piece price: 480 units of a canvas style, for example, are priced at the 200-unit per-piece price. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above — for the Nomad, Signature and Pavilion, that is $7.50 a piece. The Sovereign and the Atelier, above 1,000 units, are quoted on request. The full tier ladders are in [the tote cost guide](guide:custom-hotel-tote-bag-cost).
 
-For a boutique window, a canvas style can sit beside the Atelier, a hand-woven vegan leather tote that is the widest bag in the collection at 20″ × 13″. It is a different decision from canvas, with a lead time of about 60 days; our [canvas vs hand-woven vegan leather tote guide](guide:canvas-vs-woven-leather-tote) compares the two.
+For a boutique window, a canvas style can sit beside the Atelier, a hand-woven vegan leather tote that is the widest bag in the collection at 20″ × 13″. It carries your logo on a printed leather tag, and it takes about 60 days; our [canvas vs hand-woven vegan leather tote guide](guide:canvas-vs-woven-leather-tote) compares the two.
 
 ## How should we choose the canvas, if a fabric weight is not listed?
 
@@ -65,7 +65,7 @@ Those descriptions are the useful ones. A softer, lighter-feeling cloth folds sm
 
 We judge the cloth on the proof or a physical sample, not on a number. If your brief has a specific lining, finish or fiber standard, put it in the quote notes and your project lead will confirm what is feasible for that style before the proof is approved.
 
-## Where should your logo go, and how big should it be?
+## Where should your hotel's name go, and how big should it be?
 
 Centered on the front panel is the standard placement. Offset or near-handle placements suit smaller marks and striped bodies, where a centered mark would fight the stripe. Placement, colors and size are always confirmed on a mockup and a proof before production.
 
@@ -75,7 +75,7 @@ Practical consequences for a hotel mark, whichever method you use:
 2. **Prepare a simplified version** if the master logo carries a fine tagline, an address line or hairline detail. Keep the full version for pieces elsewhere in the program; our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains which method suits which material.
 3. **Tell us where the bag will live.** A mark that must read across a lobby is sized differently from a quiet mark on a suite arrival bag. The mockup shows the result before anything is produced.
 
-## Which logo color should a hotel tote use?
+## Which color should your brand use on a hotel tote?
 
 A tone-on-tone mark, one shade off the canvas, reads quietly and suits suites, spas and boutique pieces. A contrast color reads from across a lobby and suits a beach club or a retail shelf. Both are correct, for different programs.
 
@@ -83,7 +83,7 @@ We match colors to your Pantone references and confirm them on the proof. Expect
 
 ## Screen printing or embroidery on a canvas tote?
 
-Both are legitimate ways to brand canvas. On our canvas totes, screen printing is the usual method. Tier prices include your logo. Embroidery is available on request.
+Both are legitimate ways to brand canvas. On our canvas totes, screen printing is the usual method, and the published tier price includes your logo. The embroidery column below is the on-request option.
 
 | | Screen printing (the usual method) | Embroidery (on request) |
 |---|---|---|
@@ -141,7 +141,7 @@ A complete brief shortens the path to an approved proof, and the proof is the ga
 1. **Styles and quantities** for each, at or above the 200-unit minimum per style.
 2. **Colors:** Pantone references for the canvas, any stripe or trim, and the logo.
 3. **Artwork:** vector files, plus a simplified version of the mark if the master logo carries fine detail.
-4. **Logo method, placement and size:** screen printing (the usual method) or embroidery on request; centered front panel or an alternative, with the approximate logo width you have in mind.
+4. **Method, placement and size:** screen printing (the usual method) or embroidery on request; centered front panel or an alternative, with the approximate width you have in mind.
 5. **Fabric requirements:** any lining, finish or fiber standard your program needs.
 6. **Packaging:** bags ship individually wrapped.
 7. **Delivery date and address:** for an opening or a season launch, your project lead builds the schedule backwards from it. Large amenity programs can be delivered in stages.
@@ -153,21 +153,21 @@ Production starts once you approve the proof. Canvas totes typically take 20 to 
 ## Frequently asked questions
 
 ### What is the minimum order for custom canvas tote bags?
-Every bag style starts at 200 units. Quantity tiers and per-piece prices are on each product page. On canvas totes, tier prices include your logo. Final pricing is confirmed after artwork, customization and production review.
+Every bag style starts at 200 units. Quantity tiers and per-piece prices are on each product page. The published tier price includes your logo. Final pricing is confirmed after artwork, customization and production review.
 
-### Do the published prices include the logo?
-Yes, on canvas totes. Tier prices include your logo. Embroidery is available on request, and your project lead confirms it in the quote. Placement, colors and size are confirmed on a mockup and a proof, and final pricing is confirmed after artwork, customization and production review.
+### Do the published prices include your hotel's name?
+Yes. The published tier price includes your logo. Screen printing is the usual method. Placement, colors and size are confirmed on a mockup and a proof, and final pricing is confirmed after artwork, customization and production review.
 
 ### Can I get custom embroidered canvas tote bags?
-Yes. Screen printing is the usual method on our canvas totes, including the Sovereign. Tier prices include your logo. Embroidery is available on request. Ask for embroidery when you request your quote, and your project lead will confirm it there.
+Yes. Screen printing is the usual method on our canvas totes, and embroidery is available on request. Ask for embroidery when you request your quote, and your project lead will confirm it there. We do not publish an embroidery price.
 
 ### How are quantities between or above the published tiers priced?
 Quantities between published tiers are priced at the lower tier’s per-piece price. For example, 480 units of a canvas style are priced at the 200-unit per-piece price. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above — for the Nomad, Signature and Pavilion, that is $7.50 a piece. The Sovereign and the Atelier, above 1,000 units, are quoted on request.
 
-### Can the tote and the logo match our brand colors exactly?
+### Can the tote and your brand match our colors exactly?
 Every bag is produced in any custom color or color pairing, and colors are matched to your Pantone references. Expect very slight variation between materials and dye lots, which is natural to how they are made. You approve colors on the proof.
 
-### How small can our logo be on a canvas tote?
+### How small can our hotel's name be on a canvas tote?
 We do not publish a house minimum. If you choose embroidery, trade guidance often starts simple capital letters at about 0.25 inch (6 mm), with script or serif lettering larger, and we will confirm that against your artwork. Fine taglines and gradients are simplified for stitching. Your mockup shows exactly how the mark will look before anything is produced.
 
 ### Do you publish a canvas weight for each tote?
@@ -177,7 +177,7 @@ No. Our product pages describe each cloth, from soft breathable canvas on the No
 Most of our canvas styles can be spot-cleaned and laundered where construction allows. The structured Pavilion and the Nomad are spot-clean. The Sovereign has genuine leather straps, so treat the bag by the care line on its product page rather than as all-canvas. Care notes are on each product page.
 
 ### Do you offer screen printing on totes?
-Yes. Screen printing is the usual method on our canvas totes. Tier prices include your logo. Printed interiors, all-over patterns and other treatments can be explored as a bespoke request, and the design studio will advise what is feasible at your quantity.
+Yes. Screen printing is the usual method on our canvas totes, and the published tier price includes your logo. Printed interiors, all-over patterns and other treatments can be explored as a bespoke request, and the design studio will advise what is feasible at your quantity.
 
 ### How long does production take?
 Typically 20 to 30 days after you approve the proof for canvas totes, plus transit. Woven totes, including the Atelier, take about 60 days.

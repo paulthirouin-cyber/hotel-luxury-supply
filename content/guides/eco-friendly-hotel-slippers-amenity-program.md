@@ -100,7 +100,7 @@ Share the expected size mix in the brief so the run covers your guests. For whic
 
 Because the slipper stays in the room and the bag leaves with the guest. A slipper is the piece a guest touches first; the bag is the piece that carries the property's name after checkout. Planning both together gives a natural-material program something to be remembered by.
 
-The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan leather, 20″ W × 13″ H, the widest bag in the collection, finished in your color with a printed leather logo tag. The shared idea is the weave: a herringbone sole underfoot, interlaced strips in the hand. The two read as one material story in a spa boutique, a VIP suite or a wellness retreat's arrival set.
+The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan leather, 20″ W × 13″ H, the widest bag in the collection, finished in your color with your logo on a printed leather tag. The shared idea is the weave: a herringbone sole underfoot, interlaced strips in the hand. The two read as one material story in a spa boutique, a VIP suite or a wellness retreat's arrival set.
 
 | The Atelier | 200 bags | 500 bags | 1,000 bags |
 |---|---|---|---|

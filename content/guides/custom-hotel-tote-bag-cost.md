@@ -8,7 +8,7 @@ keywords: how much do custom tote bags cost, custom hotel tote bags cost, custom
 published: 2026-12-05
 updated: 2026-12-05
 summary: Published per-bag quantity-tier prices for eight hotel tote styles from 200 units, what the price includes, and how to budget.
-answer: Custom hotel tote bags from Hotel Luxury Supply start at 200 units. At 200, published prices run from $13.99 a bag (Nomad) to $69.99 (Atelier, hand-woven vegan leather), and canvas falls to $7.50 at 5,000. On canvas totes, tier prices include your logo. Typical orders take 20 to 30 days; woven totes, about 60 days.
+answer: Custom hotel tote bags from Hotel Luxury Supply start at 200 units. At 200, prices run from $13.99 (Nomad) to $69.99 (Atelier, hand-woven vegan leather), and canvas falls to $7.50 at 5,000. On canvas totes the published tier price includes your logo; on the Atelier, your logo tag. Typical orders take 20 to 30 days; woven totes about 60 days.
 ---
 
 # How Much Do Custom Hotel Tote Bags Cost? A Buyer's Framework
@@ -18,7 +18,7 @@ answer: Custom hotel tote bags from Hotel Luxury Supply start at 200 units. At 2
 | Minimum order | 200 units for every bag style |
 | Price range at 200 units | $13.99 (Nomad) to $69.99 (Atelier) per bag |
 | Lowest published price | $7.50 per bag at 5,000 units (Nomad, Signature, Pavilion) |
-| What the price includes | The bag in any custom color. On canvas totes, tier prices include your logo. Embroidery is available on request and confirmed in your quote. On the Atelier, tier prices include your logo tag |
+| What the price includes | The bag in any custom color. On canvas totes, the published tier price includes your logo. On the Atelier, the published tier price includes your logo tag |
 | Lead time | Typically 20 to 30 days after proof approval; woven totes, including the Atelier, about 60 days; transit quoted to your destination |
 | When the price is final | "Final pricing is confirmed after artwork, customization, and production review." |
 
@@ -39,11 +39,11 @@ Every style in our [bags collection](category:bags) carries the same ladder on i
 | [The Pavilion Squared Tote](product:pavilion-squared-tote) (B-005) | Heavy-duty structured canvas; 18″ × 12″ | $14.99 | $11.99 | $9.99 | $8.20 | $7.50 | 20 to 30 days |
 | [The Nomad Drawstring Tote](product:nomad-drawstring-tote) (B-008) | Soft breathable canvas, drawstring; 14″ × 17″ | $13.99 | $10.99 | $9.50 | $8.20 | $7.50 | 20 to 30 days |
 
-Sizes are width × height as published. On canvas totes, tier prices include your logo. On the Atelier, tier prices include your logo tag. "Quote on request" means we do not publish a tier at that quantity; a project lead prices it with your quote. For the Sovereign and the Atelier, quantities above 1,000 units are quoted on request.
+Sizes are width × height as published. On canvas totes, the published tier price includes your logo. On the Atelier, it includes your logo tag. "Quote on request" means we do not publish a tier at that quantity; a project lead prices it with your quote. For the Sovereign and the Atelier, quantities above 1,000 units are quoted on request.
 
 ## What is included in the published price?
 
-On canvas totes, including the Sovereign, tier prices include your logo. Embroidery is available on request, and your project lead will confirm it in the quote. The Atelier is finished in your color with a printed leather logo tag. Tier prices include your logo tag. Placement, colors and logo size are confirmed on a mockup and a proof before anything is produced.
+On canvas totes, the published tier price includes the bag in any custom color and your logo. Screen printing is the usual method; embroidery is available on request, and your project lead will confirm it in the quote. We do not publish an embroidery price. The Atelier, a hand-woven vegan leather tote, carries your logo on a printed leather tag, and its published tier price includes your logo tag. Placement, colors and size are confirmed on a mockup and a proof before anything is produced.
 
 Some things sit outside the published tier and are quoted separately, never added as a hidden percentage:
 
@@ -71,7 +71,7 @@ Within our collection, four things move the number.
 
 **Quantity.** Covered above. Canvas styles publish five tiers, and the 5,000-unit price applies at 5,000 units and above; the Sovereign and the Atelier publish three tiers up to 1,000, with larger quantities quoted on request.
 
-**Logo method and placement.** Your logo goes on every bag. On canvas totes, including the Sovereign, the usual method is screen printing. Tier prices include your logo. Embroidery is available on request, and your project lead confirms it in the quote. The Atelier is finished in your color with a printed leather logo tag. Tier prices include your logo tag. Logo size and placement are agreed on the proof, and final pricing follows that review. For the options in depth, see our guide to [custom canvas totes: logo options for hotels](guide:embroidered-canvas-totes-for-hotels), and [embroidery vs deboss vs laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains when each method suits a material.
+**How your hotel's name is applied.** Your logo goes on every bag. On canvas totes the usual method is screen printing, and the published tier price includes your logo. The Atelier carries your logo on a printed leather tag. Size and placement are agreed on the proof, and final pricing follows that review. For the options in depth, see our guide to [custom canvas totes for hotels](guide:embroidered-canvas-totes-for-hotels), and [embroidery vs deboss vs laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains when each method suits a material.
 
 ## Why do hotel totes cost more than promotional tote bags?
 
@@ -80,7 +80,7 @@ Promotional printers usually price a stock blank in a short list of colors with 
 | | Typical promotional tote | Hotel Luxury Supply tote |
 |---|---|---|
 | Color | The blank's stock colors | Any custom color, matched to your Pantone references |
-| Logo | Usually one color, on a stock blank | On canvas totes, tier prices include your logo. Embroidery is available on request. Method, placement and size confirmed on a proof |
+| Logo | Usually one color, on a stock blank | Your logo, included in the published tier price. Method, placement and size confirmed on a proof |
 | Approval | Digital mockup | Mockup and a proof before production |
 | Role | Handout | Amenity, VIP gift or boutique retail piece |
 | Minimum | Often small | 200 units per style |
@@ -118,7 +118,7 @@ Share the date in your quote and your project lead will build the schedule backw
 A lower unit price can hide a different product. Before comparing two quotes, line up:
 
 1. **The same quantity**, and whether that quantity sits on a published tier or, if it falls between tiers, is priced at the lower tier's per-piece rate.
-2. **The logo method and size, and what the price covers.** On canvas totes, tier prices include your logo. If you want embroidery, ask for it in the quote and your project lead will confirm it there. Embroidery is available on request. A one-color print on a stock promotional tote is a different job.
+2. **The method, the size, and what the price covers.** On canvas totes, our published tiers include your logo. On the Atelier, they include your logo tag. A one-color print on a stock promotional tote is a different job.
 3. **Color.** A custom color matched to your references, or a stock color?
 4. **Approval.** A proof before production, or a digital mockup only?
 5. **Transit.** Included, or quoted to the destination?
@@ -130,8 +130,8 @@ A lower unit price can hide a different product. Before comparing two quotes, li
 ### What is the minimum order for custom hotel tote bags?
 Every Hotel Luxury Supply bag style starts at 200 units. Quantity tiers and unit prices are listed on each product page. If you order two styles, each style has its own 200-unit minimum.
 
-### Do the published tote prices include the logo?
-Yes, on canvas totes, including the Sovereign. Tier prices include your logo. Embroidery is available on request, and your project lead confirms it in the quote. The Atelier is finished in your color with a printed leather logo tag. Tier prices include your logo tag. Placement, colors and size are confirmed on a proof, and final pricing is confirmed after artwork, customization and production review.
+### Do the published tote prices include your hotel's name?
+Yes. On canvas totes, the published tier price includes the bag in any custom color and your logo. On the Atelier, it includes your logo tag. Placement, colors and size are confirmed on a proof, and final pricing is confirmed after artwork, customization and production review.
 
 ### Which custom hotel tote has the lowest published price?
 At 200 units, the Nomad Drawstring Tote is the lowest published price at $13.99 a bag. At 5,000 units, the Nomad, Signature and Pavilion are each $7.50 a bag.

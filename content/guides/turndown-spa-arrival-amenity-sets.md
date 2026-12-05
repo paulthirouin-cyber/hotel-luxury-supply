@@ -44,7 +44,7 @@ The bag carries the other pieces and is the one used in public after checkout. L
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | Cotton canvas with genuine leather straps, 15″ W × 16″ H | Suite arrival or returning-guest set | $26.99 at 200; $21.99 at 500; $17.99 at 1,000; above 1,000 quoted on request |
 | [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | Hand-woven vegan leather, 20″ W × 13″ H | The VIP arrival set; also a boutique piece | $69.99 at 200; $60.99 at 500; $58.99 at 1,000; above 1,000 quoted on request |
 
-Every bag is produced in any custom color. On the canvas totes, including the Sovereign, tier prices include your logo. Embroidery on a canvas tote is available on request, and your project lead confirms it in the quote. The Atelier is finished in your color with a printed leather logo tag. Tier prices include your logo tag. The Atelier takes about 60 days; canvas styles typically take 20 to 30 days. See [embroidered canvas totes for hotels](guide:embroidered-canvas-totes-for-hotels), [what custom hotel tote bags cost](guide:custom-hotel-tote-bag-cost), and the [bags page](category:bags).
+Every bag is produced in any custom color. On canvas totes, including the Sovereign, the published price includes your logo. Screen printing is the usual method; embroidery is available on request and is never priced. The Atelier carries your logo on a printed leather tag, and its published price includes your logo tag. The Atelier takes about 60 days; canvas styles typically take 20 to 30 days. See [embroidered canvas totes for hotels](guide:embroidered-canvas-totes-for-hotels), [what custom hotel tote bags cost](guide:custom-hotel-tote-bag-cost), and the [bags page](category:bags).
 
 **A note on size.** The Petite is published at 10″ W × 8″ H. Its live page lists a sleep mask, a lens cloth or a small bottle as what it holds. Slipper dimensions are not published; they are confirmed at proofing, so this guide does not say whether a pair fits in the Petite. When slippers are meant to go home, the [Nomad](product:nomad-drawstring-tote) is the catalog bag described as a shoe bag, or the slippers can stay beside the bed and the Petite can carry the smaller pieces.
 
@@ -136,9 +136,9 @@ Production begins once you approve the proof. The live pages for the slippers, t
 
 Objects the guest uses during the stay and keeps after it. A matched set of slippers, the Solace sleeping mask, the Concierge valet tray and a canvas tote in the property's color does both: it is used in the room that night and carried home at checkout.
 
-### Is the logo included in the published prices?
+### Do the published prices include your hotel's name?
 
-Yes. On canvas totes, including the Sovereign, tier prices include your logo. On the Atelier, tier prices include your logo tag. The Atelier is finished in your color with a printed leather logo tag. Slippers and the sleep mask are embroidered. Debossing is on the vegan leather pieces, and laser etching is on the bottle and lens cloth. Embroidery on a canvas tote is available on request, and your project lead confirms it in the quote. Placement, colors and size are confirmed on a mockup and a proof before production.
+Yes. Every published tier price includes the logo as it applies to that piece: your logo on canvas totes (screen printing is the usual method), your logo tag on the Atelier, embroidery on the slippers and sleep mask, debossing on the vegan leather pieces, and laser etching on the bottle and lens cloth. Placement, colors and size are confirmed on a mockup and a proof before production.
 
 ### Can a set be quoted as one price?
 
