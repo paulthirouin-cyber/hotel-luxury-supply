@@ -22,7 +22,7 @@ author: Hotel Luxury Supply
 
 Before a hotel prints "eco-friendly" or "sustainable" on a tote tag, it should hold written proof of one specific benefit. That means fiber content, recycled content by weight, or a certificate that names what it certifies. The FTC's Green Guides advise against unqualified general claims. If the supplier cannot document it, leave it off the tag.
 
-This post is for boutique and retail managers, purchasing teams, and the brand or marketing lead who writes the hang tags and the website copy. If your spring and summer tags get written in January, check now what your suppliers can back up. Nothing here is legal advice. For a claim you plan to make widely, ask your counsel.
+This post is for boutique and retail managers, purchasing teams, and the brand or marketing lead who writes the hang tags and the website copy. If your spring and summer tags get written in January, check what your suppliers can back up before then. Nothing here is legal advice. For a claim you plan to make widely, ask your counsel.
 
 ## Do the Green Guides apply to a hotel's tote bag?
 

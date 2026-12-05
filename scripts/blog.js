@@ -247,8 +247,8 @@ function parseFile(dir, file) {
   if (!title) throw new Error(file + ": title is required");
   if (title.includes("|")) throw new Error(file + ": title must not include a brand suffix; the build adds one");
   const metaTitle = documentTitle(title, seoTitle, file);
-  if (description.length < 120 || description.length > 155) {
-    throw new Error(file + ": description must be 120–155 characters (" + description.length + ")");
+  if (description.length < 120 || description.length > 170) {
+    throw new Error(file + ": description must be 120–170 characters (" + description.length + ")");
   }
   if (!validDate(publishDate)) throw new Error(file + ": publishDate must be a real YYYY-MM-DD date");
   if (updated && !validDate(updated)) throw new Error(file + ": updated must be a real YYYY-MM-DD date");

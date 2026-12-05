@@ -1,7 +1,7 @@
 ---
 title: "Summer 2027 Resort Tote Orders: Why the Buying Window Opens in January"
 seoTitle: Summer 2027 Resort Tote Orders | Hotel Luxury Supply
-description: "Summer resort retail is decided in January through March. Brief canvas and woven totes now so they arrive before the 2027 beach season starts."
+description: "Summer resort retail is decided in January through March. Brief canvas and woven totes in January so they arrive before the 2027 beach season starts."
 publishDate: 2026-12-09
 slug: summer-2027-resort-tote-orders-january-window
 category: Beach & Resort
@@ -89,4 +89,4 @@ No. Each bag style starts at 200 pieces, and the per-piece price falls at 500, 1
 
 Runs above 1,000 on the Atelier are quoted on request. For most boutiques, 200 to 500 per color is a sensible first order.
 
-Planning summer now? [Start a quote](/quote/) with your on-property date and bag counts. Your project lead replies the same business day and will build the schedule backward from it.
+Planning summer 2027? [Start a quote](/quote/) with your on-property date and bag counts. Your project lead replies the same business day and will build the schedule backward from it.

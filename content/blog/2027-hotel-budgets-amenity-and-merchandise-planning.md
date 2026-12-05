@@ -1,7 +1,7 @@
 ---
-title: "2027 Hotel Budgets: What the Latest U.S. Forecast Means for Amenity and Merchandise Planning"
-seoTitle: 2027 Amenity and Merchandise Plans | Hotel Luxury Supply
-description: "STR and PwC see slower 2027 rate growth. How to line-item amenity and merchandise budgets with published per-piece tiers and real lead times."
+title: "2027 Hotel Budgets: What Two November 2026 U.S. Forecasts Mean for Amenity and Merchandise Planning"
+seoTitle: Two November 2026 U.S. Forecasts | Hotel Luxury Supply
+description: "STR and PwC both see 2027 RevPAR growth slowing from 2026. How to line-item amenity and merchandise budgets with published per-piece tiers and real lead times."
 publishDate: 2026-12-14
 slug: 2027-hotel-budgets-amenity-and-merchandise-planning
 category: Planning
@@ -18,13 +18,13 @@ related:
 author: Hotel Luxury Supply
 ---
 
-# 2027 hotel budgets: what the latest U.S. forecast means for amenity and merchandise planning
+# 2027 hotel budgets: what two November 2026 U.S. forecasts mean for amenity and merchandise planning
 
-The two most recent U.S. forecasts put 2027 RevPAR growth at 2.7% (STR and Tourism Economics, November 20, 2026) and 3.0% (PwC, November 2, 2026), and STR expects room rates to rise more slowly than inflation. For amenity and merchandise budgets, that means fewer, better-timed orders, priced on published per-piece tiers and placed early enough to avoid rush decisions.
+Two U.S. forecasts published in November 2026 put 2027 RevPAR growth at 2.7% (STR and Tourism Economics, November 20, 2026) and 3.0% (PwC, November 2, 2026), and STR expects room rates to rise more slowly than inflation. For amenity and merchandise budgets, that means fewer, better-timed orders, priced on published per-piece tiers and placed early enough to avoid rush decisions.
 
 ## What do the 2027 forecasts actually say?
 
-Both forecasts expect growth to continue, well below the 2026 pace. STR and Tourism Economics raised their outlook on November 20 and now project 2027 RevPAR up 2.7%, built on demand up 1.3% and ADR up 1.8% ([CoStar, U.S. Hotel Forecast Assumptions, Q4 2026](https://www.costar.com/products/str-benchmark/resources/data-insights-blog/us-hotel-forecast-assumptions-q4-2026)). The same release assumes inflation of 2.7% in 2027. PwC's November outlook lands close by, at 3.0% RevPAR growth with demand up 1.4% and supply up 1.2% ([PwC, US Hospitality Directions, November 2026](https://www.pwc.com/us/en/industries/consumer-markets/hospitality-leisure/us-hospitality-directions.html)).
+Both forecasts expect growth to continue, well below the 2026 pace. STR and Tourism Economics raised their outlook on November 20, 2026 and project 2027 RevPAR up 2.7%, built on demand up 1.3% and ADR up 1.8% ([CoStar, U.S. Hotel Forecast Assumptions, Q4 2026](https://www.costar.com/products/str-benchmark/resources/data-insights-blog/us-hotel-forecast-assumptions-q4-2026)). The same release assumes inflation of 2.7% in 2027. PwC's November outlook lands close by, at 3.0% RevPAR growth with demand up 1.4% and supply up 1.2% ([PwC, US Hospitality Directions, November 2026](https://www.pwc.com/us/en/industries/consumer-markets/hospitality-leisure/us-hospitality-directions.html)).
 
 | 2027 U.S. forecast | STR and Tourism Economics (Nov 20, 2026) | PwC (Nov 2, 2026) |
 |---|---|---|
@@ -79,7 +79,7 @@ Place orders by the date the item has to be on property, working back from it. T
 | Late-winter and spring retail | Early January | 20 to 30 days of production after proof, plus transit |
 | A woven tote on shelf for Memorial Day | Early March | About 60 days of production after proof |
 | Summer issued amenities at the pool and beach | March | Leaves room for a second proof or a color change |
-| Group amenities for 2027 | Keep a stock now | Booking windows of 30 to 40 days leave little time to make anything per group |
+| Group amenities for 2027 | Keep a standing stock | Booking windows of 30 to 40 days leave little time to make anything per group |
 
 That last row comes straight from the STR release. If a group books 35 days out and production alone takes 20 to 30 days after a proof, a custom run for that group is a gamble. A standing stock of a house tote in the property color, reordered at the tier that fits your annual volume, removes the gamble. Our [process page](/process/) shows where the proof and approval fall in that timeline.
 
@@ -93,12 +93,12 @@ Start with the item guests carry off property, then add what the spa or boutique
 Yes. Published tote tier prices include your logo. The usual method on canvas totes is screen printing.
 
 **What is the minimum order for a custom tote?**
-Bags start at 200 pieces. Hats and leather goods start at 100, flip-flops at 500 pairs and slippers at 1,000 pairs.
+Bags start at 200 pieces. Hats and vegan leather goods start at 100, flip-flops at 500 pairs and slippers at 1,000 pairs.
 
 **Can we split one order across two fiscal quarters?**
 Ask your project lead. Large programs can take staged deliveries, and pricing follows the tier of the quantity you commit to.
 
 **How firm are the 2027 forecasts?**
-They are revised regularly. STR and Tourism Economics raised their outlook again on November 20, 2026. Check the latest release before your budget is final.
+They are revised regularly. STR and Tourism Economics strengthened their 2027 outlook in their November 20, 2026 release. Check for a newer release before your budget is final.
 
 If your 2027 line is still a blank cell, send us the items, quantities and the date you need them on property. Your project lead replies the same business day and will build the quote on published tiers. [Request a quote](/quote/).

@@ -27,14 +27,14 @@ This post is for rooms division leaders, brand and marketing teams, and whoever 
 
 ## What did Hilton's 2027 Trends Report find?
 
-In our view, two of the report's five trends bear directly on the room. Hilton published *The Great Rebalance* on September 29, 2026. It is based on a Morning Consult survey of 14,744 travelers in 14 countries, carried out between May 18 and June 1, 2026. The figures below come from Hilton's own press release and fact sheet.
+In our view, two of the report's five trends bear directly on the room. Hilton published *The Great Rebalance* on September 29, 2026. It is based on a Morning Consult survey of 14,744 travelers in 14 countries, carried out between May 18 and June 1, 2026. The figures below come from Hilton's own press release.
 
 | Hilton trend | Finding (Hilton, 2027 Trends Report) | What it suggests for the room |
 |---|---|---|
 | The Micro-Travel Mindset | 67% like to plan travel that allows them to experience a lot in a short amount of time. 63% prefer to stay somewhere central with plenty to do nearby. | The guest is out of the room most of the day and travels light |
 | Wellness, Rewired | 65% actively seek experiences that calm the body and reset the nervous system. 76% say travel enables them to recharge mentally and physically in ways they can't easily achieve at home. | The night matters, even on a two-night stay |
 
-Two cautions before acting on any of this. These are global survey answers, and Hilton notes that the definition of a "short trip" varies widely by market. In Japan most respondents mean under two days. Travelers in Saudi Arabia and Germany were the most likely to call a five- or six-day trip short. Second, a survey tells you what people say they want. It does not tell you what they will carry out of your room. Use your own data, such as average length of stay and what housekeeping finds left behind, before you change a standard.
+Two cautions before acting on any of this. These are global survey answers, and Hilton notes that the definition of a "short trip" varies by region. In Japan most respondents mean under two days. Travelers in Saudi Arabia and Germany were the most likely to call a five- or six-day trip short. Second, a survey tells you what people say they want. It does not tell you what they will carry out of your room. Use your own data, such as average length of stay and what housekeeping finds left behind, before you change a standard.
 
 ## What does a short-stay guest actually use?
 
@@ -97,7 +97,7 @@ Yes. The Petite's published tier prices include your logo. The usual method is s
 The Petite Mini Tote starts at 200 pieces and the Solace Sleeping Mask starts at 250. Each is priced on its own per-piece tiers.
 
 **Can we get them before the holidays?**
-No. Production typically takes 20 to 30 days after proof approval, so an order placed now is for January and later.
+No. Production typically takes 20 to 30 days after proof approval, so an order placed in December is for January and later.
 
 ## Next step
 

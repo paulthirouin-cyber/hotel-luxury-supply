@@ -40,7 +40,7 @@ Order them in January, and approve the proof in January, for standard canvas tot
 
 A February order leaves little room, once the proof is approved, for 20 to 30 days of production before March 6. That is why we tell clubs January, not February.
 
-Woven totes are a different calendar. Our hand-woven vegan leather tote takes about 60 days after proof, which makes a March shelf a stretch unless it is briefed now. For spring break, plan the canvas styles and save the woven tote for the summer buy.
+Woven totes are a different calendar. Our hand-woven vegan leather tote takes about 60 days after proof, which makes a March shelf a stretch: for stock on property by March 6, 2027, the proof would need approval by about January 5, 2027, before transit. For spring break, plan the canvas styles and save the woven tote for the summer buy.
 
 ## Which tote should a beach club order for spring break?
 

@@ -1,7 +1,7 @@
 ---
 title: "2027 Hotel Openings: What a New Property Needs Branded, and When to Order"
 seoTitle: What to Brand for a 2027 Opening | Hotel Luxury Supply
-description: "A 2027 opening still has time if the house tote is briefed now. Work backward from opening day with typical 20-to-30-day, and 60-day woven, lead times."
+description: "A 2027 opening still has room for a custom house tote. Work backward from opening day with typical 20-to-30-day, and 60-day woven, lead times."
 publishDate: 2026-12-08
 slug: 2027-hotel-openings-what-to-brand-and-when-to-order
 category: Openings
@@ -32,7 +32,7 @@ Those numbers describe the whole market, not your project. What they tell a pre-
 
 ## What does a new property usually brand first?
 
-Most opening collections land in five groups: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces. We describe each group on our [hotel openings page](/for/hotel-openings/). The bag is where we would start, for two reasons. It is the piece guests carry through the lobby and off the property, and the woven version has the longest lead time in the catalog.
+Most opening collections land in five groups: the vegan leather suite set, slippers, a bottle, an arrival tote, and the first boutique pieces. We describe each group on our [hotel openings page](/for/hotel-openings/). The bag is where we would start, for two reasons. It is the piece guests carry through the lobby and off the property, and the woven version has the longest lead time in the catalog.
 
 Here is what those groups cost per piece at the opening tiers on our live product pages:
 
@@ -44,7 +44,7 @@ Here is what those groups cost per piece at the opening tiers on our live produc
 
 If your count falls between tiers, you pay the lower tier's price. A 750-piece Signature order is priced at $11.99 each, the 500 tier.
 
-Minimums matter more at an opening than people expect. Hats and leather goods start at 100 units, bags and bottles at 200, flip-flops at 500 pairs, and slippers at 1,000 pairs. A 120-key hotel will clear the tote and bottle minimums easily, but 1,000 pairs of slippers is a real storage question. Ask about staged deliveries, which we can plan for large amenity programs.
+Minimums matter more at an opening than people expect. Hats and vegan leather goods start at 100 units, bags and bottles at 200, flip-flops at 500 pairs, and slippers at 1,000 pairs. A 120-key hotel will clear the tote and bottle minimums easily, but 1,000 pairs of slippers is a real storage question. Ask about staged deliveries, which we can plan for large amenity programs.
 
 ## When should each piece be ordered?
 
@@ -58,11 +58,11 @@ The table below assumes goods on property by Wednesday, March 31, 2027, for an A
 | Canvas totes (Signature, Petite, Nomad) | 20 to 30 days | Monday, March 1, 2027 |
 | Slippers | 20 to 30 days | Monday, March 1, 2027 |
 | Bottles | 20 to 30 days | Monday, March 1, 2027 |
-| Leather suite set | 20 to 30 days | Monday, March 1, 2027 |
+| Vegan leather suite set | 20 to 30 days | Monday, March 1, 2027 |
 
-Move every date earlier by the transit time in your quote, and again by however long your brand team takes to sign off a proof. Approval is the step opening teams underestimate most. One round of color changes on a leather tray can take a week.
+Move every date earlier by the transit time in your quote, and again by however long your brand team takes to sign off a proof. Approval is the step opening teams underestimate most. One round of color changes on a vegan leather tray can take a week.
 
-Our hotel openings page suggests briefing the whole collection 12 to 16 weeks before the first guest. For an April opening, that window starts in December and January, which is now.
+Our hotel openings page suggests briefing the whole collection 12 to 16 weeks before the first guest. For an April 2027 opening, that window falls between December 10, 2026 and February 5, 2027, depending on the opening day.
 
 ## Why start with the woven tote?
 
@@ -72,10 +72,10 @@ It is also the piece that most often sits in a boutique window on opening day, s
 
 If the woven tote cannot make your date, open with the canvas house tote and add the Atelier to the boutique for the first summer. That is a perfectly respectable sequence.
 
-## A short checklist for the next two weeks
+## A short pre-opening checklist
 
 - Confirm the target date for goods on property, separate from the opening date.
-- Pull the room count and decide spares for slippers and leather.
+- Pull the room count and decide spares for slippers and vegan leather pieces.
 - Send your brand guide and interior palette to a project lead with the date.
 - Decide whether the Atelier is in the opening order or the first boutique restock.
 - Book a proof review slot with whoever signs off on brand.

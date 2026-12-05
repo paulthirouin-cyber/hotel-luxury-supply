@@ -1,7 +1,7 @@
 ---
-title: "Corporate Holiday Gifts: A Custom Tote Ordered This Week Arrives in January. Plan the New Year Client Gift"
-seoTitle: New Year Client Gift Totes | Hotel Luxury Supply
-description: "A tote briefed this week typically arrives in January. Here is how a hotel sales team plans New Year gift totes for top accounts and group planners."
+title: "Corporate Holiday Gifts: A Custom Tote Ordered in Mid-December Arrives in January. Plan the New Year Client Gift"
+seoTitle: Mid-December Totes Arrive in January | Hotel Luxury Supply
+description: "A tote briefed in mid-December typically arrives in January. Here is how a hotel sales team plans New Year gift totes for top accounts and group planners."
 publishDate: 2026-12-10
 slug: hotel-sales-new-year-gift-totes-for-corporate-accounts
 category: Planning
@@ -18,11 +18,11 @@ related:
 author: Hotel Luxury Supply
 ---
 
-# Corporate holiday gifts: a custom tote ordered this week arrives in January
+# Corporate holiday gifts: a custom tote ordered in mid-December arrives in January
 
-A custom tote with its proof approved on December 10 typically finishes production between December 30 and January 9, before transit. It will not be a Christmas gift. It can be a strong New Year gift from a hotel sales team to its top corporate accounts and group planners, delivered with the first-quarter calls.
+A custom tote with its proof approved on December 10, 2026 typically finishes production between December 30, 2026 and January 9, 2027, before transit. It will not be a Christmas gift. It can be a strong New Year gift from a hotel sales team to its top corporate accounts and group planners, delivered with the first-quarter calls.
 
-This post is for directors of sales and their teams. December is when the gifting question comes up, usually late, and usually as "what can we still get?" The honest answer is that a custom piece in your property's colors is now a January piece. We think that is the better slot anyway.
+This post is for directors of sales and their teams. December is when the gifting question comes up, usually late, and usually as "what can we still get?" The honest answer is that a custom piece in your property's colors is a January piece. We think that is the better slot anyway.
 
 ## Why not try for a December delivery?
 
@@ -72,7 +72,7 @@ A second option is to share the run with the boutique or the front office, in th
 
 Treat it as a New Year send, not a late holiday send.
 
-- **This week.** Confirm the recipient list and the style. Send the artwork and color references to a project lead.
+- **Before you brief.** Confirm the recipient list and the style. Send the artwork and color references to a project lead.
 - **Mid-December.** Approve the proof. The earlier you approve it, the earlier January delivery becomes.
 - **Early January.** Bags arrive at the sales office. Write the notes.
 - **Mid-January.** Deliver in person on account visits where you can, and ship the rest.

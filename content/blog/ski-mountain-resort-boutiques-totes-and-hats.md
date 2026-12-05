@@ -27,7 +27,7 @@ This post is for the boutique manager at a ski or mountain property and the purc
 
 ## When does a mountain boutique need to order for February and March?
 
-Approve proofs within the next week if you want totes and hats on the shelf well before mid-February. Our turnaround on canvas totes and hats is typically 20 to 30 days once the proof is approved. Transit to your property is quoted on top, by destination. Count backward from the dates that matter in 2027:
+Approve proofs by Wednesday, December 23, 2026 if you want totes and hats on the shelf well before mid-February 2027. Our turnaround on canvas totes and hats is typically 20 to 30 days once the proof is approved. Transit to your property is quoted on top, by destination. Count backward from the dates that matter in 2027:
 
 - Presidents' Day is Monday, February 15, 2027, so the holiday weekend runs February 13 to 15.
 - Easter falls on March 28, 2027. Springbreak.com's 2027 dates guide (updated December 2, 2026) puts most college breaks between March 6 and March 28.
@@ -89,7 +89,7 @@ Size the buy from your own sell-through, not from a rule of thumb. We do not hav
 
 Our opinion is that the tote is the piece to commit to in December, and the hat is the piece to reorder. A structured bag stacks neatly in a stockroom, and the hat's 100-piece minimum makes a small February reorder practical.
 
-## What to send your project lead this week
+## What to send your project lead with the brief
 
 Send these with your brief:
 
@@ -111,4 +111,4 @@ Yes. A proof approved around February 20 finishes production between March 12 an
 
 ## Next step
 
-If Presidents' Day matters to your boutique, work from the proof approval date. Send the brief this week and aim to approve the proof by December 23. [Build your quote](/quote/) with the Pavilion and the Summit. Your project lead replies the same business day and will plan the schedule backward from your date.
+If Presidents' Day matters to your boutique, work from the proof approval date. Aim to approve the proof by Wednesday, December 23, 2026, and send the brief a few days before that. [Build your quote](/quote/) with the Pavilion and the Summit. Your project lead replies the same business day and will plan the schedule backward from your date.

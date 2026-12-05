@@ -20,7 +20,7 @@ author: Hotel Luxury Supply
 
 # Woven beach totes for summer 2027: what search interest says, and what it does not
 
-People search for woven beach totes in real numbers: Google Keyword Planner puts "woven beach tote" at 100 to 1,000 U.S. searches a month and "woven beach bag" at 1,000 to 10,000. Most of that interest is consumer and fashion-led. For a resort, it supports a small woven retail run beside the canvas program, not a replacement for it.
+People search for woven beach totes. In a Google Keyword Planner export we pulled on December 5, 2026, "woven beach tote" sits in the 100 to 1,000 monthly U.S. searches range and "woven beach bag" in the 1,000 to 10,000 range. Those are Planner's broad ranges, not exact counts. Most of that interest is consumer and fashion-led. For a resort, it supports a small woven retail run beside the canvas program, not a replacement for it.
 
 ## What does the search data show?
 
@@ -36,7 +36,7 @@ It shows steady consumer interest in woven bags, including straw, raffia and lea
 | large woven beach bag | 10 to 100 |
 | custom beach bags with logo | 10 to 100 |
 
-Source: Google Keyword Planner, United States, November 1, 2025 to October 31, 2026, exported December 5, 2026. Ranges are Google's own buckets and should not be added together.
+Source: Google Keyword Planner, United States, November 1, 2025 to October 31, 2026, exported December 5, 2026. Ranges are Google's own buckets and should not be added together. Planner is a logged-in advertiser tool with no public page, so these ranges cannot be looked up independently. Treat them as directional.
 
 Two things stand out. Planner's list of related woven terms includes many designer names, among them Prada, Loewe, Tory Burch and Naghedi. And the business-intent phrase, "custom beach bags with logo," sits at the bottom of the table. The demand is shoppers looking for a bag for themselves.
 
@@ -46,7 +46,7 @@ Planner also rates every one of these terms "High" competition. That is advertis
 
 It does not tell you when to sell, at what price, or to whom. Here is what we can and cannot read from it.
 
-**It does not prove a summer peak.** The monthly columns in our export are blank. The one hint is "woven beach bag," which Planner shows down 90% in the three months to October against the three months before. That fits a summer-heavy term, but "woven beach tote" shows no change over the same period. Treat seasonality as likely, not proven.
+**It does not prove a summer peak.** The monthly columns in our export are blank. The one hint is "woven beach bag," which Planner shows sharply lower in the three months to October than in the three months before. That fits a summer-heavy term, but "woven beach tote" shows no change over the same period. Treat seasonality as likely, not proven.
 
 **It does not say what material people want.** Straw, raffia and plastic all show up in the list. A guest searching "woven beach bag" may picture a straw basket. A hand-woven vegan leather tote is a different object at a different price, and it has to earn its spot on the shelf on its own terms.
 

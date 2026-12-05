@@ -30,7 +30,7 @@ The Global Wellness Institute's Global Wellness Economy Monitor 2026, released N
 
 Hilton's 2027 Trends Report, released September 29, 2026, points the same way from the traveler's side. In a Morning Consult survey of 14,744 travelers in 14 countries, 65 percent said they actively seek experiences that calm the body and reset the nervous system.
 
-Neither source tells you what to put in your locker room. They do tell you that more guests will walk into hotel spas next year expecting the experience to feel considered. The pieces they touch first are the place to start.
+Neither source tells you what to put in your locker room. They do tell you that more guests will walk into hotel spas in 2027 expecting the experience to feel considered. The pieces they touch first are the place to start.
 
 ## What should every spa guest receive?
 
@@ -74,7 +74,7 @@ A 1,000-pair minimum can sound large for a small spa. For a spa that hands out n
 
 ## When should the 2027 spa order be placed?
 
-Production typically runs 20 to 30 days from proof approval for slippers, bags, masks and mats. Transit is quoted separately. If you want new slippers in place for a January wellness push, approve the proof this month. For a spring launch, January is comfortable.
+Production typically runs 20 to 30 days from proof approval for slippers, bags, masks and mats. Transit is quoted separately. A proof approved in mid-December 2026 finishes production between January 4 and January 14, 2027, before transit, which suits a February wellness push. For a spring launch, a January approval is comfortable.
 
 Staged deliveries can be planned for large amenity programs, which helps if you are ordering at the 2,500 or 5,000 pair tier.
 
