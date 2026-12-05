@@ -573,7 +573,7 @@ function compose(data, pageOf) {
       });
       y += 10;
     });
-    const footnote = "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. The Sovereign Leather Strap Tote and the Atelier Woven Leather Tote are quoted above 1,000 units. Slippers are priced per pair.";
+    const footnote = "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. The Sovereign Leather Strap Tote and the Atelier Hand-Woven Vegan Leather Tote are quoted above 1,000 units. Slippers are priced per pair.";
     const footnoteEnd = para(doc, footnote, M, y + 10, CW, S.fine, 10);
     // the next step, in the chalk panel the site uses for a pointer
     const ny = Math.max(footnoteEnd + 14, y + 44), nh = 104;

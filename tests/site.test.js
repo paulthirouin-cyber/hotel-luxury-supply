@@ -75,10 +75,10 @@ for (const c of ALL_CATS) {
 }
 // spot-check official catalog names + real dimensions survived
 t.ok(prodBy["signature-tote"].name === "The Signature Solid Tote", "catalog name: Signature Solid Tote");
-t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote", "catalog name: Atelier Woven Leather Tote");
+t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Hand-Woven Vegan Leather Tote", "catalog name: Atelier Hand-Woven Vegan Leather Tote");
 {
   const block = read("js/products.js").split('slug: "atelier-woven-tote"')[1].split('slug: "nautical-striped-tote"')[0];
-  t.ok(block.includes('name: "The Atelier Woven Leather Tote"') && block.includes('type: "Woven Leather Tote"') && block.includes('material: "Hand-woven vegan leather"'), "atelier name, type and material fields are unchanged");
+  t.ok(block.includes('name: "The Atelier Hand-Woven Vegan Leather Tote"') && block.includes('type: "Woven Vegan Leather Tote"') && block.includes('material: "Hand-woven vegan leather"'), "atelier name, type and material fields");
 }
 {
   const missing = PRODS.filter((p) => !(SUBS.products[p.slug] && String(SUBS.products[p.slug].subheading || "").trim()));
@@ -240,7 +240,7 @@ for (const c of CATS) {
   if (c.slug === "bags") {
     const bagOrder = [...cards].map((card) => card.getAttribute("data-product"));
     t.ok(bagOrder[0] === "atelier-woven-tote" && bagOrder[1] === "signature-tote", "bags: Atelier first, Signature second");
-    t.ok(prodBy["atelier-woven-tote"].ref === "B-002" && prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote" && prodBy["atelier-woven-tote"].type === "Woven Leather Tote" && (prodBy["atelier-woven-tote"].specifications.find((s) => s.label === "Material") || {}).value === "Hand-woven vegan leather", "Atelier name, type and material unchanged");
+    t.ok(prodBy["atelier-woven-tote"].ref === "B-002" && prodBy["atelier-woven-tote"].name === "The Atelier Hand-Woven Vegan Leather Tote" && prodBy["atelier-woven-tote"].type === "Woven Vegan Leather Tote" && (prodBy["atelier-woven-tote"].specifications.find((s) => s.label === "Material") || {}).value === "Hand-woven vegan leather", "Atelier name, type and material");
     t.ok(prodBy["signature-tote"].ref === "B-001", "Signature keeps B-001");
     const use = doc.getElementById("categoryUseCases");
     t.ok(use && use.querySelectorAll("h2").length === 1 && use.querySelector("h2").tagName === "H2" && use.querySelector("h2").textContent === "How hotels use these bags", "bags use-cases heading is one H2");

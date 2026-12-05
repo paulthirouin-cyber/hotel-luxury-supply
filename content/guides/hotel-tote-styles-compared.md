@@ -8,7 +8,7 @@ products: signature-tote, atelier-woven-tote, nautical-striped-tote, sovereign-l
 published: 2026-10-20
 updated: 2026-12-04
 summary: Shape, size, and program fit for all eight tote silhouettes, with a decision table.
-answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are embroidered, produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
+answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven vegan leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are embroidered, produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
 ---
 
 # Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring
@@ -20,7 +20,7 @@ Material is one axis of a tote decision; silhouette is the other, and the shape 
 | Style | Reference | Shape | Size (W × H) | Signature detail | Primary moment |
 | --- | --- | --- | --- | --- | --- |
 | [The Signature Solid Tote](product:signature-tote) | B-001 | Classic open tote | 16″ × 14″ | 100% cotton canvas, reinforced stitching | Arrival amenity, beach, shopping |
-| [The Atelier Woven Leather Tote](product:atelier-woven-tote) | B-002 | High-capacity carryall | 20″ × 13″ | Hand-woven vegan leather | Boutique retail, VIP gift |
+| [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | B-002 | High-capacity carryall | 20″ × 13″ | Hand-woven vegan leather | Boutique retail, VIP gift |
 | [The Nautical Striped Tote](product:nautical-striped-tote) | B-003 | Tall open tote | 15″ × 18″ | Contrast stripes, custom pairing | Beach club, yacht transfers |
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | B-004 | Classic tote, leather handles | 15″ × 16″ | Genuine leather straps | Boutique retail, city hotels |
 | [The Pavilion Squared Tote](product:pavilion-squared-tote) | B-005 | Structured, squared base | 18″ × 12″ | Heavy-duty structured canvas | Shopping, modern properties |

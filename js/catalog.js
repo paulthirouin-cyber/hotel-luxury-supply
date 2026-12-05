@@ -257,7 +257,7 @@
   var BAG_GUIDES = {
     "custom-hotel-tote-bags": "Custom Hotel Tote Bags: The Complete Buyer's Guide",
     "hotel-tote-styles-compared": "Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring",
-    "canvas-vs-woven-leather-tote": "Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?"
+    "canvas-vs-woven-leather-tote": "Canvas vs Woven Vegan Leather Totes"
   };
   var BAG_GUIDE_ORDER = ["custom-hotel-tote-bags", "hotel-tote-styles-compared", "canvas-vs-woven-leather-tote"];
   // Signature is the plain solid canvas tote, so it points at the buyer's guide.
@@ -296,7 +296,7 @@
     var mapped = BAG_PRODUCT_GUIDE[product.slug];
     if (product.category === "bags" && mapped && BAG_GUIDES[mapped.slug]) {
       var title = BAG_GUIDES[mapped.slug];
-      // The canvas comparison's title already ends in a question mark. A second period would read "Boutique?."
+      // A title that already ends in punctuation does not get a second stop.
       var stop = /[.?!]$/.test(title) ? "" : ".";
       return '    <p class="pd__guide">' + esc(mapped.before) + '<a href="' + U("#/guides/" + mapped.slug) + '">' + esc(title) + "</a>" + stop + "</p>";
     }

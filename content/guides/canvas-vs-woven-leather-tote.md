@@ -1,9 +1,9 @@
 ---
-title: Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?
-metaTitle: Canvas vs Woven Leather Totes | Hotel Luxury Supply
+title: Canvas vs Woven Vegan Leather Totes
+metaTitle: Canvas vs Woven Vegan Leather Totes | Hotel Luxury Supply
 description: Cotton canvas vs hand-woven vegan leather totes: hand, durability, positioning, and which Hotel Luxury Supply styles fit retail or amenity use.
 type: comparison
-keywords: canvas vs leather tote, woven leather tote hotel, cotton canvas resort tote, hotel boutique tote bag
+keywords: canvas vs leather tote, woven vegan leather tote hotel, cotton canvas resort tote, hotel boutique tote bag
 products: signature-tote, atelier-woven-tote, sovereign-leather-strap-tote, nautical-striped-tote, pavilion-squared-tote, envoy-accent-tote
 published: 2026-10-20
 updated: 2026-12-04
@@ -11,15 +11,15 @@ summary: Hand, durability, positioning, and program fit for the two materials th
 answer: A cotton canvas tote is the resort amenity and retail workhorse: durable, natural in hand, embroidered cleanly, and offered from 200 units across six Hotel Luxury Supply styles. A hand-woven vegan leather tote, The Atelier, is the boutique statement piece: larger, more structured, and positioned as a fashion object. Most properties run both in one colorway, canvas for the pool deck and woven for the shop floor.
 ---
 
-# Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?
+# Canvas vs Woven Vegan Leather Totes
 
-Every tote program eventually arrives at the same question: should the bag be canvas or something more? Canvas is the material guests expect from a resort, and it does nearly everything well. Woven leather is the material that turns a tote into a boutique purchase. This comparison sets the two side by side, with a third path, leather trim on canvas, that many properties choose instead of choosing.
+Every tote program eventually arrives at the same question: should the bag be canvas or something more? Canvas is the material guests expect from a resort, and it does nearly everything well. Woven vegan leather is the material that turns a tote into a boutique purchase. This comparison sets the two side by side, with a third path, leather trim on canvas, that many properties choose instead of choosing.
 
 ## At a glance
 
 | | Cotton canvas | Hand-woven vegan leather | Canvas with leather trim |
 | --- | --- | --- | --- |
-| Hotel Luxury Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Woven Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
+| Hotel Luxury Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
 | Hand | Natural, matte, softens with use | Supple, textured weave, holds deep color | Canvas body with the weight of leather handles |
 | Shape | Soft to structured depending on weight | High-capacity, holds its form | Soft body, firm straps |
 | Logo | Embroidered | Embroidered | Embroidered |
@@ -56,7 +56,7 @@ Canvas can be spot-cleaned, laundered where construction allows, and lives happi
 
 ## Customization on each material
 
-All three take an embroidered logo in any thread color, and every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven leather holds a rich, saturated color particularly well; canvas is the better base for a tone-on-tone crest.
+All three take an embroidered logo in any thread color, and every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven vegan leather holds a rich, saturated color particularly well; canvas is the better base for a tone-on-tone crest.
 
 ## Running both
 
@@ -66,15 +66,15 @@ Properties that run both usually brief the sand and the shop together. The [cust
 
 ## Frequently asked questions
 
-### Is canvas or woven leather better for a hotel boutique?
+### Is canvas or woven vegan leather better for a hotel boutique?
 
-Woven leather, The Atelier, is the boutique statement piece priced as a fashion object; canvas is the accessible retail and amenity bag. Most boutiques carry both, with the Sovereign's leather straps as the middle option.
+Woven vegan leather, The Atelier, is the boutique statement piece priced as a fashion object; canvas is the accessible retail and amenity bag. Most boutiques carry both, with the Sovereign's leather straps as the middle option.
 
 ### Which tote is best for a pool or beach amenity?
 
 Cotton canvas: the Signature Solid Tote or the Nautical Striped Tote. Both are sturdy, embroidered, and produced in any custom color or color pairing.
 
-### Is the woven leather genuine?
+### Is the woven vegan leather genuine?
 
 The Atelier uses hand-woven vegan leather, chosen for consistent color and a surface that avoids animal hide. The Sovereign's straps are genuine leather on a cotton canvas body.
 
