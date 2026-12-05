@@ -115,7 +115,7 @@ function imageDims(doc, distDir) {
 
 // The largest above-the-fold image must not be lazy-loaded (LCP).
 function eagerHero(doc) {
-  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img");
+  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img, .journal-hero img");
   if (!hero) return;
   hero.removeAttribute("loading");
   hero.setAttribute("fetchpriority", "high");
@@ -124,7 +124,15 @@ function eagerHero(doc) {
 
 // Responsive sources: use generated variants (scripts/images.js) when present.
 //   /assets/catalog/x.jpg      → src = largest x-<w>.webp present, srcset of every width present (hero, full-bleed)
-//   /assets/catalog/x.webp     → srcset x-480.webp 480w, x.webp <orig>w (cards, contained)
+//   /assets/catalog/x.webp     → srcset of the -480/-720/-1080 variants that exist, plus the master (cards and product heroes)
+// Product hero (.pd__ph). The photograph fills the first column of .pd__grid.
+// ≤900px the page is one column inside .wrap, so the image is the viewport minus
+// the wrap's side padding (clamp(20px, 5vw, 64px)). Above that, the column is
+// 1.65fr of (the content box − the grid gap), and the content box stops at 1240px.
+// Ask for that rendered width. The hover loupe scales the same file in CSS; inflating
+// sizes to feed the loupe makes a phone download the full master (mobile LCP).
+const PRODUCT_HERO_SIZES = "(max-width: 900px) calc(100vw - 2 * clamp(20px, 5vw, 64px)), calc((min(100vw, 1240px) - 2 * clamp(20px, 5vw, 64px) - clamp(28px, 4vw, 56px)) * 165 / 265)";
+
 // The slot each lifestyle image renders into (so the browser picks a file near 1:1 and leaves the
 // downscale to the pipeline's resampler: browser downscaling of fine textures produces moiré).
 function sizesFor(img) {
@@ -162,10 +170,20 @@ function responsiveImages(doc, distDir) {
       if (!fs.existsSync(path.join(distDir, small))) return;
       const d = readDims(path.join(distDir, src));
       const w = d ? d.width : 800;
-      const mid = "/assets/catalog/" + p[1] + "-720.webp";
-      img.setAttribute("srcset", small + " 480w, " + (fs.existsSync(path.join(distDir, mid)) ? mid + " 720w, " : "") + src + " " + w + "w");
+      // 480 card, 720 detail, 1080 hero (phones at 3× and the desktop column at 2×).
+      // The master stays in the srcset so a wide desktop can still take it when the slot needs it.
+      const candidates = [480, 720, 1080].map((width) => {
+        const url = "/assets/catalog/" + p[1] + "-" + width + ".webp";
+        if (!fs.existsSync(path.join(distDir, url))) return null;
+        const measured = readDims(path.join(distDir, url));
+        return { url, width: measured && measured.width ? measured.width : width };
+      }).filter(Boolean);
+      if (!candidates.some((v) => v.width === w)) candidates.push({ url: src, width: w });
+      candidates.sort((a, b) => a.width - b.width);
+      img.setAttribute("srcset", candidates.map((v) => v.url + " " + v.width + "w").join(", "));
       const main = img.closest(".pd__ph");
-      img.setAttribute("sizes", main ? "(max-width: 900px) 200vw, 130vw" : "(max-width: 600px) 90vw, 400px"); // product hero: the column is ~1/3 of the viewport, but the hover loupe shows it at 1.9x, so ask for roughly twice the slot and the browser takes the full-size file
+const journalHero = img.closest(".journal-hero");
+      img.setAttribute("sizes", main ? PRODUCT_HERO_SIZES : journalHero ? "(max-width: 900px) 100vw, 820px" : "(max-width: 600px) 90vw, 400px");
     }
   });
 }
@@ -206,4 +224,4 @@ function apply(doc, distDir) {
   versionScripts(doc, distDir);
 }
 
-module.exports = { apply, minifyCss, absolutizeCssUrls, readDims, PRELOAD_FONTS, versioned };
+module.exports = { apply, minifyCss, absolutizeCssUrls, readDims, PRELOAD_FONTS, versioned, PRODUCT_HERO_SIZES };

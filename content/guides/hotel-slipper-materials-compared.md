@@ -1,12 +1,12 @@
 ---
 title: Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
-metaTitle: Hotel Slipper Materials: Terry, Waffle, Knit, Fiber | HL Supply
+metaTitle: Hotel Slipper Materials Compared | Hotel Luxury Supply
 description: Terry, waffle weave, ribbed knit, and a natural-fiber sole compared for hotel slippers: feel, climate, laundering, embroidery, and which to specify where.
 type: comparison
 keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, natural fiber hotel slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: Feel, climate, laundering, and embroidery for the four textures, with a program-by-program recommendation.
 answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround is typically 20 to 30 days.
 ---
@@ -36,7 +36,7 @@ Plush terry cotton fleece is the same family as the property's towels, and guest
 
 Waffle weave is a cotton with a raised grid texture that traps less heat and dries faster than terry. The Lattice uses it for a lightweight build with reinforced stitching, and it is the slipper for warm climates, poolside walks, and spas where guests move between water and treatment rooms. The texture is refined rather than plush, which suits properties whose interiors are architectural.
 
-**Watch for:** fine embroidery. The grid softens detail; a wordmark or simplified crest stitches cleanly, and the mockup will show it.
+**Watch for:** fine embroidery. The grid softens detail; a wordmark or simplified mark stitches cleanly, and the mockup will show it.
 
 ## Ribbed knit: the contemporary option
 
@@ -87,7 +87,7 @@ The Cloud Fleece Slipper is machine washable with an anti-slip sole, built for a
 
 ### Is there a natural-fiber hotel slipper?
 
-Yes. The Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo in any custom color.
+Yes. The Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo in any custom color. How to brief a natural-fiber slipper, and how to describe it without unverified environmental claims, is in [Natural-Fiber Hotel Slippers](guide:eco-friendly-hotel-slippers-amenity-program).
 
 ### Can we run two textures in one program?
 

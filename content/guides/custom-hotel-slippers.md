@@ -1,11 +1,11 @@
 ---
 title: Custom Hotel Slippers: The Complete Buyer's Guide
-metaTitle: Custom Hotel Slippers with Logo: Buyer's Guide | HL Supply
-description: How to commission custom embroidered slippers for a hotel, spa, or wellness program: terry, waffle, ribbed, and natural fiber; 1,000-pair minimums; staged deliveries.
+metaTitle: Custom Hotel Slippers Buyer's Guide | Hotel Luxury Supply
+description: How to commission custom embroidered hotel slippers: terry, waffle, ribbed, and natural fiber, with 1,000-pair minimums and staged deliveries.
 category: slippers
 keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers with logo, natural fiber hotel slippers
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
 answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround is typically 20 to 30 days. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
@@ -20,6 +20,8 @@ Slippers are worn at the most private moments of a stay, in the spa, after a bat
 - **Spa and wellness.** Issued with the robe at the spa desk; often a lighter, more breathable style than the suite pair.
 - **Pool and beach club.** For properties where guests walk between the room and the deck, paired with flip-flops from the [flip-flops collection](category:flip-flops).
 - **VIP and wellness retreats.** A premium pair in a presentation pouch as part of a coordinated suite set.
+
+For which pair to issue in each zone, and where a closed-toe slipper should stop and a flip-flop should start, see [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
 
 ## The four Hotel Luxury Supply slipper styles
 
@@ -49,7 +51,7 @@ Many properties run two textures: a Cloud or Linear in the suite and a Lattice i
 Logos are embroidered on the vamp, the upper that faces the guest when the slipper is on the floor. Because the fabric is textured, embroidery decisions matter more than on a cap:
 
 1. **Tone-on-tone is the luxury default.** Thread one shade off the slipper color reads as a woven detail rather than a label. Properties that want the logo to be seen in photographs choose a contrast thread instead.
-2. **Simplify the mark.** Terry and waffle textures soften fine detail; a wordmark or a simple crest embroiders more cleanly than a detailed emblem. The mockup shows the result on the actual texture.
+2. **Simplify the mark.** Terry and waffle textures soften fine detail; a wordmark or a simple mark embroiders more cleanly than a detailed emblem. The mockup shows the result on the actual texture.
 3. **Supply vector artwork** for clean digitizing, and share Pantone references for both the slipper color and the thread.
 
 ## Color
@@ -58,7 +60,7 @@ Every style is produced in any custom color. White and ivory read as clean and m
 
 ## Minimums, tiers, and sizing a program
 
-Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are listed on each product page. The minimum reflects how slippers are used: as a property-wide amenity replaced each stay. A simple way to size the first order is keys multiplied by expected stays over the restocking period, plus spa issuance. A 150-key resort at 70% occupancy with three-night average stays replaces roughly 1,000 pairs a month in suites alone, which is why most programs order above the minimum and schedule staged deliveries. Pricing is confirmed at quote review once texture, color, and embroidery are set.
+Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are listed on each product page. The minimum reflects how slippers are used: as a property-wide amenity replaced each stay. A simple way to size the first order is keys multiplied by expected stays over the restocking period, plus spa issuance. A 150-key resort at 70% occupancy with three-night average stays replaces roughly 1,000 pairs a month in suites alone, which is why most programs order above the minimum and schedule staged deliveries. The published per-piece price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once texture, color, and embroidery are set.
 
 ## Timelines and staged deliveries
 
@@ -66,7 +68,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Packaging and presentation
 
-Slippers ship individually wrapped, which is the standard turndown presentation. Custom gift packaging, a pouch or a band in the property's identity, is available and is the usual upgrade for VIP suites, spa retail, or a coordinated suite set with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
+Slippers ship individually wrapped, which is the standard turndown presentation. A coordinated suite set often pairs them with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
 
 ## Sustainability
 
@@ -85,7 +87,7 @@ If the program is property-wide, give a project lead the key count, occupancy, a
 ## Common mistakes, and how to avoid them
 
 - **Choosing by catalog photo rather than climate.** Terry in a tropical suite is warm; waffle weave in a mountain spa is thin. Match texture to the setting and run two textures if the property has both.
-- **A detailed crest on a textured vamp.** Terry and waffle soften fine lines. A wordmark or a simplified crest embroiders cleanly; the mockup shows the difference.
+- **A detailed mark on a textured vamp.** Terry and waffle soften fine lines. A wordmark or a simplified mark embroiders cleanly; the mockup shows the difference.
 - **Ordering a season at once with nowhere to store it.** Staged deliveries exist for this. Order at the right tier and schedule shipments to the restocking rhythm.
 - **Ignoring sizes.** A single mid size leaves a share of guests without a fitting pair. Share the expected mix; amenity programs usually need fewer sizes than retail, but more than one.
 - **Forgetting the sole.** Stone and tile floors need an anti-slip sole; it is a safety specification, not a comfort one. Confirm it on the proof.
@@ -93,6 +95,10 @@ If the program is property-wide, give a project lead the key count, occupancy, a
 ## Pairing slippers with the rest of the suite
 
 Slippers rarely stand alone. A finished turndown pairs them with a sleep mask from the accessories collection in the same color and thread, placed together on the bed or in a valet tray from the leather goods collection. Spa programs pair the Lattice with a robe and a bottle at the treatment lounge; beach properties pair a suite slipper with a flip-flop in the same shade so the guest walks from the room to the deck in one identity. Quoting the set together keeps colors, embroidery, and delivery dates aligned, and it usually moves at least one piece into a better tier. A project lead can build the set in a single project from the quote cart.
+
+For which style to order, and the published prices, see [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program).
+
+For how to build the turndown or spa-arrival set itself — which bag carries it, which pieces go in it, and the published per-piece prices — see [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 ## Frequently asked questions
 

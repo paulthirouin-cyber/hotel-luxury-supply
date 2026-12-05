@@ -6,6 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const md = require("./markdown");
+const { readDims } = require("./perf");
 
 const ROOT = path.join(__dirname, "..");
 const esc = md.esc;
@@ -25,8 +26,16 @@ function loadCollection(folder, prefix) {
     const src = fs.readFileSync(path.join(dir, f), "utf8");
     const { meta } = md.parseFrontMatter(src);
     meta.type = meta.type || (folder === "for" ? "usecase" : folder === "work" ? "work" : "guide");
+    assertContentDates(meta, folder + "/" + f);
     return { slug, src, meta, path: prefix + slug + "/", collection: folder };
   }).sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function assertContentDates(meta, label) {
+  if (!ISO_DATE.test(meta.published || "")) throw new Error(label + ": needs published: YYYY-MM-DD");
+  if (!ISO_DATE.test(meta.updated || "")) throw new Error(label + ": needs updated: YYYY-MM-DD");
+  if (meta.updated < meta.published) throw new Error(label + ": updated " + meta.updated + " is before published " + meta.published);
 }
 
 function loadGuides() { return loadCollection("guides", "/guides/"); }
@@ -37,7 +46,9 @@ const list = (v) => (v ? String(v).split(",").map((s) => s.trim()).filter(Boolea
 function loadGlossary() {
   const file = path.join(ROOT, "content", "glossary.json");
   if (!fs.existsSync(file)) return { title: "Glossary", intro: "", terms: [] };
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  const glossary = JSON.parse(fs.readFileSync(file, "utf8"));
+  assertContentDates(glossary, "content/glossary.json");
+  return glossary;
 }
 
 // Resolve [text](kind:slug) shorthands to real URLs; throws on unknown targets
@@ -74,6 +85,11 @@ function makeResolver(data) {
       if (!(data.WORK || []).find((g) => g.slug === slug)) throw new Error("unknown work link: " + slug);
       return "/work/" + slug + "/";
     }
+    if (kind === "blog") {
+      if (!(data.POSTS || []).find((p) => p.slug === slug)) throw new Error("unknown blog link: " + slug);
+      const base = (data.JOURNAL && data.JOURNAL.slug) || "/journal/";
+      return base + slug + "/";
+    }
     if (kind === "glossary") {
       if (!GLOSSARY.terms.find((t) => t.slug === slug)) throw new Error("unknown glossary link: " + slug);
       return "/glossary/#" + slug;
@@ -98,6 +114,7 @@ function labelFor(ref, data) {
   if (kind === "for") { const g = (data.USECASES || []).find((x) => x.slug === slug); return g ? g.meta.title : slug; }
   if (kind === "for") { const g = (data.USECASES || []).find((x) => x.slug === slug); return g ? g.meta.title : slug; }
   if (kind === "collection") { const c = (data.COLS || []).find((x) => x.slug === slug); return c ? c.title : slug; }
+  if (kind === "blog") { const p = (data.POSTS || []).find((x) => x.slug === slug); return p ? p.title : slug; }
   if (kind === "glossary") { const t = data.GLOSSARY.terms.find((x) => x.slug === slug); return t ? t.term : slug; }
   if (slug === "quote") return "Quote cart";
   if (slug === "bespoke") return "Bespoke Design Studio";
@@ -122,14 +139,51 @@ function gridClass(n) { return n === 5 ? " gcards--five" : n === 6 ? " gcards--s
 function factsHTML(prods, cat) {
   if (!prods || !prods.length) return "";
   const fmt = (n) => n.toLocaleString("en-US");
-  const moqs = prods.map((p) => (p.moq != null ? p.moq : p.tiers[0].qty));
-  const lo = Math.min(...moqs), hi = Math.max(...moqs);
-  const units = [...new Set(prods.map((p) => p.unitLabel))];
-  const unit = units.length === 1 ? units[0] : "units";
-  const minimum = (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
-  const METHODS = [[/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
-  const methods = [];
-  prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
+  const moqOf = (p) => (p.moq != null ? p.moq : p.tiers[0].qty);
+  const CAT_LABEL = { bags: "Totes", hats: "Hats", bottles: "Bottles", "flip-flops": "Flip-flops", "leather-goods": "Leather", slippers: "Slippers", accessories: "Accessories", pets: "Pets" };
+  const CAT_ORDER = ["bags", "hats", "bottles", "flip-flops", "leather-goods", "slippers", "accessories", "pets"];
+  function span(list) {
+    const moqs = list.map(moqOf);
+    const lo = Math.min(...moqs), hi = Math.max(...moqs);
+    const units = [...new Set(list.map((p) => p.unitLabel))];
+    const unit = units.length === 1 ? units[0] : "units";
+    return (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
+  }
+  const byCat = new Map();
+  prods.forEach((p) => {
+    if (!byCat.has(p.category)) byCat.set(p.category, []);
+    byCat.get(p.category).push(p);
+  });
+  const catKeys = [...byCat.keys()].sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+  const minimum = catKeys.length > 1
+    ? catKeys.map((slug) => (CAT_LABEL[slug] || slug) + " " + span(byCat.get(slug))).join(" \u00b7 ")
+    : span(prods);
+  // Logo methods follow the same pieces. A single-category guide stays on its own products.
+  const basis = cat && byCat.size > 1 && byCat.has(cat.slug) ? byCat.get(cat.slug) : prods;
+  const METHODS = [[/embroidery on request/i, "Embroidery on request"], [/debossing on request/i, "Debossing on request"], [/screen-print/i, "Screen print"], [/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
+  let methods = [];
+  basis.forEach((p) => (p.customization || []).forEach((c) => {
+    const hit = METHODS.find(([re]) => re.test(c));
+    if (hit && !methods.includes(hit[1])) methods.push(hit[1]);
+  }));
+  // "Embroidery" and "Embroidery on request" are different jobs. Name each once.
+  if (methods.includes("Embroidery") && methods.includes("Embroidery on request")) {
+    const emb = [];
+    const screen = [];
+    const add = (list, name) => { if (name && !list.includes(name)) list.push(name); };
+    basis.forEach((p) => {
+      const text = (p.customization || []).join("\n");
+      if (/embroidery on request/i.test(text)) {
+        if (/screen-print/i.test(text)) add(screen, "canvas totes");
+      } else if (/embroider/i.test(text)) {
+        add(emb, p.category === "hats" ? "caps" : p.category === "slippers" ? "slippers" : p.slug === "solace-sleeping-mask" ? "sleep masks" : (CAT_LABEL[p.category] || p.category));
+      }
+    });
+    const clarified = [];
+    if (emb.length) clarified.push("Embroidery (" + emb.join(", ") + ")");
+    if (screen.length) clarified.push("Screen print (" + screen.join(", ") + ", embroidery on request)");
+    methods = clarified.concat(methods.filter((m) => m !== "Embroidery" && m !== "Embroidery on request" && m !== "Screen print"));
+  }
   const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
   const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
   const leadValues = new Set(prods.map((p) => {
@@ -160,7 +214,7 @@ function cardEyebrow(g) {
 function guideCard(g) {
   return '<a class="gcard" href="' + esc(g.path) + '">' +
     '<span class="eyebrow">' + esc(cardEyebrow(g)) + "</span>" +
-    "<h3>" + esc(g.meta.title.replace(/: The Complete Buyer.s Guide$/, "").replace(/:.*$/, "")) + "</h3>" +
+    "<h2>" + esc(g.meta.title.replace(/: The Complete Buyer.s Guide$/, "").replace(/:.*$/, "")) + "</h2>" +
     "<p>" + esc(g.meta.summary || g.meta.description) + "</p>" +
     '<span class="tlink">' + (g.meta.type === "work" ? "Read the case study" : "Read the guide") + "</span></a>";
 }
@@ -178,12 +232,51 @@ function relatedWorkHTML(data, ref) {
 
 /* ---------------- guide page ---------------- */
 
+// Guide photographs live in assets/guides/. A JPEG is served as its WebP sibling
+// when one exists. A -1200 sibling is the responsive hero (srcset, not lazy).
+function guideImageFor(src) {
+  const clean = String(src || "").replace(/&amp;/g, "&");
+  if (!clean.startsWith("/assets/guides/")) return null;
+  let rel = clean.replace(/^\//, "");
+  const webpRel = rel.replace(/\.jpe?g$/i, ".webp");
+  if (webpRel !== rel && fs.existsSync(path.join(ROOT, webpRel))) rel = webpRel;
+  const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) return null;
+  const dims = readDims(file);
+  const smallRel = rel.replace(/\.webp$/i, "-1200.webp");
+  const smallFile = path.join(ROOT, smallRel);
+  const hasSmall = smallRel !== rel && fs.existsSync(smallFile);
+  const out = { src: "/" + rel, width: dims && dims.width, height: dims && dims.height, eager: hasSmall };
+  if (hasSmall && dims) {
+    const small = readDims(smallFile) || { width: 1200 };
+    out.srcset = "/" + smallRel + " " + small.width + "w, /" + rel + " " + dims.width + "w";
+    out.sizes = "(max-width: 900px) 100vw, 760px";
+  }
+  return out;
+}
+
+let pricingApi = null;
+function pricing() {
+  if (pricingApi) return pricingApi;
+  const win = {};
+  const code = fs.readFileSync(path.join(ROOT, "js/pricing.js"), "utf8");
+  pricingApi = new Function("window", code + "\nreturn window.HLPricing;")(win);
+  return pricingApi;
+}
+function expandTierGaps(src, prods, where) {
+  return String(src).replace(/\{\{tier-gap:([a-z0-9-]+)\}\}/g, function (_, slug) {
+    const product = prods.find((p) => p.slug === slug);
+    if (!product) throw new Error(where + ": unknown tier-gap product " + slug);
+    return pricing().tierGapSentence(product);
+  });
+}
+
 function renderGuide(guide, data, helpers) {
   const { CATS, PRODS, GUIDES, GLOSSARY } = data;
   const resolver = makeResolver(data);
   const links = new Set();
   const terms = GLOSSARY.terms.map((t) => ({ slug: t.slug, term: t.term, pattern: t.pattern }));
-  const r = md.render(guide.src, { resolver, onLink: (h) => links.add(h), terms, glossaryHref: "/glossary/", maxAutoLinks: 12 });
+  const r = md.render(expandTierGaps(guide.src, PRODS, guide.slug), { resolver, onLink: (h) => links.add(h), terms, glossaryHref: "/glossary/", maxAutoLinks: 12, imageFor: guideImageFor });
   const meta = r.meta;
   const cat = CATS.find((c) => c.slug === meta.category);
   const listed = meta.products ? String(meta.products).split(",").map((s) => s.trim()).filter(Boolean) : null;
@@ -280,6 +373,9 @@ function renderGlossary(data) {
     : "";
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides", href: "/guides/" }, { name: "Glossary" }]) +
     '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Glossary</span><h1>' + esc(GLOSSARY.title) + "</h1>" +
+    '<p class="guide-meta"><span>Published <time datetime="' + esc(GLOSSARY.published) + '">' + esc(fmtDate(GLOSSARY.published)) + "</time></span>" +
+    (GLOSSARY.updated && GLOSSARY.updated !== GLOSSARY.published ? '<span>Updated <time datetime="' + esc(GLOSSARY.updated) + '">' + esc(fmtDate(GLOSSARY.updated)) + "</time></span>" : "") +
+    "</p>" +
     '<p class="page-intro__lede">' + esc(GLOSSARY.intro) + "</p>" + note + "</header>" +
     '<nav class="glossary-index" aria-label="Alphabetical index">' + letters.map((L) => '<a href="#letter-' + L.toLowerCase() + '">' + L + "</a>").join("") + "</nav>" +
     letters.map((L) =>
@@ -310,4 +406,4 @@ function renderWorkIndex(data) {
     '<section class="page-section page-section--tint"><h2>Start your own</h2><p>Every project begins with a brief: the guest moment, the pieces, the colors, the quantity, the date.</p><p><a class="tlink" href="/contact/">Talk to a project lead</a></p></section>';
 }
 
-module.exports = { loadGuides, loadUseCases, loadWork, loadCollection, loadGlossary, makeResolver, renderGuide, renderGuidesIndex, renderUseCasesIndex, renderWorkIndex, renderGlossary, relatedWorkHTML, readingTime };
+module.exports = { loadGuides, loadUseCases, loadWork, loadCollection, loadGlossary, makeResolver, renderGuide, renderGuidesIndex, renderUseCasesIndex, renderWorkIndex, renderGlossary, relatedWorkHTML, readingTime, crumbs, fmtDate };

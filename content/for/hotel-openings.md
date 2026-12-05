@@ -1,14 +1,14 @@
 ---
 title: Custom Hotel Supplies for Hotel Openings and Renovations
-metaTitle: Custom Hotel Supplies for Openings & Renovations | HL Supply
-description: How a new or renovated hotel commissions its first branded collection: suite leather set, slippers, bottles, totes, and boutique pieces briefed with the interiors.
+metaTitle: Custom Supplies for Hotel Openings | Hotel Luxury Supply
+description: How a new or renovated hotel commissions its first branded collection: suite leather, slippers, bottles, totes, and boutique pieces.
 type: usecase
 audience: openings and renovations
 keywords: hotel opening amenities, new hotel branded products, hotel pre-opening merchandise, hotel renovation guest amenities
 products: concierge-valet-tray, hideaway-tissue-box-cover, link-cable-snap, wayfarer-luggage-tag, aura-bottle, cloud-fleece-slipper, linear-ribbed-slipper, signature-tote, petite-mini-tote, atelier-woven-tote, solace-sleeping-mask, regent-classic-cap
 categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
 answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---
@@ -25,11 +25,11 @@ Most pre-opening programs come down to five groups.
 2. **Turndown.** [The Cloud Fleece Slipper](product:cloud-fleece-slipper) or, for a contemporary scheme, [The Linear Ribbed Slipper](product:linear-ribbed-slipper), with [The Solace Sleeping Mask](product:solace-sleeping-mask) on the pillow.
 3. **Hydration.** [The Aura Bottle](product:aura-bottle) in 350 ml beside a filtered-water station, replacing single-use plastic from day one.
 4. **Arrival.** [The Signature Solid Tote](product:signature-tote) in the room, or [The Petite Mini Tote](product:petite-mini-tote) holding the mask, a lens cloth, and a welcome card.
-5. **The boutique's first shelf.** [The Atelier Woven Leather Tote](product:atelier-woven-tote), [The Regent Classic Cap](product:regent-classic-cap), and the Aura in a retail size, in the signature color.
+5. **The boutique's first shelf.** [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote), [The Regent Classic Cap](product:regent-classic-cap), and the Aura in a retail size, in the signature color.
 
 ## Brief it with the interiors
 
-The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one crest translates across deboss, embroidery, and etching.
+The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one mark translates across deboss, embroidery, and etching.
 
 ## Quantities from the room count
 
@@ -41,7 +41,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 | Milestone | What happens | Timing before first guest |
 | --- | --- | --- |
-| Brief | Collection list, palette references, key count, brand guide, crest files | 14–16 weeks |
+| Brief | Collection list, palette references, key count, brand guide, artwork files | 14–16 weeks |
 | Mockups | Each piece shown in the matched color with the logo at scale | 12–13 weeks |
 | Proofs | Colors confirmed on actual materials; placements locked | 10–11 weeks |
 | Production | All pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
@@ -51,11 +51,11 @@ Share the opening date and the handover date in the quote notes. Soft openings o
 
 ## Renovations
 
-A renovation is an opening for part of the property, and the same logic applies: brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles in the renovated rooms while leaving other floors on the existing program. A project lead can match a new color to an existing crest so the property reads as one identity across old and new rooms.
+A renovation is an opening for part of the property, and the same logic applies: brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles in the renovated rooms while leaving other floors on the existing program. A project lead can match a new color to an existing mark so the property reads as one identity across old and new rooms.
 
 ## Presentation on opening day
 
-Suite pieces are placed, not packaged; the room is the presentation. Arrival gifts take custom packaging: the Petite with a card, or the Signature tote folded on the bed. The boutique's first pieces take hangtags and pouches. A short printed card in the room naming the materials (debossed leather, terry cotton, 304 stainless steel) tells the opening story quietly.
+Suite pieces are placed in the room. Arrival gifts are the Petite or the Signature tote folded on the bed. A short printed card in the room naming the materials (debossed leather, terry cotton, 304 stainless steel) tells the opening story quietly.
 
 ## Beyond the catalog
 
@@ -81,4 +81,4 @@ From keys, room types, and spares: leather and hats from 100 units, bags and bot
 
 ### Does the same approach work for a renovation?
 
-Yes. Brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles on the renovated floors while keeping the crest consistent property-wide.
+Yes. Brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles on the renovated floors while keeping the mark consistent property-wide.

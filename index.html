@@ -22,6 +22,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <div class="ribbon" aria-hidden="true"></div>
 
   <!-- ================= HEADER ================= -->
@@ -41,7 +43,7 @@
   </header>
 
   <!-- Mobile menu panel (Phase 5) -->
-  <div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="mobile-menu__ribbon" aria-hidden="true"></div>
     <nav class="mobile-menu__nav" aria-label="Mobile">
       <a href="products.html#/products">Products</a>
@@ -55,6 +57,8 @@
       <p>Bespoke product design for luxury hospitality.</p>
     </div>
   </div>
+
+  <main id="main" tabindex="-1">
 
   <!-- ================= HERO ================= -->
   <section class="hero ph" id="top">
@@ -71,6 +75,12 @@
           <a class="btn btn--solid" href="products.html#/products">Explore the Collection</a>
           <a class="btn" href="products.html#/bespoke">Begin with an Idea</a>
         </div>
+        <ul class="hero__facts">
+          <li>Designed in-house. Made with a specialist manufacturing partner.</li>
+          <li>A mockup and a proof come before anything is produced.</li>
+          <li>Orders start at 100 units, depending on the category.</li>
+          <li>A project lead replies the same business day.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -83,7 +93,7 @@
       <p>From arrival to checkout, a stay is remembered through what the guest touches. Hotel Luxury Supply designs those pieces to belong to the property: useful here, beautiful anywhere, and kept long after checkout.</p>
     </div>
     <div id="guestJourney">
-      <!-- Scenes are rendered by js/guest-journey.js from js/homepage-scenes.js -->
+      <!-- Scene copy is written here at build time from js/homepage-scenes.js. Client JS binds scroll and the tracker. -->
     </div>
   </section>
 
@@ -153,7 +163,7 @@
         <h2>Made for properties where the detail is the point.</h2>
         <p>Five-star resorts, luxury hotel groups, private clubs and independent boutique properties.</p>
       </div>
-      <div class="logo-grid" aria-label="Client logos">
+      <div class="logo-grid" role="group" aria-label="Client logos">
         <div class="logo-box"><img src="assets/clients/four-seasons.webp" alt="Four Seasons Hotels and Resorts" loading="lazy" decoding="async" width="480" height="240" /></div>
         <div class="logo-box"><img src="assets/clients/relais-chateaux.webp" alt="Relais &amp; Châteaux" loading="lazy" decoding="async" width="480" height="240" /></div>
         <div class="logo-box"><img src="assets/clients/conrad-hotels.webp" alt="Conrad Hotels" loading="lazy" decoding="async" width="480" height="240" /></div>
@@ -171,13 +181,15 @@
     <div class="wrap concierge__inner">
       <span class="eyebrow">Project lead</span>
       <h2>Ready to create the custom hotel supplies your property is remembered for?</h2>
-      <p>Bring a brief, a sketch, or only a sense of the place. A project lead replies with a direction and the questions that shape the piece.</p>
+      <p>Bring a brief, a sketch, or only a sense of the place. A project lead replies the same business day, with a direction and the questions that shape the piece. A mockup and a proof come before anything is produced.</p>
       <div class="btn-row">
         <a class="btn btn--light-solid" href="products.html#/bespoke">Start a Bespoke Project</a>
         <a class="btn btn--light" href="products.html#/products">Explore the Collection</a>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
@@ -189,7 +201,7 @@
           <div class="footer__seal" aria-hidden="true"></div>
         </div>
         <div class="footer__col">
-          <h3>The Collection</h3>
+          <h2>The Collection</h2>
           <ul>
             <li><a href="products.html#/products">Products</a></li>
             <li><a href="products.html#/collections">Collections</a></li>
@@ -199,7 +211,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h3>Design Studio</h3>
+          <h2>Design Studio</h2>
           <ul>
             <li><a href="products.html#/bespoke">Bespoke Design Studio</a></li>
             <li><a href="products.html#/process">Process</a></li>
@@ -208,7 +220,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h3>Programs</h3>
+          <h2>Programs</h2>
           <ul>
             <li><a href="products.html#/for/golf-resorts">Golf Resorts</a></li>
             <li><a href="products.html#/for/beach-clubs">Beach Clubs</a></li>
@@ -219,7 +231,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h3>Contact</h3>
+          <h2>Contact</h2>
           <p class="footer__contact">
             <a href="mailto:info@hotelluxurysupply.com">info@hotelluxurysupply.com</a><br />
             <a href="tel:+13022039882">+1 (302) 203-9882</a><br />
@@ -245,6 +257,7 @@
   </footer>
 
   <script src="js/routes.js"></script>
+  <script src="js/journal.js"></script>
   <script src="js/leads.js"></script>
   <script src="js/main.js"></script>
   <script src="js/mobile-menu.js"></script>

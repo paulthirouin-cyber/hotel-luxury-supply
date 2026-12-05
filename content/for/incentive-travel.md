@@ -1,16 +1,16 @@
 ---
 title: Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs
-metaTitle: Incentive Trip Gifts & Room Drops for Luxury Hotels | HL Supply
-description: Welcome gifts and room drops for incentive travel programs, DMCs, and event agencies: mini totes, caps, leather tags, sleep masks, and bottles from 100 units.
+metaTitle: Incentive Trip Gifts & Room Drops | Hotel Luxury Supply
+description: Welcome gifts and room drops for incentive programs, DMCs, and event agencies: mini totes, caps, luggage tags, sleep masks, and bottles.
 type: usecase
 audience: incentive travel houses, DMCs, and event agencies
 keywords: incentive trip gifts, room drop gifts, corporate incentive travel welcome gifts, DMC welcome amenities, incentive program gifting
 products: petite-mini-tote, regent-classic-cap, heritage-dad-hat, wayfarer-luggage-tag, link-cable-snap, concierge-valet-tray, solace-sleeping-mask, clarity-lens-cloth, zenith-yoga-mat, lumiere-bottle, signature-tote, canopy-premium-umbrella
 categories: bags, hats, leather-goods, accessories, bottles
 published: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-05
 summary: Room drops and welcome kits that look like the property, carry the program quietly, and fit an incentive group's size and timeline.
-answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
+answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, luggage tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
 
 # Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs
@@ -19,7 +19,7 @@ An incentive trip is a reward, and the gifts are the part of the reward the qual
 
 ## The room drop is the format
 
-Incentive programs gift differently from conferences. Instead of one registration bag, the group receives a welcome kit on arrival and then a small gift in the room each night: the room drop. That format favors a specific set of pieces: small, finishable in the property's colors, light enough to pack, and good enough to keep. It also favors one vehicle. [The Petite Mini Tote](product:petite-mini-tote) is the room-drop carrier in the catalog: it holds a night's gift, stands on a bed or a desk, and is used afterwards for the beach, the pool, and the flight home. Brief one Petite per qualifier per drop, or one per stay with a new gift inside each night.
+Incentive programs gift differently from conferences. Instead of one registration bag, the group receives a welcome kit on arrival and then a small gift in the room each night: the room drop. That format favors a specific set of pieces: small, finishable in the property's colors, light enough to pack, and good enough to keep. It also favors one vehicle. [The Petite Mini Tote](product:petite-mini-tote) is the room-drop carrier in the catalog: it holds a night's gift, stands on a bed or a desk, and is used afterwards for the beach, the pool, and the flight home. Brief one Petite per qualifier per drop, or one per stay with a new gift inside each night. For a nightly turndown or spa-arrival set rather than a group welcome kit, see [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 ## The welcome kit
 
@@ -27,14 +27,14 @@ Arrival night sets the tone. A kit that works usually holds four things: the car
 
 - **The carrier:** [The Signature Solid Tote](product:signature-tote) in the property's colors for a beach or resort program, or [The Petite Mini Tote](product:petite-mini-tote) where the group travels light.
 - **To wear:** [The Regent Classic Cap](product:regent-classic-cap) for a polished group, [The Heritage Dad Hat](product:heritage-dad-hat) for a relaxed one.
-- **For the room:** [The Concierge Valet Tray](product:concierge-valet-tray) debossed with the property crest, the piece that stays on the nightstand all week and goes home in the suitcase.
+- **For the room:** [The Concierge Valet Tray](product:concierge-valet-tray) debossed with the property's name, the piece that stays on the nightstand all week and goes home in the suitcase.
 - **For the flight:** [The Solace Sleeping Mask](product:solace-sleeping-mask) and [The Clarity Lens Cloth](product:clarity-lens-cloth), the two pieces that are used before the group has left the airport.
 
 ## Nightly room drops
 
 A four-night program typically runs three drops after the welcome kit, each in a Petite:
 
-1. **Night two:** [The Wayfarer Luggage Tag](product:wayfarer-luggage-tag), debossed with the property crest, with a card naming the next day's excursion.
+1. **Night two:** [The Wayfarer Luggage Tag](product:wayfarer-luggage-tag), debossed with the property's name, with a card naming the next day's excursion.
 2. **Night three:** [The Lumière Bottle](product:lumiere-bottle), slim with an accent wrist strap, for the day on the water or the course.
 3. **Night four:** [The Link Leather Cable Snap](product:link-cable-snap) for the desk after the trip, the piece that outlasts the program.
 
@@ -42,11 +42,11 @@ For a wellness-led program, [The Zenith Yoga Mat](product:zenith-yoga-mat) at a 
 
 ## Co-branding: the property first, the program second
 
-Two marks on one object need a hierarchy, and incentive programs usually have three parties who want to be seen: the host property, the sponsoring company, and sometimes the agency. The pattern that works: the property's crest in its standard position (front of the cap, front of the tote, debossed on the leather, etched on the bottle) and the program's mark small and secondary, on the side of the cap, inside the tote, or as a second line beneath the etch. The agency and the trip name belong on the printed card inside the Petite, not on the goods. Every piece is produced in any custom color, so the program's color can be carried by the kit while the logos stay restrained; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how embroidery, deboss, and etching each handle a second mark.
+Two marks on one object need a hierarchy, and incentive programs usually have three parties who want to be seen: the host property, the sponsoring company, and sometimes the agency. The pattern that works: the property's name in its standard position (front of the cap, front of the tote, debossed on the leather, etched on the bottle) and the program's mark small and secondary, on the side of the cap, inside the tote, or as a second line beneath the etch. The agency and the trip name belong on the printed card inside the Petite, not on the goods. Every piece is produced in any custom color, so the program's color can be carried by the kit while the logos stay restrained; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how embroidery, deboss, and etching each handle a second mark.
 
 ## Quantities and tiers
 
-Incentive groups typically run 50 to 250 qualifiers plus partners and staff, which sits at or near the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For a group below a minimum, the property's standard collection is the answer: the property orders at the minimum, the program uses what it needs, and the property keeps the remainder for the boutique or the next group. Agencies running several programs a year at the same property often order the shared pieces at the next tier and personalize each program with the card and the color. Pricing is confirmed at quote review once artwork and colors are set.
+Incentive groups typically run 50 to 250 qualifiers plus partners and staff, which sits at or near the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For a group below a minimum, the property's standard collection is the answer: the property orders at the minimum, the program uses what it needs, and the property keeps the remainder for the boutique or the next group. Agencies running several programs a year at the same property often order the shared pieces at the next tier and personalize each program with the card and the color. The published per-piece price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once colors are set.
 
 ## Timeline for a program date
 
@@ -59,11 +59,11 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Delivery and staging | Individually wrapped pieces delivered to the property; drops assembled on site by the DMC or the concierge | 1–2 weeks |
 
-For a short lead time, pieces that use the property's existing crest with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.
+For a short lead time, pieces that use the property's existing mark with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.
 
 ## Presentation
 
-Every piece arrives individually wrapped; custom gift packaging is available for the keepsake pieces and the Petite can be tissue-lined on request. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
+Every piece arrives individually wrapped. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
 
 ## Beyond the catalog
 
@@ -81,12 +81,12 @@ The Petite Mini Tote: it holds a night's gift, stands on a bed or desk, and is u
 
 ### Can the kit carry the property's, the sponsor's, and the agency's logos?
 
-The property's crest takes the standard position and the sponsor's mark sits small and secondary; the agency and the trip name go on the printed card inside the Petite, not on the goods.
+The property's name takes the standard position and the sponsor's mark sits small and secondary; the agency and the trip name go on the printed card inside the Petite, not on the goods.
 
 ### How far ahead should an incentive program brief its gifts?
 
-Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing mark proof fastest.
 
 ### Who assembles the room drops?
 
-Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site. Custom gift packaging and tissue-lined Petites are quoted alongside the goods.
+Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site.

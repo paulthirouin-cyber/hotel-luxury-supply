@@ -1,6 +1,7 @@
 // HL Supply — Phase 4
 // Scene data for "The Guest Journey" scroll section.
-// Rendered by js/guest-journey.js — do not duplicate this content in index.html.
+// Rendered by js/guest-journey.js. The static build runs that script so the
+// scene copy is in the homepage HTML. Do not hand-copy it into index.html.
 
 // Scene photography lives in assets/catalog/ under descriptive SEO filenames (see docs/IMAGE-FILENAMES.md); `npm run images` builds the -640/-960/-1200 WebP variants.
 var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };
@@ -13,7 +14,7 @@ window.HL_SCENES = [
     copy: "A tote found on the shelf, a cap tried on in the mirror, a leather piece chosen for someone waiting at home. Objects that belong to the property first, and then to the people who loved it.",
     chips: ["Bags", "Hats", "Leather Goods", "Bottles"],
     imageLabel:
-      "Navy woven tote with a small leather crest on a travertine counter in a hotel boutique, folded striped linens, a panama hat and a straw bag on the oak shelves behind, arched windows open to the bay.",
+      "Navy woven tote with a small patch on a travertine counter in a hotel boutique, folded striped linens, a panama hat and a straw bag on the oak shelves behind, arched windows open to the bay.",
     tint: "jt-tint-arrival",
     image: A("assets/catalog/hotel-boutique-custom-tote-bag-display-1200.webp"),
     imageSmall: A("assets/catalog/hotel-boutique-custom-tote-bag-display-960.webp"),
@@ -65,7 +66,7 @@ window.HL_SCENES = [
   {
     number: "05",
     name: "The Club",
-    headline: "From the first tee to the marina, the crest should be something members choose to wear.",
+    headline: "From the first tee to the marina, the brand should be something members choose to wear.",
     copy: "Caps, bottles, umbrellas, sunglasses and carryalls that carry the club’s standing onto the course, the court, and the water.",
     chips: ["Hats", "Bottles", "Bags", "Accessories"],
     imageLabel:

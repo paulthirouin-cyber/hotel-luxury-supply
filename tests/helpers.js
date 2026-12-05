@@ -8,7 +8,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 
 const CATALOG_SCRIPTS = [
-  "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
+  "js/routes.js", "js/journal.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
   "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
@@ -32,6 +32,7 @@ function catalogDom(hash) {
   });
   stub(dom.window);
   dom.window.HL_CATALOG_COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  dom.window.HL_PRODUCT_SUBHEADINGS = JSON.parse(read("data/product-subheadings.json"));
   CATALOG_SCRIPTS.forEach((f) => dom.window.eval(read(f)));
   return dom;
 }
@@ -43,7 +44,7 @@ function homeDom() {
     url: "https://test.local/index.html"
   });
   stub(dom.window);
-  ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"].forEach((f) => dom.window.eval(read(f)));
+  ["js/routes.js", "js/journal.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"].forEach((f) => dom.window.eval(read(f)));
   return dom;
 }
 
@@ -66,6 +67,7 @@ function previewDom(previewPath) {
 function data() {
   const dom = new JSDOM("", { runScripts: "outside-only" });
   dom.window.HL_CATALOG_COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  dom.window.HL_PRODUCT_SUBHEADINGS = JSON.parse(read("data/product-subheadings.json"));
   dom.window.eval(read("js/categories.js"));
   dom.window.eval(read("js/products.js"));
   dom.window.eval(read("js/collections.js"));
@@ -81,6 +83,7 @@ function harness(name) {
   let failures = 0;
   return {
     ok(cond, msg) { if (!cond) { failures++; console.log("FAIL:", msg); } },
+    warn(msg) { console.log("WARN:", msg); },
     done() {
       console.log(failures === 0 ? `\n${name}: ALL PASSED` : `\n${name}: ${failures} FAILURES`);
       process.exit(failures ? 1 : 0);

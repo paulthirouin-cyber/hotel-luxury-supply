@@ -1,11 +1,11 @@
 ---
 title: Custom Hotel Water Bottles: The Complete Buyer's Guide
-metaTitle: Custom Hotel Water Bottles: Buyer's Guide | HL Supply
-description: How to commission custom insulated bottles for a hotel, spa, or resort: 350 ml vs 500 ml, vacuum insulation, laser-etched logos, 200-unit minimums, timelines.
+metaTitle: Hotel Water Bottles Buyer's Guide | Hotel Luxury Supply
+description: How to commission custom insulated bottles for a hotel, spa, or resort: 350 ml vs 500 ml, vacuum insulation, laser-etched logos, and 200-unit minimums.
 category: bottles
 keywords: custom hotel water bottles, branded insulated bottles for resorts, laser etched logo bottles, hotel suite water bottle
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: Sizes, insulation, laser etching, and the programs (suite, spa, fitness, retail) that make a custom bottle worth its place on the nightstand.
 answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. Hotel Luxury Supply offers four bottle styles from 200 units, with quantity tiers from that minimum. Turnaround is typically 20 to 30 days. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
 ---
@@ -54,7 +54,7 @@ Finish is part of the material story. The Marquis's soft-touch finish is matte a
 
 Logos on Hotel Luxury Supply bottles are laser-etched rather than printed. The laser removes or marks the top coating, revealing the steel beneath, so the mark is permanent: it does not chip, scratch off, or fade in a dishwasher, and it needs no ink that could wear away on a bottle used daily. Etching also suits the quiet aesthetic of a luxury property; the logo reads as tone-on-tone metal rather than a printed label. Supply vector artwork; the etch reproduces fine line work well, and the mockup shows scale and placement before the proof locks it.
 
-Placement options include the front of the body at label height, a lower offset for a small mark, or the lid where the design allows. A secondary line (the property name, a wellness program, an event date) can sit beneath the crest.
+Placement options include the front of the body at label height, a lower offset for a small mark, or the lid where the design allows. A secondary line (the property name, a wellness program, an event date) can sit beneath the mark.
 
 ## Color
 
@@ -62,11 +62,11 @@ Every style is produced in any custom color: a matte neutral that recedes into a
 
 ## Minimums, tiers, and pricing
 
-Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,000, and 2,500. The unit price follows the highest tier an order qualifies for, so it is often worth rounding a 450-unit suite program up to 500. Pricing is confirmed by the design studio at quote review once size, color, etch artwork, and any packaging requirements are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
+Every bottle style starts at **200 units**, with per-piece tiers at 200, 500, 1,000, and 2,500. The published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price, so 450 units are priced at the 200-unit rate and 500 units at the 500-unit rate. Pricing is confirmed by the design studio at quote review once size and color are set. A property-wide suite program usually lands at the 500 or 1,000 tier; a retail or event run at 200 to 500.
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone.
 
 ## Packaging and the suite presentation
 
@@ -84,7 +84,7 @@ A bottle in a size outside 350 ml and 500 ml, a different lid, a carry sleeve, o
 
 A bottle brief covers five things: the style (or styles), the size in 350 ml or 500 ml, the body color with a Pantone reference, the logo in vector format with a preferred placement, and the quantity per program with a delivery date. If the bottles serve more than one program, say so; a suite amenity, a spa issue, and a boutique run are often best quoted together so tiers are reached sooner and colors stay consistent across the property. If the program replaces single-use plastic, note the room count and expected replacement rhythm so the first order and any restock can be sized sensibly.
 
-The mockup stage is where a bottle program either looks like an object or like a giveaway. Ask to see the etch at true scale on the chosen body color: a crest that is confident on a white mockup can disappear on a dark matte body, and a wordmark that fits a 500 ml bottle may crowd a 350 ml one. Approve placement and scale on the proof for each size separately.
+The mockup stage is where a bottle program either looks like an object or like a giveaway. Ask to see the etch at true scale on the chosen body color: a mark that is confident on a white mockup can disappear on a dark matte body, and a wordmark that fits a 500 ml bottle may crowd a 350 ml one. Approve placement and scale on the proof for each size separately.
 
 ## Common mistakes, and how to avoid them
 
@@ -98,7 +98,7 @@ The mockup stage is where a bottle program either looks like an object or like a
 
 ### What is the minimum order for custom hotel water bottles?
 
-Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review.
+Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed at quote review.
 
 ### What sizes are available?
 
@@ -118,4 +118,4 @@ Yes. Every style is produced in any custom color. Share Pantone references with 
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. Custom gift packaging is available and quoted alongside the bottles.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit.

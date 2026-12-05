@@ -40,7 +40,7 @@
         '      <span class="at-card__micro" aria-hidden="true"></span>' +
         "    </div>" +
         (img
-          ? '    <img class="ph__img" src="' + img + '" alt="' + esc(cat.imageLabel) + '" loading="lazy" />'
+          ? '    <img class="ph__img" src="' + img + '" alt="' + (soon ? esc(cat.imageLabel) : "") + '" loading="lazy" />'
           : '    <span class="ph__cap"></span>') +
         "  </div>" +
         '  <div class="at-card__panel">' +

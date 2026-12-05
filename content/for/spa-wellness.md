@@ -1,16 +1,16 @@
 ---
 title: Custom Spa and Wellness Amenities for Hotels and Resorts
-metaTitle: Custom Spa & Wellness Amenities for Hotels | HL Supply
-description: Branded goods for spas and wellness programs: embroidered slippers, sleep masks, insulated bottles, yoga mats, and drawstring totes in the property's colors.
+metaTitle: Custom Spa & Wellness Amenities | Hotel Luxury Supply
+description: Branded goods for spas and wellness programs: embroidered slippers and sleep masks, plus insulated bottles, yoga mats and screen-printed drawstring totes.
 type: usecase
 audience: spas and wellness programs
 keywords: custom spa amenities, spa slippers with logo, hotel wellness program merchandise, branded yoga mat hotel
 products: cloud-fleece-slipper, lattice-waffle-slipper, verdant-eco-friendly-slipper, solace-sleeping-mask, marquis-bottle, aura-bottle, zenith-yoga-mat, nomad-drawstring-tote, vanity-bathroom-box, essential-flip-flop, clarity-lens-cloth
 categories: slippers, accessories, bottles, bags, leather-goods, flip-flops
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: Treatment suite, changing area, studio, and take-home: a coordinated wellness collection in one palette.
-answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. Hotel Luxury Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs, finished with tone-on-tone embroidery or laser etching. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
+answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. Hotel Luxury Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs. Slippers and the sleep mask are finished with tone-on-tone embroidery; the bottle and the mat are laser-etched. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
 
 # Custom Spa and Wellness Amenities for Hotels and Resorts
@@ -19,7 +19,7 @@ A spa is the one place on a property where the guest is paying attention to text
 
 ## The wellness journey, piece by piece
 
-**Changing area and lounge.** [The Lattice Waffle Slipper](product:lattice-waffle-slipper) for a light, breathable pair that dries after the hydrotherapy circuit, or [The Cloud Fleece Slipper](product:cloud-fleece-slipper) where the spa launders and reissues; [The Essential Flip Flop](product:essential-flip-flop) for wet areas with its slip-resistant sole; [The Nomad Drawstring Tote](product:nomad-drawstring-tote) to carry a robe, slippers, and a bottle.
+**Changing area and lounge.** [The Lattice Waffle Slipper](product:lattice-waffle-slipper) for a light, breathable pair that dries after the hydrotherapy circuit, or [The Cloud Fleece Slipper](product:cloud-fleece-slipper) where the spa launders and reissues; [The Essential Flip Flop](product:essential-flip-flop) for wet areas with its slip-resistant sole; [The Nomad Drawstring Tote](product:nomad-drawstring-tote) to carry a robe, slippers, and a bottle. Which style to order, and the published prices, are in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). Which footwear to issue in the suite, the spa lounge, the shower and the beach is in [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
 
 **Treatment suite.** [The Marquis Bottle](product:marquis-bottle) in 350 ml beside the bed; [The Solace Sleeping Mask](product:solace-sleeping-mask) with its plush light-blocking build and adjustable silk strap for rest after a treatment; [The Vanity Bathroom Box](product:vanity-bathroom-box), moisture-resistant with a plush lining, holding amenities on the vanity.
 
@@ -41,7 +41,7 @@ A bottle in the treatment suite is usually 350 ml, slim and carafe-like; a bottl
 
 ## Quantities and tiers
 
-The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Quantity tiers are on each product page and confirmed at quote review. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; a project lead shows the tiers side by side before anything is confirmed.
+The yoga mat starts at 100 units; bottles and the drawstring tote at 200; the sleep mask and lens cloth at 250 and the bathroom box at 100; slippers at 1,000 pairs. Per-piece tiers are on each product page and include the logo. A quantity between two tiers takes the lower tier's per-piece price. A spa program is usually quoted as one project so colors are matched across materials and the combined volume reaches better tiers; a project lead shows the tiers side by side before anything is confirmed.
 
 ## Timeline
 
@@ -49,7 +49,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. For retreats and VIP wellness packages, custom gift packaging turns the mask, lens cloth, and a mini tote into a welcome set; the Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
+Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. The Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
 
 ## Beyond the catalog
 

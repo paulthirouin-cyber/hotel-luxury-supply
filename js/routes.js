@@ -71,7 +71,10 @@ window.HLRoutes = (function () {
     if (replace) window.location.replace(url); else window.location.assign(url);
   }
 
-  // Legacy hash URLs on the static site (/anything#/products/hats) → clean URL.
+  // Legacy hash URLs on the static site (/anything#/products/hats, and
+  // /products/#/products/hats after the 301 from /products.html) → clean URL.
+  // ?cat= and ?item= are finished by the script on /products/ (Pages
+  // preserves the query onto that 301 and cannot match it in _redirects).
   if (STATIC) {
     try {
       var h = window.location.hash || "";

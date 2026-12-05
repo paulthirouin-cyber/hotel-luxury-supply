@@ -1,14 +1,14 @@
 ---
 title: Custom Welcome Kits for Groups and Retreats at Your Property
-metaTitle: Groups & Retreats at Your Property: Welcome Kits | HL Supply
-description: Welcome kits for the groups a property hosts: retreats, board meetings, weddings, and gatherings. Totes, bottles, caps, sleep masks, and leather tags from 100 units.
+metaTitle: Welcome Kits for Groups & Retreats | Hotel Luxury Supply
+description: Welcome kits for groups a property hosts: retreats, board meetings, weddings, and gatherings. Totes, bottles, caps, sleep masks, and luggage tags.
 type: usecase
 audience: groups and retreats at the property
 keywords: corporate retreat welcome kit, hotel group welcome gifts, destination wedding welcome bags, executive retreat merchandise
 products: pavilion-squared-tote, signature-tote, petite-mini-tote, lumiere-bottle, aura-bottle, regent-classic-cap, heritage-dad-hat, solace-sleeping-mask, clarity-lens-cloth, link-cable-snap, wayfarer-luggage-tag, zenith-yoga-mat
 categories: bags, bottles, hats, accessories, leather-goods
 published: 2026-10-20
-updated: 2026-10-21
+updated: 2026-12-05
 summary: Kits for the groups a property hosts, built from its own collection so they feel like the property, carry the group quietly, and survive the flight home.
 answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. Hotel Luxury Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
@@ -29,15 +29,15 @@ A kit that works on arrival, through the program, and on the flight home usually
 
 ## Co-branding without clutter
 
-Two marks on one object need a hierarchy. The pattern that works: the property's crest in its standard position (front panel of the cap, front of the tote, etched on the bottle) and the group's mark small and secondary, on the side of the cap, inside the tote, or as a second line beneath the etch. Event name and dates belong on a printed card in the kit, not on the goods. Every piece in the catalog is produced in any custom color, so a group color can be carried by the kit while the logos stay restrained; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how embroidery, deboss, and etching each handle a second mark. Properties hosting many retreats often keep their standard collection and add only a card and a color for each group.
+Two marks on one object need a hierarchy. The pattern that works: the property's name in its standard position (front panel of the cap, front of the tote, etched on the bottle) and the group's mark small and secondary, on the side of the cap, inside the tote, or as a second line beneath the etch. Event name and dates belong on a printed card in the kit, not on the goods. Every piece in the catalog is produced in any custom color, so a group color can be carried by the kit while the logos stay restrained; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how embroidery, deboss, and etching each handle a second mark. Properties hosting many retreats often keep their standard collection and add only a card and a color for each group.
 
 ## Destination weddings and private events
 
-The same kits serve destination weddings, milestone celebrations, and family gatherings, with the property's crest and the couple's or family's monogram as the second mark. The Riviera-style pieces, a Signature tote, a Heritage cap, a Marquis bottle, suit a beach wedding; the Pavilion, the Lumière, and the Regent suit a city celebration. Sleep masks and lens cloths in a Petite are the welcome-amenity classic for guests arriving from long flights.
+The same kits serve destination weddings, milestone celebrations, and family gatherings, with the property's name and the couple's or family's monogram as the second mark. The Riviera-style pieces, a Signature tote, a Heritage cap, a Marquis bottle, suit a beach wedding; the Pavilion, the Lumière, and the Regent suit a city celebration. Sleep masks and lens cloths in a Petite are the welcome-amenity classic for guests arriving from long flights.
 
 ## Quantities and tiers
 
-Retreat and event groups typically run 50 to 300 people, which sits at or just above the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For groups below a minimum, the property's standard collection is the answer: order the pieces at the minimum, use what the event needs, and keep the rest for the boutique or the next group. Properties hosting several events a season often order at the next tier and personalize each kit with a card. Pricing is confirmed at quote review once artwork and colors are set.
+Retreat and event groups typically run 50 to 300 people, which sits at or just above the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles at 200; the sleep mask and lens cloth at 250. Quantity tiers are on each product page. For groups below a minimum, the property's standard collection is the answer: order the pieces at the minimum, use what the event needs, and keep the rest for the boutique or the next group. Properties hosting several events a season often order at the next tier and personalize each kit with a card. The published per-piece price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review once colors are set.
 
 ## Timeline for an event date
 
@@ -50,11 +50,11 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Delivery and assembly | Individually wrapped pieces delivered to the property; kits assembled on site or by request | 1–2 weeks |
 
-For a short lead time, pieces that use the property's existing crest (no new digitizing) proof fastest; a Signature tote and a Lumière bottle in the group color can be the fastest kit in the catalog.
+For a short lead time, pieces that use the property's existing mark (no new digitizing) proof fastest; a Signature tote and a Lumière bottle in the group color can be the fastest kit in the catalog.
 
 ## Presentation
 
-Kits are assembled from individually wrapped pieces; custom gift packaging is available for the keepsake and the mini tote. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
+Kits are assembled from individually wrapped pieces. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
 
 ## Beyond the catalog
 
@@ -68,11 +68,11 @@ Hats and leather goods from 100 units, bags and bottles from 200, the sleep mask
 
 ### Can the kit carry both the property's and the group's logo?
 
-Yes. The property's crest takes the standard position and the group's mark sits small and secondary (side of the cap, inside the tote, a second etched line); event names and dates go on a printed card.
+Yes. The property's name takes the standard position and the group's mark sits small and secondary (side of the cap, inside the tote, a second etched line); event names and dates go on a printed card.
 
 ### How far ahead should an event kit be ordered?
 
-Brief 10 to 12 weeks before the event. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before the event. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing mark proof fastest.
 
 ### Which pieces do guests actually keep?
 
@@ -80,4 +80,4 @@ The sleep mask and lens cloth (used on the flight home), the bottle, the cap, an
 
 ### Do the same kits work for destination weddings?
 
-Yes. The property's crest and the couple's monogram follow the same hierarchy; beach weddings suit a Signature tote, a Heritage cap, and a Marquis bottle, city celebrations the Pavilion, the Lumière, and the Regent.
+Yes. The property's name and the couple's monogram follow the same hierarchy; beach weddings suit a Signature tote, a Heritage cap, and a Marquis bottle, city celebrations the Pavilion, the Lumière, and the Regent.

@@ -47,6 +47,11 @@ const up = (s) => String(s).toUpperCase();
 const money = (n) => "$" + Number(n).toFixed(2);
 const qty = (n) => Number(n).toLocaleString("en-US");
 const bare = (name) => String(name).replace(/^The /, "");
+// Same rule as HLPricing.priceUnit: the singular of unitLabel ("pairs" → "pair", "units" → "unit").
+const priceUnit = (unitLabel) => {
+  const label = String(unitLabel || "units").toLowerCase();
+  return /s$/.test(label) ? label.slice(0, -1) : label;
+};
 
 /* ---------------- text ---------------- */
 
@@ -263,12 +268,12 @@ function compose(data, pageOf) {
     const makeStep = STEPS.find((s) => s[1] === "Make");
     const leadTime = makeStep ? makeStep[3] : "Production begins once you approve the proof. Turnaround is confirmed with your quote.";
     const facts = [
-      ["Quantity pricing", "Each piece lists its unit price at every quantity tier, in US dollars. A quantity between two tiers takes the lower tier: 750 units are priced at the 500 tier."],
+      ["Quantity pricing", "Each tier is a per-piece price and includes the logo. Between tiers, 750 units are priced per piece at the 500 tier."],
       ["Minimum order", "The smallest quantity we produce for a piece, printed beside its pricing. Minimums run from 100 units for hats and leather goods to 1,000 pairs for slippers."],
       ["Customization", "Every piece is made in any custom color. The logo method listed for each piece is confirmed on your proof, with placement and scale."],
-      ["Final pricing", "Confirmed after artwork, customization and production review. Shipping and any applicable duties are quoted separately with your quote."],
+      ["Final pricing", "Final pricing is confirmed at quote review. Shipping and any applicable duties are quoted separately with your quote."],
       ["Lead time", leadTime],
-      ["Packaging", "Pieces ship individually wrapped. Custom gift packaging is available and quoted with the pieces."]
+      ["Packaging", "Pieces ship individually wrapped."]
     ];
     const gw = (CW - 2 * 26) / 3;
     facts.forEach(([k, v], i) => {
@@ -455,15 +460,17 @@ function compose(data, pageOf) {
       if (!items.length) return;
       draw(doc, up(k), M, sy - 0.4, S.label);
       const lines = wrapItems(doc, items, S.small, IW - LBL);
-      if (lines.length > 2) throw new Error("catalog: " + k.toLowerCase() + " of " + x.slug + " needs more than two lines");
+      const maxLines = k === "Customization" ? 3 : 2;
+      if (lines.length > maxLines) throw new Error("catalog: " + k.toLowerCase() + " of " + x.slug + " needs more than " + (maxLines === 2 ? "two" : "three") + " lines");
       lines.forEach((ln, i) => draw(doc, ln, M + LBL, sy + i * 11.6, st(S.small, { color: C.navy })));
       sy += lines.length * 11.6 + 5.2;
     });
     if (sy - 16.8 > y0 + MOD - 3) throw new Error("catalog: the specifications of " + x.slug + " overrun the piece");
 
     draw(doc, up("Quantity pricing"), TX, by + 14.6, S.eyebrow);
-    draw(doc, up("USD per " + (x.unitLabel === "pairs" ? "pair" : "unit")), W - M, by + 14.6, st(S.label, { align: "right" }));
+    draw(doc, up("USD per " + priceUnit(x.unitLabel)), W - M, by + 14.6, st(S.label, { align: "right" }));
     const tiers = x.tiers.filter((t) => typeof t.price === "number");
+    const noted = !!(x.quoteAboveMax && tiers.length);
     const cy = by + 24, ch = 40;
     if (!tiers.length) {
       doc.rect(TX, cy, TW, ch, C.chalk);
@@ -475,7 +482,7 @@ function compose(data, pageOf) {
         const cx = TX + i * (cw + gap);
         doc.rect(cx, cy, cw, ch, C.chalk);
         doc.frame(cx, cy, cw, ch, C.hair, 0.5);
-        const q = qty(t.qty) + (i === tiers.length - 1 && tiers.length > 1 ? "+" : "");
+        const q = qty(t.qty) + (i === tiers.length - 1 && tiers.length > 1 && !x.quoteAboveMax ? "+" : "");
         fit(doc, q, { font: F.serifSemi, size: 12.5 }, cw - 4, x.slug + " tier quantity");
         draw(doc, q, cx + cw / 2, cy + 17, { font: F.serifSemi, size: 12.5, color: C.navy, align: "center" });
         fit(doc, money(t.price), { font: F.medium, size: 8.6 }, cw - 4, x.slug + " tier price");
@@ -483,7 +490,14 @@ function compose(data, pageOf) {
       });
     }
     // under the ladder: the minimum and the lead time of this piece (the product page's own figure), then the link
-    const my = cy + ch + 15, ly = my + 14;
+    const noteDrop = noted ? 12 : 0;
+    if (noted) {
+      const above = "Above " + qty(tiers[tiers.length - 1].qty) + ": quoted on request";
+      fit(doc, above, S.fine, TW, x.slug + " above-max note");
+      draw(doc, above, TX, cy + ch + 11, S.fine);
+    }
+    const my = cy + ch + 15 + noteDrop, ly = my + 14;
+    if (noted && ly > y0 + MOD + 8) throw new Error("catalog: the pricing block of " + x.slug + " runs past its piece");
     let moq = "Minimum order " + qty(x.moq) + " " + x.unitLabel;
     if (tiers.length && tiers[0].qty > x.moq) moq += "; under " + qty(tiers[0].qty) + " priced on your quote";
     const fact = st(S.small, { color: C.navy });
@@ -523,7 +537,7 @@ function compose(data, pageOf) {
         doc.bookmark("Price index", 0);
         draw(doc, up("Every piece, every tier"), M, 86, S.eyebrow);
         draw(doc, "Price index", M, 126, { font: F.serif, size: 38, color: C.navy });
-        draw(doc, "Unit prices in US dollars by quantity tier. Final pricing is confirmed after artwork, customization and production review.", M, 146, S.small);
+        draw(doc, "Unit prices in US dollars by quantity tier. Final pricing is confirmed at quote review.", M, 146, S.small);
         y = 166;
         first = false;
       } else {
@@ -560,9 +574,10 @@ function compose(data, pageOf) {
       });
       y += 10;
     });
-    draw(doc, "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. Slippers are priced per pair.", M, y + 10, S.fine);
+    const footnote = "A quantity between two tiers takes the lower tier. The last tier applies to that quantity and above. The Sovereign Leather Strap Tote and the Atelier Hand-Woven Vegan Leather Tote are quoted above 1,000 units. Slippers are priced per pair.";
+    const footnoteEnd = para(doc, footnote, M, y + 10, CW, S.fine, 10);
     // the next step, in the chalk panel the site uses for a pointer
-    const ny = y + 44, nh = 104;
+    const ny = Math.max(footnoteEnd + 14, y + 44), nh = 104;
     if (ny + nh > 738) throw new Error("catalog: the price index has no room for its closing panel");
     doc.rect(M, ny, CW, nh, C.chalk);
     doc.frame(M, ny, CW, nh, C.hair, 0.5);
@@ -592,28 +607,39 @@ function compose(data, pageOf) {
       const end = para(doc, s[3], M + numW, y + 58, textW, S.small, 12);
       draw(doc, up("Timeline"), W - M - 126, y + 19, S.label);
       para(doc, s[5].charAt(0).toUpperCase() + s[5].slice(1), W - M - 126, y + 33, 126, st(S.small, { color: C.navy }), 11.6);
-      y = Math.max(end + 6, y + 96);
+      y = Math.max(end + 4, y + 82);
     });
     doc.line(M, y, W - M, y, C.hair, 0.5);
 
     // logo methods, from the pieces themselves
-    y += 34;
+    y += 18;
     draw(doc, up("Logo methods"), M, y, S.eyebrow);
-    y += 12;
+    y += 8;
     const methods = [
-      ["Embroidery", "Textiles: totes, hats, slippers and the sleep mask. Thread colors are matched to your artwork."],
+      ["Screen print", "Canvas totes are screen-printed. Canvas totes may be embroidered on request."],
+      ["Branded patch", "The Atelier Hand-Woven Vegan Leather Tote. Debossing on request."],
+      ["Embroidery", "Hats, slippers and the sleep mask. Thread colors are matched to your artwork."],
       ["Debossing", "Leather goods: the mark is pressed into the surface for a quiet, tactile finish."],
       ["Laser etching", "Bottles, sunglasses, the umbrella handle, the lens cloth and the yoga mat: a permanent mark with no printed layer."],
       ["Print and molding", "Flip-flops: printed footbeds and straps, all-over prints, and a custom-molded sand-print outsole."]
     ];
-    const mw = (CW - 3 * 20) / 4;
-    methods.forEach(([k, v], i) => {
-      const mx = M + i * (mw + 20);
-      doc.line(mx, y, mx + mw, y, C.navy, 0.6);
-      draw(doc, k, mx, y + 20, { font: F.serifSemi, size: 13.5, color: C.navy });
-      para(doc, v, mx, y + 35, mw, S.small, 11.8);
-    });
-    if (y + 35 + 5 * 11.8 > 742) throw new Error("catalog: the process page overruns");
+    const cols = 3;
+    const gap = 18;
+    const mw = (CW - (cols - 1) * gap) / cols;
+    let rowY = y;
+    for (let i = 0; i < methods.length; i += cols) {
+      const row = methods.slice(i, i + cols);
+      let rowBottom = rowY;
+      row.forEach(([k, v], j) => {
+        const mx = M + j * (mw + gap);
+        doc.line(mx, rowY, mx + mw, rowY, C.navy, 0.6);
+        draw(doc, k, mx, rowY + 16, { font: F.serifSemi, size: 13.5, color: C.navy });
+        const end = para(doc, v, mx, rowY + 28, mw, S.small, 11.4);
+        if (end > rowBottom) rowBottom = end;
+      });
+      rowY = rowBottom + 8;
+    }
+    if (rowY > 746) throw new Error("catalog: the process page overruns");
   }
 
   /* ----- 7. collections and bespoke ----- */

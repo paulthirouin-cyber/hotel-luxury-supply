@@ -11,7 +11,8 @@
 //   /downloads/hotel-luxury-supply-catalog.pdf   the product catalog, from the same data
 //   /quote/                           quote cart (noindex)
 //   /404.html                         not found
-//   /products.html, /category.html, /product.html   legacy redirect shims
+//   /products, /products.html, /category, /product  one-hop 301s to /products/
+//   (hash and ?cat= / ?item= are finished by a script on /products/)
 //
 // Each page is rendered by the SAME renderers the browser uses (executed in
 // jsdom with <html data-static>), so content lives in the HTML source and
@@ -27,11 +28,16 @@ const seo = require("./scripts/seo");
 const seoCopy = require("./js/seo-copy");
 const perf = require("./scripts/perf");
 const content = require("./scripts/content");
+const blog = require("./scripts/blog");
+const journalConfig = require("./js/journal");
 const catalogPdf = require("./scripts/catalog-pdf");
 const indexablePages = require("./scripts/indexable-pages");
+const freshness = require("./scripts/freshness");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
+const legacySpa = require("./scripts/legacy-spa-routes");
 const googleAds = require("./scripts/google-ads");
+const ogImage = require("./scripts/og-image");
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -45,19 +51,25 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const CATALOG_SCRIPTS = [
-  "js/routes.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
+  "js/routes.js", "js/journal.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
   "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
-const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"];
+const HOME_SCRIPTS = [
+  "js/routes.js", "js/journal.js", "js/homepage-scenes.js", "js/guest-journey.js",
+  "js/categories.js", "js/seo-copy.js", "js/category-section.js"
+];
 const STATIC_DIRS = ["css", "js", "assets"];
 
 /* ---------------- data ---------------- */
 
 let COPY_DATA = null;
+let SUBHEADINGS = null;
 function primeCopy(win) {
   if (!COPY_DATA) COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  if (!SUBHEADINGS) SUBHEADINGS = JSON.parse(read("data/product-subheadings.json"));
   win.HL_CATALOG_COPY_DATA = COPY_DATA;
+  win.HL_PRODUCT_SUBHEADINGS = SUBHEADINGS;
 }
 
 function loadData() {
@@ -95,13 +107,13 @@ const BESPOKE_META = {
 };
 const QUOTE_META = {
   title: "Quote Cart | Hotel Luxury Supply",
-  description: "Review your project selections and submit them to a project lead for a formal quote and proof.",
+  description: "Review your selections and project details, then download an instant preliminary quote or submit them to a project lead for a formal quote and proof.",
   path: "/quote/",
   noindex: true
 };
 const NOT_FOUND_META = {
   title: "Page Not Found | Hotel Luxury Supply",
-  description: "The page you were looking for isn’t in the collection. Explore the catalog instead.",
+  description: "The page you were looking for isn\u2019t in the collection. It may have moved. Explore the catalog of custom hotel supplies instead.",
   path: "/404.html",
   noindex: true
 };
@@ -124,15 +136,22 @@ function verificationHTML() {
   ].filter(Boolean).join("\n");
 }
 
+let OG_ALTS = new Map();
+
 function headHTML(meta) {
   const url = SITE + meta.path;
-  const img = SITE + (meta.image || "/assets/catalog/custom-hotel-tote-bags-woven-resort.jpg");
+  const imgPath = ogImage.normalize(meta.image || ogImage.TOTE_IMAGE);
+  const img = SITE + imgPath;
+  const dim = ogImage.size(path.join(ROOT, imgPath.replace(/^\//, "")));
+  const alt = meta.imageAlt || OG_ALTS.get(imgPath) || "";
+  if (!alt) throw new Error("og:image has no alt: " + imgPath);
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     meta.noindex ? `<meta name="robots" content="noindex,follow" />` : "",
     meta.keywords && meta.keywords.length ? `<meta name="keywords" content="${esc(meta.keywords.join(", "))}" />` : "",
     `<link rel="canonical" href="${esc(url)}" />`,
+    meta.rss ? `<link rel="alternate" type="application/rss+xml" title="${esc(meta.rssTitle || "RSS")}" href="${esc(meta.rss)}" />` : "",
     `<meta name="theme-color" content="#11224B" />`,
     // favicon set (2026-12-04): circular HLS monogram. ico for legacy + Windows, PNG sizes for tabs and Android, SVG wrapper for browsers that prefer vector slots, Apple touch and maskable squares, web manifest.
     `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />`,
@@ -150,6 +169,9 @@ function headHTML(meta) {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(img)}" />`,
+    `<meta property="og:image:width" content="${dim.width}" />`,
+    `<meta property="og:image:height" content="${dim.height}" />`,
+    `<meta property="og:image:alt" content="${esc(alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
@@ -292,6 +314,17 @@ function renderCatalogPage(route, meta, opts) {
   replaceHead(doc, meta);
   injectLd(doc, opts.ld ? opts.ld(win) : seo.simpleLd(meta));
   perf.apply(doc, OUT);
+  // Legacy /products.html#/… and /category?cat= /product?item= land on
+  // /products/ after one 301. This script reads the hash and the query
+  // Pages preserved. It sits in the head so it runs before the deferred bundle.
+  if (opts.legacyScript) {
+    const s = doc.createElement("script");
+    s.id = "legacy-spa";
+    s.textContent = opts.legacyScript;
+    const charset = doc.querySelector("meta[charset]");
+    if (charset) charset.insertAdjacentElement("afterend", s);
+    else doc.head.insertBefore(s, doc.head.firstChild);
+  }
   return serialize(dom);
 }
 
@@ -311,42 +344,6 @@ function renderHome() {
   injectLd(doc, seo.homeLd(HOME_META));
   perf.apply(doc, OUT);
   return serialize(dom);
-}
-
-/* ---------------- shims ---------------- */
-
-function shimPage(title, body, script) {
-  return `<!DOCTYPE html>
-<html lang="en" data-static>
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${esc(title)}</title>
-<meta name="robots" content="noindex" />
-${googleAds.tagHTML(ROOT)}
-<script src="/js/routes.js"></script>
-<script>${script}</script>
-</head>
-<body><p style="font-family:'Hanken Grotesk',Helvetica,sans-serif;padding:2rem">${body}</p></body>
-</html>
-`;
-}
-
-const PRODUCTS_SHIM = shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
-  `// legacy hash routes (#/products/...) are handled by routes.js; otherwise go to the catalog
-  if ((window.location.hash || "").indexOf("#/") !== 0) window.HLRoutes.go("/products/", true);`);
-
-const CATEGORY_SHIM = shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
-  `var cat = new URLSearchParams(window.location.search).get("cat") || "";
-  window.HLRoutes.go("/products/" + (cat ? cat.replace(/[^a-z0-9-]/g, "") + "/" : ""), true);`);
-
-function productShim(PRODS) {
-  const map = {};
-  PRODS.forEach((p) => { map[p.slug] = "/products/" + p.category + "/" + p.slug + "/"; });
-  return shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
-    `var MAP = ${JSON.stringify(map)};
-  var item = new URLSearchParams(window.location.search).get("item") || "";
-  window.HLRoutes.go(MAP[item] || "/products/", true);`);
 }
 
 /* ---------------- copy static dirs ---------------- */
@@ -381,10 +378,38 @@ function versionAssetUrlsInScripts() {
 
 /* ---------------- main ---------------- */
 
+// A guide's own front-matter image wins for Open Graph and the image sitemap.
+// JPEG masters are published as the WebP written beside them.
+function guideOgImage(meta, category) {
+  const declared = meta && meta.image ? String(meta.image).trim() : "";
+  if (declared) {
+    const rel = declared.replace(/^\//, "");
+    const webp = rel.replace(/\.jpe?g$/i, ".webp");
+    if (webp !== rel && fs.existsSync(path.join(ROOT, webp))) return "/" + webp;
+    return declared.startsWith("/") ? declared : "/" + declared;
+  }
+  return category && category.image ? "/" + String(category.image).replace(/^\//, "") : undefined;
+}
+
 function build() {
   const { CATS, PRODS, COLS, PARKED } = loadData();
+  OG_ALTS = ogImage.altMap(
+    CATS.map((c) => ({ image: c.image, label: c.imageLabel }))
+      .concat(PRODS.map((p) => ({ image: p.image, label: p.imageLabel })))
+      .concat(COLS.map((c) => ({ image: c.image, label: c.imageLabel })))
+  );
   const WORK = content.loadWork();
   WORK_LIVE = WORK.length > 0;
+  const JOURNAL = journalConfig.JOURNAL;
+  const blogDir = process.env.HL_BLOG_DIR ? path.resolve(ROOT, process.env.HL_BLOG_DIR) : path.join(ROOT, "content", "blog");
+  let blogNow = new Date();
+  if (process.env.HL_NOW) {
+    blogNow = new Date(process.env.HL_NOW);
+    if (Number.isNaN(blogNow.getTime())) throw new Error("HL_NOW is not a valid date: " + process.env.HL_NOW);
+  }
+  const previewAll = blog.previewAllEnabled();
+  const ALL_POSTS = blog.loadPosts({ dir: blogDir, now: blogNow, previewAll: true });
+  const POSTS = previewAll ? ALL_POSTS : ALL_POSTS.filter((p) => blog.isReleased(p.publishDate, blogNow));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   STATIC_DIRS.forEach((d) => copyDir(path.join(ROOT, d), path.join(OUT, d)));
@@ -405,12 +430,15 @@ function build() {
 
   function emit(rel, html, meta) {
     pages.push(write(rel, html));
-    routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex, image: meta.image || null }); // image feeds the image sitemap (Google Images)
+// lastmod is omitted on noindex pages (they are not in the sitemap).
+    // Indexable pages resolve a content or source-file date; never the clock.
+    const lastmod = meta.noindex ? null : freshness.lastmodFor(meta);
+    routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex, image: meta.image || null, lastmod }); // image feeds the image sitemap (Google Images)
   }
 
   emit("index.html", renderHome(), HOME_META);
   emit("products/index.html", renderCatalogPage("#/products", { ...LANDING_META, keywords: ["custom hospitality products", "custom hotel supplies catalog"] },
-    { view: "viewLanding", ld: () => seo.landingLd(LANDING_META, CATS) }), LANDING_META);
+    { view: "viewLanding", legacyScript: legacySpa.productsScript({ CATS, PRODS }), ld: () => seo.landingLd(LANDING_META, CATS) }), LANDING_META);
 
   for (const c of CATS) {
     const meta = {
@@ -433,7 +461,7 @@ function build() {
 
   // collections: cross-category curation rendered by catalog.js into the page view
   {
-    const colsMeta = { title: "Custom Hotel Supplies by Property Moment | HL Supply", description: "Five curated collections from Hotel Luxury Supply: poolside, beach club, spa suite, golf and club, sports and wellness. One moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
+    const colsMeta = { title: "Hotel Supplies by Property Moment | Hotel Luxury Supply", description: "Five curated collections from Hotel Luxury Supply: poolside, beach club, spa suite, golf and club, sports and wellness. One moment, one colorway.", path: "/collections/", keywords: ["hotel amenity collections", "resort merchandise collections"] };
     emit("collections/index.html", renderCatalogPage("#/collections", colsMeta,
       { view: "viewPage", ld: () => seo.collectionsIndexLd(colsMeta, COLS) }), colsMeta);
     for (const c of COLS) {
@@ -475,14 +503,14 @@ function build() {
     const GUIDES = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category)); // a coming-soon category's guide waits with it
     const USECASES = content.loadUseCases();
     const GLOSSARY = content.loadGlossary();
-    const data = { CATS, PRODS, COLS, GUIDES, USECASES, WORK, PAGES, GLOSSARY, PARKED };
+    const data = { CATS, PRODS, COLS, GUIDES, USECASES, WORK, PAGES, GLOSSARY, PARKED, POSTS, JOURNAL };
     GUIDES.forEach((g) => { const c = CATS.find((x) => x.slug === g.meta.category); g.categoryName = c ? c.name : ""; });
     // every category must point at an existing guide and vice versa
     CATS.forEach((c) => { if (c.guide && !GUIDES.find((g) => g.slug === c.guide)) throw new Error("category " + c.slug + " points at missing guide " + c.guide); });
 
     for (const g of GUIDES) {
       const r = content.renderGuide(g, data, helpers);
-      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.category && r.category.image ? "/" + r.category.image.replace(/^\//, "") : undefined, ogType: "article" };
+      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: guideOgImage(r.meta, r.category), ogType: "article", updated: r.meta.updated };
       emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/guides/" + g.slug, meta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "guide"); },
@@ -492,7 +520,7 @@ function build() {
     }
     for (const g of USECASES) {
       const r = content.renderGuide(g, data, helpers);
-      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article" };
+      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article", updated: r.meta.updated };
       emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/for/" + g.slug, meta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "usecase"); },
@@ -500,14 +528,14 @@ function build() {
       }), meta);
       GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
     }
-    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
+    const forMeta = { title: "Hotel Supplies by Property & Event | Hotel Luxury Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"], contentDates: USECASES.map((g) => g.meta.updated) };
     emit("for/index.html", renderCatalogPage("#/for", forMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderUseCasesIndex(data); },
       ld: () => seo.pageLd(forMeta, "CollectionPage", "For")
     }), forMeta);
 
-    const idxMeta = { title: "Buying Guides for Custom Hospitality Products | HL Supply", description: "One buyer\u2019s guide per category: custom hotel totes, hats, bottles, flip-flops, leather goods, slippers, and accessories. Materials, minimums, logo methods, and timelines.", path: "/guides/", keywords: ["custom hotel products guide", "hotel merchandise buying guide"] };
+    const idxMeta = { title: "Buying Guides for Hotel Supplies | Hotel Luxury Supply", description: "One buyer\u2019s guide per category: totes, hats, bottles, flip-flops, leather goods, slippers, and accessories. Materials, minimums, and logo methods.", path: "/guides/", keywords: ["custom hotel products guide", "hotel merchandise buying guide"], contentDates: GUIDES.map((g) => g.meta.updated) };
     emit("guides/index.html", renderCatalogPage("#/guides", idxMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGuidesIndex(data); },
@@ -517,7 +545,7 @@ function build() {
     if (WORK.length) {
       for (const g of WORK) {
         const r = content.renderGuide(g, data, helpers);
-        const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article" };
+        const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article", updated: r.meta.updated || r.meta.published };
         emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/work/" + g.slug, meta, {
           view: "viewPage",
           mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "work"); },
@@ -525,7 +553,7 @@ function build() {
         }), meta);
         GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
       }
-      const workMeta = { title: "Work: Custom Hotel Supplies Projects | Hotel Luxury Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
+      const workMeta = { title: "Work: Custom Hotel Supplies Projects | Hotel Luxury Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"], contentDates: WORK.map((g) => g.meta.updated || g.meta.published) };
       emit("work/index.html", renderCatalogPage("#/work", workMeta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderWorkIndex(data); },
@@ -533,12 +561,63 @@ function build() {
       }), workMeta);
     }
 
-    const glMeta = { title: "Hospitality Customization Glossary | Hotel Luxury Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
+    const glMeta = { title: "Hospitality Customization Glossary | Hotel Luxury Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"], updated: GLOSSARY.updated };
     emit("glossary/index.html", renderCatalogPage("#/glossary", glMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGlossary(data); },
       ld: () => seo.glossaryLd(glMeta, GLOSSARY)
     }), glMeta);
+
+    // The Turndown: published notes only. Future notes are already filtered out of POSTS.
+    const resolver = content.makeResolver(data);
+    const terms = GLOSSARY.terms.map((t) => ({ slug: t.slug, term: t.term, pattern: t.pattern }));
+    const ctx = { published: POSTS, known: ALL_POSTS, resolver, terms };
+    const relBase = JOURNAL.slug.replace(/^\/+|\/+$/g, "");
+    const latestNote = POSTS.reduce((max, p) => (p.lastmod > max ? p.lastmod : max), "");
+    const hubMeta = {
+      title: JOURNAL.title,
+      description: JOURNAL.description,
+      path: JOURNAL.slug,
+      rss: JOURNAL.slug + "rss.xml",
+      rssTitle: JOURNAL.rssTitle,
+      // A published note dates the hub. With none yet, freshness.js dates it
+      // from the shared shell in config/source-dates.json, never the build clock.
+      updated: latestNote || undefined,
+      contentDates: POSTS.map((p) => p.lastmod)
+    };
+    emit(relBase + "/index.html", renderCatalogPage("#/" + relBase, hubMeta, {
+      view: "viewPage",
+      mutate(doc) {
+        const mount = doc.getElementById("pageMount");
+        mount.innerHTML = blog.renderHub(POSTS);
+        const s = doc.createElement("script");
+        s.textContent = blog.FILTER_SCRIPT;
+        mount.appendChild(s);
+        mount.setAttribute("data-page", "journal");
+      },
+      ld: () => seo.blogIndexLd(hubMeta, JOURNAL, POSTS)
+    }), hubMeta);
+    for (const post of POSTS) {
+      const meta = {
+        title: post.metaTitle,
+        description: post.description,
+        path: post.path,
+        image: post.imageAbs,
+        ogType: "article",
+        updated: post.lastmod
+      };
+      emit(relBase + "/" + post.slug + "/index.html", renderCatalogPage("#/" + relBase + "/" + post.slug, meta, {
+        view: "viewPage",
+        mutate(doc) {
+          const mount = doc.getElementById("pageMount");
+          mount.innerHTML = blog.renderPost(post, ctx);
+          mount.setAttribute("data-page", "journal-post");
+        },
+        ld: () => seo.blogPostLd(meta, post, JOURNAL)
+      }), meta);
+    }
+    write(relBase + "/rss.xml", blog.rssXml(POSTS, JOURNAL));
+    write(relBase + "/index.json", blog.indexJson(POSTS));
   }
 
   // quote cart is user state: ship the empty state, the client renders the real cart
@@ -558,15 +637,20 @@ function build() {
   fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "downloads", catalogPdf.PDF_FILE), catalogPdf.build({ CATS, PRODS, COLS, STEPS: PROCESS_STEPS, root: ROOT }));
 
-  write("products.html", PRODUCTS_SHIM);
-  write("category.html", CATEGORY_SHIM);
-  write("product.html", productShim(PRODS));
   const legacy = legacyRedirects.lines();
   write("_redirects", [
     "/index.html / 301",
     "/for/golf-tournaments/ /for/golf-resorts/ 301",
     "/for/golf-tournaments /for/golf-resorts/ 301",
+    // Renamed before first publish. Both forms, one hop, so a request
+    // without the trailing slash does not miss the rule.
+    "/journal/woven-beach-totes-for-summer-2027-search-interest/ /journal/woven-totes-summer-2027-resort-retail-run/ 301",
+    "/journal/woven-beach-totes-for-summer-2027-search-interest /journal/woven-totes-summer-2027-resort-retail-run/ 301",
     ...legacy.specific,
+    // One hop each, straight to /products/. The .html form must not
+    // detour through the extensionless path (that would be a second hop
+    // once Pages strips .html on its own).
+    ...legacySpa.REDIRECT_LINES,
     ...legacy.catchalls,
     ""
   ].join("\n"));
@@ -602,7 +686,6 @@ function build() {
     ""
   ].join("\n"));
   if (indexNowOk) write(indexNowKey + ".txt", indexNowKey);
-  const today = new Date().toISOString().slice(0, 10);
   const builtPages = indexablePages.collect(OUT);
   const indexablePaths = new Set();
   for (const p of builtPages) {
@@ -616,9 +699,9 @@ function build() {
     const missing = [...indexablePaths].filter((p) => !have.has(p));
     throw new Error("indexable pages missing from the route list: " + missing.join(", "));
   }
-  write("sitemap.xml", seo.sitemapXml(sitemapRoutes, today));
+  write("sitemap.xml", seo.sitemapXml(sitemapRoutes));
   write("robots.txt", seo.robotsTxt());
-  write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS }));
+  write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS, journal: JOURNAL, posts: POSTS }));
   write("build-manifest.json", JSON.stringify({ builtAt: new Date().toISOString(), site: SITE, routes }, null, 2));
 
   console.log(`built ${pages.length} pages into ${path.relative(ROOT, OUT) || "."}/ (${builtPages.filter((p) => p.indexable).length} indexable)`);

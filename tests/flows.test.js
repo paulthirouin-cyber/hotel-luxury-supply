@@ -169,6 +169,8 @@ function leadSpy(win) { return spyFormspree(win); }
     click(win, [...grid.querySelectorAll(".pcard")].find((c) => c.textContent.includes("Riviera Bucket Hat")).querySelector("a.tlink"));
     const pd = doc.getElementById("productDetail");
     t.ok(pd.querySelector("h1").textContent === "The Riviera Bucket Hat", "bucket hat page");
+    const subs = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/product-subheadings.json"), "utf8"));
+    t.ok(pd.querySelector("p.pd__subhead").textContent === subs.products["riviera-bucket-hat"].subheading && pd.querySelectorAll("h1").length === 1, "bucket hat subheading under the one h1");
     t.ok(pd.querySelectorAll(".pt-tier").length === 5 && pd.textContent.includes("H-002"), "pricing + specs");
     type(win, pd.querySelector('[data-qty-for="riviera-bucket-hat"]'), "300");
     const act = pd.querySelector(".pt-tier.is-active .pt-tier__qty");
