@@ -75,10 +75,19 @@ for (const p of PRODS) {
   t.ok(f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel)), p.slug + ": minimum order");
   const lead = spec("Lead time");
   t.ok(lead && f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel + "Lead time " + lead.charAt(0).toLowerCase() + lead.slice(1))), p.slug + ": its own lead time, as on its product page (" + lead + ")");
-  t.ok(f.includes(flat("USD PER " + (p.unitLabel === "pairs" ? "PAIR" : "UNIT"))), p.slug + ": prices are labelled per " + (p.unitLabel === "pairs" ? "pair" : "unit"));
+  const per = String(p.unitLabel || "units").toLowerCase().replace(/s$/, "");
+  t.ok(f.includes(flat("USD PER " + per.toUpperCase())), p.slug + ": prices are labelled per " + per);
   // the ladder, in order: quantity then price, the last quantity marked "+"
-  const ladder = p.tiers.map((tier, i) => qty(tier.qty) + (i === p.tiers.length - 1 && p.tiers.length > 1 ? "+" : "") + money(tier.price)).join("");
+  const ladder = p.tiers.map((tier, i) => qty(tier.qty) + (i === p.tiers.length - 1 && p.tiers.length > 1 && !p.quoteAboveMax ? "+" : "") + money(tier.price)).join("");
   t.ok(f.includes(flat(ladder)), p.slug + ": every quantity tier with its unit price, in order (" + p.tiers.length + ")");
+  if (p.quoteAboveMax) {
+    t.ok(f.includes(flat("Above " + qty(p.tiers[p.tiers.length - 1].qty) + ": quoted on request")) && !f.includes("1,000+"), p.slug + ": last tier is closed and the quote-above note is on the piece");
+    const noteRun = pg.runs.find((r) => r.text.indexOf("Above ") === 0 && r.text.indexOf("quoted on request") > 0);
+    const moqRun = noteRun && pg.runs.filter((r) => r.text.indexOf("Minimum order") === 0 && r.y < noteRun.y).sort((a, b) => b.y - a.y)[0];
+    const gap = noteRun && moqRun ? noteRun.y - moqRun.y : 0;
+    t.ok(noteRun && moqRun && gap >= 12 && gap < 30, p.slug + ": the quote-above note clears the minimum-order line (" + gap.toFixed(1) + "pt, page " + n + ", note y " + (noteRun ? noteRun.y.toFixed(1) : "-") + ", minimum y " + (moqRun ? moqRun.y.toFixed(1) : "-") + ")");
+  }
+  else if (p.tiers.length > 1) t.ok(f.includes(qty(p.tiers[p.tiers.length - 1].qty) + "+"), p.slug + ": last tier stays open");
   const url = SITE + "/products/" + p.category + "/" + p.slug + "/";
   t.ok(pg.links.filter((l) => l.uri === url).length === 3, p.slug + ": photograph, name and “View online” link to its page on the site");
 }
@@ -188,7 +197,8 @@ CATS.forEach((c, i) => {
   t.ok(!/undefined|NaN|\[object|null\b/.test(all), "no placeholder or broken value is printed");
   // "checkout" alone is the hotel's, as in "in the guest's bag after checkout"
   t.ok(!/Buy Now|Add to Cart|Proceed to Checkout|Payment|\bswag\b|\bmerch\b|\bon sale\b|discount/i.test(all), "quote language only: no cart, payment, sale or discount wording");
-  t.ok(!/atelier/i.test(all.replace(/The Atelier Woven Leather Tote|Atelier Woven Leather Tote|The Atelier is/g, "")), "the retired word appears only in the catalog name of the woven tote");
+  t.ok(!/atelier/i.test(all.replace(/The Atelier Hand-Woven Vegan Leather Tote|Atelier Hand-Woven Vegan Leather Tote|The Atelier is/g, "")), "the retired word appears only in the catalog name of the woven tote");
+  t.ok(!/woven leather(?!\s*vegan)/i.test(all), "catalog PDF has no bare woven leather claim");
   t.ok(!/\b\d+\s*(to|[–-])\s*\d+\s+weeks?\b/i.test(all), "no blanket lead time in weeks");
   t.ok(!/Four Seasons|Relais|Conrad|Montage|Loews|The Ned|Coupa/i.test(all), "no client names");
   t.ok(/Request a quote/.test(all) === false, "every piece is priced; nothing falls back to a quote placeholder");

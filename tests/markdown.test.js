@@ -36,7 +36,7 @@ t.ok(/class="guide-hero"/.test(hero.html) && /fetchpriority="high"/.test(hero.ht
 
 const table = render("| At a glance | |\n|---|---|\n| Minimum | 200 units |\n");
 t.ok(table.html.includes('class="table-wrap" tabindex="0" role="region" aria-label="At a glance"'), "a guide table scrolls as a labeled region: " + table.html.slice(0, 180));
-t.ok(!/<th[^>]*><\/th>/.test(table.html) && table.html.includes("<td></td>"), "an empty header cell is not a column header");
+t.ok(!/<th[^>]*><\/th>/.test(table.html) && table.html.includes(">Column</th>"), "an empty header cell is named rather than left blank");
 
 const faq = render("## Frequently asked questions\n\n### What is included?\n\nSee the [spa page](for:spa-wellness) for the journey.\n", {
   resolver: (kind, slug) => "/" + kind + "/" + slug + "/"

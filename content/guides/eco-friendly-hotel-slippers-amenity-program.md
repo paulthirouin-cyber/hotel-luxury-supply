@@ -1,6 +1,6 @@
 ---
 title: Natural-Fiber Hotel Slippers: What a Brief Should Prove
-metaTitle: Natural-Fiber Hotel Slippers | Hotel Luxury Supply
+metaTitle: Briefing a Natural-Fiber Slipper | Hotel Luxury Supply
 description: How to brief a natural-fiber hotel slipper: which claims need evidence, and how it pairs with a hand-woven vegan leather tote. Per-piece prices.
 category: slippers
 products: verdant-eco-friendly-slipper, atelier-woven-tote, signature-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote, solace-sleeping-mask, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
@@ -92,7 +92,7 @@ On a linen-toned upper, tonal thread keeps the mark soft and a contrasting threa
 |---|---|---|---|
 | Published price per pair, embroidered logo included | $3.10 | $2.60 | $2.40 |
 
-Slipper styles start at 1,000 pairs. A quantity between tiers is priced at the lower tier's per-pair rate, so 1,800 pairs is priced at the 1,000-pair rate. The $2.40 price applies at 5,000 pairs and above. Final pricing is confirmed after artwork, customization, and production review.
+Slipper styles start at 1,000 pairs. A quantity between tiers is priced at the lower tier's per-pair rate, so 1,800 pairs is priced at the 1,000-pair rate. The $2.40 price applies at 5,000 pairs and above. Final pricing is confirmed at quote review.
 
 Share the expected size mix in the brief so the run covers your guests. For which footwear belongs in which part of the property, see our guide to [in-room slippers, spa slippers and resort flip-flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops). For which style to order, and the published prices, see [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program).
 
@@ -209,4 +209,4 @@ Yes. Every piece is produced in any custom color, and the slipper, the bags and 
 
 [Build a Quote](quote) · [The Verdant Slipper](product:verdant-eco-friendly-slipper) · [The Atelier](product:atelier-woven-tote) · [All slippers](category:slippers) · [Start a Bespoke Project](/bespoke/) · [Talk to a project lead](page:contact)
 
-*Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026; final pricing is confirmed after artwork, customization, and production review.*
+*Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026; final pricing is confirmed at quote review.*

@@ -53,7 +53,7 @@ All seven canvas styles share the same minimum, the same typical lead time, and 
 | [The Nomad Drawstring Tote](product:nomad-drawstring-tote) | 14″ × 17″ | Soft breathable canvas | $13.99 | Spa, gym, trail; later a shoe bag in the guest's luggage |
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | 15″ × 16″ | Premium cotton canvas with genuine leather straps | $26.99 | Mid-tier boutique piece; guests who notice how a handle feels |
 
-Prices are the published 200-unit per-piece prices on each product page. The published tier price includes your logo. Final pricing is confirmed after artwork, customization and production review. Quantities between published tiers are priced at the lower tier’s per-piece price: 480 units of a canvas style, for example, are priced at the 200-unit per-piece price. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above — for the Nomad, Signature and Pavilion, that is $7.50 a piece. The Sovereign and the Atelier, above 1,000 units, are quoted on request. The full tier ladders are in [the tote cost guide](guide:custom-hotel-tote-bag-cost).
+Prices are the published 200-unit per-piece prices on each product page. The published tier price includes your logo. Final pricing is confirmed at quote review. Quantities between published tiers are priced at the lower tier’s per-piece price: 480 units of a canvas style, for example, are priced at the 200-unit per-piece price. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above — for the Nomad, Signature and Pavilion, that is $7.50 a piece. The Sovereign and the Atelier, above 1,000 units, are quoted on request. The full tier ladders are in [the tote cost guide](guide:custom-hotel-tote-bag-cost).
 
 For a boutique window, a canvas style can sit beside the Atelier, a hand-woven vegan leather tote that is the widest bag in the collection at 20″ × 13″. It carries your logo on a printed leather tag, and it takes about 60 days; our [canvas vs hand-woven vegan leather tote guide](guide:canvas-vs-woven-leather-tote) compares the two.
 
@@ -153,10 +153,10 @@ Production starts once you approve the proof. Canvas totes typically take 20 to 
 ## Frequently asked questions
 
 ### What is the minimum order for custom canvas tote bags?
-Every bag style starts at 200 units. Quantity tiers and per-piece prices are on each product page. The published tier price includes your logo. Final pricing is confirmed after artwork, customization and production review.
+Every bag style starts at 200 units. Quantity tiers and per-piece prices are on each product page. The published tier price includes your logo. Final pricing is confirmed at quote review.
 
 ### Do the published prices include your hotel's name?
-Yes. The published tier price includes your logo. Screen printing is the usual method. Placement, colors and size are confirmed on a mockup and a proof, and final pricing is confirmed after artwork, customization and production review.
+Yes. The published tier price includes your logo. Screen printing is the usual method. Placement, colors and size are confirmed on a mockup and a proof, and final pricing is confirmed at quote review.
 
 ### Can I get custom embroidered canvas tote bags?
 Yes. Screen printing is the usual method on our canvas totes, and embroidery is available on request. Ask for embroidery when you request your quote, and your project lead will confirm it there. We do not publish an embroidery price.

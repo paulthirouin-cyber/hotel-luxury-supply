@@ -101,7 +101,7 @@ For an incentive welcome kit or nightly room drop, use the [incentive travel pag
 
 The prices in the tables above are per piece and include the logo. We do not price the set as one figure, because each piece is ordered in its own quantity: slippers for every stay, masks for turndown, trays for each room. A quantity between published tiers takes the lower tier's per-piece price. The full shop ladders, including every slipper style, are in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). For the Atelier, a hand-woven vegan leather tote, quantities above 1,000 are quoted on request.
 
-Placement, thread colors and size are confirmed on a mockup and a proof. Final pricing is confirmed after artwork, customization, and production review.
+Placement, thread colors and size are confirmed on a mockup and a proof. Final pricing is confirmed at quote review.
 
 ## How do you keep the room set in one color?
 

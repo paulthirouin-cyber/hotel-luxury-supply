@@ -14,10 +14,45 @@ const MIME = {
   ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon", ".pdf": "application/pdf"
 };
 
+// First matching _redirects rule, the way Cloudflare Pages applies the file.
+// A single "*" is a splat. Query strings are not part of the match; when
+// the destination has none, the incoming query is preserved (Pages behaviour).
+function loadRedirects(root) {
+  const file = path.join(root, "_redirects");
+  if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, "utf8").split(/\r?\n/).map((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) return null;
+    const parts = trimmed.split(/\s+/);
+    if (parts.length < 2) return null;
+    return { src: parts[0], dest: parts[1], code: Number(parts[2]) || 302 };
+  }).filter(Boolean);
+}
+
+function matchRedirect(src, pathname) {
+  const star = src.indexOf("*");
+  if (star === -1) return src === pathname;
+  if (src.indexOf("*", star + 1) !== -1) return false;
+  const pre = src.slice(0, star);
+  const post = src.slice(star + 1);
+  if (!pathname.startsWith(pre) || !pathname.endsWith(post)) return false;
+  return pathname.length >= pre.length + post.length;
+}
+
 function serve(dir, port) {
   const root = path.resolve(dir);
+  const redirects = loadRedirects(root);
   const server = http.createServer((req, res) => {
-    let url = decodeURIComponent(req.url.split("?")[0]);
+    const raw = req.url || "/";
+    const q = raw.indexOf("?");
+    const search = q === -1 ? "" : raw.slice(q);
+    let url = decodeURIComponent(q === -1 ? raw : raw.slice(0, q));
+    const rule = redirects.find((r) => matchRedirect(r.src, url));
+    if (rule) {
+      const dest = rule.dest + (search && rule.dest.indexOf("?") === -1 ? search : "");
+      res.writeHead(rule.code, { Location: dest });
+      return res.end();
+    }
     let file = path.join(root, url);
     if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {

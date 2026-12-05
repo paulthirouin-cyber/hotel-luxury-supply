@@ -23,6 +23,11 @@ window.HLQuotePage = (function () {
   var PROPERTY_TYPES = ["Hotel / Resort", "Private Club", "Golf Property", "Beach Club",
     "Spa / Wellness", "Destination Event", "Corporate Retreat", "Other"];
 
+  function aboveNoteHTML(product) {
+    var note = P.aboveMaxNote(product);
+    return note ? ' <span class="qline__above">' + esc(note) + "</span>" : "";
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -40,6 +45,16 @@ window.HLQuotePage = (function () {
 
   /* ---------------- line pricing ---------------- */
 
+  // The quote line prints a bare amount when the piece is priced per unit, which
+  // is what every category other than pairs already showed. A different unit
+  // (pairs → pair) is written on the amount so it matches the quantity.
+  function quoteUnitPrice(product, price) {
+    if (typeof price !== "number") return P.formatUnit(price);
+    var unit = P.priceUnit(product);
+    var text = P.formatUnit(price);
+    return unit === "unit" ? text : text + " / " + unit;
+  }
+
   function lineData(item) {
     var p = prod(item.slug);
     if (!p) return null;
@@ -48,7 +63,7 @@ window.HLQuotePage = (function () {
       product: p,
       item: item,
       res: res,
-      unitPrice: res.belowMOQ ? "\u2014" : P.formatUnit(res.unitPrice),
+      unitPrice: res.belowMOQ ? "\u2014" : quoteUnitPrice(p, res.unitPrice),
       lineTotal: res.belowMOQ ? "\u2014" :
         (typeof res.total === "number" ? P.formatTotal(res.total) : "Request a quote")
     };
@@ -104,7 +119,7 @@ window.HLQuotePage = (function () {
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
       (res.belowMOQ || !res.tier ? "" :
-      "      <div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
+      "      <div><dt>Active tier</dt><dd>" + P.activeTierLabel(p, res.tier) + " " + esc(p.unitLabel) + aboveNoteHTML(p) + "</dd></div>" +
       "      <div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>") +
       "    </dl>" +
       '    <div class="qline__edit">' +
@@ -144,18 +159,21 @@ window.HLQuotePage = (function () {
       '  <dl class="qsum">' +
       '    <div><dt>Product subtotal</dt><dd id="qsumSubtotal">' + summaryText() + "</dd></div>" +
       "    <div><dt>Customization review</dt><dd>Pending</dd></div>" +
-      "    <div><dt>Setup fees</dt><dd>Pending review</dd></div>" +
       "    <div><dt>Shipping</dt><dd>Calculated after review</dd></div>" +
       '    <div class="qsum__total"><dt>Estimated total</dt><dd id="qsumTotal">' + summaryText() + "</dd></div>" +
       "  </dl>" +
-      '  <p class="qnote">Final quote is confirmed after artwork, customization, shipping, and production review.</p>' +
+      '  <p class="qnote">Final pricing is confirmed at quote review.</p>' +
       "</section>"
     );
   }
 
+  // 1.3.5 / H98: only fields that collect information about the user, and only tokens from the HTML autofill list.
+  var AUTOCOMPLETE = { name: "name", email: "email", phone: "tel", property: "organization" };
+
   function fieldHTML(key, label, value, type, optional) {
     var opt = optional ? ' <span class="qd-optional">(optional)</span>' : "";
     var req = optional ? "" : " required";
+    var ac = AUTOCOMPLETE[key] ? ' autocomplete="' + AUTOCOMPLETE[key] + '"' : "";
     if (key === "propertyType") {
       var opts = ['<option value="">Select property type</option>'].concat(
         PROPERTY_TYPES.map(function (t) {
@@ -172,7 +190,7 @@ window.HLQuotePage = (function () {
     return (
       '<div class="qd-field" data-field="' + key + '">' +
       '  <label for="pd-' + key + '">' + esc(label) + opt + "</label>" +
-      '  <input id="pd-' + key + '" type="' + (type || "text") + '" data-pd="' + key + '" value="' + esc(value) + '"' + req + " />" +
+      '  <input id="pd-' + key + '" type="' + (type || "text") + '" data-pd="' + key + '" value="' + esc(value) + '"' + ac + req + " />" +
       "</div>"
     );
   }
@@ -259,13 +277,57 @@ window.HLQuotePage = (function () {
 
   /* ---------------- validation ---------------- */
 
-  function missingDetails() {
+  function detailProblems() {
     var d = Q.details();
-    return REQUIRED.filter(function (f) {
+    var problems = [];
+    REQUIRED.forEach(function (f) {
       var v = (d[f[0]] || "").trim();
-      if (f[0] === "email") return !v || v.indexOf("@") === -1;
-      return !v;
+      if (!v) {
+        problems.push({
+          key: f[0],
+          label: f[1],
+          message: f[0] === "name" ? "Enter your name." : f[0] === "email" ? "Enter your email." : "Enter the property, company, or event name."
+        });
+      } else if (f[0] === "email" && v.indexOf("@") === -1) {
+        problems.push({ key: f[0], label: f[1], format: true, message: "Enter an email address in the format name@domain.com." });
+      }
     });
+    return problems;
+  }
+
+  function detailsSummary(problems, tail) {
+    var msg = "Please complete: " + problems.map(function (f) { return f.label; }).join(", ") + " " + tail;
+    if (problems.some(function (f) { return f.format; })) msg += " Enter an email address in the format name@domain.com.";
+    return msg;
+  }
+
+  function clearInvalid(scope) {
+    var root = scope || document;
+    root.querySelectorAll(".qd-field.is-invalid").forEach(function (f) {
+      f.classList.remove("is-invalid");
+      f.removeAttribute("data-error");
+    });
+    root.querySelectorAll(".field-error").forEach(function (n) { n.remove(); });
+    root.querySelectorAll("[aria-invalid]").forEach(function (el) {
+      el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
+    });
+  }
+
+  function markInvalid(input, message) {
+    if (!input) return;
+    var field = input.closest(".qd-field");
+    if (field) {
+      field.classList.add("is-invalid");
+      if (/format/.test(message)) field.setAttribute("data-error", "format");
+    }
+    var note = document.createElement("span");
+    note.id = input.id + "-error";
+    note.className = "field-error";
+    note.textContent = message;
+    (field || input.parentNode).appendChild(note);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", note.id);
   }
 
   function quantityMissing() {
@@ -275,23 +337,23 @@ window.HLQuotePage = (function () {
     });
   }
 
-  function showError(id, msg, missing) {
+  function showError(id, msg, problems) {
     var box = document.getElementById(id);
     if (!box) return;
     box.textContent = msg;
     box.hidden = false;
-    document.querySelectorAll(".qd-field.is-invalid").forEach(function (f) {
-      f.classList.remove("is-invalid");
+    clearInvalid(mount() || document);
+    var first = null;
+    (problems || []).forEach(function (f) {
+      var input = document.getElementById("pd-" + f.key);
+      markInvalid(input, f.message);
+      if (!first) first = input;
     });
-    (missing || []).forEach(function (f) {
-      var field = document.querySelector('.qd-field[data-field="' + f[0] + '"]');
-      if (field) {
-        field.classList.add("is-invalid");
-        var input = field.querySelector("input, select");
-        if (input) input.setAttribute("aria-invalid", "true");
-      }
-    });
-    box.scrollIntoView({ block: "nearest" });
+    if (first) {
+      try { first.focus(); } catch (e) { /* ignore */ }
+    } else if (box.scrollIntoView) {
+      box.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function clearError(id) {
@@ -310,7 +372,8 @@ window.HLQuotePage = (function () {
         category: catName(p.category),
         quantity: P.formatQty(item.quantity),
         unitLabel: p.unitLabel,
-        tierQty: res.tier ? P.formatQty(res.tier.qty) : P.formatQty(res.moq),
+        tierQty: res.tier ? P.activeTierLabel(p, res.tier) : P.formatQty(res.moq),
+        aboveNote: P.aboveMaxNote(p),
         unitPrice: L.unitPrice,
         lineTotal: L.lineTotal,
         customization: p.customization.join(", "),
@@ -365,9 +428,9 @@ window.HLQuotePage = (function () {
       syncActions();
       return;
     }
-    var missing = missingDetails();
+    var missing = detailProblems();
     if (missing.length) {
-      showError("pdError", "Please complete your project details before downloading your instant quote.", missing);
+      showError("pdError", detailsSummary(missing, "before downloading your instant quote."), missing);
       return;
     }
     if (quantityMissing()) {
@@ -421,9 +484,9 @@ window.HLQuotePage = (function () {
       syncActions();
       return;
     }
-    var missing = missingDetails();
+    var missing = detailProblems();
     if (missing.length) {
-      showError("pdError", "Please complete your project details before submitting to a project lead.", missing);
+      showError("pdError", detailsSummary(missing, "before submitting to a project lead."), missing);
       return;
     }
     if (quantityMissing()) {
@@ -579,7 +642,14 @@ window.HLQuotePage = (function () {
       if (t.hasAttribute("data-pd")) {
         Q.setDetail(t.getAttribute("data-pd"), t.value);
         var field = t.closest(".qd-field");
-        if (field) { field.classList.remove("is-invalid"); t.removeAttribute("aria-invalid"); }
+        if (field) {
+          field.classList.remove("is-invalid");
+          field.removeAttribute("data-error");
+          t.removeAttribute("aria-invalid");
+          t.removeAttribute("aria-describedby");
+          var note = field.querySelector(".field-error");
+          if (note) note.remove();
+        }
         return;
       }
       if (quoteQtyInput(t)) {
@@ -636,9 +706,31 @@ window.HLQuotePage = (function () {
       }
       var rm = e.target.closest("[data-qline-remove]");
       if (rm) {
-        Q.remove(rm.getAttribute("data-qline-remove"));
+        var slug = rm.getAttribute("data-qline-remove");
+        var items = Q.items();
+        var idx = 0;
+        items.forEach(function (it, i) { if (it.slug === slug) idx = i; });
+        var next = items[idx + 1] || items[idx - 1];
+        var nextSlug = next && next.slug !== slug ? next.slug : "";
+        Q.remove(slug);
         if (window.HLCatalog) window.HLCatalog.refreshCount();
         render();
+        var live = document.getElementById("quoteLive");
+        if (!live) {
+          live = document.createElement("div");
+          live.id = "quoteLive";
+          live.className = "field-error";
+          live.setAttribute("role", "status");
+          live.setAttribute("aria-live", "polite");
+          document.body.appendChild(live);
+        }
+        live.textContent = "";
+        window.setTimeout(function () { live.textContent = "Item removed."; }, 30);
+        var focusEl = (nextSlug && document.querySelector('[data-qline-remove="' + nextSlug + '"]')) || document.querySelector("#quoteMount h1");
+        if (focusEl) {
+          if (focusEl.tagName === "H1") focusEl.setAttribute("tabindex", "-1");
+          try { focusEl.focus(); } catch (err) { /* ignore */ }
+        }
         return;
       }
       if (e.target.id === "btnPdf") { onPdfClick(); return; }
@@ -695,7 +787,7 @@ window.HLQuotePage = (function () {
         "<div><dt>MOQ</dt><dd>" + P.formatQty(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
         "<div><dt>Customization</dt><dd>" + esc(p.customization.join(", ")) + "</dd></div>" +
         (res.belowMOQ || !res.tier ? "" :
-        "<div><dt>Active tier</dt><dd>" + P.formatQty(res.tier.qty) + "+ " + esc(p.unitLabel) + "</dd></div>" +
+        "<div><dt>Active tier</dt><dd>" + P.activeTierLabel(p, res.tier) + " " + esc(p.unitLabel) + aboveNoteHTML(p) + "</dd></div>" +
         "<div><dt>Unit price</dt><dd>" + L.unitPrice + "</dd></div>");
     }
   }
@@ -722,7 +814,7 @@ window.HLQuotePage = (function () {
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
       "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
-      '  <p class="qhead__note">Instant quotes are preliminary. Final pricing is confirmed after artwork, customization, shipping, and production review.</p>' +
+      '  <p class="qhead__note">Instant quotes are preliminary and list per-piece prices. The published price includes the logo. Final pricing is confirmed at quote review.</p>' +
       "</header>" +
       '<div class="qgrid">' +
       '  <div class="qgrid__lines" aria-label="Project Selections">' +
@@ -736,7 +828,7 @@ window.HLQuotePage = (function () {
       uploadHTML() +
       "  </aside>" +
       "</div>" +
-      '<p class="qnote qnote--foot">Final pricing is confirmed after artwork and production review.</p>';
+      '<p class="qnote qnote--foot">Published prices are per piece and include the logo. Final pricing is confirmed at quote review.</p>';
 
     renderFileList();
     paintSummary();

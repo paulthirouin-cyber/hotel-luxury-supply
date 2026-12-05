@@ -2,7 +2,7 @@
 // Image pipeline: generates responsive variants next to the originals in
 // assets/catalog/ (committed, so Cloudflare needs no image tooling).
 //   <photo>.jpg         → <photo>-2600/-1600/-960.webp              (lifestyle heroes; descriptive SEO filenames)
-//   <slug>.webp         → <slug>-480.webp                             (product cutouts, card size)
+//   <slug>.webp         → <slug>-480.webp, -720.webp, -1080.webp       (card, detail, product-page hero)
 //   <slug>.webp         → <slug>-print.jpg                             (catalog PDF: the full-resolution photo as a baseline JPEG, q92 4:4:4)
 // perf.js adds srcset/sizes at build time whenever a variant exists;
 // scripts/catalog-pdf.js embeds the -print.jpg files untouched (a PDF takes JPEG, not WebP).
@@ -16,7 +16,8 @@ const HERO_WIDTHS = [2600, 1600, 1200, 960, 640, 480, 320]; // largest first. Sm
 // Mild unsharp mask after every downscale (resampling softens edges; this restores them without halos).
 const HERO_SHARPEN = { sigma: 0.9, m1: 0.8, m2: 1.6, x1: 2, y2: 10, y3: 20 };
 const CARD_WIDTH = 480;
-const DETAIL_WIDTH = 720; // product page hero column (~500px at 1x, ~1000px at 2x)
+const DETAIL_WIDTH = 720; // mid size between the card and the hero
+const HERO_WIDTH = 1080; // product-page hero: a phone at 3× and the desktop column at 2×, so the browser need not jump from 720 to the 1600 master
 const PRINT_QUALITY = 92; // catalog PDF photographs: no resize, no chroma subsampling, so the PDF shows every pixel the photo has
 const CREAM = { r: 241, g: 236, b: 230 }; // product-frame beige #F1ECE6 (same as the bake behind every cutout)
 
@@ -61,7 +62,11 @@ async function main() {
       if (margin < MIN_MARGIN) tight.push(`${f} (${(margin * 100).toFixed(1)}%)`);
       const out = path.join(DIR, `${base}-${CARD_WIDTH}.webp`);
       const meta = await sharp(full).metadata();
-      if ((meta.width || 0) <= CARD_WIDTH) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; continue; }
+      const sourceWidth = meta.width || 0;
+      // Hero width is independent of the card variant: a fresh -480.webp must not skip it.
+      if (await ensureCutout(full, base, HERO_WIDTH, sourceWidth, 90)) made++;
+      else skipped++;
+      if (sourceWidth <= CARD_WIDTH) { if (fs.existsSync(out)) fs.unlinkSync(out); skipped++; continue; }
       if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) { skipped++; continue; }
       await sharp(full).resize({ width: CARD_WIDTH, withoutEnlargement: true }).webp({ quality: 86 }).toFile(out);
       await sharp(full).resize({ width: DETAIL_WIDTH, withoutEnlargement: true }).webp({ quality: 90 }).toFile(path.join(DIR, `${base}-${DETAIL_WIDTH}.webp`));
@@ -70,6 +75,18 @@ async function main() {
   }
   console.log(`images: ${made} variant(s) generated, ${skipped} up to date`);
   if (tight.length) throw new Error(`product photos fitted closer than ${MIN_MARGIN * 100}% to the edge of their frame (the catalog PDF would crop into them); re-fit with an 11% margin: ${tight.join(", ")}`);
+}
+
+// One resized WebP next to the master. Skips (and removes) a width the master cannot fill.
+async function ensureCutout(full, base, width, sourceWidth, quality) {
+  const out = path.join(DIR, `${base}-${width}.webp`);
+  if (sourceWidth <= width) {
+    if (fs.existsSync(out)) fs.unlinkSync(out);
+    return false;
+  }
+  if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) return false;
+  await sharp(full).resize({ width, withoutEnlargement: true }).webp({ quality }).toFile(out);
+  return true;
 }
 
 // Smallest clear distance between the item and the edge of its frame, as a fraction of the frame (the frame colour is read from the corner).

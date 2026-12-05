@@ -44,12 +44,15 @@ html = html.replace("</head>", EXTRA_CSS.map((f) => "<style>\n" + read(f) + "\n<
 const heroStart = html.indexOf("  <!-- ================= HERO =================");
 const footerStart = html.indexOf("  <!-- ================= FOOTER =================");
 if (heroStart < 0 || footerStart < 0) throw new Error("hero/footer anchors not found");
-html = html.slice(0, heroStart) + '<div data-pv="home">\n' +
-  html.slice(heroStart, footerStart) + "</div>\n\n" + html.slice(footerStart);
+let homeInner = html.slice(heroStart, footerStart).replace(/\s*<\/main>\s*$/, "\n");
+html = html.slice(0, heroStart) + '<div data-pv="home">\n' + homeInner + "</div>\n</main>\n\n" + html.slice(footerStart);
 
 // embed the catalog main from products.html
 const prods = read("products.html");
-const catMain = prods.slice(prods.indexOf('<main id="catalogViews">'), prods.indexOf("</main>") + 7);
+const mainOpen = prods.indexOf('<main id="main" data-catalog');
+if (mainOpen < 0) throw new Error("catalog main not found");
+let catMain = prods.slice(mainOpen, prods.indexOf("</main>", mainOpen) + 7);
+catMain = catMain.replace('<main id="main" data-catalog', '<main id="catalogMain" data-catalog');
 html = html.replace("  <!-- ================= FOOTER =================",
   '\n<div data-pv="catalog" hidden>\n' + catMain + "\n</div>\n\n  <!-- ================= FOOTER =================");
 
@@ -60,6 +63,9 @@ function inlineCatalogScript(f) {
   let src = read(f);
   if (f === "js/catalog-copy.js") {
     src = "window.HL_CATALOG_COPY_DATA = " + read("data/catalog-copy.json") + ";\n" + src;
+  }
+  if (f === "js/catalog.js") {
+    src = "window.HL_PRODUCT_SUBHEADINGS = " + read("data/product-subheadings.json") + ";\n" + src;
   }
   if (f === "js/products.js") {
     const map = {};

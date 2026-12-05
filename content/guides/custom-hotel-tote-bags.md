@@ -1,11 +1,11 @@
 ---
 title: Custom Hotel Tote Bags: The Complete Buyer's Guide
 metaTitle: Custom Hotel Tote Bags: Buyer's Guide | Hotel Luxury Supply
-description: How to commission custom tote bags for a hotel, resort, or beach club: canvas, woven, and leather-trim styles, sizes, embroidery, 200-unit minimums, and timelines.
+description: How to commission custom tote bags for a hotel, resort, or beach club: canvas, woven, and leather-trim styles, embroidery, and 200-unit minimums.
 category: bags
 keywords: custom hotel tote bags, branded resort totes, custom beach bags for resorts, hotel boutique tote
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
 answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with an embroidered logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. Hotel Luxury Supply offers eight tote styles from 200 units, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---
@@ -18,7 +18,7 @@ The tote is the most-photographed object a resort will ever put its name on. It 
 
 Three programs account for almost every tote project.
 
-- **Retail collections.** The boutique or pro shop sells a tote guests genuinely want. These bags carry the most design ambition: woven leather, contrast stripes, leather straps, structured shapes.
+- **Retail collections.** The boutique or pro shop sells a tote guests genuinely want. These bags carry the most design ambition: woven vegan leather, contrast stripes, leather straps, structured shapes.
 - **Guest amenities.** The tote waits in the room at arrival or is handed over at the pool desk. Here durability, a clean silhouette, and an easy fold matter more than novelty.
 - **Events and VIP programs.** Golf tournaments, destination weddings, owners' weekends, and openings use a tote as the carrier for everything else in the welcome kit.
 
@@ -31,7 +31,7 @@ Every bag in the collection is produced in any custom color and finished with an
 | Style | Reference | Material | Size | Best for |
 | --- | --- | --- | --- | --- |
 | [The Signature Solid Tote](product:signature-tote) | B-001 | 100% cotton canvas, reinforced stitching | 16″ W × 14″ H | Arrival amenity, beach excursions, resort shopping |
-| [The Atelier Woven Leather Tote](product:atelier-woven-tote) | B-002 | Hand-woven vegan leather | 20″ W × 13″ H | Boutique retail, high-capacity statement piece |
+| [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | B-002 | Hand-woven vegan leather | 20″ W × 13″ H | Boutique retail, high-capacity statement piece |
 | [The Nautical Striped Tote](product:nautical-striped-tote) | B-003 | Sturdy cotton canvas with contrast stripes | 15″ W × 18″ H | Beach clubs, poolside, yacht transfers |
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | B-004 | Premium cotton canvas, genuine leather straps | 15″ W × 16″ H | Boutique retail, city hotels |
 | [The Pavilion Squared Tote](product:pavilion-squared-tote) | B-005 | Heavy-duty structured canvas | 18″ W × 12″ H | Modern properties, carrying resort essentials |
@@ -75,7 +75,7 @@ For logo options, placement, size, color and how the canvas styles differ, see [
 
 ## Minimums, tiers, and how pricing works
 
-Every tote style starts at **200 units**. Quantity tiers and unit prices are on each product page; canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the woven Atelier has its own ladder beginning at 200. The unit price applies to the highest tier an order qualifies for, so 480 canvas bags are priced at the 200 tier and 500 bags at the 500 tier; it is often worth rounding up to the next break. Pricing itself is confirmed by the design studio at quote review, after the artwork, color, and any packaging requirements are settled, because those details change the cost of the run. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+Every tote style starts at **200 units**. Quantity tiers and per-piece prices are on each product page, and the published price includes the embroidered logo. Canvas styles other than the Sovereign break at 200, 500, 1,000, 2,500, and 5,000. The Sovereign and the Atelier are tiered at 200, 500, and 1,000; quantities above 1,000 are quoted on request. A quantity between two tiers takes the lower tier's per-piece price, so 480 canvas bags are priced at the 200-unit rate and 500 bags at the 500-unit rate. Final pricing is confirmed at quote review. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
 
 For the published per-piece price at each quantity tier, see [How Much Do Custom Hotel Tote Bags Cost?](guide:custom-hotel-tote-bag-cost).
 
@@ -88,13 +88,13 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Embroidery digitized, placement and thread colors approved | Confirmed with the quote |
 | Production | Cutting, sewing, embroidery, quality review | typically 20 to 30 days; woven totes about 60 days |
-| Delivery | Individually wrapped, with custom gift packaging if specified | Transit quoted per destination |
+| Delivery | Individually wrapped | Transit quoted per destination |
 
 Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
 
 ## Packaging and presentation
 
-Totes ship individually wrapped. Custom gift packaging is available on every style and is where an amenity program earns its presentation: a tissue-lined box for a VIP arrival, a branded pouch for a retail sale, a printed card explaining the material. The Petite Mini Tote is itself the packaging in many arrival programs, holding smaller amenities from the accessories collection.
+Totes ship individually wrapped. The Petite Mini Tote is itself the packaging in many arrival programs, holding smaller amenities from the accessories collection.
 
 ## Retail versus amenity: two briefs, one bag
 
@@ -112,7 +112,7 @@ The catalog is a starting point, not a limit. Most tote projects begin with one 
 
 ### What is the minimum order for custom hotel tote bags?
 
-Every Hotel Luxury Supply tote style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled.
+Every Hotel Luxury Supply tote style starts at 200 units. Per-piece tiers are on each product page and include the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed at quote review.
 
 ### How long do custom totes take to produce?
 
@@ -120,7 +120,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ### Which tote is best for a hotel boutique?
 
-The Atelier Woven Leather Tote and the Sovereign Leather Strap Tote are designed for retail: hand-woven vegan leather and genuine leather straps respectively, each in any custom color with an embroidered logo. The Envoy Accent Tote suits a two-color brand palette.
+The Atelier Hand-Woven Vegan Leather Tote and the Sovereign Leather Strap Tote are designed for retail: hand-woven vegan leather and genuine leather straps respectively, each in any custom color with an embroidered logo. The Envoy Accent Tote suits a two-color brand palette.
 
 ### Which tote is best as a pool or beach amenity?
 

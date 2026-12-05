@@ -10,9 +10,32 @@
 
   var isOpen = false;
 
+  function inertTargets() {
+    var nodes = [];
+    ["main", "footer.footer", ".skip-link", "#cbellBtn"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) nodes.push(el);
+    });
+    var inner = document.querySelector(".header__inner");
+    if (inner) {
+      Array.prototype.forEach.call(inner.children, function (child) {
+        if (child !== toggle && !child.contains(toggle)) nodes.push(child);
+      });
+    }
+    return nodes;
+  }
+
+  function setPageInert(on) {
+    inertTargets().forEach(function (el) {
+      if (on) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
+
   function open() {
     isOpen = true;
     menu.hidden = false;
+    setPageInert(true);
     window.requestAnimationFrame(function () {
       window.requestAnimationFrame(function () {
         menu.classList.add("is-open");
@@ -27,6 +50,7 @@
 
   function close() {
     isOpen = false;
+    setPageInert(false);
     menu.classList.remove("is-open");
     toggle.textContent = "Menu";
     toggle.setAttribute("aria-expanded", "false");

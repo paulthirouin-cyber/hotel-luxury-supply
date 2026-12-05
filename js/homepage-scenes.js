@@ -1,6 +1,7 @@
 // HL Supply — Phase 4
 // Scene data for "The Guest Journey" scroll section.
-// Rendered by js/guest-journey.js — do not duplicate this content in index.html.
+// Rendered by js/guest-journey.js. The static build runs that script so the
+// scene copy is in the homepage HTML. Do not hand-copy it into index.html.
 
 // Scene photography lives in assets/catalog/ under descriptive SEO filenames (see docs/IMAGE-FILENAMES.md); `npm run images` builds the -640/-960/-1200 WebP variants.
 var A = function (p) { return window.HLRoutes ? window.HLRoutes.asset(p) : p; };

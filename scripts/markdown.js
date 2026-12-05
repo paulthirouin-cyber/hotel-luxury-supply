@@ -129,6 +129,8 @@ function render(markdown, options) {
   let i = 0;
   let inFaq = false;
   let currentQ = null;
+  let lastHeading = "";
+  const tableCounts = Object.create(null);
 
   const flushQ = () => { if (currentQ) { faqs.push(currentQ); currentQ = null; out.push("</details>"); } };
   const para = (txt) => {
@@ -151,10 +153,11 @@ function render(markdown, options) {
         flushQ();
         inFaq = /^frequently asked questions$|^faq/i.test(text);
         headings.push({ id, text });
+        lastHeading = text;
         out.push('<h2 id="' + id + '"' + (inFaq ? ' class="faq-heading"' : "") + ">" + inline(text, ctx) + "</h2>");
       } else if (level === 3) {
         if (inFaq) { flushQ(); currentQ = { q: text, a: "" }; out.push('<details class="faq__item" id="' + id + '"><summary class="faq__q">' + esc(text) + "</summary>"); }
-        else out.push('<h3 id="' + id + '">' + inline(text, ctx) + "</h3>");
+        else { lastHeading = text; out.push('<h3 id="' + id + '">' + inline(text, ctx) + "</h3>"); }
       } else {
         out.push("<h1>" + inline(text, ctx) + "</h1>");
       }
@@ -187,9 +190,15 @@ function render(markdown, options) {
       const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
       const head = cells(rows[0]);
       const bodyRows = rows.slice(1).filter((r) => !/^\|\s*:?-+/.test(r)).map(cells);
-      const label = head.map((c) => visibleInline(c).trim()).find(Boolean) || "Table";
-      const headCells = head.map((c) => c.trim() ? '<th scope="col">' + inline(c, ctx) + "</th>" : "<td></td>").join("");
-      out.push('<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(label) + '"><table class="ptable"><thead><tr>' + headCells + "</tr></thead><tbody>" +
+      const fromHead = head.map((c) => c.trim()).filter(Boolean).join(", ");
+      const base = (lastHeading || fromHead || "Data").replace(/\s+/g, " ").trim();
+      tableCounts[base] = (tableCounts[base] || 0) + 1;
+      const regionLabel = tableCounts[base] > 1 ? base + " (" + tableCounts[base] + ")" : base;
+      const headCells = head.map((c, j) => {
+        const text = String(c).trim() ? c : (j === 0 ? "Feature" : "Column");
+        return '<th scope="col">' + inline(text, ctx) + "</th>";
+      }).join("");
+      out.push('<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(regionLabel) + '"><table class="ptable"><thead><tr>' + headCells + "</tr></thead><tbody>" +
         bodyRows.map((r) => "<tr>" + r.map((c, j) => (j === 0 ? '<th scope="row">' : "<td>") + inline(c, ctx) + (j === 0 ? "</th>" : "</td>")).join("") + "</tr>").join("") +
         "</tbody></table></div>");
       words += bodyRows.flat().join(" ").split(/\s+/).filter(Boolean).length;
