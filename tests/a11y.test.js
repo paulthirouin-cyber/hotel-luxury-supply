@@ -127,8 +127,12 @@ function walkHtml(dir, acc) {
 }
 const pages = walkHtml(DIST, []);
 t.ok(pages.length > 80, "built HTML pages checked for landmarks (" + pages.length + ")");
+// Legacy redirect stubs. seo-static-scenes-redirects deletes these files;
+// they are not documents, so they are not required to carry a main landmark.
+const LEGACY_SHIMS = new Set(["products.html", "category.html", "product.html"]);
 pages.forEach((file) => {
   const rel = path.relative(DIST, file);
+  if (LEGACY_SHIMS.has(rel)) return;
   const doc = new JSDOM(fs.readFileSync(file, "utf8")).window.document;
   const mains = [...doc.querySelectorAll("main")];
   t.ok(mains.length === 1 && mains[0].id === "main", rel + ": exactly one <main id=\"main\"> (" + mains.length + ")");

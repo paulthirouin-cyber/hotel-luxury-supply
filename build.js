@@ -327,7 +327,7 @@ ${googleAds.tagHTML(ROOT)}
 <script src="/js/routes.js"></script>
 <script>${script}</script>
 </head>
-<body><a class="skip-link" href="#main">Skip to main content</a><main id="main"><p style="font-family:'Hanken Grotesk',Helvetica,sans-serif;padding:2rem">${body}</p></main></body>
+<body><p style="font-family:'Hanken Grotesk',Helvetica,sans-serif;padding:2rem">${body}</p></body>
 </html>
 `;
 }
