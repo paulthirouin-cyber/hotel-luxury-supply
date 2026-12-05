@@ -19,7 +19,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   const banned = ["Four Seasons", "Relais", "Chateaux", "Châteaux", "Conrad", "Montage", "Loews", "The Ned", "Coupa", "Chanler", "Half Moon", "KFAS", "Wailea", "Maui", "Oahu", "O\u2019ahu", "Lanai", "Palm Beach", "Fraser", "Fairmont", "Anguilla", "China"];
   const blob = JSON.stringify(COPY).toLowerCase();
   banned.forEach((name) => t.ok(!blob.includes(name.toLowerCase()), "catalog copy has no " + name));
-  t.ok(!/\[NEEDS PAUL\]/i.test(blob) && !/4[\u2013-]6/.test(blob), "catalog copy has no [NEEDS PAUL] marker or blanket 4–6 week lead time");
+  t.ok(!/\[NEEDS OWNER\]/i.test(blob) && !/4[\u2013-]6/.test(blob), "catalog copy has no [NEEDS OWNER] marker or blanket 4–6 week lead time");
   t.ok(!/kids-amenities|woven pouch|hand-woven vegan leather pouch/i.test(blob), "catalog copy has no kids-amenities or pouch product");
   t.ok(Object.keys(COPY.categories).length === 7 && Object.keys(COPY.products).length === 39, "catalog copy is the 7 categories and 39 products");
   const faqTotal = Object.keys(COPY.faqs).reduce((n, key) => n + COPY.faqs[key].length, 0);
@@ -221,7 +221,7 @@ for (const p of PRODS) {
   const grid = pd.querySelector(".pd__grid");
   t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + " long-form section follows the grid");
   t.ok(pd.querySelectorAll(".pd__faq .faq__item").length === (COPY.faqs[p.slug] || []).length, p.slug + " product FAQ count");
-  t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + " long-form has no [NEEDS PAUL]");
+  t.ok(!/\[NEEDS OWNER\]/i.test(story.textContent), p.slug + " long-form has no [NEEDS OWNER]");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + " 3 related");
   auditDoc(doc, "[prod:" + p.slug + "]");
 }
@@ -478,14 +478,14 @@ for (const slug of PAGE_SLUGS) {
   t.ok(/info@hotelluxurysupply\.com/.test(doc.getElementById("pageMount").textContent) && /\+1 \(302\) 203-9882/.test(doc.getElementById("pageMount").textContent), "contact: NAP present");
   click(win, doc.getElementById("cfSubmit"));
   t.ok(!doc.getElementById("cfError").hidden, "contact: validates");
-  type(win, doc.getElementById("cf-name"), "Paul");
-  type(win, doc.getElementById("cf-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cf-name"), "Claire");
+  type(win, doc.getElementById("cf-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("cf-message"), "Arrival totes for a spring opening.");
   click(win, doc.getElementById("cfSubmit"));
   t.ok(doc.getElementById("cfSubmit").disabled && doc.getElementById("cfSubmit").textContent === "Sending\u2026", "contact: button shows Sending\u2026 and is disabled while in flight");
   await flush();
   t.ok(!doc.getElementById("contactSuccess").hidden && doc.getElementById("contactForm").hidden, "contact: success state");
-  t.ok(sent.length === 1 && sent[0].url === "https://formspree.io/f/mgakggzj" && sent[0].type === "contact" && sent[0].fields.email === "paul@grandriviera.com" && sent[0].accept === "application/json" && sent[0].isFormData, "contact: lead POSTed to the Contact & Concierge form as FormData with Accept: application/json");
+  t.ok(sent.length === 1 && sent[0].url === "https://formspree.io/f/mgakggzj" && sent[0].type === "contact" && sent[0].fields.email === "claire@grandriviera.com" && sent[0].accept === "application/json" && sent[0].isFormData, "contact: lead POSTed to the Contact & Concierge form as FormData with Accept: application/json");
   t.ok(win.HLLeads.outbox().length === 1 && win.HLLeads.outbox()[0].type === "contact", "contact: lead mirrored to local outbox");
   t.ok(doc.querySelector('.contact-actions a[href="tel:+13022039882"]') && doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]'), "contact: call CTA + call-back fallback (no scheduling URL configured)");
 }
@@ -516,17 +516,17 @@ for (const slug of PAGE_SLUGS) {
   t.ok(!dl.hasAttribute("href") && !/hotel-luxury-supply-catalog\.pdf/.test(m.innerHTML), "catalog: no link to the PDF before the details are sent");
   click(win, doc.getElementById("catSubmit"));
   t.ok(!doc.getElementById("catError").hidden && /Name, Work email/.test(doc.getElementById("catError").textContent) && doc.getElementById("catalogSuccess").hidden && sent.length === 0, "catalog: name and email are required");
-  type(win, doc.getElementById("cat-name"), "Paul Laurent");
-  type(win, doc.getElementById("cat-email"), "paul@grandriviera");
+  type(win, doc.getElementById("cat-name"), "Claire Laurent");
+  type(win, doc.getElementById("cat-email"), "claire@grandriviera");
   click(win, doc.getElementById("catSubmit"));
   t.ok(!doc.getElementById("catError").hidden && doc.getElementById("catalogSuccess").hidden && sent.length === 0 && !dl.hasAttribute("href"), "catalog: an address without a domain is refused");
-  type(win, doc.getElementById("cat-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cat-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("cat-property"), "Grand Riviera");
   click(win, doc.getElementById("catSubmit"));
   t.ok(doc.getElementById("catSubmit").disabled && doc.getElementById("catSubmit").textContent === "Sending\u2026", "catalog: button shows Sending\u2026 while the details travel");
   await flush();
   t.ok(!doc.getElementById("catalogSuccess").hidden && doc.getElementById("catalogForm").hidden && doc.getElementById("catError").hidden, "catalog: success state replaces the form");
-  t.ok(sent.length === 1 && sent[0].type === "catalog" && sent[0].url === "https://formspree.io/f/mvkaeeqe" && sent[0].fields.email === "paul@grandriviera.com" && sent[0].fields.Name === "Paul Laurent" && sent[0].fields.Property === "Grand Riviera" && sent[0].fields.subject === "HL Supply \u2014 Catalog download from Paul Laurent", "catalog: lead POSTed with name, email, property and a subject that names the sender");
+  t.ok(sent.length === 1 && sent[0].type === "catalog" && sent[0].url === "https://formspree.io/f/mvkaeeqe" && sent[0].fields.email === "claire@grandriviera.com" && sent[0].fields.Name === "Claire Laurent" && sent[0].fields.Property === "Grand Riviera" && sent[0].fields.subject === "HL Supply \u2014 Catalog download from Claire Laurent", "catalog: lead POSTed with name, email, property and a subject that names the sender");
   t.ok(dl.getAttribute("href") === "downloads/hotel-luxury-supply-catalog.pdf" && dl.getAttribute("download") === "Hotel-Luxury-Supply-Catalog.pdf" && downloads.length === 1 && downloads[0][0] === "downloads/hotel-luxury-supply-catalog.pdf", "catalog: the download starts and the button carries the file");
   dl.addEventListener("click", (e) => e.preventDefault()); // jsdom does not download
   click(win, dl);
@@ -538,11 +538,11 @@ for (const slug of PAGE_SLUGS) {
   const dom = catalogDom("#/catalog"); const win = dom.window, doc = win.document;
   const downloads = []; win.HL_DOWNLOAD = (url) => downloads.push(url);
   const sent = spyFormspree(win); sent.mode = "500";
-  type(win, doc.getElementById("cat-name"), "Paul");
-  type(win, doc.getElementById("cat-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cat-name"), "Claire");
+  type(win, doc.getElementById("cat-email"), "claire@grandriviera.com");
   click(win, doc.getElementById("catSubmit"));
   await flush();
-  t.ok(sent.length === 1 && doc.getElementById("catalogSuccess").hidden && !doc.getElementById("catalogForm").hidden && !doc.getElementById("catError").hidden && /didn't reach us/.test(doc.getElementById("catError").textContent) && doc.getElementById("cat-name").value === "Paul" && !doc.getElementById("catDownload").hasAttribute("href") && downloads.length === 0, "catalog: a failed send shows the failure copy, keeps the entries, and hands over nothing");
+  t.ok(sent.length === 1 && doc.getElementById("catalogSuccess").hidden && !doc.getElementById("catalogForm").hidden && !doc.getElementById("catError").hidden && /didn't reach us/.test(doc.getElementById("catError").textContent) && doc.getElementById("cat-name").value === "Claire" && !doc.getElementById("catDownload").hasAttribute("href") && downloads.length === 0, "catalog: a failed send shows the failure copy, keeps the entries, and hands over nothing");
   sent.mode = "ok";
   click(win, doc.getElementById("catSubmit"));
   await flush();

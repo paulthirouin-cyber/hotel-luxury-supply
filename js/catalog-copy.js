@@ -41,7 +41,7 @@
   }
 
   function dropMarked(text) {
-    var kept = sentences(text).filter(function (s) { return !/\[NEEDS PAUL\]/i.test(s); });
+    var kept = sentences(text).filter(function (s) { return !/\[NEEDS OWNER\]/i.test(s); });
     return kept.join(" ").trim();
   }
 
@@ -54,7 +54,7 @@
   }
 
   function cleanFaq(f) {
-    if (!f || /\[NEEDS PAUL\]/i.test(f.q || "")) return null;
+    if (!f || /\[NEEDS OWNER\]/i.test(f.q || "")) return null;
     var a = dropMarked(f.a || "");
     if (!a) return null;
     var out = { q: String(f.q).trim(), a: a };
@@ -89,7 +89,7 @@
       if (!line) return;
       var heading = line.match(/^\*\*([^*]+)\*\*$/);
       if (heading) {
-        if (/\[NEEDS PAUL\]/i.test(heading[1])) return;
+        if (/\[NEEDS OWNER\]/i.test(heading[1])) return;
         html.push("<h2>" + esc(heading[1].trim()) + "</h2>");
         return;
       }
