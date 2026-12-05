@@ -11,7 +11,8 @@
 //   /downloads/hotel-luxury-supply-catalog.pdf   the product catalog, from the same data
 //   /quote/                           quote cart (noindex)
 //   /404.html                         not found
-//   /products.html, /category.html, /product.html   legacy redirect shims
+//   /products, /products.html, /category, /product  one-hop 301s to /products/
+//   (hash and ?cat= / ?item= are finished by a script on /products/)
 //
 // Each page is rendered by the SAME renderers the browser uses (executed in
 // jsdom with <html data-static>), so content lives in the HTML source and
@@ -32,6 +33,7 @@ const indexablePages = require("./scripts/indexable-pages");
 const freshness = require("./scripts/freshness");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
+const legacySpa = require("./scripts/legacy-spa-routes");
 const googleAds = require("./scripts/google-ads");
 const ogImage = require("./scripts/og-image");
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
@@ -51,7 +53,10 @@ const CATALOG_SCRIPTS = [
   "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
-const HOME_SCRIPTS = ["js/routes.js", "js/categories.js", "js/seo-copy.js", "js/category-section.js"];
+const HOME_SCRIPTS = [
+  "js/routes.js", "js/homepage-scenes.js", "js/guest-journey.js",
+  "js/categories.js", "js/seo-copy.js", "js/category-section.js"
+];
 const STATIC_DIRS = ["css", "js", "assets"];
 
 /* ---------------- data ---------------- */
@@ -303,6 +308,17 @@ function renderCatalogPage(route, meta, opts) {
   replaceHead(doc, meta);
   injectLd(doc, opts.ld ? opts.ld(win) : seo.simpleLd(meta));
   perf.apply(doc, OUT);
+  // Legacy /products.html#/… and /category?cat= /product?item= land on
+  // /products/ after one 301. This script reads the hash and the query
+  // Pages preserved. It sits in the head so it runs before the deferred bundle.
+  if (opts.legacyScript) {
+    const s = doc.createElement("script");
+    s.id = "legacy-spa";
+    s.textContent = opts.legacyScript;
+    const charset = doc.querySelector("meta[charset]");
+    if (charset) charset.insertAdjacentElement("afterend", s);
+    else doc.head.insertBefore(s, doc.head.firstChild);
+  }
   return serialize(dom);
 }
 
@@ -322,42 +338,6 @@ function renderHome() {
   injectLd(doc, seo.homeLd(HOME_META));
   perf.apply(doc, OUT);
   return serialize(dom);
-}
-
-/* ---------------- shims ---------------- */
-
-function shimPage(title, body, script) {
-  return `<!DOCTYPE html>
-<html lang="en" data-static>
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${esc(title)}</title>
-<meta name="robots" content="noindex" />
-${googleAds.tagHTML(ROOT)}
-<script src="/js/routes.js"></script>
-<script>${script}</script>
-</head>
-<body><p style="font-family:'Hanken Grotesk',Helvetica,sans-serif;padding:2rem">${body}</p></body>
-</html>
-`;
-}
-
-const PRODUCTS_SHIM = shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
-  `// legacy hash routes (#/products/...) are handled by routes.js; otherwise go to the catalog
-  if ((window.location.hash || "").indexOf("#/") !== 0) window.HLRoutes.go("/products/", true);`);
-
-const CATEGORY_SHIM = shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
-  `var cat = new URLSearchParams(window.location.search).get("cat") || "";
-  window.HLRoutes.go("/products/" + (cat ? cat.replace(/[^a-z0-9-]/g, "") + "/" : ""), true);`);
-
-function productShim(PRODS) {
-  const map = {};
-  PRODS.forEach((p) => { map[p.slug] = "/products/" + p.category + "/" + p.slug + "/"; });
-  return shimPage("Hotel Luxury Supply", 'Redirecting to the <a href="/products/">Collection</a>&hellip;',
-    `var MAP = ${JSON.stringify(map)};
-  var item = new URLSearchParams(window.location.search).get("item") || "";
-  window.HLRoutes.go(MAP[item] || "/products/", true);`);
 }
 
 /* ---------------- copy static dirs ---------------- */
@@ -429,7 +409,7 @@ function build() {
 
   emit("index.html", renderHome(), HOME_META);
   emit("products/index.html", renderCatalogPage("#/products", { ...LANDING_META, keywords: ["custom hospitality products", "custom hotel supplies catalog"] },
-    { view: "viewLanding", ld: () => seo.landingLd(LANDING_META, CATS) }), LANDING_META);
+    { view: "viewLanding", legacyScript: legacySpa.productsScript({ CATS, PRODS }), ld: () => seo.landingLd(LANDING_META, CATS) }), LANDING_META);
 
   for (const c of CATS) {
     const meta = {
@@ -577,15 +557,16 @@ function build() {
   fs.mkdirSync(path.join(OUT, "downloads"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "downloads", catalogPdf.PDF_FILE), catalogPdf.build({ CATS, PRODS, COLS, STEPS: PROCESS_STEPS, root: ROOT }));
 
-  write("products.html", PRODUCTS_SHIM);
-  write("category.html", CATEGORY_SHIM);
-  write("product.html", productShim(PRODS));
   const legacy = legacyRedirects.lines();
   write("_redirects", [
     "/index.html / 301",
     "/for/golf-tournaments/ /for/golf-resorts/ 301",
     "/for/golf-tournaments /for/golf-resorts/ 301",
     ...legacy.specific,
+    // One hop each, straight to /products/. The .html form must not
+    // detour through the extensionless path (that would be a second hop
+    // once Pages strips .html on its own).
+    ...legacySpa.REDIRECT_LINES,
     ...legacy.catchalls,
     ""
   ].join("\n"));

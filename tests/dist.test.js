@@ -150,6 +150,25 @@ function auditPage(url) {
   const span = { feature: 6, small: 3, wide: 6 };
   t.ok(sizes.reduce((n, s) => n + span[s], 0) + span.feature === 36, "home: atelier grid closes with no orphan row (" + sizes.join(",") + ")");
   t.ok(doc.querySelector('#atelierGrid a[href="/products/hats/"]'), "home: category card links clean URL");
+  // Guest Journey copy is in the HTML. Both layouts are present; CSS shows one.
+  const sceneDom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
+  sceneDom.window.eval(fs.readFileSync(path.join(ROOT, "js/routes.js"), "utf8"));
+  sceneDom.window.eval(fs.readFileSync(path.join(ROOT, "js/homepage-scenes.js"), "utf8"));
+  const sceneData = sceneDom.window.HL_SCENES;
+  t.ok(sceneData.length === 5 && doc.getElementById("guestJourney").hasAttribute("data-prerendered"), "home: five scenes pre-rendered");
+  const sticky = doc.querySelector(".journey__scroll");
+  const stack = doc.querySelector(".journey__stack");
+  t.ok(sticky && stack && sticky.querySelectorAll(".journey__text").length === 5 && stack.querySelectorAll(".journey__panel").length === 5, "home: sticky and stacked scene markup both in source");
+  const sceneLabels = [...doc.querySelectorAll(".journey__scroll .journey__scene-label")].map((el) => el.textContent);
+  sceneData.forEach((s) => {
+    t.ok(sticky.textContent.includes(s.headline) && sticky.textContent.includes(s.copy) && stack.textContent.includes(s.headline) && stack.textContent.includes(s.copy), "home: scene copy in source without JS: " + s.name);
+    const alt = [...doc.querySelectorAll(".journey__scroll img")].some((img) => img.getAttribute("alt") === s.imageLabel);
+    t.ok(alt && sceneLabels.some((label) => label.includes("Scene " + s.number) && label.includes(s.name)), s.name + ": label and photo alt in source");
+  });
+  const sceneWords = sticky.textContent.split(/\s+/).filter(Boolean).length;
+  const copyWords = sceneData.reduce((n, s) => n + (s.headline + " " + s.copy + " " + s.chips.join(" ")).split(/\s+/).filter(Boolean).length, 0);
+  t.ok(sceneWords >= copyWords, "home: sticky scene copy includes every headline, paragraph and chip (" + sceneWords + " words, of which the copy is " + copyWords + ")");
+  t.ok(!doc.querySelector("#guestJourney .will-reveal"), "home: pre-rendered scenes are not hidden pending a fade");
 }
 {
   const doc = auditPage("/products/");
@@ -833,7 +852,7 @@ for (const c of COLS) {
       seen.add(h); queue.push(h);
     });
   }
-  const shims = new Set(["/products.html", "/category.html", "/product.html", "/404.html"]);
+  const shims = new Set(["/404.html"]);
   const orphans = pages.filter((p) => !seen.has(p) && !shims.has(p));
   t.ok(orphans.length === 0, "no orphan pages (unreachable from home): " + orphans.join(", "));
   t.ok(seen.size >= 70, "crawl from home reaches " + seen.size + " pages");
@@ -886,20 +905,81 @@ for (const c of COLS) {
 
 /* ---------- 4. legacy redirects ---------- */
 {
-  const dom = liveDom("/", { suffix: "#/products/hats" });
-  t.ok(dom.window.__nav.some((n) => n.url === "/products/hats/" && n.replace), "hash shim: /#/products/hats -> /products/hats/");
-}
-{
-  const dom = liveDom("/products.html", { suffix: "#/products/hats/riviera-bucket-hat" });
-  t.ok(dom.window.__nav.some((n) => n.url === "/products/hats/riviera-bucket-hat/"), "products.html#/... -> clean product URL");
-  const dom2 = liveDom("/products.html");
-  t.ok(dom2.window.__nav.some((n) => n.url === "/products/"), "products.html -> /products/");
-}
-{
-  const dom = liveDom("/category.html", { suffix: "?cat=slippers" });
-  t.ok(dom.window.__nav.some((n) => n.url === "/products/slippers/"), "category.html?cat= -> category URL");
-  const dom2 = liveDom("/product.html", { suffix: "?item=zenith-yoga-mat" });
-  t.ok(dom2.window.__nav.some((n) => n.url === "/products/accessories/zenith-yoga-mat/"), "product.html?item= -> product URL");
+  // One HTTP hop, straight to /products/. The .html form must not detour
+  // through the extensionless path (Pages would then add a second hop).
+  const legacySpa = require("../scripts/legacy-spa-routes");
+  const content = require("../scripts/content");
+  t.ok(!distExists("/products.html") && !distExists("/category.html") && !distExists("/product.html"), "legacy shim files are gone");
+  const redirectRows = readDist("_redirects").split("\n").filter((line) => line.trim() && !line.startsWith("#"));
+  legacySpa.REDIRECT_LINES.forEach((line) => {
+    t.ok(redirectRows.includes(line), "single-hop redirect present: " + line);
+    const parts = line.split(" ");
+    t.ok(parts[1] === "/products/" && parts[2] === "301", "redirect lands on /products/ in one hop: " + line);
+  });
+  ["/products.html", "/products", "/category.html", "/category", "/category/", "/product.html", "/product", "/product/"].forEach((src) => {
+    const hits = redirectRows.filter((line) => line.split(" ")[0] === src);
+    t.ok(hits.length === 1 && hits[0].endsWith(" /products/ 301"), src + " has exactly one 301 and it is direct");
+    const dest = hits[0].split(" ")[1];
+    t.ok(!redirectRows.some((line) => line.split(" ")[0] === dest), src + " destination is not itself redirected");
+  });
+  t.ok(!redirectRows.some((line) => line.startsWith("/products.html /products ") || line.startsWith("/category.html /category ") || line.startsWith("/product.html /product ")), "html legacy URLs do not redirect via the extensionless path");
+
+  const guides = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category));
+  const pageDom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
+  pageDom.window.eval(fs.readFileSync(path.join(ROOT, "js/routes.js"), "utf8"));
+  pageDom.window.eval(fs.readFileSync(path.join(ROOT, "js/pages.js"), "utf8"));
+  const inventory = legacySpa.hashRoutes({
+    CATS, PRODS, COLS,
+    GUIDES: guides,
+    USECASES: content.loadUseCases(),
+    WORK: content.loadWork(),
+    PAGES: pageDom.window.HL_PAGES.__list()
+  });
+  t.ok(inventory.length > 70, "legacy hash inventory covers the router (" + inventory.length + ")");
+  const routesSrc = fs.readFileSync(path.join(ROOT, "js/routes.js"), "utf8");
+  const script = legacySpa.productsScript({ CATS, PRODS });
+  function boot(url, source, before) {
+    const dom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", {
+      runScripts: "outside-only",
+      url: "https://hotelluxurysupply.com" + url
+    });
+    const nav = [];
+    dom.window.HL_NAVIGATE = (u, replace) => nav.push({ url: u, replace: !!replace });
+    if (before) before(dom.window);
+    dom.window.eval(source);
+    return nav;
+  }
+  inventory.forEach((route) => {
+    t.ok(legacySpa.hashDest(route.hash) === route.dest, "inventory dest matches the hash mapper: " + route.hash);
+    const viaRoutes = boot("/products.html" + route.hash, routesSrc);
+    const viaProducts = boot("/products/" + route.hash, script);
+    const viaHome = boot("/" + route.hash, routesSrc);
+    t.ok(viaRoutes.length === 1 && viaRoutes[0].url === route.dest && viaRoutes[0].replace, "products.html" + route.hash + " -> " + route.dest);
+    t.ok(viaProducts.length === 1 && viaProducts[0].url === route.dest && viaProducts[0].replace, "/products/" + route.hash + " -> " + route.dest);
+    t.ok(viaHome.length === 1 && viaHome[0].url === route.dest && viaHome[0].replace, "/" + route.hash + " -> " + route.dest);
+  });
+  CATS.forEach((c) => {
+    const nav = boot("/products/?cat=" + c.slug, script);
+    t.ok(nav.length === 1 && nav[0].url === "/products/" + c.slug + "/" && nav[0].replace, "preserved ?cat=" + c.slug + " -> /products/" + c.slug + "/");
+  });
+  PRODS.forEach((p) => {
+    const nav = boot("/products/?item=" + p.slug, script);
+    t.ok(nav.length === 1 && nav[0].url === "/products/" + p.category + "/" + p.slug + "/" && nav[0].replace, "preserved ?item=" + p.slug);
+  });
+  t.ok(boot("/products/?cat=not-a-category", script).length === 0, "unknown ?cat= stays on the catalog");
+  t.ok(boot("/products/?item=not-a-product", script).length === 0, "unknown ?item= stays on the catalog");
+  t.ok(boot("/products/", script).length === 0, "bare /products/ is not redirected by the script");
+  t.ok(boot("/products/?cat=slippers#/about", script)[0].url === "/about/", "hash wins over a preserved ?cat=");
+  const builtLanding = readDist("products/index.html");
+  t.ok(builtLanding.includes('id="legacy-spa"') && builtLanding.includes("zenith-yoga-mat") && builtLanding.includes('"#/"'), "products page carries the legacy hash and query script");
+  const landed = liveDom("/products/", { suffix: "?item=zenith-yoga-mat" });
+  t.ok(landed.window.__nav.some((n) => n.url === "/products/accessories/zenith-yoga-mat/" && n.replace), "built /products/?item= finishes at the product URL");
+  const landedHash = liveDom("/products/", { suffix: "#/products/hats/riviera-bucket-hat" });
+  t.ok(landedHash.window.__nav.some((n) => n.url === "/products/hats/riviera-bucket-hat/" && n.replace), "built /products/#/products/hats/... finishes at the product URL");
+  const homeHash = liveDom("/", { suffix: "#/products/hats" });
+  t.ok(homeHash.window.__nav.some((n) => n.url === "/products/hats/" && n.replace), "hash shim: /#/products/hats -> /products/hats/");
+  const homeLive = liveDom("/");
+  t.ok(homeLive.window.document.querySelectorAll("#guestJourney .journey__scroll .journey__text").length === 5 && homeLive.window.document.querySelectorAll("#guestJourney .journey__stack .journey__panel").length === 5, "home JS binds the pre-rendered scenes and does not write them again");
 }
 {
   const doc = liveDom("/products/bags/").window.document;

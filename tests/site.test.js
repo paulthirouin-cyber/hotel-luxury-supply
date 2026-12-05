@@ -175,8 +175,10 @@ auditDoc(homeDom().window.document, "[home]");
     t.ok(s.image && exists(s.image.replace(/^\//, "")) && s.imageSmall && exists(s.imageSmall.replace(/^\//, "")), s.name + ": scene photo and 960px variant exist");
     t.ok((s.imageLabel || "").length > 20, s.name + ": descriptive image label");
   });
-  const imgs = [...doc.querySelectorAll("#guestJourney .journey__slide img.ph__img")];
-  t.ok(imgs.length === 5, "five scene photos rendered (" + imgs.length + ")");
+  const stickyImgs = [...doc.querySelectorAll("#guestJourney .journey__scroll img.ph__img")];
+  const stackImgs = [...doc.querySelectorAll("#guestJourney .journey__stack img.ph__img")];
+  t.ok(stickyImgs.length === 5 && stackImgs.length === 5, "five scene photos in the sticky layout and five in the stack");
+  const imgs = stickyImgs.concat(stackImgs);
   imgs.forEach((img) => {
     t.ok(img.closest(".journey__slide").classList.contains("ph--cover"), "scene photo is a cover image");
     t.ok(img.getAttribute("srcset") && img.getAttribute("sizes") && (img.getAttribute("alt") || "").length > 20, "scene photo has srcset, sizes and alt");
