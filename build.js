@@ -55,9 +55,12 @@ const STATIC_DIRS = ["css", "js", "assets"];
 /* ---------------- data ---------------- */
 
 let COPY_DATA = null;
+let SUBHEADINGS = null;
 function primeCopy(win) {
   if (!COPY_DATA) COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  if (!SUBHEADINGS) SUBHEADINGS = JSON.parse(read("data/product-subheadings.json"));
   win.HL_CATALOG_COPY_DATA = COPY_DATA;
+  win.HL_PRODUCT_SUBHEADINGS = SUBHEADINGS;
 }
 
 function loadData() {

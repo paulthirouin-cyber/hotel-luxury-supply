@@ -61,6 +61,9 @@ function inlineCatalogScript(f) {
   if (f === "js/catalog-copy.js") {
     src = "window.HL_CATALOG_COPY_DATA = " + read("data/catalog-copy.json") + ";\n" + src;
   }
+  if (f === "js/catalog.js") {
+    src = "window.HL_PRODUCT_SUBHEADINGS = " + read("data/product-subheadings.json") + ";\n" + src;
+  }
   if (f === "js/products.js") {
     const map = {};
     const dir = path.join(ROOT, "assets", "catalog");

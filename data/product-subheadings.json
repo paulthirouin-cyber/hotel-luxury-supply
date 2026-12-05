@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "task": "T4",
+    "instruction": "Keep the product-name H1. Add this line as a visible subheading under the H1, not as a second H1. Marked for Paul's approval before merge.",
+    "atelier_caveat": "Do not use the words leather or vegan in the Atelier subheading until Paul confirms the material. Use hand-woven only.",
+    "source": "SID keyword map and plan, 2026-12-05; live catalog names from js/products.js",
+    "status": "FOR PAUL'S APPROVAL"
+  },
+  "products": {
+    "signature-tote": {
+      "subheading": "Custom embroidered canvas tote bag for hotels"
+    },
+    "atelier-woven-tote": {
+      "subheading": "Hand-woven tote for hotel boutique retail"
+    },
+    "nautical-striped-tote": {
+      "subheading": "Custom beach tote with logo, in your stripes"
+    },
+    "sovereign-leather-strap-tote": {
+      "subheading": "Canvas tote with leather handles, custom logo"
+    },
+    "pavilion-squared-tote": {
+      "subheading": "Structured canvas tote for hotels and resorts"
+    },
+    "envoy-accent-tote": {
+      "subheading": "Two-tone embroidered canvas tote for hotels"
+    },
+    "petite-mini-tote": {
+      "subheading": "Mini canvas tote with a custom hotel logo"
+    },
+    "nomad-drawstring-tote": {
+      "subheading": "Canvas drawstring bag for hotel amenities"
+    },
+    "regent-classic-cap": {
+      "subheading": "Structured cotton cap, custom embroidered for hotels"
+    },
+    "riviera-bucket-hat": {
+      "subheading": "Custom embroidered bucket hat for resorts"
+    },
+    "heritage-dad-hat": {
+      "subheading": "Washed cotton dad hat with a custom logo"
+    },
+    "aero-sports-cap": {
+      "subheading": "Performance sports cap with a custom hotel logo"
+    },
+    "fairway-golf-cap": {
+      "subheading": "Custom golf cap for resort and club pro shops"
+    },
+    "summit-trucker-hat": {
+      "subheading": "Mesh-back trucker hat with a custom resort logo"
+    },
+    "marquis-bottle": {
+      "subheading": "Insulated hotel water bottle with a laser-etched logo"
+    },
+    "aura-bottle": {
+      "subheading": "Custom insulated bottle for hotel suites, laser-etched"
+    },
+    "vanguard-bottle": {
+      "subheading": "Rugged insulated water bottle for hotels, laser-etched"
+    },
+    "lumiere-bottle": {
+      "subheading": "Slim insulated travel bottle with a laser-etched logo"
+    },
+    "essential-flip-flop": {
+      "subheading": "Custom hotel flip-flops with a printed footbed logo"
+    },
+    "signature-flip-flop": {
+      "subheading": "Hotel flip-flops with logo on the strap and footbed"
+    },
+    "canvas-flip-flop": {
+      "subheading": "Printed canvas footbed flip-flops for hotels and resorts"
+    },
+    "impression-sand-print-flip-flop": {
+      "subheading": "Custom sand-imprint flip-flops that leave your logo in the sand"
+    },
+    "concierge-valet-tray": {
+      "subheading": "Custom debossed valet tray for luxury hotel suites"
+    },
+    "wayfarer-luggage-tag": {
+      "subheading": "Custom leather luggage tags with a debossed hotel logo"
+    },
+    "estate-leather-tray": {
+      "subheading": "Structured leather serving tray for hotel suites"
+    },
+    "link-cable-snap": {
+      "subheading": "Custom leather cable organizer for the hotel suite"
+    },
+    "hideaway-tissue-box-cover": {
+      "subheading": "Custom leather tissue box cover, debossed with your logo"
+    },
+    "vanity-bathroom-box": {
+      "subheading": "Leather bathroom storage box for hotel suites"
+    },
+    "cloud-fleece-slipper": {
+      "subheading": "Terry fleece hotel slippers with an embroidered logo"
+    },
+    "lattice-waffle-slipper": {
+      "subheading": "Waffle-weave spa slippers with a custom embroidered logo"
+    },
+    "linear-ribbed-slipper": {
+      "subheading": "Ribbed knit hotel slippers with a custom embroidered logo"
+    },
+    "verdant-eco-friendly-slipper": {
+      "subheading": "Natural-fiber hotel slippers with a custom embroidered logo"
+    },
+    "pilot-aviator-sunglasses": {
+      "subheading": "Polarized aviator sunglasses with a laser-etched logo"
+    },
+    "icon-classic-sunglasses": {
+      "subheading": "Classic acetate sunglasses with a custom laser-etched logo"
+    },
+    "avant-modern-sunglasses": {
+      "subheading": "Modern acetate sunglasses with a custom laser-etched logo"
+    },
+    "canopy-premium-umbrella": {
+      "subheading": "Custom hotel umbrella with a windproof canopy"
+    },
+    "clarity-lens-cloth": {
+      "subheading": "Custom microfiber lens cloth with a travel pouch"
+    },
+    "solace-sleeping-mask": {
+      "subheading": "Custom embroidered sleep mask for hotels and spas"
+    },
+    "zenith-yoga-mat": {
+      "subheading": "Custom yoga mat with a laser-etched hotel logo"
+    }
+  }
+}
