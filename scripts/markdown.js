@@ -3,7 +3,7 @@
 // - and 1. lists, > blockquotes, | tables |, **bold**, *em*, `code`, links.
 // Internal link shorthands resolve at build time:
 //   [text](product:slug)  [text](category:slug)  [text](guide:slug)
-//   [text](glossary:term-slug)  [text](page:contact)  [text](quote)
+//   [text](glossary:term-slug)  [text](page:contact)  [text](blog:slug)
 // Optional glossary auto-linking: the first mention of each term in body
 // paragraphs links to /glossary/#term (never inside headings or links).
 
@@ -31,7 +31,7 @@ function parseFrontMatter(src) {
 }
 
 function resolveHref(href, resolver) {
-  const m = href.match(/^(product|category|guide|for|collection|glossary|page):([a-z0-9-]+)$/);
+  const m = href.match(/^(product|category|guide|for|collection|glossary|page|blog):([a-z0-9-]+)$/);
   if (m) return resolver ? resolver(m[1], m[2]) : href;
   if (href === "quote" || href === "bespoke") return resolver ? resolver("page", href) : href;
   return href;

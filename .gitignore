@@ -4,3 +4,5 @@ dist/
 dist-preview/
 dist-reports/
 dist-worktest/
+dist-blogtest/
+dist-blogpreview/

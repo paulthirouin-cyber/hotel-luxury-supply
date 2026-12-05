@@ -590,7 +590,7 @@
       var routeStr = href.slice(hi);
       var first = routeStr.slice(2).split(/[\/?#]/)[0];
       if (routeStr.indexOf("#/products") !== 0 && routeStr.indexOf("#/quote") !== 0 &&
-          routeStr.indexOf("#/bespoke") !== 0 && first !== "guides" && first !== "glossary" && first !== "for" && first !== "for" &&
+          routeStr.indexOf("#/bespoke") !== 0 && first !== "guides" && first !== "glossary" && first !== "for" && first !== "for" && first !== "journal" &&
           !(window.HL_PAGES && window.HL_PAGES[first])) return;
       if (!document.querySelector("[data-catalog]")) return;
       e.preventDefault();
@@ -1019,6 +1019,14 @@
         var cm = document.getElementById("pageMount");
         if (cm) { if (seg.length >= 2) renderCollection(seg[1], cm); else renderCollectionsIndex(cm); }
       }
+      scrollTop();
+      return;
+    }
+
+    if (seg[0] === "journal") {
+      showView("viewPage");
+      if (window.HL_PAGES) window.HL_PAGES.__renderContent(seg, document.getElementById("pageMount"));
+      if (!STATIC && window.HL_JOURNAL) document.title = window.HL_JOURNAL.JOURNAL.title;
       scrollTop();
       return;
     }
