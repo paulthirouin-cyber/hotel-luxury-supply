@@ -166,7 +166,7 @@
       '<div class="pt" data-tiers="' + product.slug + '">' +
       '  <span class="pt__label">Quantity Pricing</span>' +
       '  <div class="pt__rows pt__rows--' + cols + '">' + rows + "</div>" +
-      '  <p class="pt__logo">Tier prices include the embroidered logo.</p>' +
+      '  <p class="pt__logo">' + esc(P.logoIncludedSentence(product)) + "</p>" +
       (note ? '<p class="pt__above">' + esc(note) + "</p>" : "") +
       "</div>"
     );

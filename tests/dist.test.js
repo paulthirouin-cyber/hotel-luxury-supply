@@ -166,6 +166,22 @@ for (const c of CATS) {
     t.ok(!card.textContent.includes("Request a quote"), p.slug + ": priced card does not fall back to a quote");
   });
 }
+/* One decoration method named in customization. Two, or none, are not a clear method. */
+function logoSentenceFromData(p) {
+  const methods = [];
+  const add = (m) => { if (!methods.includes(m)) methods.push(m); };
+  for (const item of p.customization || []) {
+    const s = String(item);
+    if (/embroidered logo/i.test(s)) add("embroidered");
+    if (/laser-etched/i.test(s)) add("laser-etched");
+    if (/debossed logo/i.test(s)) add("debossed");
+    if (/printed(?: [\w-]+)? logo/i.test(s)) add("printed");
+    if (/molded logo/i.test(s)) add("molded");
+  }
+  if (methods.length !== 1) return "Tier prices include your logo.";
+  return "Tier prices include the " + methods[0] + " logo.";
+}
+
 for (const p of PRODS) {
   const url = "/products/" + p.category + "/" + p.slug + "/";
   const doc = auditPage(url);
@@ -173,10 +189,26 @@ for (const p of PRODS) {
   t.ok(pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + ": h1 in source");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
   const logoLine = pd.querySelector(".pt .pt__logo");
-  t.ok(logoLine && logoLine.textContent.includes("Tier prices include the embroidered logo"), p.slug + ": tier prices include the embroidered logo, next to the ladder");
+  const logoExpected = logoSentenceFromData(p);
+  t.ok(logoLine && logoLine.textContent === logoExpected, p.slug + ": logo line follows customization (" + (p.customization || []).join("; ") + ") → " + logoExpected + (logoLine ? ", page says " + logoLine.textContent : ", missing"));
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
   t.ok(doc.title === p.metaTitle, p.slug + ": title from metaTitle");
+}
+{
+  const by = Object.fromEntries(PRODS.map((p) => [p.slug, logoSentenceFromData(p)]));
+  const pinned = {
+    "regent-classic-cap": "Tier prices include the embroidered logo.",
+    "pilot-aviator-sunglasses": "Tier prices include the laser-etched logo.",
+    "clarity-lens-cloth": "Tier prices include the laser-etched logo.",
+    "canopy-premium-umbrella": "Tier prices include the laser-etched logo.",
+    "concierge-valet-tray": "Tier prices include the debossed logo.",
+    "essential-flip-flop": "Tier prices include the printed logo.",
+    "signature-flip-flop": "Tier prices include your logo.",
+    "canvas-flip-flop": "Tier prices include your logo.",
+    "impression-sand-print-flip-flop": "Tier prices include the molded logo."
+  };
+  Object.entries(pinned).forEach(([slug, sentence]) => t.ok(by[slug] === sentence, slug + ": decoration method from customization is " + sentence));
 }
 {
   const doc = auditPage("/bespoke/");

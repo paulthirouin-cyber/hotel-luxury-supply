@@ -221,6 +221,29 @@ window.HLPricing = (function () {
    * minimum and the first published price. Derived from the ladder, so a
    * later price change cannot leave the sentence behind.
    */
+  /**
+   * The price-ladder line. One decoration method named in customization
+   * becomes "the embroidered logo" (or laser-etched, debossed, printed,
+   * molded). Two methods, or none, stay "your logo".
+   */
+  function logoIncludedSentence(product) {
+    var items = (product && product.customization) || [];
+    var methods = [];
+    function add(method) {
+      if (methods.indexOf(method) < 0) methods.push(method);
+    }
+    items.forEach(function (item) {
+      var s = String(item);
+      if (/embroidered logo/i.test(s)) add("embroidered");
+      if (/laser-etched/i.test(s)) add("laser-etched");
+      if (/debossed logo/i.test(s)) add("debossed");
+      if (/printed(?: [\w-]+)? logo/i.test(s)) add("printed");
+      if (/molded logo/i.test(s)) add("molded");
+    });
+    if (methods.length !== 1) return "Tier prices include your logo.";
+    return "Tier prices include the " + methods[0] + " logo.";
+  }
+
   function tierGapSentence(product) {
     var tiers = (product && product.tiers) || [];
     var first = null;
@@ -249,6 +272,7 @@ window.HLPricing = (function () {
     ladderQtyLabel: ladderQtyLabel,
     activeTierLabel: activeTierLabel,
     aboveMaxNote: aboveMaxNote,
+    logoIncludedSentence: logoIncludedSentence,
     tierGapSentence: tierGapSentence
   };
 })();
