@@ -28,7 +28,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   const faqTotal = Object.keys(COPY.faqs).reduce((n, key) => n + COPY.faqs[key].length, 0);
   t.ok(faqTotal === 51, "catalog copy ships 51 FAQs (" + faqTotal + ")");
   const seo = require("../js/seo-copy");
-  t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. Starts at 200 units.", "bags meta is the #19 wording, without a blanket lead time");
+  t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, with your logo. Starts at 200 units.", "bags meta names your logo, without a blanket lead time");
   const flopMeta = seo.pages["/products/flip-flops/"].description;
   t.ok(flopMeta.length <= 155 && /500 pairs/.test(flopMeta) && !/units/.test(flopMeta), "flip-flops meta says pairs and stays within 155 (" + flopMeta.length + ")");
   t.ok(/500 pairs/.test(COPY.categories["flip-flops"].intro) && !/units/.test(COPY.categories["flip-flops"].intro), "flip-flops intro says pairs");
