@@ -84,4 +84,4 @@ Yes. Every tote in the collection is embroidered, so one digitized crest in matc
 
 ### What is the minimum order?
 
-Every tote style, canvas or woven, starts at 200 units. Quantity tiers and unit prices are on each product page: canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the Atelier’s published ladder starts at 250. Pricing is confirmed at quote review.
+Every tote style, canvas or woven, starts at 200 units. Quantity tiers and unit prices are on each product page: canvas styles break at 200, 500, 1,000, 2,500, and 5,000, and the Atelier’s published ladder is 200, 500, and 1,000. Pricing is confirmed at quote review.

@@ -1,6 +1,8 @@
 // Suite 1: data integrity, catalog imagery, every view renders,
 // full link audit, pricing interactions, routing, not-found, overlay guard.
-const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush } = require("./helpers");
+const fs = require("fs");
+const path = require("path");
+const { read, exists, catalogDom, homeDom, data, harness, click, type, spyFormspree, flush, ROOT } = require("./helpers");
 
 const t = harness("SITE SUITE");
 (async () => {
@@ -450,6 +452,62 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(P.resolve(prodBy["pilot-aviator-sunglasses"], 500).unitPrice === 23.99, "pilot at 500 is $23.99");
   t.ok(P.resolve(prodBy["estate-leather-tray"], 250).unitPrice === 45.99, "estate tray at 250 is $45.99");
   t.ok(PRODS.every((p) => p.tiers.every((tier) => typeof tier.price === "number")), "every live product has a published price");
+}
+
+/* ---------- 4c. guide/for ladder claims match the published tiers ---------- */
+{
+  // A sentence that names a product and states its ladder (or published
+  // prices) must open on that product's first tier in js/products.js.
+  // "starts at 250" with no following breaks is checked against the first
+  // tier; a full list must match every tier. Hat caps, leather 100/250,
+  // and the 250-minimum accessories are not ladder-open claims.
+  const NUM = "\\d{1,3}(?:,\\d{3})*";
+  const claimRe = new RegExp(
+    "(?:own ladder|published ladder|published prices)\\s+(?:beginning at|starts at|start at|starting at|is|at)\\s+\\**(" + NUM + "(?:\\s*,\\s*(?:and\\s+)?\\**" + NUM + ")*)",
+    "gi"
+  );
+  const subjects = PRODS.map((p) => ({
+    slug: p.slug,
+    tiers: p.tiers.map((tier) => tier.qty),
+    re: new RegExp("\\b" + p.name.replace(/^The\s+/, "").split(/\s+/)[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i")
+  }));
+  const umbrella = subjects.find((s) => s.slug === "canopy-premium-umbrella");
+  umbrella.re = /\b(?:canopy|umbrella)\b/i;
+  const mismatches = [];
+  const checked = [];
+  for (const dir of ["content/guides", "content/for"]) {
+    for (const name of fs.readdirSync(path.join(ROOT, dir))) {
+      if (!name.endsWith(".md")) continue;
+      const file = dir + "/" + name;
+      const body = fs.readFileSync(path.join(ROOT, dir, name), "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+      for (const sentence of body.split(/(?<=[.!?])\s+/)) {
+        claimRe.lastIndex = 0;
+        let m;
+        while ((m = claimRe.exec(sentence))) {
+          const window = sentence.slice(Math.max(0, m.index - 90), m.index);
+          let best = null;
+          let bestAt = -1;
+          for (const s of subjects) {
+            const re = new RegExp(s.re.source, "gi");
+            let hit;
+            while ((hit = re.exec(window))) {
+              if (hit.index >= bestAt) { bestAt = hit.index; best = s; }
+            }
+          }
+          if (!best) continue;
+          const claimed = [...m[1].matchAll(new RegExp(NUM, "g"))].map((n) => Number(n[0].replace(/,/g, "")));
+          checked.push(best.slug);
+          const ok = claimed.length === 1
+            ? claimed[0] === best.tiers[0]
+            : claimed.join() === best.tiers.join();
+          if (!ok) mismatches.push(file + " " + best.slug + " claims " + claimed.join("/") + " but data is " + best.tiers.join("/"));
+        }
+      }
+    }
+  }
+  t.ok(checked.filter((slug) => slug === "atelier-woven-tote").length >= 2, "both Atelier ladder sentences were checked");
+  t.ok(checked.includes("canopy-premium-umbrella"), "the umbrella ladder sentence was checked");
+  t.ok(mismatches.length === 0, "guide/for ladder claims match product data: " + mismatches.join("; "));
 }
 
 /* ---------- 5. info pages (about / process / contact / legal) ---------- */
