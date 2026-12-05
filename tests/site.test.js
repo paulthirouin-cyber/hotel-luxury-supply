@@ -62,6 +62,11 @@ for (const p of ALL_PRODS) {
   t.ok(p.ref && p.type && p.description && p.customization.length && p.features && p.features.length, `${p.slug}: catalog copy complete`);
   t.ok(p.image ? exists(p.image) : DRAFT_CATS.has(p.category), `${p.slug}: image file exists or draft placeholder (${p.image})`);
   t.ok(p.imageLabel && p.imageLabel.length > 10, `${p.slug}: alt text present`);
+  const grip = /anti[-\s]?slip|non[-\s]?slip/i;
+  if (grip.test(p.imageLabel)) {
+    const specBlob = (p.specifications || []).map((s) => s.value).join(" ");
+    t.ok(grip.test(specBlob), `${p.slug}: alt text says anti-slip or non-slip only when its specifications do`);
+  }
   t.ok(p.specifications.some((s) => s.label === "Reference" && s.value === p.ref), `${p.slug}: ref spec`);
 }
 for (const c of ALL_CATS) {
@@ -271,6 +276,15 @@ for (const p of PRODS) {
   const approvedLead = p.slug === "atelier-woven-tote" ? "About 60 days" : "20 to 30 days";
   t.ok((leadTime === "20 to 30 days" || leadTime === "About 60 days") && leadTime === approvedLead && pd.querySelector(".pd__specs").textContent.includes(leadTime), p.slug + " page shows the approved lead time");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length, p.slug + " tier count");
+  const priceUnit = String(p.unitLabel || "units").toLowerCase().replace(/s$/, "");
+  const tierPrices = [...pd.querySelectorAll(".pt-tier__price")].map((el) => el.textContent);
+  t.ok(tierPrices.length === p.tiers.length && tierPrices.every((text) => text === "Request a quote" || text.endsWith(" / " + priceUnit)), p.slug + ": tier price is / " + priceUnit);
+  const heroImg = pd.querySelector(".pd__ph img");
+  if (heroImg) {
+    const claim = /anti[-\s]?slip|non[-\s]?slip/i;
+    const specs = (p.specifications || []).map((s) => s.value).join(" ");
+    if (claim.test(heroImg.getAttribute("alt"))) t.ok(claim.test(specs), p.slug + ": rendered alt says anti-slip or non-slip only when the specifications do");
+  }
   const qtyInput = pd.querySelector('[data-qty-for="' + p.slug + '"]');
   const dec = pd.querySelector('.qty-stepper [data-qty-step="-1"]');
   t.ok(qtyInput && qtyInput.getAttribute("min") === String(p.moq) && qtyInput.getAttribute("max") === "1000000" && qtyInput.getAttribute("step") === "1" && qtyInput.value === String(p.moq), p.slug + " quantity input min is MOQ");
@@ -437,7 +451,18 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   sun.window.location.hash = "#/quote";
   sun.window.dispatchEvent(new sun.window.Event("hashchange"));
   const q = sdoc.getElementById("quoteMount");
-  t.ok(q.textContent.includes("$29.99") && q.querySelector("#qsumTotal").textContent === "$7,497.50", "pilot quote line and sidebar use the 250 tier");
+  t.ok(q.textContent.includes("$29.99") && !/\/ pair/.test(q.textContent) && q.querySelector("#qsumTotal").textContent === "$7,497.50", "pilot quote line and sidebar use the 250 tier");
+  const slipWin = catalogDom("#/quote").window;
+  slipWin.HLQuote.add("cloud-fleece-slipper", 1000);
+  slipWin.HLQuote.add("essential-flip-flop", 500);
+  slipWin.HLQuotePage.render();
+  const slipDoc = slipWin.document;
+  const linePrice = (slug) => {
+    const row = [...slipDoc.querySelectorAll('[data-qline="' + slug + '"] .qline__meta div')].find((el) => el.querySelector("dt") && el.querySelector("dt").textContent === "Unit price");
+    return row ? row.querySelector("dd").textContent : "";
+  };
+  t.ok(linePrice("cloud-fleece-slipper").endsWith(" / pair") && slipDoc.querySelector('[data-qline="cloud-fleece-slipper"] .qline__unit').textContent === "pairs", "slipper quote line is priced / pair");
+  t.ok(linePrice("essential-flip-flop") === "$5.39" && slipDoc.querySelector('[data-qline="essential-flip-flop"] .qline__unit').textContent === "units", "flip-flop quote line stays a bare unit price");
   t.ok(!q.textContent.includes("Request a quote") && !/\$--/.test(q.textContent), "pilot quote has no placeholder");
   t.ok(!q.querySelector("#btnPdf").disabled && !q.querySelector("#btnSubmit").disabled, "a line at its minimum leaves PDF and submit enabled");
 }

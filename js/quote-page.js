@@ -45,6 +45,16 @@ window.HLQuotePage = (function () {
 
   /* ---------------- line pricing ---------------- */
 
+  // The quote line prints a bare amount when the piece is priced per unit, which
+  // is what every category other than pairs already showed. A different unit
+  // (pairs → pair) is written on the amount so it matches the quantity.
+  function quoteUnitPrice(product, price) {
+    if (typeof price !== "number") return P.formatUnit(price);
+    var unit = P.priceUnit(product);
+    var text = P.formatUnit(price);
+    return unit === "unit" ? text : text + " / " + unit;
+  }
+
   function lineData(item) {
     var p = prod(item.slug);
     if (!p) return null;
@@ -53,7 +63,7 @@ window.HLQuotePage = (function () {
       product: p,
       item: item,
       res: res,
-      unitPrice: res.belowMOQ ? "\u2014" : P.formatUnit(res.unitPrice),
+      unitPrice: res.belowMOQ ? "\u2014" : quoteUnitPrice(p, res.unitPrice),
       lineTotal: res.belowMOQ ? "\u2014" :
         (typeof res.total === "number" ? P.formatTotal(res.total) : "Request a quote")
     };
