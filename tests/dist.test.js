@@ -566,9 +566,37 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
       t.ok(prices.every((p) => text.includes(p)) && qtys.every((q) => text.includes(q)), slug + ": Verdant tiers " + qtys.join("/") + " at " + prices.join("/") + " are on the page");
     }
   });
-  t.ok(staticDom("/products/bags/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?") && staticDom("/products/bags/").window.document.body.textContent.includes("Custom Canvas Tote Bags for Hotels: Screen Print or Embroidery"), "bags category FAQs link the two tote guides");
+  t.ok(staticDom("/products/bags/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?") && staticDom("/products/bags/").window.document.body.textContent.includes("Custom Canvas Tote Bags for Hotels: Screen Printing"), "bags category FAQs link the two tote guides");
   t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("tiered at 200, 500, and 1,000") && !staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 250"), "tote buyer's guide: Atelier ladder is tiered at 200");
-  ["How Much Do Custom Hotel Tote Bags Cost?", "Custom Canvas Tote Bags for Hotels: Screen Print or Embroidery"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
+  ["How Much Do Custom Hotel Tote Bags Cost?", "Custom Canvas Tote Bags for Hotels: Screen Printing"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
+  {
+    // The facts-strip minimum is the guide's category, not the lowest companion.
+    const moqOf = (p) => (p.moq != null ? p.moq : p.tiers[0].qty);
+    GUIDES.forEach((slug) => {
+      const src = fs.readFileSync(path.join(ROOT, "content", "guides", slug + ".md"), "utf8");
+      const cat = (src.match(/^category:\s*(\S+)/m) || [])[1];
+      if (!cat) return;
+      const listed = (src.match(/^products:\s*(.+)$/m) || [])[1];
+      const pool = listed
+        ? listed.split(",").map((s) => PRODS.find((p) => p.slug === s.trim())).filter(Boolean)
+        : PRODS.filter((p) => p.category === cat);
+      const subject = pool.filter((p) => p.category === cat);
+      const use = subject.length ? subject : pool;
+      const moqs = use.map(moqOf);
+      const lo = Math.min(...moqs), hi = Math.max(...moqs);
+      const labels = [...new Set(use.map((p) => p.unitLabel))];
+      const unit = labels.length === 1 ? labels[0] : "units";
+      const want = (lo === hi ? lo.toLocaleString("en-US") : lo.toLocaleString("en-US") + "\u2013" + hi.toLocaleString("en-US")) + " " + unit;
+      const got = staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent;
+      t.ok(got === want, slug + ": facts minimum follows the category (" + got + ", want " + want + ")");
+    });
+    ["custom-hotel-slippers", "luxury-spa-resort-slippers-amenity-program", "eco-friendly-hotel-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "hotel-slipper-materials-compared"].forEach((slug) => {
+      t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "1,000 pairs", slug + ": slipper facts minimum is 1,000 pairs");
+    });
+    ["custom-hotel-tote-bags", "custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "turndown-spa-arrival-amenity-sets"].forEach((slug) => {
+      t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "200 units", slug + ": bag facts minimum is 200 units");
+    });
+  }
   const slippers = staticDom("/products/slippers/").window.document.body.textContent;
   t.ok(slippers.includes("Buying a Spa Slipper Program") && slippers.includes("Natural-Fiber Hotel Slippers"), "slippers category FAQs link the spa and natural-fiber guides");
   const slipGuide = staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent;

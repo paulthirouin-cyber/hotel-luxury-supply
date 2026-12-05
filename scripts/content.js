@@ -133,9 +133,14 @@ function gridClass(n) { return n === 5 ? " gcards--five" : n === 6 ? " gcards--s
 function factsHTML(prods, cat) {
   if (!prods || !prods.length) return "";
   const fmt = (n) => n.toLocaleString("en-US");
-  const moqs = prods.map((p) => (p.moq != null ? p.moq : p.tiers[0].qty));
+  const moqOf = (p) => (p.moq != null ? p.moq : p.tiers[0].qty);
+  // The minimum is the guide's own category. A companion from another
+  // category (a tray on a slipper guide) must not pull it down.
+  const subject = cat ? prods.filter((p) => p.category === cat.slug) : [];
+  const basis = subject.length ? subject : prods;
+  const moqs = basis.map(moqOf);
   const lo = Math.min(...moqs), hi = Math.max(...moqs);
-  const units = [...new Set(prods.map((p) => p.unitLabel))];
+  const units = [...new Set(basis.map((p) => p.unitLabel))];
   const unit = units.length === 1 ? units[0] : "units";
   const minimum = (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
   const METHODS = [[/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
