@@ -268,7 +268,7 @@ function compose(data, pageOf) {
       ["Customization", "Every piece is made in any custom color. The logo method listed for each piece is confirmed on your proof, with placement and scale."],
       ["Final pricing", "Confirmed after artwork, customization and production review. Shipping and any applicable duties are quoted separately with your quote."],
       ["Lead time", leadTime],
-      ["Packaging", "Pieces ship individually wrapped. Custom gift packaging is available and quoted with the pieces."]
+      ["Packaging", "Pieces ship individually wrapped."]
     ];
     const gw = (CW - 2 * 26) / 3;
     facts.forEach(([k, v], i) => {

@@ -52,7 +52,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Issued pieces ship individually wrapped; a simple branded paper band suits a locker pair of flip-flops better than a box. Retail pieces take custom gift packaging: a pouch for sunglasses (the Pilot includes a carry case), a hangtag on the tote, a card explaining the sand print. Cabana welcome sets, a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth, are assembled from individually wrapped pieces.
+Issued pieces ship individually wrapped; a simple branded paper band suits a locker pair of flip-flops better than a box. Cabana welcome sets, a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth, are assembled from individually wrapped pieces.
 
 ## Beyond the catalog
 

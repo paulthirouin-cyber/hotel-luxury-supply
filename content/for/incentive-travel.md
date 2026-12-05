@@ -63,7 +63,7 @@ For a short lead time, pieces that use the property's existing crest with no new
 
 ## Presentation
 
-Every piece arrives individually wrapped; custom gift packaging is available for the keepsake pieces and the Petite can be tissue-lined on request. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
+Every piece arrives individually wrapped. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
 
 ## Beyond the catalog
 
@@ -89,4 +89,4 @@ Brief 10 to 12 weeks before arrival. Production begins once you approve the proo
 
 ### Who assembles the room drops?
 
-Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site. Custom gift packaging and tissue-lined Petites are quoted alongside the goods.
+Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site. 

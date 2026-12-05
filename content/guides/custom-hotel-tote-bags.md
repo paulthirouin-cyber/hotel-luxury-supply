@@ -84,13 +84,13 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Embroidery digitized, placement and thread colors approved | Confirmed with the quote |
 | Production | Cutting, sewing, embroidery, quality review | typically 20 to 30 days; woven totes about 60 days |
-| Delivery | Individually wrapped, with custom gift packaging if specified | Transit quoted per destination |
+| Delivery | Individually wrapped | Transit quoted per destination |
 
 Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
 
 ## Packaging and presentation
 
-Totes ship individually wrapped. Custom gift packaging is available on every style and is where an amenity program earns its presentation: a tissue-lined box for a VIP arrival, a branded pouch for a retail sale, a printed card explaining the material. The Petite Mini Tote is itself the packaging in many arrival programs, holding smaller amenities from the accessories collection.
+Totes ship individually wrapped. The Petite Mini Tote is itself the packaging in many arrival programs, holding smaller amenities from the accessories collection.
 
 ## Retail versus amenity: two briefs, one bag
 

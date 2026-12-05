@@ -69,7 +69,7 @@ Vegan leather wipes clean, resists moisture (the Vanity box specifically), and h
 
 ## Packaging and presentation
 
-Pieces ship individually wrapped; custom gift packaging is available and is the usual choice for luggage tags and cable snaps given as arrival or VIP gifts. For in-room fixtures, packaging is typically minimal and the presentation is the room itself.
+Pieces ship individually wrapped. For in-room fixtures, packaging is typically minimal and the presentation is the room itself.
 
 ## Beyond the catalog
 
@@ -113,4 +113,4 @@ We match to your Pantone references and send a proof or physical sample for appr
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. Gift packaging is available and quoted with the pieces.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. 

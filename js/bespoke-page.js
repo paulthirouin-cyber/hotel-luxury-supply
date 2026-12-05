@@ -74,7 +74,7 @@ window.HLBespokePage = (function () {
     ["Color", "Match property colors, seasonal palettes, cabana stripes, Pantone references, or custom combinations.", "swatch-pool"],
     ["Logo Treatment", "Embroidery, debossing, laser etching, printed logos, molded details, all-over artwork, and more.", "swatch-navy"],
     ["Trim & Hardware", "Customize straps, closures, buckles, snaps, handles, edging, woven labels, and finish details.", "swatch-chrome"],
-    ["Packaging", "Add gift packaging, welcome presentation, retail hangtags, tissue, belly bands, or property-specific finishing.", "swatch-terra"],
+    ["Packaging", "Add welcome presentation, retail hangtags, tissue, belly bands, or property-specific finishing.", "swatch-terra"],
     ["Collections", "Build coordinated sets for poolside, spa, golf, beach club, suite, arrival, or retail moments.", "swatch-green"],
     ["Production Review", "Our team reviews artwork, material, quantity, timing, and feasibility before confirming production.", "swatch-stone"]
   ];

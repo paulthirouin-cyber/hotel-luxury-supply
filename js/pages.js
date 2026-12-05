@@ -128,7 +128,7 @@ window.HL_PAGES = (function () {
       "Your part: proof approval. Ours: production, quality review, and updates from your project lead.",
       "typically 20 to 30 days; woven totes about 60 days"],
     ["IV", "Deliver", "Arrive at the property",
-      "Goods are packed individually, with custom gift packaging where specified, and shipped to the destination named in your quote. Staged deliveries can be planned for large amenity programs.",
+      "Goods are packed individually and shipped to the destination named in your quote. Staged deliveries can be planned for large amenity programs.",
       "Your part: the delivery address and any receiving requirements. Ours: logistics coordination and confirmation.",
       "Transit quoted to your destination"]
   ];

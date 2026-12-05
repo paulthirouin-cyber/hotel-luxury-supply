@@ -66,7 +66,7 @@ Every bottle style starts at **200 units**, with quantity tiers at 200, 500, 1,0
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. Custom gift packaging is quoted alongside the bottles and does not usually change the production window, though it should be confirmed in the proof.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone. 
 
 ## Packaging and the suite presentation
 
@@ -118,4 +118,4 @@ Yes. Every style is produced in any custom color. Share Pantone references with 
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. Custom gift packaging is available and quoted alongside the bottles.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. 

@@ -66,7 +66,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Packaging and presentation
 
-Slippers ship individually wrapped, which is the standard turndown presentation. Custom gift packaging, a pouch or a band in the property's identity, is available and is the usual upgrade for VIP suites, spa retail, or a coordinated suite set with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
+Slippers ship individually wrapped, which is the standard turndown presentation. 
 
 ## Sustainability
 

@@ -74,7 +74,7 @@ window.HL_CATEGORIES = [
       { q: "What sizes and materials are the bottles?", a: "Each style is offered in 350ml or 500ml, made from vacuum-insulated stainless steel with triple-wall construction for hot and cold drinks." },
       { q: "How is the hotel logo applied to a bottle?", a: "Logos are laser-etched into the finish for a permanent, dishwasher-safe mark with no printed layer to wear away. Etch placement and scale are confirmed on the proof." },
       { q: "Can bottles be made in our property’s colors?", a: "Yes. Bottles are produced in any custom color, from matte neutrals to a signature accent shade, so the piece reads as part of the suite or spa rather than a generic giveaway." },
-      { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Custom gift packaging is available and quoted alongside the bottles." }
+      { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days." }
     ],
     metaTitle: "Custom Hotel Water Bottles with Logo | Hotel Luxury Supply",
     metaDescription: "Custom insulated water bottles for hotels, spas, and resorts, laser-etched with your logo. Triple-wall vacuum insulation, custom colors, quote-based.",
@@ -130,7 +130,7 @@ window.HL_CATEGORIES = [
       { q: "How is the logo applied to leather?", a: "Logos are debossed, pressed into the surface for a quiet, tactile mark that suits a suite. Blind deboss is standard; foil or tonal finishes can be explored through the Bespoke Design Studio." },
       { q: "Is the leather genuine or vegan?", a: "The catalog leather collection uses premium vegan leather with hand-finished edges, structured cores, and soft-touch or plush linings depending on the piece. Alternative materials can be quoted for bespoke projects." },
       { q: "Can we match a leather color to our interiors?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
-      { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Gift packaging is available and quoted with the pieces." }
+      { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days." }
     ],
     metaTitle: "Custom Leather Goods for Hotels & Suites | HL Supply",
     metaDescription: "Debossed leather valet trays, luggage tags, tissue box covers, and suite details for luxury hotels. Hand-finished vegan leather, custom colors, quote-based pricing.",

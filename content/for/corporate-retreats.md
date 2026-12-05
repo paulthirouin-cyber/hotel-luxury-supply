@@ -54,7 +54,7 @@ For a short lead time, pieces that use the property's existing crest (no new dig
 
 ## Presentation
 
-Kits are assembled from individually wrapped pieces; custom gift packaging is available for the keepsake and the mini tote. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
+Kits are assembled from individually wrapped pieces. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
 
 ## Beyond the catalog
 

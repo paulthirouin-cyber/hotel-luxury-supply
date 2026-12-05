@@ -69,7 +69,7 @@ A spa amenity pair is issued, worn for a day, and often taken home; it should be
 
 ## Sustainability
 
-The Essential is produced in premium high-density foam, which makes it the right base for a program that will be restocked season after season. Packaging is individual wrap with custom gift packaging available; a simple paper band often suits an amenity pair better than a box.
+The Essential is produced in premium high-density foam, which makes it the right base for a program that will be restocked season after season. A simple paper band often suits an amenity pair better than a box.
 
 ## Beyond the catalog
 
