@@ -1,6 +1,6 @@
 ---
 title: Natural-Fiber Hotel Slippers: What a Brief Should Prove
-metaTitle: Briefing a Natural-Fiber Slipper | Hotel Luxury Supply
+metaTitle: Natural-Fiber Hotel Slipper Brief | Hotel Luxury Supply
 description: How to brief a natural-fiber hotel slipper: which claims need evidence, and how it pairs with a hand-woven vegan leather tote. Per-piece prices.
 category: slippers
 products: verdant-eco-friendly-slipper, atelier-woven-tote, signature-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote, solace-sleeping-mask, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
