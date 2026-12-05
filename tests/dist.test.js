@@ -210,17 +210,19 @@ for (const c of CATS) {
     t.ok(!card.textContent.includes("Request a quote"), p.slug + ": priced card does not fall back to a quote");
   });
 }
-/* One decoration method named in customization. Two, or none, are not a clear method. */
+/* Embroidered, laser-etched, and debossed name the method. A printed leather
+   logo tag is "your logo tag." Screen print, embroidery on request, print,
+   molding, and anything else stay "your logo." */
 function logoSentenceFromData(p) {
+  const items = p.customization || [];
+  if (items.some((item) => /printed leather logo tag/i.test(String(item)))) return "Tier prices include your logo tag.";
   const methods = [];
   const add = (m) => { if (!methods.includes(m)) methods.push(m); };
-  for (const item of p.customization || []) {
+  for (const item of items) {
     const s = String(item);
     if (/embroidered logo/i.test(s)) add("embroidered");
     if (/laser-etched/i.test(s)) add("laser-etched");
     if (/debossed logo/i.test(s)) add("debossed");
-    if (/printed(?: [\w-]+)? logo/i.test(s)) add("printed");
-    if (/molded logo/i.test(s)) add("molded");
   }
   if (methods.length !== 1) return "Tier prices include your logo.";
   return "Tier prices include the " + methods[0] + " logo.";
@@ -251,10 +253,18 @@ for (const p of PRODS) {
     "clarity-lens-cloth": "Tier prices include the laser-etched logo.",
     "canopy-premium-umbrella": "Tier prices include the laser-etched logo.",
     "concierge-valet-tray": "Tier prices include the debossed logo.",
-    "essential-flip-flop": "Tier prices include the printed logo.",
+    "essential-flip-flop": "Tier prices include your logo.",
     "signature-flip-flop": "Tier prices include your logo.",
     "canvas-flip-flop": "Tier prices include your logo.",
-    "impression-sand-print-flip-flop": "Tier prices include the molded logo."
+    "impression-sand-print-flip-flop": "Tier prices include your logo.",
+    "signature-tote": "Tier prices include your logo.",
+    "nautical-striped-tote": "Tier prices include your logo.",
+    "sovereign-leather-strap-tote": "Tier prices include your logo.",
+    "pavilion-squared-tote": "Tier prices include your logo.",
+    "envoy-accent-tote": "Tier prices include your logo.",
+    "petite-mini-tote": "Tier prices include your logo.",
+    "nomad-drawstring-tote": "Tier prices include your logo.",
+    "atelier-woven-tote": "Tier prices include your logo tag."
   };
   Object.entries(pinned).forEach(([slug, sentence]) => t.ok(by[slug] === sentence, slug + ": decoration method from customization is " + sentence));
 }
@@ -430,12 +440,12 @@ function liveDom(url, opts) {
   t.ok(/HLQ-\d{4}-\d{4}/.test(doc.getElementById("hlQuoteDoc").textContent), "static: instant quote generated");
   click(win, doc.getElementById("qdocClose"));
   const fi = doc.getElementById("logoInput");
-  Object.defineProperty(fi, "files", { value: [new win.File(["<svg/>"], "crest.svg", { type: "image/svg+xml" })] });
+  Object.defineProperty(fi, "files", { value: [new win.File(["<svg/>"], "logo.svg", { type: "image/svg+xml" })] });
   fi.dispatchEvent(new win.Event("change", { bubbles: true }));
   const qsent = spyFormspree(win);
   click(win, doc.getElementById("btnSubmit"));
   await flush();
-  t.ok(qsent.length === 1 && qsent[0].url === "https://formspree.io/f/xoedgglz" && qsent[0].files.length === 1 && qsent[0].files[0].field === "logo" && qsent[0].files[0].name === "crest.svg", "static: quote uploads the real logo file to Formspree");
+  t.ok(qsent.length === 1 && qsent[0].url === "https://formspree.io/f/xoedgglz" && qsent[0].files.length === 1 && qsent[0].files[0].field === "logo" && qsent[0].files[0].name === "logo.svg", "static: quote uploads the real logo file to Formspree");
   t.ok(q.textContent.includes("Your selections have been sent to your project lead."), "static: submit to a project lead");
   t.ok(q.querySelector('a[href="/products/"]') && q.querySelector('a[href="/"]'), "static: success links are clean URLs");
 }
@@ -596,6 +606,10 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
     ["custom-hotel-tote-bags", "custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "turndown-spa-arrival-amenity-sets"].forEach((slug) => {
       t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "200 units", slug + ": bag facts minimum is 200 units");
     });
+    const canvasLogo = staticDom("/guides/embroidered-canvas-totes-for-hotels/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
+    t.ok(canvasLogo === "Screen print · Embroidery on request", "canvas guide facts: " + canvasLogo);
+    const bagLogo = staticDom("/guides/custom-hotel-tote-bags/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
+    t.ok(bagLogo.includes("Screen print") && bagLogo.includes("Embroidery on request") && bagLogo.includes("Printed leather logo tag"), "tote guide facts name the tag: " + bagLogo);
   }
   const slippers = staticDom("/products/slippers/").window.document.body.textContent;
   t.ok(slippers.includes("Buying a Spa Slipper Program") && slippers.includes("Natural-Fiber Hotel Slippers"), "slippers category FAQs link the spa and natural-fiber guides");
@@ -1613,6 +1627,108 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     if (hits.length) found.push(path.relative(DIST, file) + ": " + hits.slice(0, 2).join(" || "));
   });
   t.ok(found.length === 0, "dist has no bare woven leather claim outside URLs and slugs" + (found.length ? ": " + found.slice(0, 8).join(" | ") : ""));
+}
+
+/* ---------- tote logo method, and the banned mark-word ---------- */
+{
+  const bannedMark = /crest/i;
+  const markHits = [];
+  function noteMark(rel, text) {
+    if (!bannedMark.test(text)) return;
+    const at = [];
+    text.split("\n").forEach((line, i) => { if (bannedMark.test(line)) at.push(String(i + 1)); });
+    markHits.push(rel + (at.length ? ":" + at.slice(0, 6).join(",") : ""));
+  }
+  function walkMark(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkMark(p, acc);
+      else acc.push(p);
+    }
+    return acc;
+  }
+  const textExt = new Set([".html", ".htm", ".js", ".mjs", ".css", ".txt", ".xml", ".json", ".svg", ".md", ".webmanifest"]);
+  for (const file of walkMark(DIST, [])) {
+    const rel = "dist/" + path.relative(DIST, file);
+    const ext = path.extname(file).toLowerCase();
+    if (ext === ".pdf") {
+      try { noteMark(rel, pdfPlainText(fs.readFileSync(file))); }
+      catch (e) { markHits.push(rel + " (pdf text unreadable: " + e.message + ")"); }
+    } else if (textExt.has(ext) || path.basename(file).startsWith("_")) {
+      const buf = fs.readFileSync(file);
+      if (!buf.includes(0)) noteMark(rel, buf.toString("utf8"));
+    }
+  }
+  for (const dir of ["content", "data", "js"]) {
+    for (const file of walkMark(path.join(ROOT, dir), [])) {
+      const ext = path.extname(file).toLowerCase();
+      if (!textExt.has(ext)) continue;
+      noteMark(path.relative(ROOT, file), fs.readFileSync(file, "utf8"));
+    }
+  }
+  t.ok(markHits.length === 0, "built pages, llms, PDF, and copy sources have no banned mark-word" + (markHits.length ? ": " + markHits.slice(0, 8).join("; ") : ""));
+
+  const bags = PRODS.filter((p) => p.category === "bags");
+  const atelier = bags.find((p) => p.slug === "atelier-woven-tote");
+  const canvas = bags.filter((p) => p.slug !== "atelier-woven-tote");
+  t.ok(atelier && atelier.customization.indexOf("Printed leather logo tag") !== -1 && logoSentenceFromData(atelier) === "Tier prices include your logo tag.", "atelier ladder line is exactly Tier prices include your logo tag.");
+  canvas.forEach((p) => {
+    t.ok(p.customization.indexOf("Screen-printed logo") !== -1 && p.customization.indexOf("Embroidery on request") !== -1 && !p.customization.some((s) => /embroidered logo/i.test(s)), p.slug + ": screen-printed by default, embroidery on request, not priced");
+    t.ok(logoSentenceFromData(p) === "Tier prices include your logo.", p.slug + ": ladder line is Tier prices include your logo.");
+    t.ok(!/embroid/i.test(p.description), p.slug + ": description does not call the logo embroidered");
+  });
+  t.ok(!/embroid/i.test(atelier.description), "atelier description does not call the logo embroidered");
+
+  function stripRequest(text) {
+    return text
+      .replace(/embroidery is available on request/gi, "")
+      .replace(/embroidery on request/gi, "")
+      .replace(/when embroidery is requested/gi, "")
+      .replace(/canvas totes may be embroidered on request/gi, "")
+      .replace(/canvas totes on request/gi, "")
+      .replace(/embroidered on request/gi, "");
+  }
+  const defaultClaim = /embroidered logo|embroidered mark|includes the embroidered|finished with an embroidered|embroidery is the standard finish|every (?:bag|style|tote)[^\n.]{0,50}embroider|totes and hats are embroidered|uses embroidery on bags/i;
+  const totePages = bags.map((p) => "/products/bags/" + p.slug + "/").concat([
+    "/products/bags/",
+    "/guides/custom-hotel-tote-bags/",
+    "/guides/canvas-vs-woven-leather-tote/",
+    "/guides/hotel-tote-styles-compared/"
+  ]);
+  totePages.forEach((url) => {
+    const html = fs.readFileSync(distFile(url), "utf8");
+    t.ok(!defaultClaim.test(stripRequest(html)), url + " does not say a tote logo is embroidered by default or priced as embroidery");
+  });
+  ["/products/", "/collections/poolside/", "/collections/beach-club/", "/collections/spa-suite/", "/collections/golf-club/", "/collections/sports-wellness/"].forEach((url) => {
+    const doc = staticDom(url).window.document;
+    doc.querySelectorAll(".pcard[data-product]").forEach((card) => {
+      const slug = card.getAttribute("data-product");
+      if (!bags.some((p) => p.slug === slug)) return;
+      t.ok(!defaultClaim.test(stripRequest(card.textContent)), url + " card " + slug + " does not say the tote logo is embroidered by default");
+    });
+  });
+  const methodsHtml = fs.readFileSync(distFile("/guides/embroidery-vs-deboss-vs-laser-etching/"), "utf8");
+  t.ok(/screen-printed logo on canvas totes/i.test(methodsHtml) && /printed leather logo tag on the Atelier/i.test(methodsHtml), "methods guide names screen print and the printed leather tag");
+  t.ok(!/uses embroidery on bags/i.test(methodsHtml) && !/cotton canvas of/i.test(methodsHtml), "methods guide does not treat canvas totes as embroidered by default");
+  const pdfText = pdfPlainText(fs.readFileSync(path.join(DIST, "downloads", "hotel-luxury-supply-catalog.pdf")));
+  t.ok(pdfText.includes("Printed leather logo tag") && pdfText.includes("Screen-printed logo") && pdfText.includes("Canvas totes may be embroidered on request."), "catalog PDF names the screen print, the on-request embroidery, and the printed leather tag");
+  t.ok(!/includes the embroidered logo|embroidery is the standard finish|Textiles: totes, hats/i.test(pdfText), "catalog PDF does not price embroidery or call it the tote standard");
+  bags.forEach((p) => t.ok(!/embroid/i.test(p.description) || /on request/i.test(p.description), p.slug + " PDF source description does not embroider the logo by default"));
+  const llms = readDist("llms.txt");
+  t.ok(llms.includes("Screen-printed logo") && llms.includes("Printed leather logo tag") && llms.includes("Embroidery on request"), "llms.txt follows the tote customization fields");
+  bags.forEach((p) => {
+    const line = llms.split("\n").find((l) => l.includes("/products/bags/" + p.slug + "/"));
+    t.ok(line && !/embroidered logo/i.test(line), "llms.txt " + p.slug + " does not list an embroidered logo");
+  });
+  const fullName = "llms-full.txt";
+  if (fs.existsSync(path.join(DIST, fullName))) {
+    const full = readDist(fullName);
+    t.ok(!bannedMark.test(full), "llms-full.txt has no banned mark-word");
+    bags.forEach((p) => {
+      const line = full.split("\n").find((l) => l.includes("/products/bags/" + p.slug + "/"));
+      if (line) t.ok(!/embroidered logo/i.test(line), "llms-full.txt " + p.slug + " does not list an embroidered logo");
+    });
+  }
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

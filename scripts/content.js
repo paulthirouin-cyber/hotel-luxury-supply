@@ -143,9 +143,12 @@ function factsHTML(prods, cat) {
   const units = [...new Set(basis.map((p) => p.unitLabel))];
   const unit = units.length === 1 ? units[0] : "units";
   const minimum = (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
-  const METHODS = [[/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
+  const METHODS = [[/embroidery on request/i, "Embroidery on request"], [/printed leather logo tag/i, "Printed leather logo tag"], [/screen-print/i, "Screen print"], [/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
   const methods = [];
-  prods.forEach((p) => p.customization.forEach((c) => METHODS.forEach(([re, name]) => { if (re.test(c) && !methods.includes(name)) methods.push(name); })));
+  basis.forEach((p) => (p.customization || []).forEach((c) => {
+    const hit = METHODS.find(([re]) => re.test(c));
+    if (hit && !methods.includes(hit[1])) methods.push(hit[1]);
+  }));
   const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
   const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
   const leadValues = new Set(prods.map((p) => {

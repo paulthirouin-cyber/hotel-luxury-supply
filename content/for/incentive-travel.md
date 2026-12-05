@@ -27,14 +27,14 @@ Arrival night sets the tone. A kit that works usually holds four things: the car
 
 - **The carrier:** [The Signature Solid Tote](product:signature-tote) in the property's colors for a beach or resort program, or [The Petite Mini Tote](product:petite-mini-tote) where the group travels light.
 - **To wear:** [The Regent Classic Cap](product:regent-classic-cap) for a polished group, [The Heritage Dad Hat](product:heritage-dad-hat) for a relaxed one.
-- **For the room:** [The Concierge Valet Tray](product:concierge-valet-tray) debossed with the property crest, the piece that stays on the nightstand all week and goes home in the suitcase.
+- **For the room:** [The Concierge Valet Tray](product:concierge-valet-tray) debossed with the property's name, the piece that stays on the nightstand all week and goes home in the suitcase.
 - **For the flight:** [The Solace Sleeping Mask](product:solace-sleeping-mask) and [The Clarity Lens Cloth](product:clarity-lens-cloth), the two pieces that are used before the group has left the airport.
 
 ## Nightly room drops
 
 A four-night program typically runs three drops after the welcome kit, each in a Petite:
 
-1. **Night two:** [The Wayfarer Luggage Tag](product:wayfarer-luggage-tag), debossed with the property crest, with a card naming the next day's excursion.
+1. **Night two:** [The Wayfarer Luggage Tag](product:wayfarer-luggage-tag), debossed with the property's name, with a card naming the next day's excursion.
 2. **Night three:** [The Lumière Bottle](product:lumiere-bottle), slim with an accent wrist strap, for the day on the water or the course.
 3. **Night four:** [The Link Leather Cable Snap](product:link-cable-snap) for the desk after the trip, the piece that outlasts the program.
 
@@ -42,7 +42,7 @@ For a wellness-led program, [The Zenith Yoga Mat](product:zenith-yoga-mat) at a 
 
 ## Co-branding: the property first, the program second
 
-Two marks on one object need a hierarchy, and incentive programs usually have three parties who want to be seen: the host property, the sponsoring company, and sometimes the agency. The pattern that works: the property's crest in its standard position (front of the cap, front of the tote, debossed on the leather, etched on the bottle) and the program's mark small and secondary, on the side of the cap, inside the tote, or as a second line beneath the etch. The agency and the trip name belong on the printed card inside the Petite, not on the goods. Every piece is produced in any custom color, so the program's color can be carried by the kit while the logos stay restrained; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how embroidery, deboss, and etching each handle a second mark.
+Two marks on one object need a hierarchy, and incentive programs usually have three parties who want to be seen: the host property, the sponsoring company, and sometimes the agency. The pattern that works: the property's name in its standard position (front of the cap, front of the tote, debossed on the leather, etched on the bottle) and the program's mark small and secondary, on the side of the cap, inside the tote, or as a second line beneath the etch. The agency and the trip name belong on the printed card inside the Petite, not on the goods. Every piece is produced in any custom color, so the program's color can be carried by the kit while the logos stay restrained; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how embroidery, deboss, and etching each handle a second mark.
 
 ## Quantities and tiers
 
@@ -59,7 +59,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Delivery and staging | Individually wrapped pieces delivered to the property; drops assembled on site by the DMC or the concierge | 1–2 weeks |
 
-For a short lead time, pieces that use the property's existing crest with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.
+For a short lead time, pieces that use the property's existing mark with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.
 
 ## Presentation
 
@@ -81,11 +81,11 @@ The Petite Mini Tote: it holds a night's gift, stands on a bed or desk, and is u
 
 ### Can the kit carry the property's, the sponsor's, and the agency's logos?
 
-The property's crest takes the standard position and the sponsor's mark sits small and secondary; the agency and the trip name go on the printed card inside the Petite, not on the goods.
+The property's name takes the standard position and the sponsor's mark sits small and secondary; the agency and the trip name go on the printed card inside the Petite, not on the goods.
 
 ### How far ahead should an incentive program brief its gifts?
 
-Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing crest proof fastest.
+Brief 10 to 12 weeks before arrival. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Pieces using the property's existing mark proof fastest.
 
 ### Who assembles the room drops?
 

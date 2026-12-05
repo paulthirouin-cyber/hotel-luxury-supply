@@ -51,7 +51,7 @@ Many properties run two textures: a Cloud or Linear in the suite and a Lattice i
 Logos are embroidered on the vamp, the upper that faces the guest when the slipper is on the floor. Because the fabric is textured, embroidery decisions matter more than on a cap:
 
 1. **Tone-on-tone is the luxury default.** Thread one shade off the slipper color reads as a woven detail rather than a label. Properties that want the logo to be seen in photographs choose a contrast thread instead.
-2. **Simplify the mark.** Terry and waffle textures soften fine detail; a wordmark or a simple crest embroiders more cleanly than a detailed emblem. The mockup shows the result on the actual texture.
+2. **Simplify the mark.** Terry and waffle textures soften fine detail; a wordmark or a simple mark embroiders more cleanly than a detailed emblem. The mockup shows the result on the actual texture.
 3. **Supply vector artwork** for clean digitizing, and share Pantone references for both the slipper color and the thread.
 
 ## Color
@@ -87,7 +87,7 @@ If the program is property-wide, give a project lead the key count, occupancy, a
 ## Common mistakes, and how to avoid them
 
 - **Choosing by catalog photo rather than climate.** Terry in a tropical suite is warm; waffle weave in a mountain spa is thin. Match texture to the setting and run two textures if the property has both.
-- **A detailed crest on a textured vamp.** Terry and waffle soften fine lines. A wordmark or a simplified crest embroiders cleanly; the mockup shows the difference.
+- **A detailed mark on a textured vamp.** Terry and waffle soften fine lines. A wordmark or a simplified mark embroiders cleanly; the mockup shows the difference.
 - **Ordering a season at once with nowhere to store it.** Staged deliveries exist for this. Order at the right tier and schedule shipments to the restocking rhythm.
 - **Ignoring sizes.** A single mid size leaves a share of guests without a fitting pair. Share the expected mix; amenity programs usually need fewer sizes than retail, but more than one.
 - **Forgetting the sole.** Stone and tile floors need an anti-slip sole; it is a safety specification, not a comfort one. Confirm it on the proof.
