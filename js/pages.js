@@ -784,13 +784,17 @@ window.HL_PAGES = (function () {
     if (!mount) return;
     var view = document.getElementById("viewPage");
     if (view && view.hasAttribute("data-prerendered")) { view.removeAttribute("data-prerendered"); return; }
+    var journal = window.HL_JOURNAL && window.HL_JOURNAL.JOURNAL;
+    var isJournal = seg[0] === "journal";
     var isGlossary = seg[0] === "glossary";
-    var label = isGlossary ? "Glossary" : (seg[0] === "for" ? "Programs" : seg[0] === "work" ? "Work" : "Guides");
+    var label = isJournal ? (journal ? journal.name : "Journal") : isGlossary ? "Glossary" : (seg[0] === "for" ? "Programs" : seg[0] === "work" ? "Work" : "Guides");
+    var heading = isJournal ? (journal ? journal.name : "Journal") : isGlossary ? "Hospitality customization glossary" : (seg[0] === "for" ? "Custom goods by property and event" : "Buying guides");
+    var lede = isJournal
+      ? ((journal ? journal.subtitle + ". " : "") + "Open the published site to read the notes, or continue to the catalog.")
+      : "This content is generated for the published site. Open the preview deployment to read it, or continue to the catalog.";
     mount.innerHTML =
       crumbs(label) +
-      hero("Hotel Luxury Supply / " + label,
-        isGlossary ? "Hospitality customization glossary" : (seg[0] === "for" ? "Custom goods by property and event" : "Buying guides"),
-        "This content is generated for the published site. Open the preview deployment to read it, or continue to the catalog.") +
+      hero("Hotel Luxury Supply / " + label, heading, lede) +
       '<div class="btn-row"><a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a><a class="btn" href="' + U("#/contact") + '">Talk to a project lead</a></div>';
     mount.setAttribute("data-page", seg.join("/"));
   }

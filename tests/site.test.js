@@ -111,6 +111,7 @@ function auditDoc(doc, ctx) {
       if (PAGE_SLUGS.includes(seg[0]) && seg.length === 1) return;
       if (seg[0] === "glossary" && seg.length === 1) return;
       if (seg[0] === "collections") { if (seg[1] && !colSlugs.has(seg[1])) t.ok(false, ctx + " unknown collection: " + href); return; }
+      if (seg[0] === "journal") return;
       if (seg[0] === "guides" || seg[0] === "for" || seg[0] === "work") {
         if (seg[1] && !exists("content/" + seg[0] + "/" + seg[1] + ".md")) t.ok(false, ctx + " missing content file: " + href);
         return;

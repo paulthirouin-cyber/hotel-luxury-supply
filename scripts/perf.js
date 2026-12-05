@@ -115,7 +115,7 @@ function imageDims(doc, distDir) {
 
 // The largest above-the-fold image must not be lazy-loaded (LCP).
 function eagerHero(doc) {
-  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img");
+  const hero = doc.querySelector(".hero__img, .page-hero img, .pd__ph img, .bhero__ph img, .journal-hero img");
   if (!hero) return;
   hero.removeAttribute("loading");
   hero.setAttribute("fetchpriority", "high");
@@ -165,7 +165,8 @@ function responsiveImages(doc, distDir) {
       const mid = "/assets/catalog/" + p[1] + "-720.webp";
       img.setAttribute("srcset", small + " 480w, " + (fs.existsSync(path.join(distDir, mid)) ? mid + " 720w, " : "") + src + " " + w + "w");
       const main = img.closest(".pd__ph");
-      img.setAttribute("sizes", main ? "(max-width: 900px) 200vw, 130vw" : "(max-width: 600px) 90vw, 400px"); // product hero: the column is ~1/3 of the viewport, but the hover loupe shows it at 1.9x, so ask for roughly twice the slot and the browser takes the full-size file
+      const journalHero = img.closest(".journal-hero");
+      img.setAttribute("sizes", main ? "(max-width: 900px) 200vw, 130vw" : journalHero ? "(max-width: 900px) 100vw, 820px" : "(max-width: 600px) 90vw, 400px"); // product hero: the column is ~1/3 of the viewport, but the hover loupe shows it at 1.9x, so ask for roughly twice the slot and the browser takes the full-size file
     }
   });
 }
