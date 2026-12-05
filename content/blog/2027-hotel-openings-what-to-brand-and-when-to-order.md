@@ -37,7 +37,7 @@ Most opening collections land in five groups: the vegan leather suite set, slipp
 Here is what those groups cost per piece at the opening tiers on our live product pages:
 
 - **[The Signature Solid Tote](/products/bags/signature-tote/)**, the canvas house tote: $14.99 at 200, $11.99 at 500, $9.99 at 1,000, $8.20 at 2,500, $7.50 at 5,000. The price includes your logo. Canvas totes usually carry a screen-printed logo; embroidery is available on request.
-- **[The Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/)**, the boutique piece: $69.99 at 200, $60.99 at 500, $58.99 at 1,000. The price includes your logo tag. The Atelier carries your logo on a printed leather tag. Runs above 1,000 are quoted on request.
+- **[The Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/)**, the boutique piece: $69.99 at 200, $60.99 at 500, $58.99 at 1,000. The price includes your hotel's name, screen printed on a patch on the bag. Debossing into the patch is available on request. Runs above 1,000 are quoted on request.
 - **[The Cloud Fleece Slipper](/products/slippers/cloud-fleece-slipper/)**: $2.65 a pair at 1,000 pairs, $2.15 at 2,500, $1.95 at 5,000.
 - **[The Marquis Bottle](/products/bottles/marquis-bottle/)**, triple-wall vacuum-insulated stainless steel: $17.99 at 200, $15.49 at 500, $14.25 at 1,000, $12.99 at 2,500.
 - **[The Concierge Valet Tray](/products/leather-goods/concierge-valet-tray/)** in vegan leather: $14.50 at 100, $13.25 at 250, $12.25 at 500, $11.25 at 1,000.

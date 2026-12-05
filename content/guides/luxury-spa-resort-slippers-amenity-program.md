@@ -18,7 +18,7 @@ answer: Buying a spa slipper program means choosing a closed-toe style and a qua
 | Slipper styles | Four closed-toe styles: terry fleece, waffle weave, ribbed knit, natural fiber |
 | Published slipper prices | $2.65 to $3.10 a pair at 1,000 pairs, including the embroidered logo; $1.95 to $2.40 a pair at 5,000+ pairs |
 | Pieces that pair with them | Bags, sleep mask, yoga mat, bottles, lens cloth, leather suite pieces, flip-flops |
-| Logo methods | Embroidery on slippers and the mask; screen printing on canvas totes (tier prices include your logo; embroidery is available on request); the Atelier is finished in your color with a printed leather logo tag (tier prices include your logo tag); laser etching on bottles and the mat; debossing on leather pieces |
+| Logo methods | Embroidery on slippers and the mask; screen printing on canvas totes (tier prices include your logo; embroidery is available on request); the Atelier carries your brand on a screen-printed patch, with debossing on request (tier prices include your branded patch); laser etching on bottles and the mat; debossing on leather pieces |
 | Colors | Any custom color, matched across materials on one proof |
 | Lead time | Typically 20 to 30 days after proof approval; about 60 days for the woven Atelier tote |
 
@@ -91,7 +91,7 @@ The bag is where a spa program pays for itself in visibility. The slipper is wor
 | [The Signature Solid Tote](product:signature-tote) | 100% cotton canvas, 16″ W × 14″ H | $14.99 / $11.99 / $9.99 / $8.20 / $7.50 at 200 / 500 / 1,000 / 2,500 / 5,000 | The full-size bag for a spa day, a resort stay or spa retail | Typically 20 to 30 days |
 | [The Atelier](product:atelier-woven-tote) | Hand-woven vegan leather, 20″ W × 13″ H | $69.99 / $60.99 / $58.99 at 200 / 500 / 1,000; above 1,000, quoted on request | Spa boutique window, VIP gift, the most considered piece | About 60 days |
 
-Each published bag price is per unit. On canvas totes, the published tier price includes your logo. Screen printing is the usual method; embroidery is available on request and is never priced. The Atelier carries your logo on a printed leather tag, and its published tier price includes your logo tag. A quantity that falls between two published tiers is priced at the lower of those two tiers: 350 Ateliers, for example, are $69.99 each. For the Nomad, the Petite and the Signature, the 5,000-unit price applies at 5,000 units and above. For the Atelier, quantities above 1,000 units are quoted on request, the same rule as the Sovereign Leather Strap Tote.
+Each published bag price is per unit. On canvas totes, the published tier price includes your logo. Screen printing is the usual method; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request, and its published tier price includes your logo. A quantity that falls between two published tiers is priced at the lower of those two tiers: 350 Ateliers, for example, are $69.99 each. For the Nomad, the Petite and the Signature, the 5,000-unit price applies at 5,000 units and above. For the Atelier, quantities above 1,000 units are quoted on request, the same rule as the Sovereign Leather Strap Tote.
 
 A simple rule of thumb: the Nomad for the guest who is given their slippers, the Petite for the guest who is given a set, the Signature for the guest who is given a bag, and the Atelier, a hand-woven vegan leather tote, for the guest the property most wants to remember it. Compare every style in our [tote styles guide](guide:hotel-tote-styles-compared), or see the [canvas and hand-woven vegan leather totes compared](guide:canvas-vs-woven-leather-tote).
 
@@ -133,10 +133,10 @@ A project lead shows the tiers for each piece side by side before anything is co
 The [spa and wellness program page](for:spa-wellness) covers the one-palette, tone-on-tone approach for a commercial program. When you specify the set, three decisions keep the slipper and its companions together:
 
 - Share Pantone references for the base color and the thread. Every piece is produced in any custom color, and the proof shows the color on each material. Expect very slight variation between materials and dye lots.
-- Let the material decide the method: embroidery on slippers and the mask; screen printing on canvas totes; a printed leather logo tag on the Atelier; laser etching on bottles and the yoga mat; debossing on leather suite pieces. Our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains why.
+- Let the material decide the method: embroidery on slippers and the mask; screen printing on canvas totes; the Atelier carries your brand on a screen-printed patch, with debossing on request; laser etching on bottles and the yoga mat; debossing on leather suite pieces. Our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains why.
 - Keep the slipper’s thread quiet. Tone-on-tone embroidery is the usual choice for a spa. Terry and waffle soften fine lines, so a wordmark or simplified mark stitches more cleanly than a detailed emblem. Supply vector artwork.
 
-A mockup and a proof come before anything is produced, for every piece in the set. Published tier prices include the logo as each live product page states it: embroidery, screen printing on canvas totes, your logo tag on the Atelier, laser etching, debossing or, on the Essential Flip Flop, a printed footbed mark.
+A mockup and a proof come before anything is produced, for every piece in the set. Published tier prices include the logo as each live product page states it: embroidery, screen printing on canvas totes, your logo on the Atelier, laser etching, debossing or, on the Essential Flip Flop, a printed footbed mark.
 
 ## How long does the order take?
 

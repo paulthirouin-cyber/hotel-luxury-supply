@@ -45,7 +45,7 @@ Build a short ladder of three or four bags at clearly different prices, all in o
 
 The canvas styles continue to 2,500 and 5,000 tiers. The Atelier stops at 1,000, and larger Atelier runs are quoted on request. A quantity between tiers takes the lower tier's price, so $19.99 per piece at the 200 tier is the price that applies at 300.
 
-Our pick for the hero is the Nautical, because its body and stripe can repeat the umbrellas and cabanas exactly. A guest who sat under that stripe all week is the likeliest buyer of the bag that matches it. The Petite is the add-on, the second bag bought for a friend or a child. The Atelier carries your brand on a printed leather tag and gives the shop one piece at a different level entirely. You can see every style side by side on our [hotel tote bags page](/products/bags/).
+Our pick for the hero is the Nautical, because its body and stripe can repeat the umbrellas and cabanas exactly. A guest who sat under that stripe all week is the likeliest buyer of the bag that matches it. The Petite is the add-on, the second bag bought for a friend or a child. The Atelier has your brand screen printed on a patch on the bag and gives the shop one piece at a different level entirely. You can see every style side by side on our [hotel tote bags page](/products/bags/).
 
 Set retail prices from your own margin targets. We only publish what a piece costs you.
 

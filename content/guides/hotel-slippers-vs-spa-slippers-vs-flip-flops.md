@@ -104,7 +104,7 @@ This is the part most programs leave out. A guest walks from the suite to the sp
 2. **Spa lounge to pool or shower.** Change to the Essential Flip Flop at the spa door or the locker. The slipper stays behind or goes in a bag.
 3. **Pool back to the suite.** The guest is carrying a wet swimsuit, a towel and perhaps the slippers. This is where a bag does the work.
 
-The bag is the piece that holds the program together. The [Nomad Drawstring Tote](product:nomad-drawstring-tote) (soft breathable canvas, 14″ W × 17″ H, from $13.99 at 200 units) carries shoes, a towel or wet swimwear, and it travels on as a shoe bag in the guest's own luggage. The [Nautical Striped Tote](product:nautical-striped-tote) (sturdy cotton canvas with contrast stripes, 15″ W × 18″ H, from $19.99) repeats the stripe of the umbrellas and cabana curtains, so the bag on the lounger reads as part of the deck. The [Signature Solid Tote](product:signature-tote) (100% cotton canvas, 16″ W × 14″ H, from $14.99) is the plain bag folded on the bed at arrival that goes to the pool in the afternoon. All three come in your color, and the published price includes your logo. Screen printing is the usual method; embroidery is available on request and is never priced. They start at 200 units and typically take 20 to 30 days. You can see every style in [our custom hotel tote bags](category:bags).
+The bag is the piece that holds the program together. The [Nomad Drawstring Tote](product:nomad-drawstring-tote) (soft breathable canvas, 14″ W × 17″ H, from $13.99 at 200 units) carries shoes, a towel or wet swimwear, and it travels on as a shoe bag in the guest's own luggage. The [Nautical Striped Tote](product:nautical-striped-tote) (sturdy cotton canvas with contrast stripes, 15″ W × 18″ H, from $19.99) repeats the stripe of the umbrellas and cabana curtains, so the bag on the lounger reads as part of the deck. The [Signature Solid Tote](product:signature-tote) (100% cotton canvas, 16″ W × 14″ H, from $14.99) is the plain bag folded on the bed at arrival that goes to the pool in the afternoon. All three come in your color, and the published price includes your logo. Screen printing is the usual method; embroidery is available on request. They start at 200 units and typically take 20 to 30 days. You can see every style in [our custom hotel tote bags](category:bags).
 
 ## How do you keep slippers, flip-flops and bags in one palette?
 
@@ -118,7 +118,7 @@ Brief them together. Every slipper, flip-flop and bag in the catalog is produced
 | Canvas flip-flop | All-over custom print on the footbed |
 | Impression flip-flop | Molded into the outsole in reverse |
 | Canvas totes, including the Sovereign | Your logo, included in the published tier prices; embroidery on request |
-| Atelier | Printed leather logo tag; the published price includes your logo tag |
+| Atelier | Screen-printed logo on a patch; the published price includes your logo |
 
 Our collections show how this works in practice. The [Spa Suite Collection](collection:spa-suite) gathers the four slippers with the Solace sleeping mask, the Vanity bathroom box, the Hideaway tissue box cover and the Marquis insulated steel bottle. The [Beach Club Collection](collection:beach-club) pairs the Canvas and Impression flip-flops with the Nomad and Petite totes and the Summit trucker hat. The [Poolside Collection](collection:poolside) adds the Essential flip-flop to the Signature and Nautical totes. Quoting the zones as one project keeps colors, marks and delivery dates aligned. The catalog is a starting point, not a limit.
 
@@ -166,7 +166,7 @@ The Essential Flip Flop: high-density foam and a discreet printed mark on the fo
 
 ### Can slippers, flip-flops and totes be made in the same color?
 
-Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the published price includes your logo; screen printing is the usual method, and embroidery is available on request and is never priced. The Atelier carries your logo on a printed leather tag, and its published price includes your logo tag. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
+Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the published price includes your logo; screen printing is the usual method, and embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request, and its published price includes your logo. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
 
 ### What are the minimums for each piece?
 

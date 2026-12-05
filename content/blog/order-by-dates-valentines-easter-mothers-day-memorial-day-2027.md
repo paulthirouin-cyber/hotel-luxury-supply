@@ -54,7 +54,7 @@ Lead with a bag, then add one piece that fits the day. These are suggestions, no
 
 **Valentine's Day.** A couples' turndown touch for the Friday and Saturday stays: a [Solace sleep mask](/products/accessories/solace-sleeping-mask/), embroidered and from $12.95 per piece at the 250 tier, with a Petite Mini Tote to carry it. At this point only the 20-to-30-day pieces can still make February 14.
 
-**Easter.** Easter Sunday closes the 2027 spring break window, which [Springbreak.com](https://springbreak.com/topics/dates.html) puts at March 6 to 28. A canvas tote for the pool or the beach is the safe buy. The [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/), which carries your brand on a printed leather tag, is still possible for an Easter boutique window if its proof is approved by January 27.
+**Easter.** Easter Sunday closes the 2027 spring break window, which [Springbreak.com](https://springbreak.com/topics/dates.html) puts at March 6 to 28. A canvas tote for the pool or the beach is the safe buy. The [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/), which has your brand screen printed on a patch on the bag, is still possible for an Easter boutique window if its proof is approved by January 27.
 
 **Mother's Day.** A gift with Mother's Day brunch, or a boutique piece. The [Petite Mini Tote](/products/bags/petite-mini-tote/), from $17.99 per piece at the 200 tier, is the right size for a small gift and something a guest carries afterward.
 

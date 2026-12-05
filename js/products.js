@@ -142,10 +142,10 @@
       type: "Woven Vegan Leather Tote",
       material: "Hand-woven vegan leather",
       dimensions: "20\u2033 W \u00d7 13\u2033 H",
-      description: "The Atelier is hand-woven vegan leather at twenty inches wide, the widest bag in the collection and the one with the most presence. In a deep property color with your hotel’s name on a printed leather tag it holds its own in a boutique window and makes the most considered VIP gift.",
-      customization: ["Any custom color", "Printed leather logo tag"],
+      description: "The Atelier is hand-woven vegan leather at twenty inches wide, the widest bag in the collection and the one with the most presence. Your brand is screen-printed on a branded patch; debossing into the patch is available on request. In a deep property color it holds its own in a boutique window and makes the most considered VIP gift.",
+      customization: ["Any custom color", "Screen-printed branded patch", "Debossing on request"],
       features: ["Vegan leather", "Hand-crafted weave"],
-      alt: "The Atelier Hand-Woven Vegan Leather Tote \u2014 woven vegan leather tote for luxury hotels and resorts, shown in a custom color",
+      alt: "The Atelier Hand-Woven Vegan Leather Tote \u2014 hand-woven vegan leather tote with a logo patch, for luxury hotels and resorts, shown in a custom color",
       tint: "tint-sand" }),
 
     make({ ref: "B-001",
