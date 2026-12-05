@@ -38,10 +38,20 @@ const t = harness("BLOG SUITE");
     "woven-beach-totes-for-summer-2027-search-interest",
     "ski-mountain-resort-boutiques-totes-and-hats",
     "micro-trips-and-calm-stays-hilton-2027-trends",
-    "eco-friendly-tote-claims-what-suppliers-must-prove"
+    "eco-friendly-tote-claims-what-suppliers-must-prove",
+    "golf-participation-record-2026-pro-shop-stock",
+    "boat-totes-marina-waterfront-resorts-summer-2027",
+    "q1-2027-quote-checklist-hotel-orders",
+    "washington-mini-toiletry-law-2027-refill-first-rooms",
+    "personalized-beach-bags-resort-shop-summer",
+    "reorder-points-resort-shop-totes-lead-time-math",
+    "new-year-thank-you-totes-hotel-team",
+    "order-by-dates-valentines-easter-mothers-day-memorial-day-2027",
+    "valentines-weekend-2027-slipper-sleep-mask-deadline",
+    "soft-opening-vs-full-opening-branded-goods-timing"
   ];
   const blogDir = fs.readdirSync(path.join(ROOT, "content", "blog")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => f.replace(/\.md$/, "")).sort();
-  t.ok(blogDir.join() === NOTES.slice().sort().join(), "content/blog has the ten notes and the README");
+  t.ok(blogDir.join() === NOTES.slice().sort().join(), "content/blog has the twenty notes and the README");
   t.ok(!fs.readFileSync(path.join(ROOT, "content", "blog", NOTES[0] + ".md"), "utf8").includes("Do not publish this comment"), "draft comment is not in the note source");
   const fixtures = fs.readdirSync(FIX).filter((f) => f.endsWith(".md")).sort();
   t.ok(fixtures.join() === "a-cap-for-the-pro-shop.md,specifying-a-hotel-slipper.md", "two fixture notes, not in content/blog");
@@ -190,7 +200,7 @@ const t = harness("BLOG SUITE");
     t.ok(readDist("llms.txt").includes("[" + JOURNAL.name + "](https://hotelluxurysupply.com/journal/)"), "llms.txt lists the hub");
     t.ok(!readDist("sitemap.xml").includes("/journal/a-cap") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/journal/</loc>"), "sitemap lists the hub and no fixture note");
     const quiet = readDist("sitemap.xml") + readDist("llms.txt") + readDist("journal/rss.xml") + readDist("journal/index.json") + readDist("journal/index.html");
-    t.ok(NOTES.every((slug) => !quiet.includes(slug)), "none of the ten future notes is in the default build");
+    t.ok(NOTES.every((slug) => !quiet.includes(slug)), "none of the twenty future notes is in the default build");
     t.ok(!quiet.includes("Do not publish this comment"), "draft comment is not in the built hub");
     await axeClean(readDist("journal/index.html"), "https://hotelluxurysupply.com/journal/", "shipped hub");
   }
@@ -253,7 +263,7 @@ const t = harness("BLOG SUITE");
     fs.rmSync(outDir, { recursive: true, force: true });
   }
 
-  /* ---------- unpublished journal links are text, and preview-all renders the ten notes ---------- */
+  /* ---------- unpublished journal links are text, and preview-all renders the twenty notes ---------- */
   {
     let threwMain = false, threwMainCase = false, threwMaster = false, threwProduction = false, threwUnset = false, threwProd = false;
     try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "main" }); } catch (e) { threwMain = /preview branch/.test(e.message); }
@@ -265,8 +275,8 @@ const t = harness("BLOG SUITE");
     t.ok(threwMain && threwMainCase && threwMaster && threwProduction && threwUnset && threwProd && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL only runs for a named preview branch");
     const live = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z") });
     const all = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z"), previewAll: true });
-    t.ok(live.length === 0, "on December 5 none of the ten notes is released");
-    t.ok(all.length === 10 && all[0].publishDate === "2026-12-21" && all[9].publishDate === "2026-12-08", "preview-all returns the ten notes, newest first");
+    t.ok(live.length === 0, "on December 5 none of the twenty notes is released");
+    t.ok(all.length === 20 && all[0].publishDate === "2027-01-06" && all[19].publishDate === "2026-12-08", "preview-all returns the twenty notes, newest first");
     t.ok(all.every((p) => p.metaTitle.length <= 60 && /\| Hotel Luxury Supply$/.test(p.metaTitle)), "each seoTitle is at most 60 characters and ends with the full brand (" + all.map((p) => p.metaTitle.length).join(",") + ")");
     let longTitle = false;
     try { blog.documentTitle("A long headline", "This written title is far too long for a search result | Hotel Luxury Supply", "note.md"); } catch (e) { longTitle = /over 60/.test(e.message); }
@@ -331,7 +341,7 @@ const t = harness("BLOG SUITE");
         if (src.startsWith("/assets/") && !fs.existsSync(path.join(previewDir, src.slice(1)))) missing.push(slug + " image " + src);
       });
     });
-    t.ok(missing.length === 0, "every internal link and image in the ten notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
+    t.ok(missing.length === 0, "every internal link and image in the twenty notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
     t.ok(journalHrefs.length >= NOTES.length && journalHrefs.every((h) => h === "/journal/" || h.startsWith("/journal/?") || /\/journal\/[a-z0-9-]+\/$/.test(h.split("?")[0])), "the link check includes /journal/ links, and each note URL has a trailing slash (" + journalHrefs.length + ")");
   } catch (e) {
     t.ok(false, "preview-all build failed: " + (e.stderr ? e.stderr.toString().slice(-600) : e.message));
