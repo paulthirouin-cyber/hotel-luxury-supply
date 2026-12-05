@@ -1,5 +1,6 @@
 ---
 title: "Spa Is Growing Faster Than Wellness Overall: What a Hotel Spa Should Hand Every Guest in 2027"
+seoTitle: What a Hotel Spa Hands Each Guest | Hotel Luxury Supply
 description: "Spa demand is outpacing broader wellness. Here is what a hotel spa can actually hand a guest in 2027, starting from the live slipper and spa-suite range."
 publishDate: 2026-12-11
 slug: hotel-spa-amenities-to-hand-every-guest-in-2027
@@ -46,7 +47,7 @@ Slippers are the spa amenity every guest uses. All four of ours are closed-toe, 
 | Linear Ribbed, ribbed knit | $2.80 | $2.30 | $2.10 |
 | Verdant, woven herringbone natural-fiber sole, linen-toned upper | $3.10 | $2.60 | $2.40 |
 
-Quantities between tiers are priced at the lower tier. An order of 2,000 pairs of Cloud is priced at $2.65 a pair, the 1,000 tier.
+Quantities between tiers are priced at the lower tier. Between 1,000 and 2,500 pairs, the Cloud is $2.65 per pair.
 
 Which one? The choice depends on how your spa runs. If you launder and reissue, choose the plush [Cloud Fleece](/products/slippers/cloud-fleece-slipper/). If guests keep their pair, the lightweight [Lattice Waffle](/products/slippers/lattice-waffle-slipper/) usually makes more sense, because it is a pair the guest wears for an afternoon and packs. The [Verdant](/products/slippers/verdant-eco-friendly-slipper/) is for a spa whose interiors already lean on natural fibers. Describe it by what it is made of, and make no environmental claims for it.
 

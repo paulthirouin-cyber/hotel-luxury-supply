@@ -16,14 +16,14 @@ const ROOT = path.join(__dirname, "..");
 const SITE = "https://hotelluxurysupply.com";
 const esc = md.esc;
 
-const ALLOWED_KEYS = new Set(["title", "description", "publishDate", "category", "image", "imageAlt", "related", "updated", "slug", "tags", "author"]);
+const ALLOWED_KEYS = new Set(["title", "description", "publishDate", "category", "image", "imageAlt", "related", "updated", "slug", "tags", "author", "seoTitle"]);
 const AUTHOR = "Hotel Luxury Supply";
 
-// Runs in the page after the hub markup. Links are real ?category= URLs, so
-// the control works as navigation without this script; the script only
-// reflects the query in aria-pressed and which cards are shown.
+// The filter is hidden until this runs. Without it, every card stays visible.
 const FILTER_SCRIPT = [
   "(function () {",
+  "  var nav = document.querySelector('.jfilters');",
+  "  if (nav) nav.removeAttribute('hidden');",
   "  var params = null;",
   "  try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }",
   "  var q = params ? (params.get('category') || '') : '';",
@@ -130,36 +130,28 @@ function isReleased(publishDate, now) {
   return nyMinutes(now || new Date()) >= 7 * 60;
 }
 
-function gitBranch() {
-  try {
-    return require("child_process").execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
-  } catch (e) { return ""; }
-}
-
-// Preview of future notes. Refused on main so a production build cannot turn it on.
+// Future notes, for a Cloudflare preview branch only. Refused on main, when
+// the branch is unset, and in any other production context.
 function previewAllEnabled(env) {
   env = env || process.env;
   if (String(env.BLOG_PREVIEW_ALL || "") !== "1") return false;
-  const branch = env.CF_PAGES_BRANCH || gitBranch();
-  if (branch === "main") throw new Error("BLOG_PREVIEW_ALL cannot be used when building main");
+  const branch = env.CF_PAGES_BRANCH;
+  if (typeof branch !== "string" || !branch || branch === "main" || env.NODE_ENV === "production") {
+    throw new Error("BLOG_PREVIEW_ALL is only allowed when CF_PAGES_BRANCH is set to a preview branch");
+  }
   return true;
 }
 
-function documentTitle(title) {
-  const fullSuffix = " | Hotel Luxury Supply";
-  const shortSuffix = " | HL Supply";
-  const full = title + fullSuffix;
+function documentTitle(title, seoTitle, file) {
+  const label = file || "note";
+  if (seoTitle) {
+    if (seoTitle.length > 60) throw new Error(label + ": seoTitle is over 60 characters (" + seoTitle.length + ")");
+    if (!/\| Hotel Luxury Supply$/.test(seoTitle)) throw new Error(label + ": seoTitle must end with | Hotel Luxury Supply");
+    return seoTitle;
+  }
+  const full = title + " | Hotel Luxury Supply";
   if (full.length >= 44 && full.length <= 60) return full;
-  const short = title + shortSuffix;
-  if (short.length >= 44 && short.length <= 60) return short;
-  const budget = 60 - shortSuffix.length;
-  let cut = title.slice(0, budget);
-  const sp = cut.lastIndexOf(" ");
-  if (sp >= 44 - shortSuffix.length) cut = cut.slice(0, sp);
-  cut = cut.replace(/[\s:,;–—-]+$/, "");
-  const out = cut + shortSuffix;
-  if (out.length < 44 || out.length > 60) throw new Error("document title does not fit 44–60 characters (" + out.length + "): " + out);
-  return out;
+  throw new Error(label + ": seoTitle is required; the title plus the brand suffix is " + full.length + " characters");
 }
 
 function unquote(v) {
@@ -205,14 +197,14 @@ function asList(v) {
 
 function relatedSlug(entry, file) {
   const s = String(entry).trim();
-  const m = s.match(/^(?:https?:\/\/[^/]+)?\/journal\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/) || s.match(/^([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+  const m = s.match(/^(?:https?:\/\/[^/]+)?\/journal\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/) || s.match(/^([a-z0-9]+(?:-[a-z0-9]+)*)$/);
   if (!m) throw new Error(file + ": related entry is not a note slug or /journal/<slug>/ path: " + entry);
   return m[1];
 }
 
 function journalSlugFromHref(href) {
   const pathOnly = String(href).replace(/^https?:\/\/[^/]+/, "").split("#")[0].split("?")[0];
-  const m = pathOnly.match(/^\/journal\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/);
+  const m = pathOnly.match(/^\/journal\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
   return m ? m[1] : null;
 }
 
@@ -230,8 +222,9 @@ function unwrapUnpublished(html, published, known) {
 function parseFile(dir, file) {
   const slug = file.replace(/\.md$/, "");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(file + ": slug must be lowercase words joined by hyphens");
-  const src = fs.readFileSync(path.join(dir, file), "utf8");
+  let src = fs.readFileSync(path.join(dir, file), "utf8");
   if (src.includes("Do not publish this comment")) throw new Error(file + ": remove the draft comment before publishing");
+  src = src.replace(/<!--[\s\S]*?-->/g, "");
   if (!src.startsWith("---")) throw new Error(file + ": missing front matter");
   const parsed = parseBlogFrontMatter(src, file);
   const meta = parsed.meta || {};
@@ -240,6 +233,7 @@ function parseFile(dir, file) {
   });
   if (meta.slug != null && String(meta.slug).trim() !== slug) throw new Error(file + ": slug does not match the filename");
   const title = String(meta.title || "").trim();
+  const seoTitle = meta.seoTitle != null ? String(meta.seoTitle).trim() : "";
   const description = String(meta.description || "").trim();
   const publishDate = String(meta.publishDate || "").trim();
   const category = String(meta.category || "").trim();
@@ -252,7 +246,7 @@ function parseFile(dir, file) {
   tags.forEach((tag) => { if (tag.length > 60) throw new Error(file + ": tag is too long: " + tag); });
   if (!title) throw new Error(file + ": title is required");
   if (title.includes("|")) throw new Error(file + ": title must not include a brand suffix; the build adds one");
-  const metaTitle = documentTitle(title);
+  const metaTitle = documentTitle(title, seoTitle, file);
   if (description.length < 120 || description.length > 155) {
     throw new Error(file + ": description must be 120–155 characters (" + description.length + ")");
   }
@@ -374,7 +368,7 @@ function filterHTML(posts) {
     '<a class="jfilter" role="button" href="' + esc(slug ? JOURNAL.slug + "?category=" + slug : JOURNAL.slug) + '"' +
     ' data-journal-filter="' + esc(slug) + '" aria-pressed="' + (pressed ? "true" : "false") + '" aria-controls="journalGrid">' +
     esc(label) + "</a>";
-  return '<nav class="jfilters" aria-label="Categories">' +
+  return '<nav class="jfilters" aria-label="Categories" hidden>' +
     btn("", "All", true) +
     cats.map(([slug, label]) => btn(slug, label, false)).join("") +
     "</nav>";

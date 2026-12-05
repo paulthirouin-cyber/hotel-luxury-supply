@@ -1,5 +1,6 @@
 ---
 title: "Corporate Holiday Gifts: A Custom Tote Ordered This Week Arrives in January. Plan the New Year Client Gift"
+seoTitle: New Year Client Gift Totes | Hotel Luxury Supply
 description: "A tote briefed this week typically arrives in January. Here is how a hotel sales team plans New Year gift totes for top accounts and group planners."
 publishDate: 2026-12-10
 slug: hotel-sales-new-year-gift-totes-for-corporate-accounts

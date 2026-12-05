@@ -1,6 +1,6 @@
 ---
 title: Custom Beach Club Merchandise and Pool Deck Amenities
-metaTitle: Custom Beach Club Merchandise & Pool Amenities | HL Supply
+metaTitle: Custom Beach Club Merchandise | Hotel Luxury Supply
 description: Branded goods for beach clubs and pool decks: striped totes, bucket hats, sand-print flip-flops, sunglasses, bottles, and umbrellas in the club's colors.
 type: usecase
 audience: beach clubs and pool decks
@@ -8,7 +8,7 @@ keywords: custom beach club merchandise, beach club branded goods, pool deck ame
 products: nautical-striped-tote, signature-tote, riviera-bucket-hat, heritage-dad-hat, impression-sand-print-flip-flop, signature-flip-flop, canvas-flip-flop, essential-flip-flop, pilot-aviator-sunglasses, icon-classic-sunglasses, marquis-bottle, canopy-premium-umbrella, lattice-waffle-slipper
 categories: bags, hats, flip-flops, accessories, bottles
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: The pool deck collection: what to issue at the cabana, what to sell at the club, and how to match it all to the stripes.
 answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. Hotel Luxury Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The Impression flip-flop even stamps the club's logo into the sand.
 ---
@@ -44,7 +44,7 @@ Totes and hats are embroidered; flip-flops carry printed footbeds, strap logos, 
 
 ## Quantities and tiers
 
-Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses at 250, and the umbrella at 200. Quantity tiers are on each product page. Issued programs are sized to cabana count and season length (flip-flops restock fastest); retail runs are sized per colorway. Quoting issue and retail together often moves a style into the next tier, and pricing is confirmed at quote review once colors, artwork, and sizes are set.
+Bags and bottles start at 200 units, flip-flops at 500, hats at 100, sunglasses at 250, and the umbrella at 200. Per-piece tiers are on each product page and include the logo. A quantity between two tiers takes the lower tier's per-piece price. Issued programs are sized to cabana count and season length (flip-flops restock fastest); retail runs are sized per colorway. Quoting issue and retail together often moves a style into the next tier, and pricing is confirmed at quote review once colors and sizes are set.
 
 ## Timeline for a season opening
 
@@ -52,7 +52,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Issued pieces ship individually wrapped; a simple branded paper band suits a locker pair of flip-flops better than a box. Retail pieces take custom gift packaging: a pouch for sunglasses (the Pilot includes a carry case), a hangtag on the tote, a card explaining the sand print. Cabana welcome sets, a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth, are assembled from individually wrapped pieces.
+Issued pieces ship individually wrapped; a simple branded paper band suits a locker pair of flip-flops better than a box. The Pilot includes a carry case. Cabana welcome sets, a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth, are assembled from individually wrapped pieces.
 
 ## Beyond the catalog
 

@@ -274,7 +274,7 @@
   font-size: 15px;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 10px 12px;
 }
@@ -453,11 +453,27 @@
 /* Keep the frame positioned: .ph__img is absolute and must stay inside it (390px overlap bug). */
 @media (max-width: 900px) { .pd__media .pd__ph { aspect-ratio: 4 / 3; } }
 
-/* Hover loupe (2026-12-03): the product enlarges inside its frame and follows the pointer, so weave, stitching and marks can be inspected without leaving the page. Pointer devices only. */
+/* Hover loupe: the photograph enlarges inside its frame and follows the pointer.
+   Pointer devices only. The sized hero stays put for first paint. On hover, script adds
+   .ph__loupe with the original file and no srcset, and this rule reveals it once it has decoded. */
+.pd__media .pd__ph .ph__loupe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+.pd__media .pd__ph.ph--photo .ph__loupe { padding: 7%; }
 @media (hover: hover) and (pointer: fine) {
   .pd__media .pd__ph { cursor: zoom-in; }
   .pd__media .pd__ph .ph__img { transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1); transform-origin: 50% 50%; will-change: transform; }
-  .pd__media .pd__ph:hover .ph__img { transform: scale(2.2); }
+  .pd__media .pd__ph:hover .ph__img,
+  .pd__media .pd__ph:hover .ph__loupe { transform: scale(2.2); }
+  .pd__media .pd__ph:hover .ph__loupe.is-ready { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .pd__media .pd__ph .ph__img { transition: none; } }
 
@@ -467,6 +483,20 @@
   font-size: clamp(32.4px, 3.7vw, 45.4px);
   color: var(--navy, #11224B);
   margin-bottom: 14px;
+}
+
+/* Line under the product name. Same secondary color as the category lede
+   (.page-hero p, .page-intro__lede). A paragraph, not a heading. */
+.pd__info h1:has(+ .pd__subhead) { margin-bottom: 6px; }
+.pd__subhead {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--navy-soft, #2A3A66);
+  margin: 0 0 16px;
+  max-width: 52ch; /* same measure as the description under it */
+  text-wrap: pretty;
 }
 
 .pd__desc { font-size: 16px; line-height: 1.7; color: var(--ink, #222B45); margin-bottom: 20px; max-width: 52ch; }
@@ -490,7 +520,7 @@
   line-height: 1.6;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 12px 14px;
   resize: vertical;
@@ -836,6 +866,31 @@
   color: var(--chrome-text, #56617A);
 }
 
+.pt__logo {
+  margin: 10px 0 0;
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--navy-soft, #2A3A66);
+}
+
+.pcard__above,
+.pt__above,
+.qline__above {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--chrome-text, #56617A);
+}
+
+.qline__above { display: inline; margin-top: 0; margin-left: 8px; }
+
 /* category cards: single View Details CTA */
 .pcard__ctas--single { justify-content: flex-start; }
 
@@ -865,6 +920,33 @@
   color: var(--navy);
 }
 .category-answer:empty { display: none; }
+.catalog-section .section-head:has(+ .category-use-cases:not(:empty)) { margin-bottom: 22px; }
+.category-use-cases {
+  max-width: 68ch;
+  margin: 0 0 clamp(36px, 4.5vw, 60px);
+}
+.category-use-cases:empty { display: none; }
+.category-use-cases h2 {
+  font-family: var(--serif, "Cormorant Garamond", serif);
+  font-weight: 500;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.15;
+  color: var(--navy, #11224B);
+  margin: 0 0 14px;
+}
+.category-use-cases p {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-weight: 300;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--navy-soft, #2A3A66);
+  margin: 0 0 16px;
+}
+.category-use-cases p:last-child { margin-bottom: 0; }
+.category-use-cases strong {
+  font-weight: 500;
+  color: var(--navy, #11224B);
+}
 .catalog-section--faq:has(#categoryFaq:empty) { display: none; }
 .faq .section-head { margin-bottom: 28px; }
 .faq__list {
@@ -897,7 +979,7 @@
 .guide-link__collections { display: block; margin-top: 6px; }
 .collection-framing { max-width: 68ch; font-size: 16.5px; line-height: 1.7; color: var(--navy-soft, #203f8b); margin: 0 0 clamp(28px, 4vw, 44px); }
 .collection-hook { margin: clamp(28px, 4vw, 44px) 0; }
-.gcard--collection h3 { font-size: 23.8px; font-weight: 600; }
+.gcard--collection h2 { font-size: 23.8px; font-weight: 600; }
 
 /* ---------- The Turndown (journal hub + notes) ---------- */
 

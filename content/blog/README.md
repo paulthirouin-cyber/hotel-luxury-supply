@@ -34,7 +34,8 @@ updated: 2026-03-02
 ---
 ```
 
-- `title` — the H1. The document title is the title plus ` | Hotel Luxury Supply`, and that full string must be 44–60 characters. Do not put the brand suffix in `title`.
+- `title` — the H1. Do not put the brand suffix in `title`.
+- `seoTitle` — the document title, at most 60 characters, ending in `| Hotel Luxury Supply`. Required when `title` plus that suffix would be longer than 60. The build does not truncate a title.
 - `description` — 120–155 characters.
 - `publishDate` — `YYYY-MM-DD`. The note goes live at 07:00 America/New_York on that date (the same morning as the 12:05 UTC rebuild). `datePublished` in the page schema is that instant.
 - `slug` — must match the filename. A mismatch fails the build.
@@ -62,8 +63,8 @@ no page, no card, no sitemap entry, no RSS item, no `llms.txt` line, no
 that build is what publishes the note.
 
 `BLOG_PREVIEW_ALL=1` includes every note, including future ones, so a
-preview can be read before the date. The build refuses that flag when the
-branch is `main`.
+preview can be read before the date. It applies only when `CF_PAGES_BRANCH`
+is set to a branch other than `main`. Otherwise the build refuses it.
 
 A related note, or an inline link to `/journal/<slug>/`, that is not
 published yet is omitted. The related card is dropped. The inline link is

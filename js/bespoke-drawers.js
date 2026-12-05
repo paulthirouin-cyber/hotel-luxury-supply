@@ -52,11 +52,11 @@ window.HLBespokeDrawers = (function () {
   function upload(id, helper, optional) {
     return (
       '<div class="qd-field" data-field="' + id + '">' +
-      '  <label for="' + id + '">Upload Logo / Artwork' + (optional ? ' <span class="qd-optional">(optional)</span>' : "") + "</label>" +
+      '  <span id="' + id + '-label">Upload Logo / Artwork' + (optional ? ' <span class="qd-optional">(optional)</span>' : "") + "</span>" +
       '  <label class="qdrop qdrop--slim" for="' + id + '">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">' + esc(helper) + "</span>" +
-      '    <input type="file" id="' + id + '" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
+      '    <input type="file" id="' + id + '" aria-labelledby="' + id + '-label" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
       '  <ul class="qfiles" id="' + id + 'List" aria-label="Uploaded files"></ul>' +
       "</div>"
@@ -109,11 +109,11 @@ window.HLBespokeDrawers = (function () {
   function upload2() {
     return (
       '<div class="qd-field" data-field="bdInspo">' +
-      '  <label for="bdInspo">Upload Inspiration / Reference Images <span class="qd-optional">(optional)</span></label>' +
+      '  <span id="bdInspo-label">Upload Inspiration / Reference Images <span class="qd-optional">(optional)</span></span>' +
       '  <label class="qdrop qdrop--slim" for="bdInspo">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">Sketches, reference images, or brand standards.</span>' +
-      '    <input type="file" id="bdInspo" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
+      '    <input type="file" id="bdInspo" aria-labelledby="bdInspo-label" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
       '  <ul class="qfiles" id="bdInspoList" aria-label="Inspiration files"></ul>' +
       "</div>"
@@ -147,7 +147,7 @@ window.HLBespokeDrawers = (function () {
     var wrap = document.createElement("div");
     wrap.innerHTML =
       '<div class="bdr-overlay" id="bdrOverlay" hidden></div>' +
-      '<aside class="bdr" id="bdrDrawer" role="dialog" aria-modal="true" aria-labelledby="bdrTitle" hidden>' +
+      '<div class="bdr" id="bdrDrawer" role="dialog" aria-modal="true" aria-labelledby="bdrTitle" hidden>' +
       '  <div class="bdr__inner">' +
       '    <div class="bdr__top">' +
       "      <div>" +
@@ -159,7 +159,7 @@ window.HLBespokeDrawers = (function () {
       "    </div>" +
       '    <div class="bdr__body" id="bdrBody"></div>' +
       "  </div>" +
-      "</aside>";
+      "</div>";
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
 
     document.getElementById("bdrClose").addEventListener("click", close);

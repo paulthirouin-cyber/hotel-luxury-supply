@@ -32,6 +32,7 @@ function catalogDom(hash) {
   });
   stub(dom.window);
   dom.window.HL_CATALOG_COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  dom.window.HL_PRODUCT_SUBHEADINGS = JSON.parse(read("data/product-subheadings.json"));
   CATALOG_SCRIPTS.forEach((f) => dom.window.eval(read(f)));
   return dom;
 }
@@ -66,6 +67,7 @@ function previewDom(previewPath) {
 function data() {
   const dom = new JSDOM("", { runScripts: "outside-only" });
   dom.window.HL_CATALOG_COPY_DATA = JSON.parse(read("data/catalog-copy.json"));
+  dom.window.HL_PRODUCT_SUBHEADINGS = JSON.parse(read("data/product-subheadings.json"));
   dom.window.eval(read("js/categories.js"));
   dom.window.eval(read("js/products.js"));
   dom.window.eval(read("js/collections.js"));
@@ -81,6 +83,7 @@ function harness(name) {
   let failures = 0;
   return {
     ok(cond, msg) { if (!cond) { failures++; console.log("FAIL:", msg); } },
+    warn(msg) { console.log("WARN:", msg); },
     done() {
       console.log(failures === 0 ? `\n${name}: ALL PASSED` : `\n${name}: ${failures} FAILURES`);
       process.exit(failures ? 1 : 0);

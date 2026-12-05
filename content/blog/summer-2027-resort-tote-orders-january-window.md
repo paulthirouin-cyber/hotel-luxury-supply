@@ -1,5 +1,6 @@
 ---
 title: "Summer 2027 Resort Tote Orders: Why the Buying Window Opens in January"
+seoTitle: Summer 2027 Resort Tote Orders | Hotel Luxury Supply
 description: "Summer resort retail is decided in January through March. Brief canvas and woven totes now so they arrive before the 2027 beach season starts."
 publishDate: 2026-12-09
 slug: summer-2027-resort-tote-orders-january-window
@@ -50,7 +51,7 @@ Most resorts run two kinds of bag in summer: a hard-working canvas tote that lea
 
 If you need a plainer amenity bag alongside them, the [Signature Solid Tote](/products/bags/signature-tote/) costs $14.99 at 200 and $7.50 at 5,000, with your logo included. The [Nomad Drawstring Tote](/products/bags/nomad-drawstring-tote/), light enough for the spa and the gym, costs $13.99 at 200 and $7.50 at 5,000.
 
-Quantities between tiers are priced at the lower tier. An order of 1,800 Nautical totes is priced at $12.99 each, the 1,000 tier. Every bag style has a 200-piece minimum.
+Quantities between tiers are priced at the lower tier. Between 1,000 and 2,500 units, the Nautical is $12.99 per piece. Every bag style has a 200-piece minimum.
 
 ## How should a resort split the order?
 

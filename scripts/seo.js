@@ -200,7 +200,10 @@ function productLd(meta, p, cat) {
       moq ? { "@type": "PropertyValue", name: "Minimum order quantity", value: moq, unitText: p.unitLabel } : null,
       { "@type": "PropertyValue", name: "Customization", value: (p.customization || []).join(", ") },
       spec("Dimensions") ? { "@type": "PropertyValue", name: "Dimensions", value: spec("Dimensions") } : null,
-      leadTimeProperty(p)
+      leadTimeProperty(p),
+      p.quoteAboveMax && p.tiers && p.tiers.length
+        ? { "@type": "PropertyValue", name: "Pricing above the last published tier", value: "Above " + Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US") + ": quoted on request" }
+        : null
     ].filter(Boolean)
   };
   const offer = aggregateOffer(p);
@@ -238,7 +241,7 @@ function collectionLd(meta, col, prods) {
       primaryImageOfPage: col.image ? { "@type": "ImageObject", url: abs(col.image) } : undefined,
       mainEntity: {
         "@type": "ItemList",
-        name: col.title,
+        name: col.slug === "beach-club" && col.h1 ? col.h1 : col.title,
         numberOfItems: prods.length,
         itemListElement: prods.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: SITE + "/products/" + p.category + "/" + p.slug + "/" }))
       }
@@ -285,6 +288,8 @@ function articleLd(meta, guide) {
 function glossaryLd(meta, glossary) {
   return graph([
     webPage(meta, {
+      datePublished: glossary.published,
+      dateModified: glossary.updated || glossary.published,
       mainEntity: {
         "@type": "DefinedTermSet",
         "@id": SITE + meta.path + "#terms",
@@ -375,13 +380,18 @@ function blogPostLd(meta, post, journal) {
 // Image sitemap entries (2026-12-03): each indexable page lists its primary photograph with a title, so Google Images
 // and AI crawlers discover the descriptive SEO filenames straight from the sitemap.
 function xmlEsc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function sitemapXml(routes, lastmod) {
+// Each route carries its own lastmod (content `updated`, or a source-file
+// date from config/source-dates.json). One build-wide date is rejected:
+// Google drops lastmod once it learns the value is just the deploy clock.
+function sitemapXml(routes) {
   const rows = routes.filter((r) => !r.noindex).map((r) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastmod || "")) {
+      throw new Error("sitemap lastmod for " + r.path + " must be YYYY-MM-DD from the page, not the build clock (got " + r.lastmod + ")");
+    }
     const img = r.image
       ? "\n    <image:image>\n      <image:loc>" + SITE + (r.image.startsWith("/") ? r.image : "/" + r.image) + "</image:loc>\n      <image:title>" + xmlEsc(String(r.title || "").replace(/ \| (?:Hotel Luxury Supply|HL Supply)$/, "")) + "</image:title>\n    </image:image>"
       : "";
-    const lm = r.lastmod || lastmod;
-    return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + lm + "</lastmod>" + img + "\n  </url>";
+return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + r.lastmod + "</lastmod>" + img + "\n  </url>";
   }).join("\n");
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "\n</urlset>\n";
 }
@@ -415,9 +425,9 @@ function llmsTxt(CATS, PRODS, extra) {
     "",
     "## Key facts",
     "",
-    "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), custom packaging, bespoke dimensions and materials.",
+    "- Customization methods: embroidery, debossing, laser etching, custom colors (Pantone matching), bespoke dimensions and materials.",
     "- Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, accessories 100–250 depending on item.",
-    "- Each product has its own quantity pricing tiers, shown on the product page. Where a tier starts above the minimum, quantities in between are confirmed with the quote.",
+    "- Each product lists per-piece prices by quantity tier, and the published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price (350 units are priced at the 200 rate). Where the first published tier sits above the minimum, quantities in that gap are confirmed with the quote. The Sovereign and the Atelier are quoted on request above 1,000 units.",
     "- Lead time: most orders typically take 20 to 30 days; woven totes take about 60 days. Production starts after proof approval.",
     "- Contact: info@hotelluxurysupply.com · +1 (302) 203-9882 · 24a Trolley Sq. Unit #4143, Wilmington, DE 19806",
     "",
@@ -454,7 +464,10 @@ function llmsTxt(CATS, PRODS, extra) {
     lines.push(`## ${c.name}`, "", `- [${c.name} category](${SITE}/products/${c.slug}/): ${c.catalogSubtitle || c.line}`);
     for (const p of byCat(c.slug)) {
       const moq = p.moq != null ? p.moq : p.tiers[0].qty;
-      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}`);
+      const above = p.quoteAboveMax && p.tiers && p.tiers.length
+        ? ` Above ${Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US")}: quoted on request.`
+        : "";
+      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}${above}`);
     }
     lines.push("");
   }

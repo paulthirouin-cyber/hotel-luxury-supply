@@ -1,5 +1,6 @@
 ---
 title: "Woven Beach Totes for Summer 2027: What Search Interest Says, and What It Does Not"
+seoTitle: Woven Beach Totes for Summer 2027 | Hotel Luxury Supply
 description: "Search interest in woven beach totes is real, and mostly consumer. Here is what that means, and does not mean, for a hotel or resort tote program."
 publishDate: 2026-12-16
 slug: woven-beach-totes-for-summer-2027-search-interest

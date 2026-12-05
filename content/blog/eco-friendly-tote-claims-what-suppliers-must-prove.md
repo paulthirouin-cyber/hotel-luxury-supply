@@ -1,5 +1,6 @@
 ---
 title: "Eco-Friendly Tote Claims: What to Ask a Supplier to Prove Before Writing 'Sustainable' on a Tag"
+seoTitle: What a Sustainable Tote Tag Must Prove | Hotel Luxury Supply
 description: "Before a tag says sustainable, ask the supplier for proof. A checklist of fiber, recycled-content and certification questions, using the FTC Green Guides."
 publishDate: 2026-12-21
 slug: eco-friendly-tote-claims-what-suppliers-must-prove

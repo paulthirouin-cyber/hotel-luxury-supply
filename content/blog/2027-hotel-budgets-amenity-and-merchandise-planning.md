@@ -1,5 +1,6 @@
 ---
 title: "2027 Hotel Budgets: What the Latest U.S. Forecast Means for Amenity and Merchandise Planning"
+seoTitle: 2027 Amenity and Merchandise Plans | Hotel Luxury Supply
 description: "STR and PwC see slower 2027 rate growth. How to line-item amenity and merchandise budgets with published per-piece tiers and real lead times."
 publishDate: 2026-12-14
 slug: 2027-hotel-budgets-amenity-and-merchandise-planning

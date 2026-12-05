@@ -2,6 +2,11 @@
 // GuestJourney: scroll-driven lifestyle section.
 // Desktop: sticky viewport, five scenes driven by scroll progress.
 // Mobile / tablet-narrow / reduced-motion: stacked scenes with simple fade-up.
+//
+// Both layouts are written into the page (at build time for the static site,
+// or on first run for the SPA/preview). CSS shows the one that fits the
+// viewport, so JavaScript only binds scroll, the tracker, and the fade.
+// It does not create the scene copy on the published site.
 
 (function GuestJourney() {
   "use strict";
@@ -62,23 +67,20 @@
     );
   }
 
-  // ---------- desktop sticky mode ----------
-
-  function renderSticky() {
+  function stickyHTML() {
     var trackerItems = scenes
       .map(function (scene, i) {
         return (
           '<li><button type="button" class="journey__stop ' + (i === 0 ? "is-active" : "") + '" data-stop="' + i + '"' +
-          ' aria-label="Go to scene ' + scene.number + ", " + esc(scene.name) + '"' +
           (i === 0 ? ' aria-current="true"' : "") + ">" +
-          '<span class="journey__stop-num">' + scene.number + "</span>" +
+          '<span class="journey__stop-num">' + scene.number + "</span> " +
           '<span class="journey__stop-name">' + esc(scene.name) + "</span>" +
           "</button></li>"
         );
       })
       .join("");
 
-    mount.innerHTML =
+    return (
       '<div class="journey__scroll" id="journeyScroll">' +
       '  <div class="journey__sticky">' +
       '    <div class="wrap journey__stage">' +
@@ -92,13 +94,39 @@
       "      </div>" +
       "    </div>" +
       "  </div>" +
-      "</div>";
+      "</div>"
+    );
+  }
 
-    var scroller = document.getElementById("journeyScroll");
-    var slides = mount.querySelectorAll(".journey__slide");
-    var texts = mount.querySelectorAll(".journey__text");
-    var stops = mount.querySelectorAll(".journey__stop");
-    var rail = mount.querySelector(".journey__rail");
+  // Stacked panels reuse the index-0 template (is-active, no aria-hidden) and
+  // only the data-slide / data-text index changes. Same markup as before.
+  function stackedHTML() {
+    return (
+      '<div class="wrap journey__stack">' +
+      scenes
+        .map(function (scene, i) {
+          return (
+            '<article class="journey__panel" style="--stagger:' + i + '">' +
+            slideHTML(scene, 0).replace('data-slide="0"', 'data-slide="' + i + '"') +
+            textHTML(scene, 0).replace('data-text="0"', 'data-text="' + i + '"') +
+            "</article>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  // ---------- desktop sticky behaviour ----------
+
+  function bindSticky() {
+    var root = mount.querySelector(".journey__scroll");
+    if (!root) return;
+    var scroller = root;
+    var slides = root.querySelectorAll(".journey__slide");
+    var texts = root.querySelectorAll(".journey__text");
+    var stops = root.querySelectorAll(".journey__stop");
+    var rail = root.querySelector(".journey__rail");
 
     var active = 0;
     var ticking = false;
@@ -163,38 +191,13 @@
         window.scrollTo({ top: target, behavior: mqReduce.matches ? "auto" : "smooth" });
       });
     });
-
-    teardown = function () {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
   }
 
-  // ---------- stacked mode (mobile / reduced motion) ----------
+  // ---------- stacked fade (only when JS created the markup) ----------
 
-  function renderStacked() {
-    mount.innerHTML =
-      '<div class="wrap journey__stack">' +
-      scenes
-        .map(function (scene, i) {
-          return (
-            '<article class="journey__panel" style="--stagger:' + i + '">' +
-            slideHTML(scene, 0).replace('data-slide="0"', 'data-slide="' + i + '"') +
-            textHTML(scene, 0).replace('data-text="0"', 'data-text="' + i + '"') +
-            "</article>"
-          );
-        })
-        .join("") +
-      "</div>";
-
-    // remove aria-hidden artifacts from reuse of index-0 template
-    mount.querySelectorAll("[aria-hidden]").forEach(function (el) {
-      el.removeAttribute("aria-hidden");
-    });
-
+  function bindReveal() {
     if (mqReduce.matches || !("IntersectionObserver" in window)) return;
-
-    var panels = mount.querySelectorAll(".journey__panel");
+    var panels = mount.querySelectorAll(".journey__stack .journey__panel");
     panels.forEach(function (p) {
       p.classList.add("will-reveal");
     });
@@ -214,36 +217,24 @@
     panels.forEach(function (p) {
       observer.observe(p);
     });
-
-    teardown = function () {
-      observer.disconnect();
-    };
   }
 
-  // ---------- mode switching ----------
+  // ---------- boot ----------
 
-  var teardown = null;
+  var prerendered = mount.hasAttribute("data-prerendered")
+    && mount.querySelector(".journey__scroll")
+    && mount.querySelector(".journey__stack");
 
-  function setup() {
-    if (teardown) {
-      teardown();
-      teardown = null;
+  if (!prerendered) {
+    mount.innerHTML = stickyHTML() + stackedHTML();
+    // The static build serializes this result. Mark it so the browser
+    // binds behaviour and does not write the section a second time.
+    if (document.documentElement.hasAttribute("data-static")) {
+      mount.setAttribute("data-prerendered", "");
+      prerendered = true;
     }
-    if (mqDesktop.matches && !mqReduce.matches) renderSticky();
-    else renderStacked();
   }
 
-  function onChange() {
-    setup();
-  }
-
-  if (mqDesktop.addEventListener) {
-    mqDesktop.addEventListener("change", onChange);
-    mqReduce.addEventListener("change", onChange);
-  } else if (mqDesktop.addListener) {
-    mqDesktop.addListener(onChange);
-    mqReduce.addListener(onChange);
-  }
-
-  setup();
+  bindSticky();
+  if (!prerendered) bindReveal();
 })();

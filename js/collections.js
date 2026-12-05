@@ -24,8 +24,8 @@
         cta: "Start a Poolside Project"
       },
       products: ["signature-tote", "nautical-striped-tote", "riviera-bucket-hat", "essential-flip-flop", "pilot-aviator-sunglasses", "marquis-bottle"],
-      metaTitle: "Poolside Collection: Custom Pool Deck Amenities | HL Supply",
-      metaDescription: "Custom pool deck amenities for hotels and resorts: striped totes, bucket hats, flip-flops, sunglasses, and insulated bottles in your colors. Quote-based, from 100 units.",
+      metaTitle: "Custom Hotel Pool Amenities | Hotel Luxury Supply",
+      metaDescription: "Custom pool deck amenities for hotels and resorts: striped totes, bucket hats, flip-flops, sunglasses, and insulated bottles in your colors.",
       keywords: ["hotel pool amenities", "pool deck amenities custom", "resort pool merchandise"],
       image: A("assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"),
       imageLabel: "Woven resort tote on a sage-green door, pool cabana beyond.",
@@ -45,8 +45,6 @@
         cta: "Start a Beach Club Project"
       },
       products: ["nomad-drawstring-tote", "canvas-flip-flop", "impression-sand-print-flip-flop", "summit-trucker-hat", "petite-mini-tote"],
-      metaTitle: "Beach Club Collection: Custom Beach Amenities | HL Supply",
-      metaDescription: "Custom beach club goods for resorts and private clubs: drawstring totes, sand-print flip-flops, trucker hats, and mini totes in the club's colors. Quote-based.",
       keywords: ["beach club merchandise", "beach club branded goods", "custom beach amenities"],
       image: A("assets/catalog/custom-logo-resort-flip-flops-beach-sand.jpg"),
       imageLabel: "Navy flip-flops with white straps on rippled ivory sand.",
@@ -66,7 +64,7 @@
         cta: "Start a Spa Project"
       },
       products: ["cloud-fleece-slipper", "lattice-waffle-slipper", "linear-ribbed-slipper", "verdant-eco-friendly-slipper", "solace-sleeping-mask", "vanity-bathroom-box", "hideaway-tissue-box-cover", "marquis-bottle"],
-      metaTitle: "Spa Suite Collection: Custom Hotel Spa Amenities | HL Supply",
+      metaTitle: "Custom Hotel Spa Amenities | Hotel Luxury Supply",
       metaDescription: "Custom spa amenities for luxury hotels: embroidered slippers, sleep masks, leather bathroom pieces, and insulated bottles in one calm palette. Quote-based.",
       keywords: ["hotel spa amenities", "custom spa amenities", "luxury spa slippers with logo"],
       image: A("assets/catalog/custom-hotel-slippers-spa-suite.jpg"),
@@ -87,8 +85,8 @@
         cta: "Start a Club Project"
       },
       products: ["fairway-golf-cap", "regent-classic-cap", "heritage-dad-hat", "canopy-premium-umbrella", "wayfarer-luggage-tag", "vanguard-bottle"],
-      metaTitle: "Golf & Club Collection: Golf Resort Merchandise | HL Supply",
-      metaDescription: "Golf resort and private club merchandise: embroidered golf caps, umbrellas, leather luggage tags, and bottles in the club's colors. Quote-based, from 100 units.",
+      metaTitle: "Golf Resort Merchandise | Hotel Luxury Supply",
+      metaDescription: "Golf resort and private club merchandise: embroidered golf caps, umbrellas, leather luggage tags, and bottles in the club's colors. Quote-based.",
       keywords: ["golf resort merchandise", "golf club pro shop merchandise", "custom golf club gifts"],
       image: A("assets/catalog/custom-embroidered-resort-caps-poolside.jpg"),
       imageLabel: "Embroidered club cap resting on a travertine pool edge in soft resort light.",
@@ -108,8 +106,8 @@
         cta: "Start a Sports Program"
       },
       products: ["aero-sports-cap", "fairway-golf-cap", "zenith-yoga-mat", "vanguard-bottle", "nomad-drawstring-tote", "clarity-lens-cloth"],
-      metaTitle: "Sports & Wellness: Hotel Fitness Amenities | HL Supply",
-      metaDescription: "Hotel fitness and wellness amenities with your logo: sports caps, yoga mats, insulated bottles, and drawstring totes for golf, tennis, fitness, and spa programs.",
+      metaTitle: "Hotel Fitness Amenities | Hotel Luxury Supply",
+      metaDescription: "Hotel fitness and wellness amenities with your logo: sports caps, yoga mats, insulated bottles, and drawstring totes for golf, tennis, fitness, and spa.",
       keywords: ["hotel fitness amenities", "resort wellness products", "hotel tennis program merchandise", "padel club merchandise"],
       image: A("assets/catalog/custom-branded-hotel-water-bottles-terrace.jpg"),
       imageLabel: "Insulated bottle with a wrist strap on a seaside terrace table.",

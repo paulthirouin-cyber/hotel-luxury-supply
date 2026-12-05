@@ -155,6 +155,7 @@ const t = harness("BLOG SUITE");
     t.ok(all && all.tagName === "A" && all.getAttribute("role") === "button" && all.getAttribute("aria-pressed") === "true" && all.getAttribute("href") === "/journal/", "show-all is a pressed link to the hub");
     t.ok(hats && hats.getAttribute("aria-pressed") === "false" && hats.getAttribute("href") === "/journal/?category=hats", "category filter is a ?category= link");
     t.ok(slips && doc.querySelector("nav.jfilters").getAttribute("aria-label") === "Categories", "filter group has an accessible name");
+    t.ok(doc.querySelector("nav.jfilters").hasAttribute("hidden"), "the filter stays hidden until JavaScript runs");
     t.ok(doc.querySelectorAll("[data-journal-card]").length === 2 && ![...doc.querySelectorAll("[data-journal-card]")].some((c) => c.hasAttribute("hidden")), "without JS every published card is shown");
     const live = new JSDOM(html, { url: "https://hotelluxurysupply.com/journal/?category=hats", runScripts: "dangerously" });
     const liveDoc = live.window.document;
@@ -162,6 +163,7 @@ const t = harness("BLOG SUITE");
     t.ok(cards.find((c) => c.getAttribute("data-category") === "hats") && !cards.find((c) => c.getAttribute("data-category") === "hats").hasAttribute("hidden"), "query shows the matching card");
     t.ok(cards.find((c) => c.getAttribute("data-category") === "slippers").hasAttribute("hidden"), "query hides the other category");
     t.ok(liveDoc.querySelector('[data-journal-filter="hats"]').getAttribute("aria-pressed") === "true" && liveDoc.querySelector('[data-journal-filter=""]').getAttribute("aria-pressed") === "false", "aria-pressed follows the query");
+    t.ok(!liveDoc.querySelector("nav.jfilters").hasAttribute("hidden"), "JavaScript reveals the filter");
   }
 
   /* ---------- shipped hub (no notes yet) ---------- */
@@ -253,13 +255,19 @@ const t = harness("BLOG SUITE");
 
   /* ---------- unpublished journal links are text, and preview-all renders the ten notes ---------- */
   {
-    let threw = false;
-    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "main" }); } catch (e) { threw = /cannot be used when building main/.test(e.message); }
-    t.ok(threw && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL is refused on main and off unless set");
+    let threwMain = false, threwUnset = false, threwProd = false;
+    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "main" }); } catch (e) { threwMain = /preview branch/.test(e.message); }
+    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1" }); } catch (e) { threwUnset = /preview branch/.test(e.message); }
+    try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev", NODE_ENV: "production" }); } catch (e) { threwProd = /preview branch/.test(e.message); }
+    t.ok(threwMain && threwUnset && threwProd && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL only runs for a named preview branch");
     const live = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z") });
     const all = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z"), previewAll: true });
     t.ok(live.length === 0, "on December 5 none of the ten notes is released");
     t.ok(all.length === 10 && all[0].publishDate === "2026-12-21" && all[9].publishDate === "2026-12-08", "preview-all returns the ten notes, newest first");
+    t.ok(all.every((p) => p.metaTitle.length <= 60 && /\| Hotel Luxury Supply$/.test(p.metaTitle)), "each seoTitle is at most 60 characters and ends with the full brand (" + all.map((p) => p.metaTitle.length).join(",") + ")");
+    let longTitle = false;
+    try { blog.documentTitle("A long headline", "This written title is far too long for a search result | Hotel Luxury Supply", "note.md"); } catch (e) { longTitle = /over 60/.test(e.message); }
+    t.ok(longTitle, "an seoTitle over 60 characters fails the build");
     t.ok(all.every((p) => p.author === "Hotel Luxury Supply" && p.datePublished.endsWith("T07:00:00-05:00") && fs.existsSync(path.join(ROOT, p.image))), "each note is the company, 07:00 Eastern Standard Time, and a real photograph");
     const first = all.find((p) => p.slug === NOTES[0]);
     const onlyFirst = all.filter((p) => blog.isReleased(p.publishDate, new Date("2026-12-08T17:00:00Z")));
@@ -274,9 +282,20 @@ const t = harness("BLOG SUITE");
     t.ok(!early.includes("/journal/" + NOTES[4] + "/") && !early.includes("/journal/" + NOTES[6] + "/"), "related cards for unpublished notes are omitted");
     const html = blog.unwrapUnpublished('<p>Read the <a href="/journal/later-note/">later note</a> and the <a href="/products/bags/signature-tote/">tote</a>.</p>', new Set(), new Set(["later-note"]));
     t.ok(html === '<p>Read the later note and the <a href="/products/bags/signature-tote/">tote</a>.</p>', "an unpublished journal link is plain text and other links stay");
+    t.ok(blog.unwrapUnpublished('<a href="/journal/later-note">later note</a>', new Set(), new Set(["later-note"])) === "later note", "a future note link without a trailing slash is removed");
     let unknown = false;
     try { blog.unwrapUnpublished('<a href="/journal/not-a-note/">x</a>', new Set(), new Set(["later-note"])); } catch (e) { unknown = /unknown journal link/.test(e.message); }
     t.ok(unknown, "a journal link to a slug that is not a note fails");
+    const commentDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "hl-comment-"));
+    try {
+      const src = fs.readFileSync(path.join(FIX, "specifying-a-hotel-slipper.md"), "utf8").replace("## What the brief decides", "<!-- a private aside for the writer -->\n## What the brief decides");
+      fs.writeFileSync(path.join(commentDir, "specifying-a-hotel-slipper.md"), src);
+      const commented = blog.loadPosts({ dir: commentDir, previewAll: true, now: new Date("2026-06-15T16:00:00Z") });
+      const rendered = blog.renderPost(commented[0], { published: commented, known: commented });
+      t.ok(!rendered.includes("private aside") && !rendered.includes("<!--"), "HTML comments in a note body are stripped");
+    } finally {
+      fs.rmSync(commentDir, { recursive: true, force: true });
+    }
   }
   const previewDir = path.join(ROOT, "dist-blogpreview");
   try {
@@ -292,13 +311,15 @@ const t = harness("BLOG SUITE");
     t.ok(openings.title.length >= 44 && openings.title.length <= 60 && / \| (Hotel Luxury Supply|HL Supply)$/.test(openings.title), "preview document title is 44–60 with the brand suffix");
     t.ok(!openings.documentElement.outerHTML.includes("Do not publish this comment"), "preview HTML has no draft comment");
     const missing = [];
+    const journalHrefs = [];
     NOTES.forEach((slug) => {
       const doc = new JSDOM(fs.readFileSync(path.join(previewDir, "journal", slug, "index.html"), "utf8")).window.document;
       doc.querySelectorAll("a[href]").forEach((a) => {
         const href = a.getAttribute("href");
         if (!href.startsWith("/") || href.startsWith("//")) return;
+        if (href.startsWith("/journal/")) journalHrefs.push(href);
         const file = href.split("#")[0].split("?")[0];
-        const rel = file.endsWith("/") ? file.slice(1) + "index.html" : file.slice(1);
+        const rel = file.endsWith("/") ? file.slice(1) + "index.html" : file.replace(/^\//, "");
         if (!fs.existsSync(path.join(previewDir, rel))) missing.push(slug + " -> " + href);
       });
       doc.querySelectorAll("img[src]").forEach((img) => {
@@ -307,6 +328,7 @@ const t = harness("BLOG SUITE");
       });
     });
     t.ok(missing.length === 0, "every internal link and image in the ten notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
+    t.ok(journalHrefs.length >= NOTES.length && journalHrefs.every((h) => h === "/journal/" || h.startsWith("/journal/?") || /\/journal\/[a-z0-9-]+\/$/.test(h.split("?")[0])), "the link check includes /journal/ links, and each note URL has a trailing slash (" + journalHrefs.length + ")");
   } catch (e) {
     t.ok(false, "preview-all build failed: " + (e.stderr ? e.stderr.toString().slice(-600) : e.message));
   } finally {

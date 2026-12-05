@@ -25,9 +25,9 @@
   // qty, then USD unit price. moq is set only when it is not the first tier.
   var PUBLISHED = {
     "signature-tote": { tiers: [[200, 14.99], [500, 11.99], [1000, 9.99], [2500, 8.2], [5000, 7.5]] },
-    "atelier-woven-tote": { moq: 200, tiers: [[200, 69.99], [500, 60.99], [1000, 58.99]] },
+    "atelier-woven-tote": { moq: 200, quoteAboveMax: true, tiers: [[200, 69.99], [500, 60.99], [1000, 58.99]] },
     "nautical-striped-tote": { tiers: [[200, 19.99], [500, 15.99], [1000, 12.99], [2500, 10.99], [5000, 9.5]] },
-    "sovereign-leather-strap-tote": { tiers: [[200, 26.99], [500, 21.99], [1000, 17.99]] },
+    "sovereign-leather-strap-tote": { quoteAboveMax: true, tiers: [[200, 26.99], [500, 21.99], [1000, 17.99]] },
     "pavilion-squared-tote": { tiers: [[200, 14.99], [500, 11.99], [1000, 9.99], [2500, 8.2], [5000, 7.5]] },
     "envoy-accent-tote": { tiers: [[200, 22.99], [500, 17.99], [1000, 14.99], [2500, 12.5], [5000, 10.99]] },
     "petite-mini-tote": { tiers: [[200, 17.99], [500, 14.99], [1000, 11.99], [2500, 9.99], [5000, 8.5]] },
@@ -88,7 +88,7 @@
       { label: "Material", value: o.material },
       { label: "Dimensions", value: o.dimensions || "Confirmed at proofing" },
       { label: "Features", value: o.features.join(" \u00b7 ") },
-      { label: "Packaging", value: "Individual wrap; custom gift packaging available" },
+      { label: "Packaging", value: "Individually wrapped" },
       { label: "Lead time", value: isWovenTote(o) ? "About 60 days" : "20 to 30 days" }
     ];
     return {
@@ -104,6 +104,7 @@
       features: o.features,
       moq: moq,
       tiers: tiers,
+      quoteAboveMax: !!(pub && pub.quoteAboveMax),
       specifications: specs,
       image: o.noImage ? null : asset("assets/catalog/" + (o.imageFile || o.slug) + ".webp"), // imageFile: SEO filename (2026-12-03); the slug stays the URL
       imageLabel: o.alt,
@@ -115,7 +116,7 @@
       tint: o.tint,
       flat: !!o.flat, // opaque 4:3 file with the neutral beige #F1ECE6 baked in (no tint frame, no alpha)
       // SEO (defaults generated from catalog copy; hand-tune per product here)
-      metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | HL Supply"),
+      metaTitle: o.metaTitle || ("Custom " + o.name.replace(/^The /, "") + " for Hotels | Hotel Luxury Supply"),
       metaDescription: o.metaDescription || metaDesc(o.description),
       keywords: o.keywords || ["custom " + o.type.toLowerCase() + " for hotels", "branded " + o.type.toLowerCase() + " for resorts", o.name.replace(/^The /, "") + " Hotel Luxury Supply"]
     };
@@ -132,6 +133,21 @@
   }
 
   window.HL_PRODUCTS = [
+    make({ ref: "B-002",
+      slug: "atelier-woven-tote",
+      imageFile: "woven-leather-luxury-resort-tote-bag",
+      flat: true,
+      name: "The Atelier Hand-Woven Vegan Leather Tote",
+      category: "bags",
+      type: "Woven Vegan Leather Tote",
+      material: "Hand-woven vegan leather",
+      dimensions: "20\u2033 W \u00d7 13\u2033 H",
+      description: "The Atelier is hand-woven vegan leather at twenty inches wide, the widest bag in the collection and the one with the most presence. In a deep property color with an embroidered mark it holds its own in a boutique window and makes the most considered VIP gift.",
+      customization: ["Any custom color", "Embroidered logo"],
+      features: ["Vegan leather", "Hand-crafted weave"],
+      alt: "The Atelier Hand-Woven Vegan Leather Tote \u2014 woven vegan leather tote for luxury hotels and resorts, shown in a custom color",
+      tint: "tint-sand" }),
+
     make({ ref: "B-001",
       slug: "signature-tote",
       imageFile: "custom-canvas-hotel-tote-bag",
@@ -146,21 +162,6 @@
       features: ["100% cotton canvas", "Reinforced stitching"],
       alt: "The Signature Solid Tote \u2014 solid tote for luxury hotels and resorts, shown in a custom color",
       tint: "tint-poolside" }),
-
-    make({ ref: "B-002",
-      slug: "atelier-woven-tote",
-      imageFile: "woven-leather-luxury-resort-tote-bag",
-      flat: true,
-      name: "The Atelier Woven Leather Tote",
-      category: "bags",
-      type: "Woven Leather Tote",
-      material: "Hand-woven vegan leather",
-      dimensions: "20\u2033 W \u00d7 13\u2033 H",
-      description: "The Atelier is hand-woven vegan leather at twenty inches wide, the widest bag in the collection and the one with the most presence. In a deep property color with an embroidered mark it holds its own in a boutique window and makes the most considered VIP gift.",
-      customization: ["Any custom color", "Embroidered logo"],
-      features: ["Vegan leather", "Hand-crafted weave"],
-      alt: "The Atelier Woven Leather Tote \u2014 woven leather tote for luxury hotels and resorts, shown in a custom color",
-      tint: "tint-sand" }),
 
     make({ ref: "B-003",
       slug: "nautical-striped-tote",
@@ -573,7 +574,7 @@
       description: "The Lattice is a lightweight slipper in breathable waffle-weave cotton with reinforced stitching, the texture of a spa robe underfoot. In your color with an embroidered mark, it suits warm properties, pool suites and spa changing rooms.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Breathable waffle weave", "Lightweight build", "Reinforced stitching"],
-      alt: "The Lattice Waffle Slipper — white closed-toe waffle-weave cotton slipper pair with a textured anti-slip sole, for luxury hotels and spas",
+      alt: "The Lattice Waffle Slipper — white closed-toe waffle-weave cotton slipper pair with a textured sole, for luxury hotels and spas",
       tint: "tint-sand" }),
 
     make({ ref: "S-003",
@@ -589,7 +590,7 @@
       description: "The Linear is a ribbed knit slipper with a cushioned footbed and a more tailored line than terry. In the suite’s color with an embroidered mark, it belongs in contemporary rooms where the textiles are chosen as carefully as the furniture.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Ribbed linear texture", "Cushioned footbed", "Modern aesthetic"],
-      alt: "The Linear Ribbed Slipper — white closed-toe ribbed knit slipper pair with a textured anti-slip sole, for luxury hotels and spas",
+      alt: "The Linear Ribbed Slipper — white closed-toe ribbed knit slipper pair with a textured sole, for luxury hotels and spas",
       tint: "tint-chrome" }),
 
     make({ ref: "S-004",

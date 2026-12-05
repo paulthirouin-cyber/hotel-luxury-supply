@@ -1,5 +1,6 @@
 ---
 title: "2027 Hotel Openings: What a New Property Needs Branded, and When to Order"
+seoTitle: What to Brand for a 2027 Opening | Hotel Luxury Supply
 description: "A 2027 opening still has time if the house tote is briefed now. Work backward from opening day with typical 20-to-30-day, and 60-day woven, lead times."
 publishDate: 2026-12-08
 slug: 2027-hotel-openings-what-to-brand-and-when-to-order

@@ -1,12 +1,12 @@
 ---
 title: 350 ml vs 500 ml: Choosing the Right Custom Bottle Size for Hotels and Spas
-metaTitle: 350 ml vs 500 ml Custom Hotel Bottles Compared | HL Supply
+metaTitle: 350 ml vs 500 ml Hotel Bottles | Hotel Luxury Supply
 description: The two sizes on every Hotel Luxury Supply bottle, compared for suites, spas, fitness, retail, and events: capacity, weight, and presentation.
 type: comparison
 keywords: 350ml vs 500ml bottle, hotel water bottle size, custom insulated bottle sizes, spa water bottle
 products: marquis-bottle, aura-bottle, vanguard-bottle, lumiere-bottle
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: Capacity, weight, presentation, and program fit for the two bottle sizes, with a style-by-style recommendation.
 answer: Every Hotel Luxury Supply bottle is available in 350 ml or 500 ml. The 350 ml size suits suites, spas, and retail shelves: it fits a nightstand and a treatment-room ledge and weighs less full. The 500 ml size suits fitness, outdoor, and all-day use. Properties running more than one program usually specify the same style in both sizes so the identity stays consistent.
 ---

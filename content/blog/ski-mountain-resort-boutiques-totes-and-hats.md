@@ -1,5 +1,6 @@
 ---
 title: "Ski and Mountain Resort Boutiques: Restocking Logo Totes and Hats for February and March"
+seoTitle: Totes and Hats for Mountain Shops | Hotel Luxury Supply
 description: "Approve tote and hat proofs before Christmas and a 20-to-30-day run finishes in January, in time to restock a mountain resort boutique for February."
 publishDate: 2026-12-17
 slug: ski-mountain-resort-boutiques-totes-and-hats
@@ -57,7 +58,7 @@ Pavilion pricing is per piece and includes your logo. Canvas totes usually carry
 | 2,500 | $8.20 |
 | 5,000 | $7.50 |
 
-Quantities between tiers take the price of the tier below. An order of 400 is priced at $14.99 each, and 500 is priced at $11.99. If your count lands at 420 or 450, it is worth pricing the 500 tier before you approve.
+Quantities between tiers take the price of the tier below. Between 200 and 500 units, the Pavilion is $14.99 per piece. The 500 tier is $11.99 per piece. If your count lands at 420 or 450, it is worth pricing the 500 tier before you approve.
 
 Color deserves more thought than it usually gets. A white or natural canvas tote looks clean in the product photo, and it shows every scuff from a boot room or a wet parking lot. We would choose a deep color from your palette, such as forest, navy, charcoal or a dark red, and confirm placement of your hotel's name on the proof.
 
