@@ -77,7 +77,7 @@ t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote", "ca
   const missing = PRODS.filter((p) => !(SUBS.products[p.slug] && String(SUBS.products[p.slug].subheading || "").trim()));
   t.ok(missing.length === 0, "every live product has a subheading (" + missing.map((p) => p.slug).join(", ") + ")");
   t.ok(Object.keys(SUBS.products).length === PRODS.length && Object.keys(SUBS.products).every((slug) => PRODS.some((p) => p.slug === slug)), "subheadings cover the live products and no others");
-  t.ok(!/leather|vegan/i.test(SUBS.products["atelier-woven-tote"].subheading), "atelier subheading is hand-woven only");
+  t.ok(SUBS.products["atelier-woven-tote"].subheading === "Hand-woven vegan leather tote for hotel boutique retail", "atelier subheading is the confirmed material line");
 }
 t.ok(prodBy["link-cable-snap"].name === "The Link Leather Cable Snap", "catalog name: Link Leather Cable Snap");
 t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label === "Dimensions").value), "B-001 real dimensions");

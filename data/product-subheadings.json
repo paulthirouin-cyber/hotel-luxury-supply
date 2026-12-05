@@ -2,7 +2,7 @@
   "meta": {
     "task": "T4",
     "instruction": "Keep the product-name H1. Add this line as a visible subheading under the H1, not as a second H1. Marked for Paul's approval before merge.",
-    "atelier_caveat": "Do not use the words leather or vegan in the Atelier subheading until Paul confirms the material. Use hand-woven only.",
+    "atelier_caveat": "Paul confirmed the material on 2026-12-05. The Atelier subheading may say vegan leather.",
     "source": "SID keyword map and plan, 2026-12-05; live catalog names from js/products.js",
     "status": "FOR PAUL'S APPROVAL"
   },
@@ -11,7 +11,7 @@
       "subheading": "Custom embroidered canvas tote bag for hotels"
     },
     "atelier-woven-tote": {
-      "subheading": "Hand-woven tote for hotel boutique retail"
+      "subheading": "Hand-woven vegan leather tote for hotel boutique retail"
     },
     "nautical-striped-tote": {
       "subheading": "Custom beach tote with logo, in your stripes"
