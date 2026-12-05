@@ -32,6 +32,10 @@ const hero = render("![Tote bags in a resort setting](/assets/catalog/custom-hot
 });
 t.ok(/class="guide-hero"/.test(hero.html) && /fetchpriority="high"/.test(hero.html) && /width="2400"/.test(hero.html) && /height="1600"/.test(hero.html) && /srcset="\/assets\/catalog\/custom-hotel-tote-bags-woven-resort-1200\.webp 1200w/.test(hero.html) && !/loading="lazy"/.test(hero.html), "hero image is eager, sized, and has a srcset: " + hero.html);
 
+const table = render("| At a glance | |\n|---|---|\n| Minimum | 200 units |\n");
+t.ok(table.html.includes('class="table-wrap" tabindex="0" role="region" aria-label="At a glance"'), "a guide table scrolls as a labeled region: " + table.html.slice(0, 180));
+t.ok(!/<th[^>]*><\/th>/.test(table.html) && table.html.includes("<td></td>"), "an empty header cell is not a column header");
+
 const faq = render("## Frequently asked questions\n\n### What is included?\n\nSee the [spa page](for:spa-wellness) for the journey.\n", {
   resolver: (kind, slug) => "/" + kind + "/" + slug + "/"
 });

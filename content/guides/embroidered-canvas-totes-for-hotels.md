@@ -180,5 +180,3 @@ Typically 20 to 30 days after you approve the proof for canvas totes, plus trans
 [Browse custom hotel tote bags](category:bags) · [Request a mockup on the Signature](product:signature-tote) · [Start a bespoke project](bespoke)
 
 **Related reading:** [Custom Hotel Tote Bags: The Complete Buyer's Guide](guide:custom-hotel-tote-bags) · [How much custom hotel tote bags cost](guide:custom-hotel-tote-bag-cost) · [Resort tote styles compared](guide:hotel-tote-styles-compared) · [Embroidery vs debossing vs laser etching](guide:embroidery-vs-deboss-vs-laser-etching) · [Customization glossary](/glossary/)
-
-*Designed in-house. Made with a specialist manufacturing partner.*

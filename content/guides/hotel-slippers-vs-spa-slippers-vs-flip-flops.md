@@ -23,7 +23,7 @@ answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential
 | Lead time | Typically 20 to 30 days after proof approval. Molded sand-print outsoles add tooling time. Woven totes, including the Atelier, take about 60 days |
 | Colors | Any custom color on every piece, so the suite, the spa and the deck can share one palette |
 
-This guide is about which footwear to issue in each zone. The commercial spa program, including the spa journey as a whole, is on our [spa and wellness program page](for:spa-wellness). For how slippers sit in a matched amenity set with bags, masks and bottles, see [luxury spa and resort slippers in an amenity program](guide:luxury-spa-resort-slippers-amenity-program).
+This guide is about which footwear to issue in each zone. The commercial spa program, including the spa journey as a whole, is on our [spa and wellness program page](for:spa-wellness). For which style to order, and the published prices, see [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program).
 
 ## Why does each zone need its own footwear?
 
@@ -180,7 +180,5 @@ Typically 20 to 30 days after you approve the proof, plus transit. The Impressio
 **Add the slippers, flip-flops and totes for each zone to a quote, or request a mockup to see your mark on the pair.** A mockup and a proof come before anything is produced. A project lead replies the same business day.
 
 [Build a quote](quote) · [Browse custom hotel slippers](category:slippers) · [Browse flip-flops](category:flip-flops) · [Browse bags](category:bags) · [Start a bespoke project](bespoke)
-
-Designed in-house. Made with a specialist manufacturing partner.
 
 **Related reading:** [Custom Hotel Slippers: The Complete Buyer's Guide](guide:custom-hotel-slippers) · [Hotel slipper materials compared](guide:hotel-slipper-materials-compared) · [Custom Hotel & Resort Flip-Flops: The Complete Buyer's Guide](guide:custom-hotel-flip-flops) · [Custom spa and wellness amenities](for:spa-wellness) · [Beach club and pool deck amenities](for:beach-clubs)

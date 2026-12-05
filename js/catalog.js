@@ -763,7 +763,7 @@
       (cat && cat.guide
         ? '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>."
           + (cat.slug === "bags" ? ' Published prices and tiers are in <a href="' + U("#/guides/custom-hotel-tote-bag-cost") + '">How Much Do Custom Hotel Tote Bags Cost?</a>.' : "")
-          + (product.slug === "verdant-eco-friendly-slipper" ? ' How to brief the natural-fiber style without unverified environmental claims is in <a href="' + U("#/guides/eco-friendly-hotel-slippers-amenity-program") + '">What Makes Hotel Slippers Eco-Friendly?</a>.' : "")
+          + (product.slug === "verdant-eco-friendly-slipper" ? ' How to brief the natural-fiber style without unverified environmental claims is in <a href="' + U("#/guides/eco-friendly-hotel-slippers-amenity-program") + '">Natural-Fiber Hotel Slippers</a>.' : "")
           + "</p>"
         : "") +
       (product.collections && product.collections.length

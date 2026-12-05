@@ -96,7 +96,7 @@ If the program is property-wide, give a project lead the key count, occupancy, a
 
 Slippers rarely stand alone. A finished turndown pairs them with a sleep mask from the accessories collection in the same color and thread, placed together on the bed or in a valet tray from the leather goods collection. Spa programs pair the Lattice with a robe and a bottle at the treatment lounge; beach properties pair a suite slipper with a flip-flop in the same shade so the guest walks from the room to the deck in one identity. Quoting the set together keeps colors, embroidery, and delivery dates aligned, and it usually moves at least one piece into a better tier. A project lead can build the set in a single project from the quote cart.
 
-For a full pairing map — which bag, mask, bottle and leather piece to specify with each slipper — see [Luxury Spa and Resort Slippers in a Full Amenity Program](guide:luxury-spa-resort-slippers-amenity-program).
+For which style to order, and the published prices, see [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program).
 
 For how to build the turndown or spa-arrival set itself — which bag carries it, which pieces go in it, and the published per-piece prices — see [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 

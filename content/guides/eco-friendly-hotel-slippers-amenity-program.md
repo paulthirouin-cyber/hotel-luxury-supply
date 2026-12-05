@@ -1,7 +1,7 @@
 ---
-title: What Makes Hotel Slippers Eco-Friendly? Natural-Fiber Slippers in a Luxury Amenity Program
-metaTitle: Eco-Friendly Hotel Slipper Programs | Hotel Luxury Supply
-description: What makes hotel slippers eco-friendly, how to check biodegradable claims, and how to pair a natural-fiber slipper with a hand-woven tote. Per-piece prices.
+title: Natural-Fiber Hotel Slippers: What a Brief Should Prove
+metaTitle: Natural-Fiber Hotel Slippers | Hotel Luxury Supply
+description: How to brief a natural-fiber hotel slipper: which claims need evidence, and how it pairs with a hand-woven vegan leather tote. Per-piece prices.
 category: slippers
 products: verdant-eco-friendly-slipper, atelier-woven-tote, signature-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote, solace-sleeping-mask, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
 keywords: eco friendly hotel slippers, biodegradable hotel slippers, natural-fiber hotel slippers, luxury spa amenity program, hand-woven vegan leather tote
@@ -11,7 +11,7 @@ summary: How to brief a natural-fiber hotel slipper program without unverified e
 answer: A hotel slipper earns an environmental description through specifics, not adjectives: the fiber it is made from, the evidence behind each claim, and how the program uses it. Our Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper. It starts at $3.10 a pair at 1,000 pairs, logo included, and typically takes 20 to 30 days.
 ---
 
-# What Makes Hotel Slippers Eco-Friendly? Natural-Fiber Slippers in a Luxury Amenity Program
+# Natural-Fiber Hotel Slippers: What a Brief Should Prove
 
 | At a glance | What we publish |
 |---|---|
@@ -24,7 +24,7 @@ answer: A hotel slipper earns an environmental description through specifics, no
 
 Many properties now write "eco-friendly slippers" into a spa or rooms brief. The phrase is a fair starting point and a poor specification. It tells a supplier what you hope for without saying what you need to be able to prove to an owner, a sustainability lead or a guest.
 
-This guide turns that phrase into a brief you can stand behind: what each common claim should mean, what to ask for before you repeat it, where a natural-fiber slipper fits, and how to build the rest of the amenity program around it, starting with the bag. If you are still choosing between slipper textures, our [slipper materials comparison](guide:hotel-slipper-materials-compared) covers terry, waffle, knit and natural fiber side by side, and the [slipper buyer's guide](guide:custom-hotel-slippers) covers ordering.
+This guide turns that phrase into a brief you can stand behind: what each common claim should mean, what to ask for before you repeat it, where a natural-fiber slipper fits, and how the bag beside it is specified. If you are still choosing between slipper textures, our [slipper materials comparison](guide:hotel-slipper-materials-compared) covers terry, waffle, knit and natural fiber side by side, and the [slipper buyer's guide](guide:custom-hotel-slippers) covers ordering.
 
 ## What does "eco-friendly" mean when a supplier says it about hotel slippers?
 
@@ -72,7 +72,7 @@ For clarity: the Verdant's live product page does not claim biodegradability, so
 | Cork | Tree bark, not a fiber | Soles and footbeds | What binds it, and the share of cork |
 | "Bamboo" | Usually rayon (viscose) made from bamboo, rarely bamboo fiber itself | Uppers and linings | The FTC says these textiles must be called "rayon made from bamboo" unless they are made from actual bamboo fiber |
 
-The bamboo row matters. In 2022 two national retailers paid a combined $5.5 million in FTC civil penalties for marketing rayon textiles as bamboo and calling them environmentally friendly. The lesson for a hotel brief is simple: ask for the fiber, not the plant.
+The bamboo row matters. Ask for the fiber, not the plant name on the label.
 
 ### What do certifications actually certify?
 
@@ -94,7 +94,7 @@ On a linen-toned upper, tonal thread keeps the mark soft and a contrasting threa
 
 Slipper styles start at 1,000 pairs. A quantity between tiers is priced at the lower tier's per-pair rate, so 1,800 pairs is priced at the 1,000-pair rate. The $2.40 price applies at 5,000 pairs and above. Final pricing is confirmed after artwork, customization, and production review.
 
-Share the expected size mix in the brief so the run covers your guests. For which footwear belongs in which part of the property, see our guide to [in-room slippers, spa slippers and resort flip-flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops). For pairings across all four slipper styles, see [luxury spa and resort slippers in an amenity program](guide:luxury-spa-resort-slippers-amenity-program).
+Share the expected size mix in the brief so the run covers your guests. For which footwear belongs in which part of the property, see our guide to [in-room slippers, spa slippers and resort flip-flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops). For which style to order, and the published prices, see [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program).
 
 ## Why pair a natural-fiber slipper with the Atelier?
 
@@ -106,7 +106,7 @@ The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan 
 |---|---|---|---|
 | Published price per bag, embroidered logo included | $69.99 | $60.99 | $58.99 |
 
-Above 1,000 bags, the Atelier is quoted on request. It takes about 60 days after proof approval. For care, say only what we publish: wipe clean and store flat rather than crushed.
+Above 1,000 bags, the Atelier is quoted on request. It takes about 60 days after proof approval.
 
 One honest note on wording. "Vegan leather" means the material contains no animal hide. It describes what the bag is made of. It is not an environmental claim, and we do not present it as one. On a guest card, "hand-woven vegan leather tote" is accurate; "eco-friendly tote" is not something we would print.
 
@@ -138,7 +138,7 @@ After the bag, choose the pieces by material. Each one should be described as pl
 
 Two notes. The Solace's strap is silk, an animal fiber, so flag it if your brief excludes animal materials. The Vanity and the Hideaway share the Atelier's vegan leather vocabulary, which is why they sit well on the same counter.
 
-The [Spa Suite collection](collection:spa-suite) groups the Verdant with the other slippers, the mask, the leather pieces and the bottle in one colorway. Our [spa and wellness programs page](for:spa-wellness) follows the guest from changing room to studio, and our guide to [pairing spa slippers in a full amenity program](guide:luxury-spa-resort-slippers-amenity-program) covers pairings for all four slipper styles.
+The [Spa Suite collection](collection:spa-suite) groups the Verdant with the other slippers, the mask, the leather pieces and the bottle in one colorway. Our [spa and wellness programs page](for:spa-wellness) follows the guest from changing room to studio, and [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program) is the order for styles, quantities and published prices.
 
 ## How do you describe a natural-fiber program to guests without overclaiming?
 
@@ -209,4 +209,4 @@ Yes. Every piece is produced in any custom color, and the slipper, the bags and 
 
 [Build a Quote](quote) · [The Verdant Slipper](product:verdant-eco-friendly-slipper) · [The Atelier](product:atelier-woven-tote) · [All slippers](category:slippers) · [Start a Bespoke Project](/bespoke/) · [Talk to a project lead](page:contact)
 
-*Designed in-house. Made with a specialist manufacturing partner. Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026; final pricing is confirmed after artwork, customization, and production review.*
+*Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026; final pricing is confirmed after artwork, customization, and production review.*

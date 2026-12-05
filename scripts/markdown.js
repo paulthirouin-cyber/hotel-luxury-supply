@@ -187,7 +187,9 @@ function render(markdown, options) {
       const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
       const head = cells(rows[0]);
       const bodyRows = rows.slice(1).filter((r) => !/^\|\s*:?-+/.test(r)).map(cells);
-      out.push('<div class="table-wrap"><table class="ptable"><thead><tr>' + head.map((c) => '<th scope="col">' + inline(c, ctx) + "</th>").join("") + "</tr></thead><tbody>" +
+      const label = head.map((c) => visibleInline(c).trim()).find(Boolean) || "Table";
+      const headCells = head.map((c) => c.trim() ? '<th scope="col">' + inline(c, ctx) + "</th>" : "<td></td>").join("");
+      out.push('<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(label) + '"><table class="ptable"><thead><tr>' + headCells + "</tr></thead><tbody>" +
         bodyRows.map((r) => "<tr>" + r.map((c, j) => (j === 0 ? '<th scope="row">' : "<td>") + inline(c, ctx) + (j === 0 ? "</th>" : "</td>")).join("") + "</tr>").join("") +
         "</tbody></table></div>");
       words += bodyRows.flat().join(" ").split(/\s+/).filter(Boolean).length;

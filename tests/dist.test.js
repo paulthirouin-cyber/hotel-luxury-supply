@@ -433,7 +433,8 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
     const text = [doc.querySelector(".category-answer"), doc.querySelector(".guide-body")].map((el) => el.textContent).join("\n");
     t.ok(doc.title.length <= 60, slug + ": title ≤60 (" + doc.title.length + ") " + doc.title);
     const desc = doc.querySelector('meta[name="description"]').content;
-    t.ok(desc.length <= 160, slug + ": description ≤160 (" + desc.length + ")");
+    t.ok(desc.length >= 120 && desc.length <= 155, slug + ": description 120–155 (" + desc.length + ")");
+    t.ok(!/presentation box|gift box|gift-ready/i.test(text), slug + ": no presentation box, gift box, or gift-ready");
     const { graph } = ldOf(url);
     const json = doc.querySelector('script[type="application/ld+json"]').textContent;
     t.ok(!/"@type"\s*:\s*"Person"/.test(json), slug + ": no Person in JSON-LD");
@@ -484,15 +485,21 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
   t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 200") && !staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 250"), "tote buyer's guide: Atelier ladder begins at 200");
   ["How Much Do Custom Hotel Tote Bags Cost?", "Embroidered Canvas Tote Bags for Hotels: What to Specify"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
   const slippers = staticDom("/products/slippers/").window.document.body.textContent;
-  t.ok(slippers.includes("Luxury Spa and Resort Slippers in a Full Amenity Program") && slippers.includes("What Makes Hotel Slippers Eco-Friendly?"), "slippers category FAQs link the spa and eco guides");
+  t.ok(slippers.includes("Buying a Spa Slipper Program") && slippers.includes("Natural-Fiber Hotel Slippers"), "slippers category FAQs link the spa and natural-fiber guides");
   const slipGuide = staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent;
-  t.ok(slipGuide.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops") && slipGuide.includes("Luxury Spa and Resort Slippers in a Full Amenity Program"), "slipper buyer's guide links the zone and amenity guides");
+  t.ok(slipGuide.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops") && slipGuide.includes("Buying a Spa Slipper Program"), "slipper buyer's guide links the zone and spa-buying guides");
   t.ok(staticDom("/guides/custom-hotel-flip-flops/").window.document.body.textContent.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops"), "flip-flop buyer's guide links the zone guide");
-  t.ok(staticDom("/guides/hotel-slipper-materials-compared/").window.document.body.textContent.includes("What Makes Hotel Slippers Eco-Friendly?"), "slipper materials guide links the eco guide");
+  t.ok(staticDom("/guides/hotel-slipper-materials-compared/").window.document.body.textContent.includes("Natural-Fiber Hotel Slippers"), "slipper materials guide links the natural-fiber guide");
   const spa = staticDom("/for/spa-wellness/").window.document.body.textContent;
-  t.ok(spa.includes("Luxury Spa and Resort Slippers in a Full Amenity Program") && spa.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops"), "spa program page links both slipper guides");
+  t.ok(spa.includes("Buying a Spa Slipper Program") && spa.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops"), "spa program page links the buying guide and the zone guide");
   t.ok(staticDom("/products/bags/signature-tote/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?"), "bag product pages link the tote cost guide");
-  t.ok(staticDom("/products/slippers/verdant-eco-friendly-slipper/").window.document.body.textContent.includes("What Makes Hotel Slippers Eco-Friendly?"), "Verdant page links the eco guide");
+  t.ok(staticDom("/products/slippers/verdant-eco-friendly-slipper/").window.document.body.textContent.includes("Natural-Fiber Hotel Slippers"), "Verdant page links the natural-fiber guide");
+  {
+    const tote = staticDom("/guides/custom-hotel-tote-bags/").window.document;
+    const wrap = tote.querySelector(".guide-body .table-wrap");
+    t.ok(wrap && wrap.getAttribute("tabindex") === "0" && wrap.getAttribute("role") === "region" && (wrap.getAttribute("aria-label") || "").length > 0, "tote guide tables are keyboard-scrollable regions");
+    t.ok(![...tote.querySelectorAll(".guide-body thead th")].some((th) => !th.textContent.trim()), "tote guide tables have no empty column header");
+  }
   t.ok(staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "slipper buyer's guide links the turndown guide");
   t.ok(staticDom("/products/bags/petite-mini-tote/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Petite page links the turndown guide");
   t.ok(staticDom("/products/accessories/solace-sleeping-mask/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Solace page links the turndown guide");

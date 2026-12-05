@@ -123,7 +123,7 @@ A lower unit price can hide a different product. Before comparing two quotes, li
 4. **Approval.** A proof before production, or a digital mockup only?
 5. **Transit.** Included, or quoted to the destination?
 6. **The lead-time start point.** From order, or from proof approval?
-7. **Who handles the making.** Our pieces are designed in-house and made with a specialist manufacturing partner; we manage every step from the approved proof to delivery.
+7. **Who manages the order.** We manage every step from the approved proof to delivery.
 
 ## Frequently asked questions
 
@@ -154,4 +154,4 @@ Yes, through the Bespoke Design Studio. Start from any catalog style and request
 
 [Build a Quote](quote) · [Choose styles to add](category:bags) · [Start a Bespoke Bag Project](/bespoke/?category=bags) · [Talk to a project lead](page:contact)
 
-*Designed in-house. Made with a specialist manufacturing partner. Prices are the published per-bag tiers on hotelluxurysupply.com as of December 5, 2026; final pricing is confirmed at quote review.*
+*Prices are the published per-bag tiers on hotelluxurysupply.com as of December 5, 2026; final pricing is confirmed at quote review.*

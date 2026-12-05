@@ -1,17 +1,17 @@
 ---
-title: Luxury Spa and Resort Slippers in a Full Amenity Program: What to Pair Them With
-metaTitle: Hotel Spa Slippers in Amenity Programs | Hotel Luxury Supply
-description: How to pair hotel spa slippers with bags, sleep masks, bottles and yoga mats in one matched spa amenity program, with published prices and lead times.
+title: Buying a Spa Slipper Program: Styles, Quantities and Prices
+metaTitle: Buying a Spa Slipper Program | Hotel Luxury Supply
+description: How to buy a spa slipper program: which closed-toe style to order, published per-pair prices from 1,000 pairs, and the bag for the shop.
 category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, nomad-drawstring-tote, solace-sleeping-mask, marquis-bottle, zenith-yoga-mat, essential-flip-flop, concierge-valet-tray, vanity-bathroom-box, aura-bottle
 keywords: hotel spa slippers, spa hotel slippers, spa amenity program, resort spa amenities
 published: 2026-12-05
 updated: 2026-12-05
-summary: How to pair hotel spa slippers with a bag, sleep mask, bottle and yoga mat in one color, with published per-piece prices and lead times.
-answer: Hotel spa slippers work best as the first piece of a matched set. Pair each slipper with a bag, a sleep mask or bottle for the treatment room, and a yoga mat for the studio, in one color. Our slippers start at $2.65 a pair at 1,000 pairs, including the embroidered logo, and typically take 20 to 30 days.
+summary: Which closed-toe style to order, at what quantity, and at what published price, for a spa that issues slippers and sells a bag.
+answer: Buying a spa slipper program means choosing a closed-toe style and a quantity. Published prices start at $2.65 a pair at 1,000 pairs, logo included, and the bag for the shop is a separate order from 200 units. Typical orders take 20 to 30 days.
 ---
 
-# Luxury Spa and Resort Slippers in a Full Amenity Program: What to Pair Them With
+# Buying a Spa Slipper Program: Styles, Quantities and Prices
 
 | At a glance | |
 |---|---|
@@ -22,11 +22,11 @@ answer: Hotel spa slippers work best as the first piece of a matched set. Pair e
 | Colors | Any custom color, matched across materials on one proof |
 | Lead time | Typically 20 to 30 days after proof approval; about 60 days for the woven Atelier tote |
 
-A slipper is the piece a spa guest touches first and the one most likely to leave in their luggage. That makes it a good place to start an amenity program, and a poor place to stop. This guide is about how to choose and specify slippers for a program, and what to pair them with — especially the bag that carries them home. The commercial spa program, including the spa journey zone by zone, lives on our [spa and wellness program page](for:spa-wellness). If you are still choosing the slipper itself, our [slipper buyer's guide](guide:custom-hotel-slippers) covers sizing an order, and the [slipper materials comparison](guide:hotel-slipper-materials-compared) covers terry, waffle, knit and natural fiber in depth.
+This page is the order for a spa that issues slippers and sells a bag: the style, the quantity, and the published price. The guest's path through the spa, zone by zone, is on the [spa and wellness program page](for:spa-wellness). The set placed on the bed at night, or handed over at arrival, is in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets). If you are still choosing a texture, the [slipper buyer's guide](guide:custom-hotel-slippers) covers sizing an order, and the [slipper materials comparison](guide:hotel-slipper-materials-compared) covers terry, waffle, knit and natural fiber.
 
-## Why plan luxury hotel slippers as part of a set?
+## Why order the slipper and the shop bag together?
 
-The [spa and wellness program page](for:spa-wellness) follows the guest through the spa, zone by zone. This guide starts one step earlier: specifying the slipper and the pieces that travel with it as one set, so they share a color, a mark and a delivery date. When those objects come from different suppliers, they arrive in slightly different whites, with logos applied at different sizes, and the guest reads a collection of purchases rather than one place.
+The [spa and wellness program page](for:spa-wellness) follows the guest through the spa. This page is the purchase: one slipper style, one bag for the shop, one proof, one delivery date. Pieces ordered from different suppliers arrive in slightly different whites, with marks at different sizes. The set placed in the room is a different order, specified in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 Planning the slipper with its companions fixes three things at once:
 
@@ -55,15 +55,9 @@ For the pool, the shower and the beach, issue the [Essential Flip Flop](product:
 
 The pairings below follow the material and the mood of each style. They are starting points, not rules; every piece is made to your brief.
 
-### The Cloud: the suite and the lounge
+### The Cloud: pairs that are laundered and reissued
 
-Terry belongs to the same family as the property's towels and robes, so the Cloud reads as spa at a glance. Pair it with the pieces that make the room quiet:
-
-- [The Solace Sleeping Mask](product:solace-sleeping-mask), a plush light-blocking mask with an adjustable silk strap, embroidered in the slipper's color and thread.
-- [The Vanity Bathroom Box](product:vanity-bathroom-box), a lidded box in moisture-resistant vegan leather with a plush lining, for the amenities on the bathroom counter or the treatment-room ledge, debossed with the mark.
-- [The Marquis Bottle](product:marquis-bottle), a slim, soft-touch bottle in triple-wall vacuum-insulated stainless steel, in 350 ml on the nightstand or the lounge table, laser-etched. The published price, which includes the laser-etched logo, is $17.99 at 200 units, $15.49 at 500, $14.25 at 1,000 and $12.99 at 2,500+, the same published tiers as the Aura. Quantities between published tiers are priced at the lower of the two.
-
-Because the Cloud is machine washable, it suits a launder-and-reissue program. If the guest keeps the pair instead, add a bag (see the next section).
+Terry is the style to order when pairs are washed and issued again. It is machine washable, and the published price includes the embroidered mark. What sits beside the pair on the bed is specified in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets). The bag for the shop is a separate line, below.
 
 ### The Lattice: the spa changing room
 
@@ -73,13 +67,9 @@ Waffle weave is light and breathable, the texture of a spa robe underfoot. It is
 - The Marquis or the [Aura Bottle](product:aura-bottle) for the treatment suite.
 - The Essential Flip Flop, in the same color, for the pool, the shower and the beach.
 
-### The Linear: the contemporary suite
+### The Linear: the contemporary issued style
 
-Ribbed knit has a more tailored line than terry. It belongs in rooms where the interiors are architectural rather than plush, and its companions should be equally restrained:
-
-- [The Concierge Valet Tray](product:concierge-valet-tray) in vegan leather, by the bed, holding the folded pair and the mask at turndown.
-- [The Hideaway Tissue Box Cover](product:hideaway-tissue-box-cover), a structured vegan leather cover, debossed tone-on-tone.
-- The Aura Bottle, whose flush-mount lid keeps the line clean on the nightstand.
+Ribbed knit is the order for a spa whose rooms are architectural rather than plush. It is a separate quantity from the Lattice. The tray and mask placed with it at night are in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 ### The Verdant: the natural-fiber brief
 
@@ -124,7 +114,7 @@ The same slipper can sit in very different sets. These four are starting points 
 | Program | Slipper | Bag | Other pieces | What sets the timeline |
 |---|---|---|---|---|
 | Resort spa day visit | Lattice | Nomad | Marquis 350 ml; Essential Flip Flop for the pool, the shower and the beach | Typically 20 to 30 days |
-| Overnight spa suite | Cloud or Linear | Signature, if pairs are kept | Solace mask, Vanity box, Hideaway cover, valet tray | Typically 20 to 30 days |
+| Issued pairs, kept by the guest | Cloud or Linear | Signature | Shop bag only; the bed set is a separate order | Typically 20 to 30 days |
 | Wellness retreat or studio program | Lattice or Cloud | Nomad or Signature | Zenith mat, Aura 500 ml | Typically 20 to 30 days |
 | VIP arrival or spa retail | Verdant or Cloud | Petite with mask and lens cloth; Atelier in the boutique | Solace mask, Clarity lens cloth | About 60 days if the Atelier is included |
 
@@ -148,7 +138,7 @@ The [spa and wellness program page](for:spa-wellness) covers the one-palette, to
 
 A mockup and a proof come before anything is produced, for every piece in the set. Published tier prices include the logo as each live product page states it: embroidery, laser etching, debossing or, on the Essential Flip Flop, a printed footbed mark.
 
-## How long does a full spa amenity program take?
+## How long does the order take?
 
 Production begins once you approve the proof. Typical orders take 20 to 30 days. Woven totes, including the Atelier, take about 60 days. Transit is quoted to the destination.
 
@@ -156,7 +146,7 @@ In a mixed set, the longest piece sets the date. If the Atelier is in the progra
 
 ## How do the pieces arrive?
 
-Every piece ships individually wrapped. For how a spa program is presented on property — in the treatment suite, at turndown, or as a welcome set — see the [spa and wellness program page](for:spa-wellness). Every piece is held to our quality standard before it ships.
+Every piece ships individually wrapped, and every piece is held to our quality standard before it ships. How the set is placed on the bed is in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets). How the spa runs the journey is on the [spa and wellness program page](for:spa-wellness).
 
 ## What if the program needs something we don't catalog?
 
@@ -178,7 +168,7 @@ Browse every piece in one place in the [catalog](page:catalog), or start from th
 
 ### What should hotel spa slippers be paired with?
 
-A bag the guest can carry them home in, a sleep mask or bottle for the treatment room, and a yoga mat if the spa has a studio. Our Nomad drawstring tote, Solace sleeping mask, Marquis bottle and Zenith yoga mat are all produced in any custom color, so they match the slipper on one proof.
+For the shop, a bag on its own quantity ladder: the Nomad, the Signature, or the Atelier, a hand-woven vegan leather tote. The pieces placed on the bed are in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 ### Which of your slippers is best for a spa?
 
@@ -192,7 +182,7 @@ The [spa and wellness program page](for:spa-wellness) is the commercial walk-thr
 
 Published prices are per piece and include the logo as the live page states it: embroidery on the slippers, bags and the mask, and laser etching on the bottles and the yoga mat. Slippers are $2.65 to $3.10 a pair at 1,000 pairs, and $1.95 to $2.40 a pair at 5,000+ pairs. The Nomad tote is $13.99 at 200 units, the Solace mask $12.95 at 250, the Marquis bottle $17.99 at 200 and the Zenith mat $18.99 at 100. A quantity that falls between two published tiers is priced at the lower of those two tiers. For styles other than the Sovereign and the Atelier, the top published per-piece price applies at that quantity and above. For the Atelier, quantities above 1,000 units are quoted on request.
 
-### How long does a spa amenity program take?
+### How long does the order take?
 
 Typical orders take 20 to 30 days after proof approval. Woven totes, including the Atelier, take about 60 days, so a set that includes the Atelier should be planned around that piece. Transit is quoted to the destination, and slipper programs can be scheduled in staged deliveries.
 
@@ -214,4 +204,4 @@ Start with the slipper, then add the bag and the pieces around it. Quoting the s
 
 A mockup and a proof come before anything is produced. A project lead replies the same business day.
 
-*Designed in-house. Made with a specialist manufacturing partner. Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026, and include the logo as each live product page states it.*
+*Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026, and include the logo as each live product page states it.*

@@ -20,7 +20,7 @@ answer: The hotel welcome gifts guests keep are matched sets, not single treats.
 | Pieces that pair with it | [Slippers](category:slippers), the [Solace](product:solace-sleeping-mask), the [Concierge valet tray](product:concierge-valet-tray), the Clarity lens cloth, the Marquis bottle |
 | Pricing and time | Published per piece, logo included. Typically 20 to 30 days after proof approval; about 60 days if the set includes the Atelier |
 
-This guide plans a nightly turndown and spa-arrival sequence, including a VIP arrival set. For incentive welcome kits and nightly room drops, see the [incentive travel](for:incentive-travel) program page. For retreat, meeting and wedding kits, see [groups and retreats](for:corporate-retreats). To choose a slipper, start with the [slipper buyer's guide](guide:custom-hotel-slippers). For spa pairings across all four styles, see [spa slippers in a full amenity program](guide:luxury-spa-resort-slippers-amenity-program).
+This page specifies the set placed in the room: at turndown, waiting at arrival, or handed over as the guest leaves. It is not the order for a whole spa. Styles, shop quantities and published ladders for that purchase are in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). For incentive welcome kits and nightly room drops, see the [incentive travel](for:incentive-travel) program page. For retreat, meeting and wedding kits, see [groups and retreats](for:corporate-retreats).
 
 ## What counts as a hotel welcome gift in a turndown or spa-arrival set?
 
@@ -83,7 +83,7 @@ A spa set is handed over during the visit and carried out. The bag matters here,
 
 Fixtures stay behind: the [Vanity Bathroom Box](product:vanity-bathroom-box) and the [Hideaway](product:hideaway-tissue-box-cover), both vegan leather with a debossed mark, specified in the same color on the same proof.
 
-Pairing for all four slipper styles is in the [spa amenity program guide](guide:luxury-spa-resort-slippers-amenity-program). Zone fit is in [in-room slippers, spa slippers and resort flip-flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops). For the Verdant and the Atelier, see [natural-fiber slippers in a luxury amenity program](guide:eco-friendly-hotel-slippers-amenity-program).
+Which style to buy, and at what published price, is in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). Zone fit is in [in-room slippers, spa slippers and resort flip-flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops). For the Verdant and the Atelier, see [Natural-Fiber Hotel Slippers](guide:eco-friendly-hotel-slippers-amenity-program).
 
 ## Which set suits which occasion?
 
@@ -97,51 +97,15 @@ Use this table as a starting brief for the stay itself, then change it to the pr
 
 For an incentive welcome kit or nightly room drop, use the [incentive travel page](for:incentive-travel). For a retreat, meeting or wedding kit, use the [groups and retreats page](for:corporate-retreats). If a stay set is co-branded, the property's mark takes its standard position and the program's mark stays small and secondary; the trip name belongs on the card in the room. Those pages set out that order in full.
 
-## What does each piece in a set cost?
+## What does each piece in the room cost?
 
-Every price below is the published per-piece price on hotelluxurysupply.com, and it includes the logo. We list each piece at its own tiers; we do not price a set as one figure, because each piece is ordered in its own quantity.
-
-| Piece | Minimum | Published per-piece tiers, logo included |
-|---|---|---|
-| [Petite Mini Tote](product:petite-mini-tote) | 200 | $17.99 at 200; $14.99 at 500; $11.99 at 1,000; $9.99 at 2,500; $8.50 at 5,000+ |
-| [Nomad Drawstring Tote](product:nomad-drawstring-tote) | 200 | $13.99 at 200; $10.99 at 500; $9.50 at 1,000; $8.20 at 2,500; $7.50 at 5,000+ |
-| [Signature Solid Tote](product:signature-tote) | 200 | $14.99 at 200; $11.99 at 500; $9.99 at 1,000; $8.20 at 2,500; $7.50 at 5,000+ |
-| [Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | 200 | $26.99 at 200; $21.99 at 500; $17.99 at 1,000; above 1,000 quoted on request |
-| [Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | 200 | $69.99 at 200; $60.99 at 500; $58.99 at 1,000; above 1,000 quoted on request |
-| [Cloud Fleece Slipper](product:cloud-fleece-slipper) | 1,000 pairs | $2.65 a pair at 1,000; $2.15 at 2,500; $1.95 at 5,000+ |
-| [Lattice Waffle Slipper](product:lattice-waffle-slipper) | 1,000 pairs | $2.95 a pair at 1,000; $2.45 at 2,500; $2.25 at 5,000+ |
-| [Linear Ribbed Slipper](product:linear-ribbed-slipper) | 1,000 pairs | $2.80 a pair at 1,000; $2.30 at 2,500; $2.10 at 5,000+ |
-| [Verdant Slipper](product:verdant-eco-friendly-slipper) | 1,000 pairs | $3.10 a pair at 1,000; $2.60 at 2,500; $2.40 at 5,000+ |
-| [Solace Sleeping Mask](product:solace-sleeping-mask) | 250 | $12.95 at 250; $9.95 at 500; $9.25 at 1,000; $8.65 at 2,000+ |
-| [Clarity Lens Cloth](product:clarity-lens-cloth) | 250 | $1.15 at 250; $1.06 at 500; $0.89 at 1,000; $0.69 at 2,500+ |
-| [Concierge Valet Tray](product:concierge-valet-tray) | 100 | $14.50 at 100; $13.25 at 250; $12.25 at 500; $11.25 at 1,000+ |
-| [Vanity Bathroom Box](product:vanity-bathroom-box) | 100 | $65.00 at 100; $57.00 at 250; $49.00 at 500; $43.00 at 1,000+ |
-| [Hideaway Tissue Box Cover](product:hideaway-tissue-box-cover) | 100 | $59.00 at 100; $52.00 at 250; $45.00 at 500; $39.00 at 1,000+ |
-| [Marquis Bottle](product:marquis-bottle) | 200 | $17.99 at 200; $15.49 at 500; $14.25 at 1,000; $12.99 at 2,500+ |
-
-How to read the table:
-
-- **Between tiers, the lower tier's price applies.** 350 Petites are $17.99 each, the 200-unit price, and 700 Solace masks are $9.95 each, the 500-unit price.
-- **A "+" tier is open.** Where a tier is shown with a "+", that price holds at that quantity and above: the Concierge tray is $11.25 at 1,000 and above.
-- **The Sovereign and the Atelier above 1,000** are quoted on request.
-- **Each piece is ordered in its own quantity.** A set does not need the same number of every piece. A property might order slippers for every stay, masks for turndown, and valet trays for each room, so each line sits at a different tier.
+The prices in the tables above are per piece and include the logo. We do not price the set as one figure, because each piece is ordered in its own quantity: slippers for every stay, masks for turndown, trays for each room. A quantity between published tiers takes the lower tier's per-piece price. The full shop ladders, including every slipper style, are in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). For the Atelier, a hand-woven vegan leather tote, quantities above 1,000 are quoted on request.
 
 Placement, thread colors and size are confirmed on a mockup and a proof. Final pricing is confirmed after artwork, customization, and production review.
 
-## How do you keep one color and one mark across canvas, fabric, steel and vegan leather?
+## How do you keep the room set in one color?
 
-Every piece in this guide is produced in any custom color, matched to your Pantone references on one proof. The mark is applied by the method that suits each material:
-
-| Material | Pieces | Logo method (as published) |
-|---|---|---|
-| Canvas | Petite, Nomad, Signature, Sovereign body | Embroidery |
-| Hand-woven vegan leather | Atelier | Embroidery |
-| Terry, waffle weave, knit, natural fiber | Cloud, Lattice, Linear, Verdant | Embroidery on the vamp |
-| Plush mask | Solace | Embroidery |
-| Vegan leather | Concierge (blind-debossed), Vanity, Hideaway | Debossing |
-| Stainless steel; microfiber | Marquis bottle; Clarity lens cloth | Laser etching |
-
-One logo file, scaled for each object, is enough. On a small piece such as the Petite, a compact mark usually reads better than a large one. Expect very slight variation between materials and dye lots. Approving every piece on the same proof keeps that variation small.
+Every piece placed in the room is produced in any custom color and matched on one proof. On the Petite, a compact embroidered mark keeps its shape. The mark method for each material, across a whole spa order, is set out in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). Expect very slight variation between materials and dye lots.
 
 ## How long does a turndown or spa-arrival set take?
 
@@ -204,4 +168,4 @@ They are not in the catalog today. A robe, pajamas or a treatment-room tray is a
 
 A mockup and a proof come before anything is produced. A project lead replies the same business day.
 
-*Designed in-house. Made with a specialist manufacturing partner. Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026, and include the logo.*
+*Prices are the published per-piece tiers on hotelluxurysupply.com as of December 5, 2026, and include the logo.*
