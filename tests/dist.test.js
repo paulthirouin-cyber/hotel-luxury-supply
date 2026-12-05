@@ -43,8 +43,9 @@ const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/",
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", "/journal/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
+const RESOURCE_GUIDES = ["custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "luxury-spa-resort-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "eco-friendly-hotel-slippers-amenity-program", "turndown-spa-arrival-amenity-sets"];
 const USECASES = ["golf-resorts", "beach-clubs", "spa-wellness", "hotel-openings", "corporate-retreats", "incentive-travel"];
-expected.push("/for/", ...COMPARISONS.map((s) => "/guides/" + s + "/"), ...USECASES.map((s) => "/for/" + s + "/"));
+expected.push("/for/", ...COMPARISONS.map((s) => "/guides/" + s + "/"), ...RESOURCE_GUIDES.map((s) => "/guides/" + s + "/"), ...USECASES.map((s) => "/for/" + s + "/"));
 expected.push("/collections/", ...COLS.map((c) => "/collections/" + c.slug + "/"));
 CATS.forEach((c) => expected.push("/products/" + c.slug + "/"));
 PRODS.forEach((p) => expected.push("/products/" + p.category + "/" + p.slug + "/"));
@@ -509,13 +510,146 @@ function liveDom(url, opts) {
 
 /* ---------- Phase 4: guides, glossary, link mesh ---------- */
 const ALL_GUIDES = fs.readdirSync(path.join(ROOT, "content", "guides")).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, ""));
-t.ok(ALL_GUIDES.length === 13, "8 buying guides + 5 comparisons in content/guides (" + ALL_GUIDES.length + ")");
+t.ok(ALL_GUIDES.length === 13 + RESOURCE_GUIDES.length, "buying guides + comparisons + resource guides in content/guides (" + ALL_GUIDES.length + ")");
 // a coming-soon category's guide stays in the repo but is not built
 const GUIDES = ALL_GUIDES.filter((g) => { const m = fs.readFileSync(path.join(ROOT, "content", "guides", g + ".md"), "utf8").match(/^category:\s*(\S+)/m); return !m || CATS.some((c) => c.slug === m[1]); });
 t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossary exist");
 {
   const doc = auditPage("/guides/");
-  t.ok(doc.querySelectorAll(".gcard").length === CATS.length + COMPARISONS.length + USECASES.length && doc.querySelector('a[href="/glossary/"]') && doc.querySelector('a[href="/for/"]'), "guides index: one guide per live category + comparisons + programs, glossary + programs links (" + doc.querySelectorAll(".gcard").length + ")");
+  const extraGuides = GUIDES.filter((g) => !COMPARISONS.includes(g) && !CATS.some((c) => c.guide === g));
+  t.ok(doc.querySelectorAll(".gcard").length === CATS.length + COMPARISONS.length + USECASES.length + extraGuides.length && doc.querySelector('a[href="/glossary/"]') && doc.querySelector('a[href="/for/"]'), "guides index: category guides + resource guides + comparisons + programs (" + doc.querySelectorAll(".gcard").length + ")");
+  RESOURCE_GUIDES.forEach((slug) => t.ok(doc.querySelector('a[href="/guides/' + slug + '/"]'), "guides index links " + slug));
+}
+{
+  const CLAIM = /\b(biodegradable|compostable|organic|certified|recycled)\b/i;
+  const denies = /not claimed|do not|don't|does not|we do not|never|no certification|not an environmental|unqualified|not applicable|not a claim|rather than calling/i;
+  function sentences(text) {
+    return text.split(/(?<=[.!?])\s+/).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+  }
+  RESOURCE_GUIDES.forEach((slug) => {
+    const url = "/guides/" + slug + "/";
+    const doc = auditPage(url);
+    const text = [doc.querySelector(".category-answer"), doc.querySelector(".guide-body")].map((el) => el.textContent).join("\n");
+    t.ok(doc.title.length <= 60, slug + ": title ≤60 (" + doc.title.length + ") " + doc.title);
+    const desc = doc.querySelector('meta[name="description"]').content;
+    t.ok(desc.length >= 120 && desc.length <= 155, slug + ": description 120–155 (" + desc.length + ")");
+    t.ok(!/presentation box|gift box|gift-ready/i.test(text), slug + ": no presentation box, gift box, or gift-ready");
+    const { graph } = ldOf(url);
+    const json = doc.querySelector('script[type="application/ld+json"]').textContent;
+    t.ok(!/"@type"\s*:\s*"Person"/.test(json), slug + ": no Person in JSON-LD");
+    const org = graph.find((n) => n["@type"] === "Organization");
+    const art = graph.find((n) => n["@type"] === "Article");
+    const faq = graph.find((n) => n["@type"] === "FAQPage");
+    t.ok(org && org.name === "Hotel Luxury Supply" && art && art.author["@id"] === org["@id"] && art.publisher["@id"] === org["@id"], slug + ": author and publisher are the Organization");
+    const items = [...doc.querySelectorAll(".guide-body .faq__item")];
+    t.ok(faq && faq.mainEntity.length === items.length && faq.mainEntity.length >= 4, slug + ": FAQ count matches visible questions");
+    faq.mainEntity.forEach((q, i) => {
+      const visibleQ = items[i].querySelector(".faq__q").textContent.trim();
+      const visibleA = [...items[i].querySelectorAll("p, li")].map((el) => el.textContent.trim()).join(" ").replace(/\s+/g, " ").trim();
+      t.ok(q.name === visibleQ && q.acceptedAnswer.text.replace(/\s+/g, " ").trim() === visibleA, slug + ": FAQ schema matches visible Q&A: " + visibleQ);
+    });
+    t.ok(!/\bPaul\b|\bThirouin\b/.test(text), slug + ": no owner name");
+    t.ok(!/gift\s*wrap|gift packaging/i.test(text), slug + ": no gift wrap or gift packaging");
+    t.ok(!/\b\d+(?:\.\d+)?\s*oz\b/i.test(text), slug + ": no fabric ounce weights");
+    t.ok(!/\b(Madeira|Gütermann|Gutermann|Isacord|Robison-Anton|Sulky)\b/.test(text), slug + ": no thread brand names");
+    t.ok(!/country of origin|made in (?:china|portugal|india|vietnam|italy|turkey|mexico)|manufactured in/i.test(text), slug + ": no country of origin");
+    t.ok(!/guest[-\s]+goods/i.test(text), slug + ": no guest goods");
+    t.ok(!/customhotelslippers\.com|another (?:web)?site|our other site|different slipper minimum/i.test(text), slug + ": no other-site slipper minimums");
+    t.ok(!/beginning at 250/.test(text), slug + ": no 250-unit bag ladder");
+    sentences(text).forEach((s) => {
+      if (/atelier/i.test(s) && /woven leather/i.test(s) && !/hand-woven vegan leather/i.test(s)) t.ok(false, slug + ": bare woven leather about the Atelier: " + s);
+      if (/quote(?:d)? on request/i.test(s) && /\b(signature|pavilion|nomad|envoy|nautical|petite|canvas|cloud|lattice|linear|verdant)\b/i.test(s) && !/atelier|sovereign/i.test(s)) t.ok(false, slug + ": quoted on request outside Atelier and Sovereign: " + s);
+      if (/\b250\b/.test(s) && /\batelier\b/i.test(s) && /\b(tote|bag|ladder|tier)\b/i.test(s) && !/\b(solace|clarity|vanity|hideaway|mask|cloth|tray)\b/i.test(s)) t.ok(false, slug + ": 250 tier beside the Atelier: " + s);
+      if (/order total|set total|per guest/i.test(s) && /\$\s*\d/.test(s) && !denies.test(s)) t.ok(false, slug + ": order total: " + s);
+      if (slug === "eco-friendly-hotel-slippers-amenity-program" && CLAIM.test(s) && /verdant|our slippers|the slipper/i.test(s) && !denies.test(s) && !/\?\s*$/.test(s)) t.ok(false, slug + ": Verdant environmental claim: " + s);
+    });
+    if (slug === "turndown-spa-arrival-amenity-sets" || slug === "luxury-spa-resort-slippers-amenity-program") {
+      const categoryPhoto = slug === "turndown-spa-arrival-amenity-sets" ? "custom-hotel-tote-bags-woven-resort.jpg" : "custom-hotel-slippers-spa-suite.jpg";
+      const og = doc.querySelector('meta[property="og:image"]').getAttribute("content");
+      const art = graph.find((n) => n["@type"] === "Article");
+      t.ok(!doc.querySelector(".guide-body img") && ![...doc.querySelectorAll("img")].some((img) => (img.getAttribute("src") || "").includes("/assets/guides/")), slug + ": no guide photograph in the page");
+      t.ok(og.includes("/assets/catalog/" + categoryPhoto) && art.image.endsWith("/assets/catalog/" + categoryPhoto), slug + ": open graph and Article image are the category photograph");
+    }
+    if (slug === "turndown-spa-arrival-amenity-sets") {
+      t.ok(!/gift\s*wrap|gift packaging/i.test(text) && !/per guest|set total|order total/i.test(text), slug + ": no gift wrap and no set or per-guest totals");
+    }
+    if (slug === "eco-friendly-hotel-slippers-amenity-program") {
+      const verdant = PRODS.find((p) => p.slug === "verdant-eco-friendly-slipper");
+      const prices = verdant.tiers.map((tier) => "$" + tier.price.toFixed(2));
+      const qtys = verdant.tiers.map((tier) => tier.qty.toLocaleString("en-US"));
+      t.ok(prices.every((p) => text.includes(p)) && qtys.every((q) => text.includes(q)), slug + ": Verdant tiers " + qtys.join("/") + " at " + prices.join("/") + " are on the page");
+    }
+  });
+  t.ok(staticDom("/products/bags/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?") && staticDom("/products/bags/").window.document.body.textContent.includes("Custom Canvas Tote Bags for Hotels: Screen Printing"), "bags category FAQs link the two tote guides");
+  t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("tiered at 200, 500, and 1,000") && !staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 250"), "tote buyer's guide: Atelier ladder is tiered at 200");
+  ["How Much Do Custom Hotel Tote Bags Cost?", "Custom Canvas Tote Bags for Hotels: Screen Printing"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
+  {
+    // One category: a single minimum. Several categories: each category's own minimum.
+    const moqOf = (p) => (p.moq != null ? p.moq : p.tiers[0].qty);
+    const CAT_LABEL = { bags: "Totes", hats: "Hats", bottles: "Bottles", "flip-flops": "Flip-flops", "leather-goods": "Leather", slippers: "Slippers", accessories: "Accessories", pets: "Pets" };
+    const CAT_ORDER = ["bags", "hats", "bottles", "flip-flops", "leather-goods", "slippers", "accessories", "pets"];
+    function span(list) {
+      const moqs = list.map(moqOf);
+      const lo = Math.min(...moqs), hi = Math.max(...moqs);
+      const labels = [...new Set(list.map((p) => p.unitLabel))];
+      const unit = labels.length === 1 ? labels[0] : "units";
+      return (lo === hi ? lo.toLocaleString("en-US") : lo.toLocaleString("en-US") + "\u2013" + hi.toLocaleString("en-US")) + " " + unit;
+    }
+    GUIDES.forEach((slug) => {
+      const src = fs.readFileSync(path.join(ROOT, "content", "guides", slug + ".md"), "utf8");
+      const cat = (src.match(/^category:\s*(\S+)/m) || [])[1];
+      const listed = (src.match(/^products:\s*(.+)$/m) || [])[1];
+      const pool = listed
+        ? listed.split(",").map((s) => PRODS.find((p) => p.slug === s.trim())).filter(Boolean)
+        : PRODS.filter((p) => p.category === cat);
+      if (!pool.length) return;
+      const byCat = new Map();
+      pool.forEach((p) => { if (!byCat.has(p.category)) byCat.set(p.category, []); byCat.get(p.category).push(p); });
+      const keys = [...byCat.keys()].sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+      const want = keys.length > 1 ? keys.map((s) => (CAT_LABEL[s] || s) + " " + span(byCat.get(s))).join(" · ") : span(pool);
+      const got = staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent;
+      t.ok(got === want, slug + ": facts minimum (" + got + ", want " + want + ")");
+    });
+    ["custom-hotel-slippers", "hotel-slipper-materials-compared"].forEach((slug) => {
+      t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "1,000 pairs", slug + ": slipper facts minimum is 1,000 pairs");
+    });
+    ["custom-hotel-tote-bags", "custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels"].forEach((slug) => {
+      t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "200 units", slug + ": bag facts minimum is 200 units");
+    });
+    ["beach-clubs", "incentive-travel", "golf-resorts"].forEach((slug) => {
+      const logo = staticDom("/for/" + slug + "/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
+      t.ok((logo.match(/Embroidery/g) || []).length === 1 && /Screen print \(canvas totes, embroidery on request\)/.test(logo), slug + ": one embroidery meaning (" + logo + ")");
+    });
+    const spaMeta = "Branded goods for spas and wellness programs: embroidered slippers and sleep masks, plus insulated bottles, yoga mats and screen-printed drawstring totes.";
+    const spaDoc = staticDom("/for/spa-wellness/").window.document;
+    const spaArticle = ldOf("/for/spa-wellness/").graph.find((n) => n["@type"] === "Article");
+    t.ok(spaDoc.querySelector('meta[name="description"]').content === spaMeta && spaArticle.description === spaMeta && spaMeta.length === 154, "spa program meta and Article description");
+    const canvasLogo = staticDom("/guides/embroidered-canvas-totes-for-hotels/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
+    t.ok(canvasLogo === "Screen print · Embroidery on request", "canvas guide facts: " + canvasLogo);
+    const bagLogo = staticDom("/guides/custom-hotel-tote-bags/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
+    t.ok(bagLogo.includes("Screen print") && bagLogo.includes("Embroidery on request") && bagLogo.includes("Printed leather logo tag"), "tote guide facts name the tag: " + bagLogo);
+  }
+  const slippers = staticDom("/products/slippers/").window.document.body.textContent;
+  t.ok(slippers.includes("Buying a Spa Slipper Program") && slippers.includes("Natural-Fiber Hotel Slippers"), "slippers category FAQs link the spa and natural-fiber guides");
+  const slipGuide = staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent;
+  t.ok(slipGuide.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops") && slipGuide.includes("Buying a Spa Slipper Program"), "slipper buyer's guide links the zone and spa-buying guides");
+  t.ok(staticDom("/guides/custom-hotel-flip-flops/").window.document.body.textContent.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops"), "flip-flop buyer's guide links the zone guide");
+  t.ok(staticDom("/guides/hotel-slipper-materials-compared/").window.document.body.textContent.includes("Natural-Fiber Hotel Slippers"), "slipper materials guide links the natural-fiber guide");
+  const spa = staticDom("/for/spa-wellness/").window.document.body.textContent;
+  t.ok(spa.includes("Buying a Spa Slipper Program") && spa.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops"), "spa program page links the buying guide and the zone guide");
+  t.ok(staticDom("/products/bags/signature-tote/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?"), "bag product pages link the tote cost guide");
+  t.ok(staticDom("/products/slippers/verdant-eco-friendly-slipper/").window.document.body.textContent.includes("Natural-Fiber Hotel Slippers"), "Verdant page links the natural-fiber guide");
+  {
+    const tote = staticDom("/guides/custom-hotel-tote-bags/").window.document;
+    const wrap = tote.querySelector(".guide-body .table-wrap");
+    t.ok(wrap && wrap.getAttribute("tabindex") === "0" && wrap.getAttribute("role") === "region" && (wrap.getAttribute("aria-label") || "").length > 0, "tote guide tables are keyboard-scrollable regions");
+    t.ok(![...tote.querySelectorAll(".guide-body thead th")].some((th) => !th.textContent.trim()), "tote guide tables have no empty column header");
+  }
+  t.ok(staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "slipper buyer's guide links the turndown guide");
+  t.ok(staticDom("/products/bags/petite-mini-tote/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Petite page links the turndown guide");
+  t.ok(staticDom("/products/accessories/solace-sleeping-mask/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Solace page links the turndown guide");
+  t.ok(staticDom("/collections/spa-suite/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Spa Suite collection links the turndown guide");
+  t.ok(staticDom("/for/incentive-travel/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "incentive travel page links the turndown guide");
 }
 for (const c of CATS) {
   const url = "/guides/" + c.guide + "/";
@@ -624,9 +758,13 @@ for (const c of CATS) {
     const imgs = [...sm.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ""));
     t.ok(sm.includes("xmlns:image=") && imgs.length >= CATS.length + PRODS.length, "sitemap carries image entries for categories and products (" + imgs.length + ")");
     t.ok(imgs.every((u) => distExists(u)), "sitemap image URLs resolve in dist");
-    t.ok(imgs.every((u) => /\/assets\/catalog\/[a-z0-9]+(-[a-z0-9]+){2,}\.(jpg|webp)$/.test(u) && !/\/cat-/.test(u)), "sitemap image filenames are descriptive (3+ words, no cat- prefix)");
+    t.ok(imgs.every((u) => /\/assets\/(?:catalog|guides)\/[a-z0-9]+(-[a-z0-9]+){2,}\.(jpg|webp)$/.test(u) && !/\/cat-/.test(u)), "sitemap image filenames are descriptive (3+ words, no cat- prefix)");
   }
   t.ok(/\/guides\/custom-hotel-slippers\//.test(readDist("llms.txt")), "llms.txt lists guides");
+  RESOURCE_GUIDES.forEach((slug) => {
+    t.ok(readDist("llms.txt").includes("/guides/" + slug + "/"), "llms.txt lists " + slug);
+    t.ok(readDist("sitemap.xml").includes("/guides/" + slug + "/"), "sitemap lists " + slug);
+  });
 }
 
 /* ---------- Phase 5: comparisons + use-case pages ---------- */

@@ -60,12 +60,12 @@
       directAnswer: "The Spa Suite Collection curates eight catalog pieces: the Cloud, Lattice, Linear, and Verdant slippers, the Solace sleeping mask, the Vanity bathroom box, the Hideaway tissue box cover, and the Marquis bottle. Slippers start at 1,000 pairs, leather pieces at 100 units, the mask at 250, and the bottle at 200, with a typical turnaround of 20 to 30 days.",
       hook: {
         title: "Need a robe, a treatment-room set, or a turndown ritual we don’t make yet?",
-        copy: "Send the spa’s palette and materials; the design studio develops the robe program, the treatment tray, or the turndown set around these pieces.",
+        copy: "Send the spa’s palette and materials; the design studio develops the robe program, the treatment tray, or the turndown set around these pieces. For a turndown or spa-arrival set built from the pieces already in this collection, see [Turndown and Spa-Arrival Amenity Sets](/guides/turndown-spa-arrival-amenity-sets/).",
         cta: "Start a Spa Project"
       },
       products: ["cloud-fleece-slipper", "lattice-waffle-slipper", "linear-ribbed-slipper", "verdant-eco-friendly-slipper", "solace-sleeping-mask", "vanity-bathroom-box", "hideaway-tissue-box-cover", "marquis-bottle"],
       metaTitle: "Custom Hotel Spa Amenities | Hotel Luxury Supply",
-      metaDescription: "Custom spa amenities for luxury hotels: embroidered slippers, sleep masks, leather bathroom pieces, and insulated bottles in one calm palette. Quote-based.",
+      metaDescription: "Custom spa amenities for luxury hotels: embroidered slippers and sleep masks, debossed leather pieces, and etched bottles in one calm palette. Quote-based.",
       keywords: ["hotel spa amenities", "custom spa amenities", "luxury spa slippers with logo"],
       image: A("assets/catalog/custom-hotel-slippers-spa-suite.jpg"),
       imageLabel: "Slippers and wellness details beside the bed in a spa suite.",
@@ -86,7 +86,7 @@
       },
       products: ["fairway-golf-cap", "regent-classic-cap", "heritage-dad-hat", "canopy-premium-umbrella", "wayfarer-luggage-tag", "vanguard-bottle"],
       metaTitle: "Golf Resort Merchandise | Hotel Luxury Supply",
-      metaDescription: "Golf resort and private club merchandise: embroidered golf caps, umbrellas, leather luggage tags, and bottles in the club's colors. Quote-based.",
+      metaDescription: "Golf resort and private club merchandise: embroidered caps, etched umbrellas and bottles, and debossed luggage tags in the club's colors. Quote-based.",
       keywords: ["golf resort merchandise", "golf club pro shop merchandise", "custom golf club gifts"],
       image: A("assets/catalog/custom-embroidered-resort-caps-poolside.jpg"),
       imageLabel: "Embroidered club cap resting on a travertine pool edge in soft resort light.",

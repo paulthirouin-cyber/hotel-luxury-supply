@@ -59,7 +59,7 @@ In practice the material usually guides the method. Canvas totes are screen-prin
 
 1. **How loud should the mark be?** Tone-on-tone thread, a blind deboss, and a small etch are the quiet options. Contrast thread, a foil deboss on a bespoke piece, and a large etch on a light body are the loud ones.
 2. **How detailed is the logo?** Etching holds the most detail; embroidery the least on textured fabrics. If the master logo is intricate, prepare a simplified version for stitched products and use the full version where it is etched.
-3. **Is the product used hard?** All three are permanent, which is why the catalog avoids printed labels for everything except flip-flop footbeds and the all-over print of the Canvas style, where printing is the only way to carry a full pattern.
+3. **Is the product used hard?** All three are permanent. Canvas totes are screen-printed, with embroidery on request; the Atelier carries a printed leather logo tag. Flip-flop footbeds and the Canvas style's all-over print are printed as well.
 
 ## Artwork that works for all three
 
@@ -73,7 +73,7 @@ All three are permanent: embroidery is stitched into the fabric, a deboss is pre
 
 ### Can a logo be embroidered on leather or etched on fabric?
 
-The catalog pairs method with material: embroidery on textiles, debossing on leather, etching on hard and coated surfaces. Other combinations can be explored as bespoke requests, evaluated against feasibility and quantity.
+The catalog pairs method with material: canvas totes are screen-printed, with embroidery on request; caps, slippers and the sleep mask are embroidered; the Atelier carries a printed leather logo tag; leather goods are debossed; hard surfaces are etched. Other combinations can be explored as bespoke requests, evaluated against feasibility and quantity.
 
 ### Why does my logo look simplified on the mockup?
 

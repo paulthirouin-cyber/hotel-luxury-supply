@@ -37,11 +37,39 @@ function resolveHref(href, resolver) {
   return href;
 }
 
+// Visible text of an inline span: link labels, image alt, and emphasis markers removed.
+// FAQ JSON-LD stores this so the schema answer equals the words a reader sees.
+function visibleInline(text) {
+  return String(text)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, "$1")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1$2")
+    .replace(/`([^`]+)`/g, "$1");
+}
+
+// ![alt](src) → img. Runs on already-escaped text, before ordinary links, so the
+// photograph is not turned into an anchor. imageFor may swap in a WebP, dimensions,
+// and a srcset. A hero (eager) is not lazy-loaded; every other image is.
+function guideImg(alt, src, ctx) {
+  const info = (ctx.imageFor && ctx.imageFor(src)) || {};
+  const url = info.src || src;
+  let html = '<img src="' + url + '" alt="' + alt + '"';
+  if (info.srcset) html += ' srcset="' + info.srcset + '"';
+  if (info.sizes) html += ' sizes="' + info.sizes + '"';
+  if (info.width) html += ' width="' + String(info.width) + '"';
+  if (info.height) html += ' height="' + String(info.height) + '"';
+  if (info.eager) html += ' class="guide-hero" fetchpriority="high" decoding="async"';
+  else html += ' loading="lazy" decoding="async"';
+  return html + " />";
+}
+
 function inline(text, ctx) {
   // protect code spans
   const codes = [];
   text = text.replace(/`([^`]+)`/g, (_, c) => { codes.push("<code>" + esc(c) + "</code>"); return "\u0000" + (codes.length - 1) + "\u0000"; });
   text = esc(text);
+  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => guideImg(alt, src, ctx));
   text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, h) => {
     const href = resolveHref(h, ctx.resolver);
     if (ctx.onLink) ctx.onLink(href);
@@ -86,6 +114,7 @@ function render(markdown, options) {
   const ctx = {
     resolver: options.resolver,
     onLink: options.onLink,
+    imageFor: options.imageFor,
     terms: (options.terms || []).map((t) => ({ slug: t.slug, pattern: t.pattern || t.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") })),
     glossaryHref: options.glossaryHref || "/glossary/",
     maxAutoLinks: options.maxAutoLinks || 10,
@@ -139,7 +168,7 @@ function render(markdown, options) {
       const items = [];
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
       const html = "<ul>" + items.map((it) => "<li>" + para(it) + "</li>").join("") + "</ul>";
-      if (currentQ) currentQ.a += " " + items.join("; "); // keep schema answer plain
+      if (currentQ) currentQ.a += " " + items.map(visibleInline).join("; "); // schema answer is the visible words
       out.push(html);
       continue;
     }
@@ -175,11 +204,16 @@ function render(markdown, options) {
       words += bodyRows.flat().join(" ").split(/\s+/).filter(Boolean).length;
       continue;
     }
+    if (/^!\[[^\]]*\]\([^)\s]+\)$/.test(line.trim())) {
+      out.push(inline(line.trim(), ctx));
+      i++;
+      continue;
+    }
     // paragraph: gather until blank line
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|\s*[-*]\s|\s*\d+\.\s|>|\|)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|\s*[-*]\s|\s*\d+\.\s|>|\||!\[)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
     const txt = buf.join(" ");
-    if (currentQ) currentQ.a += (currentQ.a ? " " : "") + txt;
+    if (currentQ) currentQ.a += (currentQ.a ? " " : "") + visibleInline(txt);
     out.push("<p>" + para(txt) + "</p>");
   }
   flushQ();
@@ -188,4 +222,4 @@ function render(markdown, options) {
   return { meta, html: out.join("\n"), headings, faqs, words };
 }
 
-module.exports = { render, parseFrontMatter, slugify, esc };
+module.exports = { render, parseFrontMatter, slugify, esc, visibleInline, guideImg };

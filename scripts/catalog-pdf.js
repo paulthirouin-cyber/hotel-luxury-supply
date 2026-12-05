@@ -607,30 +607,39 @@ function compose(data, pageOf) {
       const end = para(doc, s[3], M + numW, y + 58, textW, S.small, 12);
       draw(doc, up("Timeline"), W - M - 126, y + 19, S.label);
       para(doc, s[5].charAt(0).toUpperCase() + s[5].slice(1), W - M - 126, y + 33, 126, st(S.small, { color: C.navy }), 11.6);
-      y = Math.max(end + 6, y + 96);
+      y = Math.max(end + 4, y + 82);
     });
     doc.line(M, y, W - M, y, C.hair, 0.5);
 
     // logo methods, from the pieces themselves
-    y += 34;
+    y += 18;
     draw(doc, up("Logo methods"), M, y, S.eyebrow);
-    y += 12;
+    y += 8;
     const methods = [
-      ["Embroidery", "Hats, slippers and the sleep mask. Thread colors are matched to your artwork. Canvas totes may be embroidered on request."],
+      ["Screen print", "Canvas totes are screen-printed. Canvas totes may be embroidered on request."],
+      ["Printed leather tag", "The Atelier Hand-Woven Vegan Leather Tote carries a printed leather logo tag."],
+      ["Embroidery", "Hats, slippers and the sleep mask. Thread colors are matched to your artwork."],
       ["Debossing", "Leather goods: the mark is pressed into the surface for a quiet, tactile finish."],
       ["Laser etching", "Bottles, sunglasses, the umbrella handle, the lens cloth and the yoga mat: a permanent mark with no printed layer."],
       ["Print and molding", "Flip-flops: printed footbeds and straps, all-over prints, and a custom-molded sand-print outsole."]
     ];
-    const mw = (CW - 3 * 20) / 4;
-    let methodBottom = y;
-    methods.forEach(([k, v], i) => {
-      const mx = M + i * (mw + 20);
-      doc.line(mx, y, mx + mw, y, C.navy, 0.6);
-      draw(doc, k, mx, y + 20, { font: F.serifSemi, size: 13.5, color: C.navy });
-      const end = para(doc, v, mx, y + 35, mw, S.small, 11.8);
-      if (end > methodBottom) methodBottom = end;
-    });
-    if (methodBottom > 742) throw new Error("catalog: the process page overruns");
+    const cols = 3;
+    const gap = 18;
+    const mw = (CW - (cols - 1) * gap) / cols;
+    let rowY = y;
+    for (let i = 0; i < methods.length; i += cols) {
+      const row = methods.slice(i, i + cols);
+      let rowBottom = rowY;
+      row.forEach(([k, v], j) => {
+        const mx = M + j * (mw + gap);
+        doc.line(mx, rowY, mx + mw, rowY, C.navy, 0.6);
+        draw(doc, k, mx, rowY + 16, { font: F.serifSemi, size: 13.5, color: C.navy });
+        const end = para(doc, v, mx, rowY + 28, mw, S.small, 11.4);
+        if (end > rowBottom) rowBottom = end;
+      });
+      rowY = rowBottom + 8;
+    }
+    if (rowY > 746) throw new Error("catalog: the process page overruns");
   }
 
   /* ----- 7. collections and bespoke ----- */

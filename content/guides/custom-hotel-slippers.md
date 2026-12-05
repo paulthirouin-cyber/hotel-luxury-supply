@@ -21,6 +21,8 @@ Slippers are worn at the most private moments of a stay, in the spa, after a bat
 - **Pool and beach club.** For properties where guests walk between the room and the deck, paired with flip-flops from the [flip-flops collection](category:flip-flops).
 - **VIP and wellness retreats.** A premium pair in a presentation pouch as part of a coordinated suite set.
 
+For which pair to issue in each zone, and where a closed-toe slipper should stop and a flip-flop should start, see [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
+
 ## The four Hotel Luxury Supply slipper styles
 
 Every style is produced in any custom color with an embroidered logo. The differences are texture, weight, and climate.
@@ -93,6 +95,10 @@ If the program is property-wide, give a project lead the key count, occupancy, a
 ## Pairing slippers with the rest of the suite
 
 Slippers rarely stand alone. A finished turndown pairs them with a sleep mask from the accessories collection in the same color and thread, placed together on the bed or in a valet tray from the leather goods collection. Spa programs pair the Lattice with a robe and a bottle at the treatment lounge; beach properties pair a suite slipper with a flip-flop in the same shade so the guest walks from the room to the deck in one identity. Quoting the set together keeps colors, embroidery, and delivery dates aligned, and it usually moves at least one piece into a better tier. A project lead can build the set in a single project from the quote cart.
+
+For which style to order, and the published prices, see [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program).
+
+For how to build the turndown or spa-arrival set itself — which bag carries it, which pieces go in it, and the published per-piece prices — see [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 ## Frequently asked questions
 

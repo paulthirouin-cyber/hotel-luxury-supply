@@ -1,7 +1,7 @@
 ---
 title: Custom Spa and Wellness Amenities for Hotels and Resorts
 metaTitle: Custom Spa & Wellness Amenities | Hotel Luxury Supply
-description: Branded goods for spas and wellness programs: embroidered slippers, sleep masks, insulated bottles, yoga mats, and drawstring totes in your colors.
+description: Branded goods for spas and wellness programs: embroidered slippers and sleep masks, plus insulated bottles, yoga mats and screen-printed drawstring totes.
 type: usecase
 audience: spas and wellness programs
 keywords: custom spa amenities, spa slippers with logo, hotel wellness program merchandise, branded yoga mat hotel
@@ -19,7 +19,7 @@ A spa is the one place on a property where the guest is paying attention to text
 
 ## The wellness journey, piece by piece
 
-**Changing area and lounge.** [The Lattice Waffle Slipper](product:lattice-waffle-slipper) for a light, breathable pair that dries after the hydrotherapy circuit, or [The Cloud Fleece Slipper](product:cloud-fleece-slipper) where the spa launders and reissues; [The Essential Flip Flop](product:essential-flip-flop) for wet areas with its slip-resistant sole; [The Nomad Drawstring Tote](product:nomad-drawstring-tote) to carry a robe, slippers, and a bottle.
+**Changing area and lounge.** [The Lattice Waffle Slipper](product:lattice-waffle-slipper) for a light, breathable pair that dries after the hydrotherapy circuit, or [The Cloud Fleece Slipper](product:cloud-fleece-slipper) where the spa launders and reissues; [The Essential Flip Flop](product:essential-flip-flop) for wet areas with its slip-resistant sole; [The Nomad Drawstring Tote](product:nomad-drawstring-tote) to carry a robe, slippers, and a bottle. Which style to order, and the published prices, are in [Buying a Spa Slipper Program](guide:luxury-spa-resort-slippers-amenity-program). Which footwear to issue in the suite, the spa lounge, the shower and the beach is in [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
 
 **Treatment suite.** [The Marquis Bottle](product:marquis-bottle) in 350 ml beside the bed; [The Solace Sleeping Mask](product:solace-sleeping-mask) with its plush light-blocking build and adjustable silk strap for rest after a treatment; [The Vanity Bathroom Box](product:vanity-bathroom-box), moisture-resistant with a plush lining, holding amenities on the vanity.
 
