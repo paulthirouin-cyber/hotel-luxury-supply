@@ -1757,4 +1757,60 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   }
 }
 
+/* ---------- Atelier mark: never a tag, a logo tag, or a leather patch ---------- */
+{
+  const phrases = [/printed leather tag/gi, /logo tag/gi, /leather patch/gi];
+  const hits = [];
+  function scrub(text) {
+    return String(text).replace(/wayfarer-luggage-tag/gi, " ").replace(/\bstaged\b/gi, " ");
+  }
+  function note(rel, text) {
+    const src = scrub(text);
+    phrases.forEach((re) => {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(src))) {
+        hits.push(rel + ":" + src.slice(0, m.index).split("\n").length + " " + m[0]);
+      }
+    });
+    const at = /atelier/gi;
+    let m;
+    while ((m = at.exec(src))) {
+      const from = Math.max(0, m.index - 60);
+      const to = Math.min(src.length, m.index + m[0].length + 60);
+      if (/\btags?\b/i.test(src.slice(from, to))) {
+        hits.push(rel + ":" + src.slice(0, m.index).split("\n").length + " tag within 60 characters of Atelier");
+      }
+    }
+  }
+  function walk(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (ent.name === "node_modules" || ent.name === "fonts") continue;
+        walk(p, acc);
+      } else acc.push(p);
+    }
+    return acc;
+  }
+  const textExt = new Set([".html", ".htm", ".js", ".mjs", ".css", ".txt", ".xml", ".json", ".svg", ".md", ".webmanifest"]);
+  function scanTree(root, prefix) {
+    if (!fs.existsSync(root)) return;
+    for (const file of walk(root, [])) {
+      const rel = prefix + path.relative(root, file);
+      const ext = path.extname(file).toLowerCase();
+      if (ext === ".pdf") {
+        try { note(rel, pdfPlainText(fs.readFileSync(file))); }
+        catch (e) { hits.push(rel + " (pdf text unreadable: " + e.message + ")"); }
+      } else if (textExt.has(ext) || path.basename(file).startsWith("_")) {
+        const buf = fs.readFileSync(file);
+        if (!buf.includes(0)) note(rel, buf.toString("utf8"));
+      }
+    }
+  }
+  for (const dir of ["content", "data", "js", "scripts"]) scanTree(path.join(ROOT, dir), dir + "/");
+  scanTree(DIST, "dist/");
+  t.ok(hits.length === 0, "no Atelier tag, printed leather tag, logo tag, or leather patch" + (hits.length ? ": " + hits.slice(0, 8).join("; ") : ""));
+}
+
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

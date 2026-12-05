@@ -83,7 +83,7 @@ A hat program works as a small, coherent family rather than a wall of options. T
 
 ## Beyond the catalog
 
-If the program needs a specific fabric, a woven label inside the crown, a leather patch instead of embroidery, or a closure not in the collection, the [Bespoke Design Studio](bespoke) starts from any of the six styles and adjusts. The catalog is a starting point; the proof is the specification.
+If the program needs a specific fabric, a woven label inside the crown, a patch instead of embroidery, or a closure not in the collection, the [Bespoke Design Studio](bespoke) starts from any of the six styles and adjusts. The catalog is a starting point; the proof is the specification.
 
 ## Writing the brief
 

@@ -43,7 +43,7 @@ Sizes are width × height as published. On canvas totes, the published tier pric
 
 ## What is included in the published price?
 
-On canvas totes, the published tier price includes the bag in any custom color and your logo. Screen printing is the usual method; embroidery is available on request, and your project lead will confirm it in the quote. We do not publish an embroidery price. The Atelier, a hand-woven vegan leather tote, has your brand screen-printed on a patch on the bag. Debossing into the patch is available on request, and its published tier price includes your logo. Placement, colors and size are confirmed on a mockup and a proof before anything is produced.
+On canvas totes, the published tier price includes the bag in any custom color and your logo. Screen printing is the usual method; embroidery is available on request, and your project lead will confirm it in the quote. We do not publish an embroidery price. The Atelier, a hand-woven vegan leather tote, has your brand screen-printed on a patch on the bag. Its published tier price includes the screen-printed branded patch; debossing is available on request. Placement, colors and size are confirmed on a mockup and a proof before anything is produced.
 
 Some things sit outside the published tier and are quoted separately, never added as a hidden percentage:
 
