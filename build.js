@@ -29,6 +29,7 @@ const perf = require("./scripts/perf");
 const content = require("./scripts/content");
 const catalogPdf = require("./scripts/catalog-pdf");
 const indexablePages = require("./scripts/indexable-pages");
+const freshness = require("./scripts/freshness");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
 const googleAds = require("./scripts/google-ads");
@@ -405,7 +406,10 @@ function build() {
 
   function emit(rel, html, meta) {
     pages.push(write(rel, html));
-    routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex, image: meta.image || null }); // image feeds the image sitemap (Google Images)
+    // lastmod is omitted on noindex pages (they are not in the sitemap).
+    // Indexable pages resolve a content or source-file date; never the clock.
+    const lastmod = meta.noindex ? null : freshness.lastmodFor(meta);
+    routes.push({ path: meta.path, title: meta.title, noindex: !!meta.noindex, image: meta.image || null, lastmod }); // image feeds the image sitemap (Google Images)
   }
 
   emit("index.html", renderHome(), HOME_META);
@@ -482,7 +486,7 @@ function build() {
 
     for (const g of GUIDES) {
       const r = content.renderGuide(g, data, helpers);
-      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.category && r.category.image ? "/" + r.category.image.replace(/^\//, "") : undefined, ogType: "article" };
+      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.category && r.category.image ? "/" + r.category.image.replace(/^\//, "") : undefined, ogType: "article", updated: r.meta.updated };
       emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/guides/" + g.slug, meta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "guide"); },
@@ -492,7 +496,7 @@ function build() {
     }
     for (const g of USECASES) {
       const r = content.renderGuide(g, data, helpers);
-      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article" };
+      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article", updated: r.meta.updated };
       emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/for/" + g.slug, meta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "usecase"); },
@@ -500,14 +504,14 @@ function build() {
       }), meta);
       GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
     }
-    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"] };
+    const forMeta = { title: "Custom Hotel Supplies by Property and Event | HL Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"], contentDates: USECASES.map((g) => g.meta.updated) };
     emit("for/index.html", renderCatalogPage("#/for", forMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderUseCasesIndex(data); },
       ld: () => seo.pageLd(forMeta, "CollectionPage", "For")
     }), forMeta);
 
-    const idxMeta = { title: "Buying Guides for Custom Hospitality Products | HL Supply", description: "One buyer\u2019s guide per category: custom hotel totes, hats, bottles, flip-flops, leather goods, slippers, and accessories. Materials, minimums, logo methods, and timelines.", path: "/guides/", keywords: ["custom hotel products guide", "hotel merchandise buying guide"] };
+    const idxMeta = { title: "Buying Guides for Custom Hospitality Products | HL Supply", description: "One buyer\u2019s guide per category: custom hotel totes, hats, bottles, flip-flops, leather goods, slippers, and accessories. Materials, minimums, logo methods, and timelines.", path: "/guides/", keywords: ["custom hotel products guide", "hotel merchandise buying guide"], contentDates: GUIDES.map((g) => g.meta.updated) };
     emit("guides/index.html", renderCatalogPage("#/guides", idxMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGuidesIndex(data); },
@@ -517,7 +521,7 @@ function build() {
     if (WORK.length) {
       for (const g of WORK) {
         const r = content.renderGuide(g, data, helpers);
-        const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article" };
+        const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.products.find((p) => p.image) ? "/" + r.products.find((p) => p.image).image.replace(/^\//, "") : undefined, ogType: "article", updated: r.meta.updated || r.meta.published };
         emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/work/" + g.slug, meta, {
           view: "viewPage",
           mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "work"); },
@@ -525,7 +529,7 @@ function build() {
         }), meta);
         GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
       }
-      const workMeta = { title: "Work: Custom Hotel Supplies Projects | Hotel Luxury Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"] };
+      const workMeta = { title: "Work: Custom Hotel Supplies Projects | Hotel Luxury Supply", description: "Case studies from the design studio: custom hotel supplies for hotels, resorts, clubs, and spas, with the brief, the pieces, and the outcome.", path: "/work/", keywords: ["hotel merchandise case study", "custom hotel amenities projects"], contentDates: WORK.map((g) => g.meta.updated || g.meta.published) };
       emit("work/index.html", renderCatalogPage("#/work", workMeta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderWorkIndex(data); },
@@ -533,7 +537,7 @@ function build() {
       }), workMeta);
     }
 
-    const glMeta = { title: "Hospitality Customization Glossary | Hotel Luxury Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"] };
+    const glMeta = { title: "Hospitality Customization Glossary | Hotel Luxury Supply", description: "Plain definitions of " + GLOSSARY.terms.length + " terms used when commissioning custom hotel supplies: MOQ, quantity tiers, proof, embroidery, deboss, laser etching, lead time.", path: "/glossary/", keywords: ["hospitality customization glossary", "what is MOQ custom products", "embroidery vs deboss vs laser etching"], updated: GLOSSARY.updated };
     emit("glossary/index.html", renderCatalogPage("#/glossary", glMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderGlossary(data); },
@@ -602,7 +606,6 @@ function build() {
     ""
   ].join("\n"));
   if (indexNowOk) write(indexNowKey + ".txt", indexNowKey);
-  const today = new Date().toISOString().slice(0, 10);
   const builtPages = indexablePages.collect(OUT);
   const indexablePaths = new Set();
   for (const p of builtPages) {
@@ -616,7 +619,7 @@ function build() {
     const missing = [...indexablePaths].filter((p) => !have.has(p));
     throw new Error("indexable pages missing from the route list: " + missing.join(", "));
   }
-  write("sitemap.xml", seo.sitemapXml(sitemapRoutes, today));
+  write("sitemap.xml", seo.sitemapXml(sitemapRoutes));
   write("robots.txt", seo.robotsTxt());
   write("llms.txt", seo.llmsTxt(CATS, PRODS, { guides: GUIDE_SUMMARIES, collections: COLS }));
   write("build-manifest.json", JSON.stringify({ builtAt: new Date().toISOString(), site: SITE, routes }, null, 2));

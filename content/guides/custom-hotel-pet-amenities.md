@@ -5,7 +5,7 @@ description: How a hotel builds a branded pet program: etched steel bowls, banda
 category: pets
 keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supplies, custom dog bandana, branded pet amenities
 published: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-04
 summary: The six pieces of a pet program, which finish suits which use, how in-room and retail differ, and the brief that gets the collection produced.
 answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround is typically 20 to 30 days. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
 ---

@@ -5,7 +5,7 @@ description: How to commission custom insulated bottles for a hotel, spa, or res
 category: bottles
 keywords: custom hotel water bottles, branded insulated bottles for resorts, laser etched logo bottles, hotel suite water bottle
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-04
 summary: Sizes, insulation, laser etching, and the programs (suite, spa, fitness, retail) that make a custom bottle worth its place on the nightstand.
 answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. Hotel Luxury Supply offers four bottle styles from 200 units, with quantity tiers from that minimum. Turnaround is typically 20 to 30 days. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
 ---

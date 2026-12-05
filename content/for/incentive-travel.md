@@ -8,7 +8,7 @@ keywords: incentive trip gifts, room drop gifts, corporate incentive travel welc
 products: petite-mini-tote, regent-classic-cap, heritage-dad-hat, wayfarer-luggage-tag, link-cable-snap, concierge-valet-tray, solace-sleeping-mask, clarity-lens-cloth, zenith-yoga-mat, lumiere-bottle, signature-tote, canopy-premium-umbrella
 categories: bags, hats, leather-goods, accessories, bottles
 published: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-04
 summary: Room drops and welcome kits that look like the property, carry the program quietly, and fit an incentive group's size and timeline.
 answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---

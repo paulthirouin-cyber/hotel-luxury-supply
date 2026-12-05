@@ -25,8 +25,16 @@ function loadCollection(folder, prefix) {
     const src = fs.readFileSync(path.join(dir, f), "utf8");
     const { meta } = md.parseFrontMatter(src);
     meta.type = meta.type || (folder === "for" ? "usecase" : folder === "work" ? "work" : "guide");
+    assertContentDates(meta, folder + "/" + f);
     return { slug, src, meta, path: prefix + slug + "/", collection: folder };
   }).sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function assertContentDates(meta, label) {
+  if (!ISO_DATE.test(meta.published || "")) throw new Error(label + ": needs published: YYYY-MM-DD");
+  if (!ISO_DATE.test(meta.updated || "")) throw new Error(label + ": needs updated: YYYY-MM-DD");
+  if (meta.updated < meta.published) throw new Error(label + ": updated " + meta.updated + " is before published " + meta.published);
 }
 
 function loadGuides() { return loadCollection("guides", "/guides/"); }
@@ -37,7 +45,9 @@ const list = (v) => (v ? String(v).split(",").map((s) => s.trim()).filter(Boolea
 function loadGlossary() {
   const file = path.join(ROOT, "content", "glossary.json");
   if (!fs.existsSync(file)) return { title: "Glossary", intro: "", terms: [] };
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  const glossary = JSON.parse(fs.readFileSync(file, "utf8"));
+  assertContentDates(glossary, "content/glossary.json");
+  return glossary;
 }
 
 // Resolve [text](kind:slug) shorthands to real URLs; throws on unknown targets
@@ -280,6 +290,9 @@ function renderGlossary(data) {
     : "";
   return crumbs([{ name: "Home", href: "/" }, { name: "Guides", href: "/guides/" }, { name: "Glossary" }]) +
     '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Glossary</span><h1>' + esc(GLOSSARY.title) + "</h1>" +
+    '<p class="guide-meta"><span>Published <time datetime="' + esc(GLOSSARY.published) + '">' + esc(fmtDate(GLOSSARY.published)) + "</time></span>" +
+    (GLOSSARY.updated && GLOSSARY.updated !== GLOSSARY.published ? '<span>Updated <time datetime="' + esc(GLOSSARY.updated) + '">' + esc(fmtDate(GLOSSARY.updated)) + "</time></span>" : "") +
+    "</p>" +
     '<p class="page-intro__lede">' + esc(GLOSSARY.intro) + "</p>" + note + "</header>" +
     '<nav class="glossary-index" aria-label="Alphabetical index">' + letters.map((L) => '<a href="#letter-' + L.toLowerCase() + '">' + L + "</a>").join("") + "</nav>" +
     letters.map((L) =>

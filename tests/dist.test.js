@@ -915,6 +915,69 @@ for (const p of PRODS) {
   t.ok(!locs.includes("/quote/") && !locs.some((l) => l.endsWith(".html")), "sitemap excludes /quote/ and .html shims");
   t.ok(locs.every((u) => distExists(u)), "sitemap URLs all exist");
   t.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sm), "sitemap lastmod");
+  // Freshness: lastmod is a per-page content or source date, never the build clock.
+  {
+    const freshness = require("../scripts/freshness");
+    const sourceDates = require("../scripts/source-dates");
+    const content = require("../scripts/content");
+    const buildDate = new Date().toISOString().slice(0, 10);
+    const dateMap = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "source-dates.json"), "utf8"));
+    const entries = [...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1].replace("https://hotelluxurysupply.com", ""), m[2]]);
+    t.ok(entries.length === locs.length, "every sitemap url has its own lastmod (" + entries.length + ")");
+    const guides = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category));
+    const usecases = content.loadUseCases();
+    const glossary = content.loadGlossary();
+    const byPath = {};
+    guides.forEach((g) => { byPath[g.path] = g.meta; });
+    usecases.forEach((g) => { byPath[g.path] = g.meta; });
+    byPath["/glossary/"] = { published: glossary.published, updated: glossary.updated };
+    const allowed = new Set(Object.keys(dateMap.files).map((f) => dateMap.files[f]));
+    Object.keys(byPath).forEach((p) => { allowed.add(byPath[p].updated); allowed.add(byPath[p].published); });
+    function expectedLastmod(url) {
+      if (byPath[url]) return freshness.lastmodFor({ path: url, updated: byPath[url].updated });
+      if (url === "/guides/") return freshness.lastmodFor({ path: url, contentDates: guides.map((g) => g.meta.updated) });
+      if (url === "/for/") return freshness.lastmodFor({ path: url, contentDates: usecases.map((g) => g.meta.updated) });
+      return freshness.lastmodFor({ path: url });
+    }
+    entries.forEach(([url, lastmod]) => {
+      t.ok(allowed.has(lastmod), url + ": lastmod " + lastmod + " is a recorded content or source change date");
+      t.ok(lastmod !== buildDate || allowed.has(lastmod), url + ": lastmod is the build date " + buildDate + " but not a real change date");
+      t.ok(lastmod === expectedLastmod(url), url + ": sitemap lastmod " + lastmod + " matches its content or source date (" + expectedLastmod(url) + ")");
+    });
+    Object.keys(byPath).sort().forEach((url) => {
+      const meta = byPath[url];
+      t.ok(meta.updated >= meta.published, url + ": updated " + meta.updated + " is on or after published " + meta.published);
+      const html = fs.readFileSync(distFile(url), "utf8");
+      const ld = JSON.parse((html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1] || "{}");
+      const modified = (ld["@graph"] || []).map((n) => n.dateModified).filter(Boolean);
+      t.ok(modified.length === 1 && modified[0] === meta.updated, url + ": dateModified is the updated date (" + modified.join(",") + ")");
+      const row = entries.find((e) => e[0] === url);
+      t.ok(row && row[1] === modified[0], url + ": dateModified matches sitemap lastmod");
+      const doc = staticDom(url).window.document;
+      const publishedTime = doc.querySelector(".guide-meta time[datetime=\"" + meta.published + "\"]");
+      t.ok(publishedTime && /Published/.test(publishedTime.parentElement.textContent), url + ": visible Published date");
+      if (meta.updated !== meta.published) {
+        const updatedTime = [...doc.querySelectorAll(".guide-meta time")].find((el) => el.getAttribute("datetime") === meta.updated && /Updated/.test(el.parentElement.textContent));
+        t.ok(updatedTime && updatedTime.getAttribute("datetime") === row[1], url + ": visible Updated date matches sitemap lastmod");
+      }
+    });
+    if (!sourceDates.historyAvailable()) {
+      t.ok(true, "git freshness check skipped (shallow clone or no history); build uses config/source-dates.json");
+    } else {
+      freshness.SOURCE_FILES.forEach((f) => {
+        const got = dateMap.files[f];
+        const want = sourceDates.substantiveDate(f).date;
+        t.ok(got === want, f + ": source-dates.json " + got + " is the last substantive commit " + want);
+      });
+      Object.keys(byPath).forEach((url) => {
+        const meta = byPath[url];
+        const slug = url.split("/").filter(Boolean).pop();
+        const file = url === "/glossary/" ? "content/glossary.json" : (url.startsWith("/for/") ? "content/for/" : "content/guides/") + slug + ".md";
+        const want = sourceDates.substantiveDate(file).date;
+        t.ok(meta.updated === want, file + ": updated " + meta.updated + " is the last substantive commit " + want);
+      });
+    }
+  }
   // Sitemap locs are exactly the apex canonicals of built pages that are
   // allowed to be indexed. Derived from the HTML, not from a hand list.
   {

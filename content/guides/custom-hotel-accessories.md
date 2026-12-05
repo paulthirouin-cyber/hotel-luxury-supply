@@ -5,7 +5,7 @@ description: How to commission custom guest accessories for a hotel: sunglasses,
 category: accessories
 keywords: custom hotel accessories, branded resort accessories, hotel guest amenities with logo, custom resort sunglasses
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-04
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
 answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. Hotel Luxury Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page. Turnaround is typically 20 to 30 days. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
