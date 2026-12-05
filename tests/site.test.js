@@ -67,7 +67,7 @@ for (const c of ALL_CATS) {
 }
 // spot-check official catalog names + real dimensions survived
 t.ok(prodBy["signature-tote"].name === "The Signature Solid Tote", "catalog name: Signature Solid Tote");
-t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote", "catalog name: Atelier Woven Leather Tote");
+t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Hand-Woven Vegan Leather Tote", "catalog name: Atelier Hand-Woven Vegan Leather Tote");
 t.ok(prodBy["link-cable-snap"].name === "The Link Leather Cable Snap", "catalog name: Link Leather Cable Snap");
 t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label === "Dimensions").value), "B-001 real dimensions");
 

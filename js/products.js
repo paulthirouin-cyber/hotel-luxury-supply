@@ -151,7 +151,7 @@
       slug: "atelier-woven-tote",
       imageFile: "woven-leather-luxury-resort-tote-bag",
       flat: true,
-      name: "The Atelier Woven Leather Tote",
+      name: "The Atelier Hand-Woven Vegan Leather Tote",
       category: "bags",
       type: "Woven Leather Tote",
       material: "Hand-woven vegan leather",
@@ -159,7 +159,7 @@
       description: "The Atelier is hand-woven vegan leather at twenty inches wide, the widest bag in the collection and the one with the most presence. In a deep property color with an embroidered mark it holds its own in a boutique window and makes the most considered VIP gift.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Vegan leather", "Hand-crafted weave"],
-      alt: "The Atelier Woven Leather Tote \u2014 woven leather tote for luxury hotels and resorts, shown in a custom color",
+      alt: "The Atelier Hand-Woven Vegan Leather Tote \u2014 woven leather tote for luxury hotels and resorts, shown in a custom color",
       tint: "tint-sand" }),
 
     make({ ref: "B-003",

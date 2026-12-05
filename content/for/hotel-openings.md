@@ -25,7 +25,7 @@ Most pre-opening programs come down to five groups.
 2. **Turndown.** [The Cloud Fleece Slipper](product:cloud-fleece-slipper) or, for a contemporary scheme, [The Linear Ribbed Slipper](product:linear-ribbed-slipper), with [The Solace Sleeping Mask](product:solace-sleeping-mask) on the pillow.
 3. **Hydration.** [The Aura Bottle](product:aura-bottle) in 350 ml beside a filtered-water station, replacing single-use plastic from day one.
 4. **Arrival.** [The Signature Solid Tote](product:signature-tote) in the room, or [The Petite Mini Tote](product:petite-mini-tote) holding the mask, a lens cloth, and a welcome card.
-5. **The boutique's first shelf.** [The Atelier Woven Leather Tote](product:atelier-woven-tote), [The Regent Classic Cap](product:regent-classic-cap), and the Aura in a retail size, in the signature color.
+5. **The boutique's first shelf.** [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote), [The Regent Classic Cap](product:regent-classic-cap), and the Aura in a retail size, in the signature color.
 
 ## Brief it with the interiors
 

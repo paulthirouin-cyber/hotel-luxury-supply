@@ -20,7 +20,7 @@ Material is one axis of a tote decision; silhouette is the other, and the shape 
 | Style | Reference | Shape | Size (W × H) | Signature detail | Primary moment |
 | --- | --- | --- | --- | --- | --- |
 | [The Signature Solid Tote](product:signature-tote) | B-001 | Classic open tote | 16″ × 14″ | 100% cotton canvas, reinforced stitching | Arrival amenity, beach, shopping |
-| [The Atelier Woven Leather Tote](product:atelier-woven-tote) | B-002 | High-capacity carryall | 20″ × 13″ | Hand-woven vegan leather | Boutique retail, VIP gift |
+| [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | B-002 | High-capacity carryall | 20″ × 13″ | Hand-woven vegan leather | Boutique retail, VIP gift |
 | [The Nautical Striped Tote](product:nautical-striped-tote) | B-003 | Tall open tote | 15″ × 18″ | Contrast stripes, custom pairing | Beach club, yacht transfers |
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | B-004 | Classic tote, leather handles | 15″ × 16″ | Genuine leather straps | Boutique retail, city hotels |
 | [The Pavilion Squared Tote](product:pavilion-squared-tote) | B-005 | Structured, squared base | 18″ × 12″ | Heavy-duty structured canvas | Shopping, modern properties |

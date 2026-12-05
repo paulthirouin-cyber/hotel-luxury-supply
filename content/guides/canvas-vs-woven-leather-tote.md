@@ -19,7 +19,7 @@ Every tote program eventually arrives at the same question: should the bag be ca
 
 | | Cotton canvas | Hand-woven vegan leather | Canvas with leather trim |
 | --- | --- | --- | --- |
-| Hotel Luxury Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Woven Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
+| Hotel Luxury Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
 | Hand | Natural, matte, softens with use | Supple, textured weave, holds deep color | Canvas body with the weight of leather handles |
 | Shape | Soft to structured depending on weight | High-capacity, holds its form | Soft body, firm straps |
 | Logo | Embroidered | Embroidered | Embroidered |

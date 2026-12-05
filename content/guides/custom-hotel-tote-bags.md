@@ -31,7 +31,7 @@ Every bag in the collection is produced in any custom color and finished with an
 | Style | Reference | Material | Size | Best for |
 | --- | --- | --- | --- | --- |
 | [The Signature Solid Tote](product:signature-tote) | B-001 | 100% cotton canvas, reinforced stitching | 16″ W × 14″ H | Arrival amenity, beach excursions, resort shopping |
-| [The Atelier Woven Leather Tote](product:atelier-woven-tote) | B-002 | Hand-woven vegan leather | 20″ W × 13″ H | Boutique retail, high-capacity statement piece |
+| [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | B-002 | Hand-woven vegan leather | 20″ W × 13″ H | Boutique retail, high-capacity statement piece |
 | [The Nautical Striped Tote](product:nautical-striped-tote) | B-003 | Sturdy cotton canvas with contrast stripes | 15″ W × 18″ H | Beach clubs, poolside, yacht transfers |
 | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) | B-004 | Premium cotton canvas, genuine leather straps | 15″ W × 16″ H | Boutique retail, city hotels |
 | [The Pavilion Squared Tote](product:pavilion-squared-tote) | B-005 | Heavy-duty structured canvas | 18″ W × 12″ H | Modern properties, carrying resort essentials |
@@ -116,7 +116,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ### Which tote is best for a hotel boutique?
 
-The Atelier Woven Leather Tote and the Sovereign Leather Strap Tote are designed for retail: hand-woven vegan leather and genuine leather straps respectively, each in any custom color with an embroidered logo. The Envoy Accent Tote suits a two-color brand palette.
+The Atelier Hand-Woven Vegan Leather Tote and the Sovereign Leather Strap Tote are designed for retail: hand-woven vegan leather and genuine leather straps respectively, each in any custom color with an embroidered logo. The Envoy Accent Tote suits a two-color brand palette.
 
 ### Which tote is best as a pool or beach amenity?
 
