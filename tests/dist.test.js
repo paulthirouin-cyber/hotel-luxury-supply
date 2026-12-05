@@ -488,6 +488,10 @@ for (const c of CATS) {
       t.ok(a && a.getAttribute("href") === BAG_GUIDE[p.slug], p.slug + " links its guide (" + (a && a.getAttribute("href")) + ")");
       t.ok(a && a.textContent.trim().length > 20 && !/click here/i.test(a.textContent), p.slug + " guide anchor is descriptive");
       t.ok(line && !/guest[-\s]+goods/i.test(line.textContent), p.slug + " guide line has no guest goods");
+      t.ok(line && !/\?\./.test(line.textContent), p.slug + " guide line has no doubled punctuation");
+      if (p.slug === "atelier-woven-tote" || p.slug === "sovereign-leather-strap-tote") {
+        t.ok(/Boutique\?$/.test(line.textContent.trim()), p.slug + " guide line ends on the guide title's question mark");
+      }
     });
     const bagsPage = staticDom("/products/bags/").window.document;
     const block = bagsPage.querySelector("#bagGuides");
@@ -1109,6 +1113,35 @@ for (const p of PRODS) {
       t.ok(measured && measured.width === 1080 && measured.height > 0, ctx + " 1080 variant is 1080px wide (" + (measured && measured.width) + ")");
     }
   });
+  // Hover zoom fetches the original file only after a fine pointer enters. The hero markup is unchanged.
+  const loupeDom = liveDom("/products/bags/atelier-woven-tote/", {
+    before(win) {
+      win.matchMedia = (q) => ({ matches: q === "(hover: hover) and (pointer: fine)", media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } });
+    }
+  });
+  const loupeWin = loupeDom.window;
+  const loupeDoc = loupeWin.document;
+  const frame = loupeDoc.querySelector(".pd__media .pd__ph");
+  const hero = frame.querySelector(".ph__img");
+  const full = hero.getAttribute("src");
+  const heroSet = hero.getAttribute("srcset");
+  const heroSizes = hero.getAttribute("sizes");
+  t.ok(heroSet && /1080w/.test(heroSet) && /1600w/.test(heroSet) && heroSizes && !frame.querySelector(".ph__loupe"), "atelier hero is the sized srcset, with no zoom image in the initial HTML");
+  let requested = null;
+  loupeWin.Image = function () {
+    this.onload = null;
+    this.onerror = null;
+    Object.defineProperty(this, "src", {
+      set(v) { requested = v; if (this.onload) this.onload(); }
+    });
+  };
+  frame.dispatchEvent(new loupeWin.MouseEvent("mouseover", { bubbles: true }));
+  const overlay = frame.querySelector(".ph__loupe");
+  t.ok(requested === full && overlay && overlay.getAttribute("src") === full && !overlay.hasAttribute("srcset") && overlay.getAttribute("alt") === "", "hover requests the full master and paints it without a srcset");
+  t.ok(hero.getAttribute("srcset") === heroSet && hero.getAttribute("sizes") === heroSizes && hero.getAttribute("fetchpriority") === "high", "hover leaves the LCP image's srcset, sizes and priority in place");
+  t.ok(frame.getAttribute("data-loupe") === "loading", "the full file is requested once");
+  frame.dispatchEvent(new loupeWin.MouseEvent("mouseover", { bubbles: true }));
+  t.ok(frame.querySelectorAll(".ph__loupe").length === 1, "a second hover does not add another zoom image");
 }
 
 /* ---------- performance invariants ---------- */

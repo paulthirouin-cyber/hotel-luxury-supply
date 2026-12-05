@@ -280,7 +280,10 @@
   function productGuideHTML(product, cat) {
     var mapped = BAG_PRODUCT_GUIDE[product.slug];
     if (product.category === "bags" && mapped && BAG_GUIDES[mapped.slug]) {
-      return '    <p class="pd__guide">' + esc(mapped.before) + '<a href="' + U("#/guides/" + mapped.slug) + '">' + esc(BAG_GUIDES[mapped.slug]) + "</a>.</p>";
+      var title = BAG_GUIDES[mapped.slug];
+      // The canvas comparison's title already ends in a question mark. A second period would read "Boutique?."
+      var stop = /[.?!]$/.test(title) ? "" : ".";
+      return '    <p class="pd__guide">' + esc(mapped.before) + '<a href="' + U("#/guides/" + mapped.slug) + '">' + esc(title) + "</a>" + stop + "</p>";
     }
     if (cat && cat.guide) {
       return '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>";
@@ -1037,22 +1040,63 @@
     toast: toast
   };
 
-  // Product-page loupe: the enlarged image follows the pointer (CSS does the scale; this only moves the origin).
+  // Product-page loupe. CSS scales the photograph 2.2× inside its frame. The hero's srcset
+  // stays sized to the column so the first paint stays small. On a fine pointer, the first
+  // hover fetches the original file (the img src, which is the full master) and lays it over
+  // the hero. Until that file arrives, the zoom uses the sized image already on screen.
+  function loupeFinePointer() {
+    return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }
+  function armLoupe(ph) {
+    if (!ph || ph.getAttribute("data-loupe") || !loupeFinePointer()) return;
+    var img = ph.querySelector(".ph__img");
+    if (!img) return;
+    var full = img.getAttribute("src");
+    if (!full || !img.getAttribute("srcset")) return;
+    ph.setAttribute("data-loupe", "loading");
+    var pre = new Image();
+    pre.onload = function () {
+      if (!ph.querySelector(".ph__loupe")) {
+        var overlay = document.createElement("img");
+        overlay.className = "ph__loupe";
+        overlay.alt = "";
+        overlay.setAttribute("aria-hidden", "true");
+        overlay.style.transformOrigin = img.style.transformOrigin || "50% 50%";
+        overlay.src = full;
+        ph.appendChild(overlay);
+        var show = function () { overlay.classList.add("is-ready"); };
+        if (overlay.decode) overlay.decode().then(show, show);
+        else show();
+      }
+    };
+    pre.onerror = function () { ph.removeAttribute("data-loupe"); };
+    pre.src = full;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
+    if (ph) armLoupe(ph);
+  });
   document.addEventListener("mousemove", function (e) {
     var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
     if (!ph) return;
+    armLoupe(ph);
     var img = ph.querySelector(".ph__img");
     if (!img) return;
     var r = ph.getBoundingClientRect();
     var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
     var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-    img.style.transformOrigin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    var origin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    img.style.transformOrigin = origin;
+    var loupe = ph.querySelector(".ph__loupe");
+    if (loupe) loupe.style.transformOrigin = origin;
   });
   document.addEventListener("mouseout", function (e) {
     var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
     if (!ph || (e.relatedTarget && ph.contains(e.relatedTarget))) return;
     var img = ph.querySelector(".ph__img");
     if (img) img.style.transformOrigin = "50% 50%";
+    var loupe = ph.querySelector(".ph__loupe");
+    if (loupe) loupe.style.transformOrigin = "50% 50%";
   });
 
   init();
