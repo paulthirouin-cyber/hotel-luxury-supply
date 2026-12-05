@@ -78,6 +78,14 @@ t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote", "ca
   t.ok(missing.length === 0, "every live product has a subheading (" + missing.map((p) => p.slug).join(", ") + ")");
   t.ok(Object.keys(SUBS.products).length === PRODS.length && Object.keys(SUBS.products).every((slug) => PRODS.some((p) => p.slug === slug)), "subheadings cover the live products and no others");
   t.ok(SUBS.products["atelier-woven-tote"].subheading === "Hand-woven vegan leather tote for hotel boutique retail", "atelier subheading is the confirmed material line");
+  PRODS.forEach((p) => {
+    const material = ((p.specifications || []).find((s) => s.label === "Material") || {}).value || "";
+    if (!/vegan/i.test(material)) return;
+    const sub = SUBS.products[p.slug] && SUBS.products[p.slug].subheading;
+    const bare = String(sub || "").replace(/vegan leather/gi, "");
+    t.ok(sub && !/leather/i.test(bare), p.slug + " subheading does not say bare leather");
+  });
+  t.ok(/hand-woven vegan leather/i.test(SUBS.products["atelier-woven-tote"].subheading), "atelier subheading says hand-woven vegan leather");
 }
 t.ok(prodBy["link-cable-snap"].name === "The Link Leather Cable Snap", "catalog name: Link Leather Cable Snap");
 t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label === "Dimensions").value), "B-001 real dimensions");
