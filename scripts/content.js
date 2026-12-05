@@ -160,7 +160,7 @@ function cardEyebrow(g) {
 function guideCard(g) {
   return '<a class="gcard" href="' + esc(g.path) + '">' +
     '<span class="eyebrow">' + esc(cardEyebrow(g)) + "</span>" +
-    "<h3>" + esc(g.meta.title.replace(/: The Complete Buyer.s Guide$/, "").replace(/:.*$/, "")) + "</h3>" +
+    "<h2>" + esc(g.meta.title.replace(/: The Complete Buyer.s Guide$/, "").replace(/:.*$/, "")) + "</h2>" +
     "<p>" + esc(g.meta.summary || g.meta.description) + "</p>" +
     '<span class="tlink">' + (g.meta.type === "work" ? "Read the case study" : "Read the guide") + "</span></a>";
 }

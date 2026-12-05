@@ -278,7 +278,11 @@
 
 .cbell-form { display: grid; gap: 20px; }
 
-.cbell-field { display: grid; gap: 8px; }
+.cbell-field { display: grid; gap: 8px; position: relative; }
+.cbell-field label span { text-transform: none; letter-spacing: 0.04em; }
+.cbell-field.is-invalid input,
+.cbell-field.is-invalid textarea,
+.cbell-field.is-invalid select { border-color: var(--terracotta-text, #B5410F); }
 
 .cbell-field label {
   font-family: var(--sans, "Hanken Grotesk", sans-serif);
@@ -297,7 +301,7 @@
   font-size: 15px;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 13px 14px;
   width: 100%;

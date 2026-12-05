@@ -274,7 +274,7 @@
   font-size: 15px;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 10px 12px;
 }
@@ -490,7 +490,7 @@
   line-height: 1.6;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 12px 14px;
   resize: vertical;
@@ -949,4 +949,4 @@
 .guide-link__collections { display: block; margin-top: 6px; }
 .collection-framing { max-width: 68ch; font-size: 16.5px; line-height: 1.7; color: var(--navy-soft, #203f8b); margin: 0 0 clamp(28px, 4vw, 44px); }
 .collection-hook { margin: clamp(28px, 4vw, 44px) 0; }
-.gcard--collection h3 { font-size: 23.8px; font-weight: 600; }
+.gcard--collection h2 { font-size: 23.8px; font-weight: 600; }

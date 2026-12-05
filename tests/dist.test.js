@@ -31,9 +31,9 @@ const distExists = (url) => fs.existsSync(distFile(url));
 const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 
 /* ---------- 1. every expected URL exists ---------- */
-const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
+const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/catalog/accessible/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
-const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
+const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
 const USECASES = ["golf-resorts", "beach-clubs", "spa-wellness", "hotel-openings", "corporate-retreats", "incentive-travel"];
@@ -51,6 +51,7 @@ function staticDom(url) {
 }
 const homeIds = new Set([...staticDom("/").window.document.querySelectorAll("[id]")].map((e) => e.id));
 const titles = new Map();
+const NOINDEX_EXTRA = ["/catalog/accessible/"];
 let links = 0;
 
 function auditPage(url) {
@@ -74,7 +75,7 @@ function auditPage(url) {
   t.ok(doc.querySelector('link[rel="icon"][href="/favicon.ico"]').getAttribute("sizes") === "16x16 32x32 48x48", ctx + " favicon.ico declares all embedded sizes");
   t.ok(doc.querySelectorAll('link[rel="icon"]').length === 7 && doc.querySelectorAll('link[rel="manifest"]').length === 1, ctx + " favicon tags not duplicated");
   const robots = doc.querySelector('meta[name="robots"]');
-  if (url === "/quote/" || url === "/404.html" || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
+  if (url === "/quote/" || url === "/404.html" || NOINDEX_EXTRA.includes(url) || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
   else t.ok(!robots, ctx + " indexable");
   t.ok(doc.querySelectorAll("h1").length === 1, ctx + " exactly one h1 (" + doc.querySelectorAll("h1").length + ")");
   t.ok(!/products\.html#|index\.html#|"index\.html"|data-pv=/.test(html), ctx + " no legacy SPA hrefs or preview markup");
@@ -98,7 +99,12 @@ function auditPage(url) {
     const src = (srcRaw || "").split("?")[0];
     t.ok(src && src.startsWith("/assets/") && fs.existsSync(path.join(DIST, src)), ctx + " image absolute + exists: " + src);
     t.ok(/\?v=[0-9a-f]{8}$/.test(srcRaw), ctx + " image URL is content-hashed (immutable cache safety): " + srcRaw);
-    t.ok((img.getAttribute("alt") || "").length > 5, ctx + " image alt");
+    const alt = (img.getAttribute("alt") || "").trim();
+    const link = img.closest("a");
+    const heading = link && link.querySelector("h1, h2, h3, h4");
+    const name = link ? (link.getAttribute("aria-label") || link.textContent || "") : "";
+    const namedByLink = !!(heading && name.replace(/\s+/g, " ").indexOf(heading.textContent.replace(/\s+/g, " ").trim()) !== -1);
+    t.ok(alt.length > 0 || namedByLink, ctx + " image has alt, or sits in a link whose name contains its heading");
     const ss = img.getAttribute("srcset");
     if (ss) ss.split(",").forEach((c) => { const u = c.trim().split(/\s+/)[0].split("?")[0]; t.ok(fs.existsSync(path.join(DIST, u)) && img.getAttribute("sizes"), ctx + " srcset candidate exists + sizes: " + u); });
     const variant = src.replace(/\.webp$/, "-480.webp");
@@ -679,7 +685,7 @@ for (const c of COLS) {
   t.ok(fs.readdirSync(path.join(DIST, "downloads")).length === 1 && !distExists("/lookbook/"), "catalog: the only download; the retired lookbook has no page");
   const h = readDist("_headers");
   t.ok(/\/downloads\/\*\s+Cache-Control: public, max-age=86400\s+X-Robots-Tag: noindex/.test(h) && /Disallow: \/downloads\//.test(readDist("robots.txt")), "catalog: downloads noindex + one-day cache, robots disallow");
-  t.ok(!readDist("sitemap.xml").includes("/downloads/") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/catalog/</loc>"), "catalog: the page is in the sitemap, the file is not");
+  t.ok(!readDist("sitemap.xml").includes("/downloads/") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/catalog/</loc>") && !readDist("sitemap.xml").includes("/catalog/accessible/") && !readDist("llms.txt").includes("/catalog/accessible/"), "catalog page is in the sitemap; the PDF and the HTML alternative are not");
   // the footer of every template offers it
   for (const u of ["/", "/products/", "/products/hats/", "/products/hats/riviera-bucket-hat/", "/bespoke/", "/quote/", "/about/", "/guides/", "/for/golf-resorts/", "/collections/poolside/"]) {
     const a = staticDom(u).window.document.querySelector('.footer a[href="/catalog/"]');
@@ -953,7 +959,7 @@ for (const p of PRODS) {
 {
   const sm = readDist("sitemap.xml");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace("https://hotelluxurysupply.com", ""));
-  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/"].concat(LEGAL_PAGES).includes(u));
+  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/"].concat(LEGAL_PAGES, NOINDEX_EXTRA).includes(u));
   t.ok(locs.length === indexable.length && indexable.every((u) => locs.includes(u)), "sitemap lists every indexable URL (" + locs.length + ")");
   t.ok(!locs.includes("/quote/") && !locs.some((l) => l.endsWith(".html")), "sitemap excludes /quote/ and .html shims");
   t.ok(locs.every((u) => distExists(u)), "sitemap URLs all exist");

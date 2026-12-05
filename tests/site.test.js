@@ -82,7 +82,8 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
     const img = card.querySelector("img.ph__img");
     const href = card.getAttribute("href");
     const soon = card.classList.contains("at-card--soon");
-    t.ok(img && img.getAttribute("alt") && (soon ? (!href && card.tagName === "DIV" && /coming soon/i.test(card.textContent)) : href), "homepage card has a real image with alt and either links or says coming soon: " + (href || card.querySelector("h3").textContent));
+    const named = card.querySelector("h2, h3");
+    t.ok(img && named && (soon ? (img.getAttribute("alt") && !href && card.tagName === "DIV" && /coming soon/i.test(card.textContent)) : (href && img.getAttribute("alt") === "")), "homepage card image is named by its heading, or keeps alt when it is not a link: " + named.textContent);
   });
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
@@ -117,6 +118,7 @@ function auditDoc(doc, ctx) {
       const seg = route.split("/").filter(Boolean);
       if (seg[0] === "quote") return;
       if (PAGE_SLUGS.includes(seg[0]) && seg.length === 1) return;
+      if (seg[0] === "catalog" && seg[1] === "accessible" && seg.length === 2) return;
       if (seg[0] === "glossary" && seg.length === 1) return;
       if (seg[0] === "collections") { if (seg[1] && !colSlugs.has(seg[1])) t.ok(false, ctx + " unknown collection: " + href); return; }
       if (seg[0] === "guides" || seg[0] === "for" || seg[0] === "work") {
@@ -153,7 +155,12 @@ function auditDoc(doc, ctx) {
   // every rendered catalog image must exist and carry alt
   doc.querySelectorAll("img.ph__img").forEach((img) => {
     t.ok(exists(img.getAttribute("src")), ctx + " image exists: " + img.getAttribute("src"));
-    t.ok((img.getAttribute("alt") || "").length > 5, ctx + " image has alt");
+    const alt = (img.getAttribute("alt") || "").trim();
+    const link = img.closest("a");
+    const heading = link && link.querySelector("h1, h2, h3, h4");
+    const name = link ? (link.getAttribute("aria-label") || link.textContent || "") : "";
+    const namedByLink = !!(heading && name.replace(/\s+/g, " ").indexOf(heading.textContent.replace(/\s+/g, " ").trim()) !== -1);
+    t.ok(alt.length > 0 || namedByLink, ctx + " image has alt, or sits in a link whose name contains its heading");
   });
 }
 auditDoc(homeDom().window.document, "[home]");

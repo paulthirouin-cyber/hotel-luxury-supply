@@ -120,11 +120,15 @@ window.HLBespokePage = (function () {
     );
   }
 
+  // 1.3.5 / H98. Free-text project fields (notes, Pantone, material, dimensions, packaging, quantity, date) have no autofill token.
+  var AUTOCOMPLETE = { name: "name", email: "email", phone: "tel", property: "organization" };
+
   function inputHTML(key, label, required, type, value, placeholder) {
+    var ac = AUTOCOMPLETE[key] ? ' autocomplete="' + AUTOCOMPLETE[key] + '"' : "";
     return (
       '<div class="qd-field" data-field="' + key + '">' +
       '  <label for="bf-' + key + '">' + esc(label) + (required ? "" : ' <span class="qd-optional">(optional)</span>') + "</label>" +
-      '  <input id="bf-' + key + '" type="' + (type || "text") + '" data-bf="' + key + '" value="' + esc(value || "") + '"' +
+      '  <input id="bf-' + key + '" type="' + (type || "text") + '" data-bf="' + key + '" value="' + esc(value || "") + '"' + ac +
       (placeholder ? ' placeholder="' + esc(placeholder) + '"' : "") + (required ? " required" : "") + " />" +
       "</div>"
     );
@@ -133,11 +137,11 @@ window.HLBespokePage = (function () {
   function uploadHTML(id, label, helper) {
     return (
       '<div class="qd-field qd-field--wide">' +
-      '  <label for="' + id + '">' + esc(label) + ' <span class="qd-optional">(optional)</span></label>' +
+      '  <span id="' + id + '-label">' + esc(label) + ' <span class="qd-optional">(optional)</span></span>' +
       '  <label class="qdrop qdrop--slim" for="' + id + '">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">' + esc(helper) + "</span>" +
-      '    <input type="file" id="' + id + '" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
+      '    <input type="file" id="' + id + '" aria-labelledby="' + id + '-label" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
       '  <ul class="qfiles" id="' + id + 'List" aria-label="' + esc(label) + ' files"></ul>' +
       "</div>"
@@ -338,23 +342,54 @@ window.HLBespokePage = (function () {
     });
   }
 
+  function fieldMessage(key, label) {
+    var v = val(key);
+    if (key === "email" && v) return "Enter an email address in the format name@domain.com.";
+    if (key === "email") return "Enter your email.";
+    if (key === "name") return "Enter your name.";
+    if (key === "property") return "Enter the property, company, or event name.";
+    if (key === "notes") return "Enter project notes.";
+    if (key === "quantity") return "Enter a target quantity.";
+    return "Choose " + label + ".";
+  }
+
   function showError(msg, fields) {
     var box = document.getElementById("bfError");
     if (!box) return;
     box.textContent = msg;
     box.hidden = false;
-    document.querySelectorAll("#bespokeForm .qd-field.is-invalid").forEach(function (f) {
+    var form = document.getElementById("bespokeForm") || document;
+    form.querySelectorAll(".qd-field.is-invalid").forEach(function (f) {
       f.classList.remove("is-invalid");
+      f.removeAttribute("data-error");
     });
+    form.querySelectorAll(".field-error").forEach(function (n) { n.remove(); });
+    form.querySelectorAll("[aria-invalid]").forEach(function (el) {
+      el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
+    });
+    var first = null;
     (fields || []).forEach(function (f) {
-      var field = document.querySelector('#bespokeForm .qd-field[data-field="' + f[0] + '"]');
-      if (field) {
-        field.classList.add("is-invalid");
-        var input = field.querySelector("input, select, textarea");
-        if (input) input.setAttribute("aria-invalid", "true");
-      }
+      var field = form.querySelector('.qd-field[data-field="' + f[0] + '"]');
+      var input = field && field.querySelector("input, select, textarea");
+      if (!input) return;
+      var message = fieldMessage(f[0], f[1]);
+      field.classList.add("is-invalid");
+      if (f[0] === "email" && val("email")) field.setAttribute("data-error", "format");
+      var note = document.createElement("span");
+      note.id = input.id + "-error";
+      note.className = "field-error";
+      note.textContent = message;
+      field.appendChild(note);
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", note.id);
+      if (!first) first = input;
     });
-    box.scrollIntoView({ block: "nearest" });
+    if (first) {
+      try { first.focus(); } catch (e) { /* ignore */ }
+    } else if (box.scrollIntoView) {
+      box.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function submit() {
@@ -362,7 +397,9 @@ window.HLBespokePage = (function () {
     if (box) { box.hidden = true; box.textContent = ""; }
     var miss = missing();
     if (miss.length) {
-      showError("Please complete the required fields: " + miss.map(function (f) { return f[1]; }).join(", ") + ".", miss);
+      var summary = "Please complete the required fields: " + miss.map(function (f) { return f[1]; }).join(", ") + ".";
+      if (miss.some(function (f) { return f[0] === "email" && val("email"); })) summary += " Enter an email address in the format name@domain.com.";
+      showError(summary, miss);
       return;
     }
     var submission = B.buildSubmission(
@@ -430,7 +467,14 @@ window.HLBespokePage = (function () {
 
     root.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
-      if (field) { field.classList.remove("is-invalid"); e.target.removeAttribute("aria-invalid"); }
+      if (field) {
+        field.classList.remove("is-invalid");
+        field.removeAttribute("data-error");
+        e.target.removeAttribute("aria-invalid");
+        e.target.removeAttribute("aria-describedby");
+        var note = field.querySelector(".field-error");
+        if (note) note.remove();
+      }
     });
 
     root.addEventListener("change", function (e) {

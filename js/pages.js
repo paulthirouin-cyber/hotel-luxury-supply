@@ -256,21 +256,47 @@ window.HL_PAGES = (function () {
     if (!form || form.__bound) return;
     form.__bound = true;
     var HL = window.HLLeads;
+    function clearField(el) {
+      var field = el.closest(".qd-field");
+      if (!field) return;
+      field.classList.remove("is-invalid");
+      field.removeAttribute("data-error");
+      el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
+      var note = field.querySelector(".field-error");
+      if (note) note.remove();
+    }
+    function markField(el, message, format) {
+      var field = el.closest(".qd-field");
+      if (field) {
+        field.classList.add("is-invalid");
+        if (format) field.setAttribute("data-error", "format");
+        var note = document.createElement("span");
+        note.id = el.id + "-error";
+        note.className = "field-error";
+        note.textContent = message;
+        field.appendChild(note);
+        el.setAttribute("aria-describedby", note.id);
+      }
+      el.setAttribute("aria-invalid", "true");
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = root.querySelector("#cfError");
       if (form.querySelector("#cfSubmit").disabled) return;
       var name = form.querySelector("#cf-name"), email = form.querySelector("#cf-email"), msg = form.querySelector("#cf-message");
-      var missing = [];
-      [name, email, msg].forEach(function (el) {
-        var field = el.closest(".qd-field");
-        var bad = !el.value.trim() || (el === email && el.value.indexOf("@") === -1);
-        if (field) field.classList.toggle("is-invalid", bad);
-        if (bad) missing.push(field ? field.querySelector("label").textContent.replace(/\(optional\)/, "").trim() : el.id);
-      });
-      if (missing.length) {
-        err.textContent = "Please complete: " + missing.join(", ") + ".";
+      [name, email, msg].forEach(clearField);
+      var problems = [];
+      if (!name.value.trim()) problems.push({ el: name, label: "Name", message: "Enter your name." });
+      if (!email.value.trim()) problems.push({ el: email, label: "Email", message: "Enter your email." });
+      else if (email.value.indexOf("@") === -1) problems.push({ el: email, label: "Email", message: "Enter an email address in the format name@domain.com.", format: true });
+      if (!msg.value.trim()) problems.push({ el: msg, label: "Message", message: "Enter your message." });
+      if (problems.length) {
+        problems.forEach(function (p) { markField(p.el, p.message, p.format); });
+        err.textContent = "Please complete: " + problems.map(function (p) { return p.label; }).join(", ") + ".";
+        if (problems.some(function (p) { return p.format; })) err.textContent += " Enter an email address in the format name@domain.com.";
         err.hidden = false;
+        try { problems[0].el.focus(); } catch (x) { /* ignore */ }
         return;
       }
       HL.clearFailure(err);
@@ -296,8 +322,7 @@ window.HL_PAGES = (function () {
       });
     });
     form.addEventListener("input", function (e) {
-      var field = e.target.closest && e.target.closest(".qd-field");
-      if (field) field.classList.remove("is-invalid");
+      if (e.target && e.target.closest && e.target.closest("#contactForm")) clearField(e.target);
     });
   }
 
@@ -307,6 +332,49 @@ window.HL_PAGES = (function () {
   // page only after the visitor's details have been sent, so the pre-rendered HTML carries no link to it.
   var CATALOG_PDF = "downloads/hotel-luxury-supply-catalog.pdf";
   var CATALOG_FILENAME = "Hotel-Luxury-Supply-Catalog.pdf";
+
+  function catalogAltHTML() {
+    var P = window.HLPricing;
+    var live = (window.HL_CATEGORIES || []).filter(function (c) { return !c.comingSoon; });
+    var prods = window.HL_PRODUCTS || [];
+    var chapters = live.map(function (cat) {
+      var items = prods.filter(function (p) { return p.category === cat.slug; });
+      if (!items.length) return "";
+      var pieces = items.map(function (p) {
+        var specs = (p.specifications || []).map(function (s) {
+          return "<li><strong>" + esc(s.label) + ":</strong> " + esc(s.value) + "</li>";
+        }).join("");
+        // B-002 (Atelier) and B-004 (Sovereign) stop at the last published tier.
+        // quoteAboveMax on the product decides when that flag is on the data.
+        var closed = p && Object.prototype.hasOwnProperty.call(p, "quoteAboveMax")
+          ? !!p.quoteAboveMax
+          : p.id === "B-002" || p.id === "B-004";
+        var tiers = (p.tiers || []).map(function (tier, i, all) {
+          var qty = P ? P.formatQty(tier.qty) : String(tier.qty);
+          var price = P ? P.formatUnit(tier.price) : String(tier.price);
+          var open = !(closed && i === all.length - 1);
+          return qty + (open ? "+" : "") + " at " + price;
+        }).join("; ");
+        if (closed && (p.tiers || []).length) tiers += "; Quoted on request";
+        return (
+          "<article>" +
+          '<h4><a href="' + U("#/products/" + p.category + "/" + p.slug) + '">' + esc(p.name) + "</a></h4>" +
+          "<p>" + esc(p.ref) + " · Minimum " + (P ? P.formatQty(p.moq) : p.moq) + " " + esc(p.unitLabel) + ". " + esc(p.description || "") + "</p>" +
+          (specs ? "<ul>" + specs + "</ul>" : "") +
+          "<p>Quantity pricing: " + esc(tiers) + ".</p>" +
+          "</article>"
+        );
+      }).join("");
+      return "<h3>" + esc(cat.name) + "</h3>" + pieces;
+    }).join("");
+    return (
+      '<section class="catalog-html" id="catalog-html" aria-labelledby="catalogHtmlTitle">' +
+      '<h2 id="catalogHtmlTitle">The collection, in HTML</h2>' +
+      "<p>This list is the HTML alternative to the catalog PDF. It carries the same pieces, specifications, minimums and quantity prices. Each name links to the product page, where the photograph sits with the same figures. The PDF is laid out for print and is not a tagged document. Call <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> if you need the list another way.</p>" +
+      chapters +
+      "</section>"
+    );
+  }
 
   function catalogHTML() {
     var live = (window.HL_CATEGORIES || []).filter(function (c) { return !c.comingSoon; });
@@ -344,6 +412,7 @@ window.HL_PAGES = (function () {
       '      <div class="qerror" id="catError" role="alert" hidden></div>' +
       '      <button type="submit" class="btn btn--solid qaction" id="catSubmit">Download the Catalog</button>' +
       '      <p class="qnote">The PDF downloads as soon as your details are sent. A project lead may follow up to see whether a mockup or a quote would help. No newsletter. <a href="' + U("#/privacy") + '">Privacy Policy</a>.</p>' +
+      '      <p class="page-note"><a href="' + U("#/catalog/accessible") + '">Accessible HTML version</a> of this catalog, with the same specifications, minimums and prices.</p>' +
       "    </form>" +
       '    <div class="qsuccess contact-success" id="catalogSuccess" hidden>' +
       '      <div class="qsuccess__rule" aria-hidden="true"></div>' +
@@ -354,6 +423,15 @@ window.HL_PAGES = (function () {
       "    </div>" +
       "  </section>" +
       "</div>"
+    );
+  }
+
+  function catalogAccessibleHTML() {
+    return (
+      crumbs("Accessible catalog") +
+      hero("Hotel Luxury Supply / The Collection", "The catalog, in HTML.",
+        "Every piece in the collection, with its specifications, minimum order and quantity prices. This is the HTML alternative to the print PDF.") +
+      '<div class="page-body">' + catalogAltHTML() + "</div>"
     );
   }
 
@@ -368,16 +446,42 @@ window.HL_PAGES = (function () {
       var err = root.querySelector("#catError");
       if (form.querySelector("#catSubmit").disabled) return;
       var name = form.querySelector("#cat-name"), email = form.querySelector("#cat-email");
-      var missing = [];
-      [name, email].forEach(function (el) {
-        var field = el.closest(".qd-field");
-        var bad = !el.value.trim() || (el === email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
-        if (field) field.classList.toggle("is-invalid", bad);
-        if (bad) missing.push(field ? field.querySelector("label").textContent.replace(/\(optional\)/, "").trim() : el.id);
+      form.querySelectorAll(".qd-field").forEach(function (field) {
+        field.classList.remove("is-invalid");
+        field.removeAttribute("data-error");
+        var input = field.querySelector("input, textarea");
+        if (input && input.type !== "text" || (input && input.id !== "cat-website")) {
+          if (input && input.id !== "cat-website") {
+            input.removeAttribute("aria-invalid");
+            input.removeAttribute("aria-describedby");
+          }
+        }
+        var old = field.querySelector(".field-error");
+        if (old) old.remove();
       });
-      if (missing.length) {
-        err.textContent = "Please complete: " + missing.join(", ") + ".";
+      var problems = [];
+      if (!name.value.trim()) problems.push({ el: name, label: "Name", message: "Enter your name." });
+      if (!email.value.trim()) problems.push({ el: email, label: "Work email", message: "Enter your email." });
+      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) problems.push({ el: email, label: "Work email", message: "Enter an email address in the format name@domain.com.", format: true });
+      if (problems.length) {
+        problems.forEach(function (p) {
+          var field = p.el.closest(".qd-field");
+          if (field) {
+            field.classList.add("is-invalid");
+            if (p.format) field.setAttribute("data-error", "format");
+            var note = document.createElement("span");
+            note.id = p.el.id + "-error";
+            note.className = "field-error";
+            note.textContent = p.message;
+            field.appendChild(note);
+            p.el.setAttribute("aria-describedby", note.id);
+          }
+          p.el.setAttribute("aria-invalid", "true");
+        });
+        err.textContent = "Please complete: " + problems.map(function (p) { return p.label; }).join(", ") + ".";
+        if (problems.some(function (p) { return p.format; })) err.textContent += " Enter an email address in the format name@domain.com.";
         err.hidden = false;
+        try { problems[0].el.focus(); } catch (x) { /* ignore */ }
         return;
       }
       HL.clearFailure(err);
@@ -410,7 +514,13 @@ window.HL_PAGES = (function () {
     });
     form.addEventListener("input", function (e) {
       var field = e.target.closest && e.target.closest(".qd-field");
-      if (field) field.classList.remove("is-invalid");
+      if (!field) return;
+      field.classList.remove("is-invalid");
+      field.removeAttribute("data-error");
+      e.target.removeAttribute("aria-invalid");
+      e.target.removeAttribute("aria-describedby");
+      var note = field.querySelector(".field-error");
+      if (note) note.remove();
     });
     if (dl) dl.addEventListener("click", function () {
       if (HL && HL.track) HL.track("Catalog Download");
@@ -587,32 +697,32 @@ window.HL_PAGES = (function () {
     },
     "accessibility": {
       "h1": "Accessibility Statement",
-      "lede": "Our commitment to a website every guest-experience team can use.",
+      "lede": "How we aim to meet WCAG 2.2 Level AA, and how to tell us when something gets in the way.",
       "intro": "",
       "sections": [
         [
-          "Our Commitment to Accessibility",
-          "<p>HL Supply LLC is committed to ensuring digital accessibility for all visitors, including people with disabilities. We continually improve the user experience and apply relevant accessibility standards to hotelluxurysupply.com.</p>"
+          "Our Commitment",
+          "<p>HL Supply LLC wants hotelluxurysupply.com to work for the people who plan guest products, including people with disabilities. We repair barriers as we find them. The standard we work to is the Web Content Accessibility Guidelines.</p>"
         ],
         [
-          "Conformance Status",
-          "<p>The Web Content Accessibility Guidelines (WCAG) define requirements for improving accessibility. HL Supply LLC strives to conform to WCAG 2.1 Level AA standards and monitors updates to WCAG 2.2.</p>"
+          "Conformance status",
+          "<p>We aim to conform to <a href=\"https://www.w3.org/TR/WCAG22/\">WCAG 2.2</a> Level AA. This website <strong>partially conforms</strong> to WCAG 2.2 Level AA: the pages and states we have checked meet the criteria we tested, and the gaps we still know about are listed below. Partially conforms means some parts of the content do not fully meet the standard.</p><p>This page is not a certification, not an audit report, and not a claim that every page fully conforms.</p>"
         ],
         [
-          "Accessibility Measures",
-          "<ul><li><strong>Alternative Text:</strong> We aim to provide alt text for all functional images.</li><li><strong>Keyboard Navigation:</strong> We work to ensure our site is navigable using a keyboard alone.</li><li><strong>Contrast and Readability:</strong> We prioritize legible typography and readable color schemes.</li><li><strong>Consistent Structure:</strong> We use standard HTML headings and landmarks to help screen-reader users navigate.</li></ul>"
+          "What is in place",
+          "<ul><li>Each page has one main region, and the first keyboard stop is “Skip to main content.”</li><li>Name, email, telephone and organization fields on the quote and bespoke forms tell the browser what they are for.</li><li>An incomplete quote, contact, catalog or concierge form names the missing fields, marks each one, and moves focus to the first.</li><li>Form fields and quantity buttons use a border that meets non-text contrast. Inline links are underlined.</li><li>Wide comparison tables can be scrolled from the keyboard, and empty header cells are named.</li><li>The sticky header leaves room so a focused field is not covered. The mobile menu keeps focus inside the panel.</li><li>Removing a piece from the quote cart moves focus and announces that the item was removed.</li></ul>"
         ],
         [
-          "Known Limitations and Alternatives",
-          "<p>Despite our efforts, some limitations may exist.</p><ul><li><strong>Artwork Upload Forms:</strong> Some users on older screen readers may encounter difficulty with the drag-and-drop artwork upload.</li><li><strong>Our Solution:</strong> If you encounter any issue uploading a logo or reviewing a proof, please call us at <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a>, and our team will manually process your assets and describe all design proofs.</li></ul>"
+          "Known limitations",
+          "<p>These are why the status above is partial.</p><ul><li><strong>Catalog PDF.</strong> The downloadable catalog is laid out for print and is not a tagged PDF. The same pieces, specifications, minimum orders and quantity prices are in the <a href=\"" + U("#/catalog/accessible") + "\">accessible HTML version</a> and on each product page. Call <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> or email <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> if you need them another way.</li><li><strong>Coverage.</strong> Representative pages were checked with automated tools and a keyboard: the homepage, quote, contact, bespoke, a category, a product, a guide and this statement. This is not a third-party audit, and it is not a claim that every page fully conforms.</li></ul>"
         ],
         [
           "Feedback",
-          "<p>We welcome your feedback on the accessibility of our website. If you encounter barriers, please contact us:<br />Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a><br />We aim to respond to accessibility feedback within two (2) business days.</p>"
+          "<p>If you hit a barrier, tell us and we will help with the task. Phone: <a href=\"tel:+13022039882\">+1 (302) 203-9882</a> · Email: <a href=\"mailto:info@hotelluxurysupply.com\">info@hotelluxurysupply.com</a> · <a href=\"" + U("#/contact") + "\">Talk to a project lead</a>. We aim to answer accessibility feedback within two business days.</p>"
         ],
         [
-          "Assessment Approach",
-          "<p>We assess accessibility through self-evaluation using automated tools, manual testing of critical request-path pages, and review of user feedback.</p>"
+          "How we check",
+          "<p>We review the site ourselves: automated checks, keyboard passes on the main paths, contrast checks against the brand palette, and the notes people send us.</p>"
         ]
       ]
     },
@@ -660,7 +770,7 @@ window.HL_PAGES = (function () {
       crumbs(PAGES[key].crumb) +
       hero("HL Supply / Legal", pg.h1, pg.lede) +
       '<div class="page-body page-body--legal">' +
-      '<p class="page-note">' + LEGAL_EFFECTIVE + "</p>" +
+      '<p class="page-note">' + (key === "accessibility" ? "Last reviewed December 5, 2026" : LEGAL_EFFECTIVE) + "</p>" +
       (pg.intro || "") +
       body +
       "</div>"
@@ -707,6 +817,15 @@ window.HL_PAGES = (function () {
       crumb: "Catalog",
       render: catalogHTML,
       bind: bindCatalog
+    },
+    "catalog-accessible": {
+      path: "/catalog/accessible/",
+      title: "Accessible HTML Catalog | HL Supply",
+      description: "The Hotel Luxury Supply catalog in HTML: specifications, minimum orders and quantity prices for every piece, without the print PDF.",
+      schemaType: "WebPage",
+      crumb: "Accessible catalog",
+      noindex: true,
+      render: catalogAccessibleHTML
     },
     privacy: {
       path: "/privacy/",

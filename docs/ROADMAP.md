@@ -52,7 +52,7 @@ Strategy context: `docs/SEO-MASTER-PLAN.md`. Project rules: `CLAUDE.md`.
       Optional, offer it: protect preview URLs with Cloudflare Access so only
       he can view them. (Phase 1 switches Pages to build command
       `node build.js`, output `dist/`.)
-      ✔ 2026-10-20: remote verified (github.com/paulthirouin-cyber/hotel-luxury-supply). Cloudflare Pages click-steps printed for the owner with build `node build.js`, output `dist` (Phase 1 already landed, so the no-build interim is skipped). OWNER ACTION PENDING: connect Pages.
+      ✔ 2026-10-20: remote verified (the hotel-luxury-supply repository). Cloudflare Pages click-steps printed for the owner with build `node build.js`, output `dist` (Phase 1 already landed, so the no-build interim is skipped). OWNER ACTION PENDING: connect Pages.
       ◻ 2026-10-20 THE OWNER: connect Cloudflare Pages — exact clicks in `docs/LAUNCH-CHECKLIST.md` §1 (build `node build.js`, output `dist`, preview branches = all). Blocks the preview URL.
 
       ✔ 2026-10-21: Cloudflare Pages is connected — `hotel-luxury-supply.pages.dev` (live lane, baseline only) and `dev.hotel-luxury-supply.pages.dev` (review lane) both resolve. Every push to `dev` now rebuilds the preview.

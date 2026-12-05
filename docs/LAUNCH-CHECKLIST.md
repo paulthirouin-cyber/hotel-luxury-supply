@@ -13,7 +13,7 @@ the live site. Nothing reaches `main` until you say "publish to live".
 
 1. Go to https://dash.cloudflare.com → sign in (create a free account if needed).
 2. Left menu → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Authorize GitHub, choose **paulthirouin-cyber/hotel-luxury-supply**.
+3. Authorize GitHub, choose **hotel-luxury-supply**.
 4. Set up builds and deployments:
    - Project name: `hotel-luxury-supply` (this becomes `hotel-luxury-supply.pages.dev`)
    - Production branch: **`main`**
