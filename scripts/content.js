@@ -178,12 +178,28 @@ function relatedWorkHTML(data, ref) {
 
 /* ---------------- guide page ---------------- */
 
+let pricingApi = null;
+function pricing() {
+  if (pricingApi) return pricingApi;
+  const win = {};
+  const code = fs.readFileSync(path.join(ROOT, "js/pricing.js"), "utf8");
+  pricingApi = new Function("window", code + "\nreturn window.HLPricing;")(win);
+  return pricingApi;
+}
+function expandTierGaps(src, prods, where) {
+  return String(src).replace(/\{\{tier-gap:([a-z0-9-]+)\}\}/g, function (_, slug) {
+    const product = prods.find((p) => p.slug === slug);
+    if (!product) throw new Error(where + ": unknown tier-gap product " + slug);
+    return pricing().tierGapSentence(product);
+  });
+}
+
 function renderGuide(guide, data, helpers) {
   const { CATS, PRODS, GUIDES, GLOSSARY } = data;
   const resolver = makeResolver(data);
   const links = new Set();
   const terms = GLOSSARY.terms.map((t) => ({ slug: t.slug, term: t.term, pattern: t.pattern }));
-  const r = md.render(guide.src, { resolver, onLink: (h) => links.add(h), terms, glossaryHref: "/glossary/", maxAutoLinks: 12 });
+  const r = md.render(expandTierGaps(guide.src, PRODS, guide.slug), { resolver, onLink: (h) => links.add(h), terms, glossaryHref: "/glossary/", maxAutoLinks: 12 });
   const meta = r.meta;
   const cat = CATS.find((c) => c.slug === meta.category);
   const listed = meta.products ? String(meta.products).split(",").map((s) => s.trim()).filter(Boolean) : null;

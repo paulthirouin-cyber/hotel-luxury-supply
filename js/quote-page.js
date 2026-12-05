@@ -149,11 +149,10 @@ window.HLQuotePage = (function () {
       '  <dl class="qsum">' +
       '    <div><dt>Product subtotal</dt><dd id="qsumSubtotal">' + summaryText() + "</dd></div>" +
       "    <div><dt>Customization review</dt><dd>Pending</dd></div>" +
-      "    <div><dt>Setup fees</dt><dd>Pending review</dd></div>" +
       "    <div><dt>Shipping</dt><dd>Calculated after review</dd></div>" +
       '    <div class="qsum__total"><dt>Estimated total</dt><dd id="qsumTotal">' + summaryText() + "</dd></div>" +
       "  </dl>" +
-      '  <p class="qnote">Final quote is confirmed after artwork, customization, shipping, and production review.</p>' +
+      '  <p class="qnote">Final pricing is confirmed at quote review.</p>' +
       "</section>"
     );
   }
@@ -728,7 +727,7 @@ window.HLQuotePage = (function () {
       '<header class="qhead">' +
       "  <h1>Quote Cart</h1>" +
       "  <p>Review your selections, provide your project details, and download an instant preliminary quote or submit your request to a project lead.</p>" +
-      '  <p class="qhead__note">Instant quotes are preliminary and list per-piece prices. The published price includes the logo. Final pricing is confirmed after shipping and production review.</p>' +
+      '  <p class="qhead__note">Instant quotes are preliminary and list per-piece prices. The published price includes the logo. Final pricing is confirmed at quote review.</p>' +
       "</header>" +
       '<div class="qgrid">' +
       '  <div class="qgrid__lines" aria-label="Project Selections">' +
@@ -742,7 +741,7 @@ window.HLQuotePage = (function () {
       uploadHTML() +
       "  </aside>" +
       "</div>" +
-      '<p class="qnote qnote--foot">Published prices are per piece and include the logo. Final pricing is confirmed after production review.</p>';
+      '<p class="qnote qnote--foot">Published prices are per piece and include the logo. Final pricing is confirmed at quote review.</p>';
 
     renderFileList();
     paintSummary();

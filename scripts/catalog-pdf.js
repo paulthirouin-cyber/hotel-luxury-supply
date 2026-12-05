@@ -266,7 +266,7 @@ function compose(data, pageOf) {
       ["Quantity pricing", "Each tier is a per-piece price and includes the logo. Between tiers, 750 units are priced per piece at the 500 tier."],
       ["Minimum order", "The smallest quantity we produce for a piece, printed beside its pricing. Minimums run from 100 units for hats and leather goods to 1,000 pairs for slippers."],
       ["Customization", "Every piece is made in any custom color. The logo method listed for each piece is confirmed on your proof, with placement and scale."],
-      ["Final pricing", "Confirmed after artwork, customization and production review. Shipping and any applicable duties are quoted separately with your quote."],
+      ["Final pricing", "Final pricing is confirmed at quote review. Shipping and any applicable duties are quoted separately with your quote."],
       ["Lead time", leadTime],
       ["Packaging", "Pieces ship individually wrapped."]
     ];
@@ -484,12 +484,14 @@ function compose(data, pageOf) {
       });
     }
     // under the ladder: the minimum and the lead time of this piece (the product page's own figure), then the link
+    const noteDrop = noted ? 12 : 0;
     if (noted) {
       const above = "Above " + qty(tiers[tiers.length - 1].qty) + ": quoted on request";
       fit(doc, above, S.fine, TW, x.slug + " above-max note");
-      draw(doc, above, TX, cy + ch + 9, S.fine);
+      draw(doc, above, TX, cy + ch + 11, S.fine);
     }
-    const my = cy + ch + 15, ly = my + 14;
+    const my = cy + ch + 15 + noteDrop, ly = my + 14;
+    if (noted && ly > y0 + MOD + 8) throw new Error("catalog: the pricing block of " + x.slug + " runs past its piece");
     let moq = "Minimum order " + qty(x.moq) + " " + x.unitLabel;
     if (tiers.length && tiers[0].qty > x.moq) moq += "; under " + qty(tiers[0].qty) + " priced on your quote";
     const fact = st(S.small, { color: C.navy });
@@ -529,7 +531,7 @@ function compose(data, pageOf) {
         doc.bookmark("Price index", 0);
         draw(doc, up("Every piece, every tier"), M, 86, S.eyebrow);
         draw(doc, "Price index", M, 126, { font: F.serif, size: 38, color: C.navy });
-        draw(doc, "Unit prices in US dollars by quantity tier. Final pricing is confirmed after artwork, customization and production review.", M, 146, S.small);
+        draw(doc, "Unit prices in US dollars by quantity tier. Final pricing is confirmed at quote review.", M, 146, S.small);
         y = 166;
         first = false;
       } else {

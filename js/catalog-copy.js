@@ -100,6 +100,28 @@
     });
   }
 
+  function expandTierGap(text) {
+    return String(text || "").replace(/\{\{tier-gap:([a-z0-9-]+)\}\}/g, function (_, slug) {
+      var products = (root && root.HL_PRODUCTS) || [];
+      var product = null;
+      for (var i = 0; i < products.length; i++) if (products[i].slug === slug) product = products[i];
+      if (!product) return "";
+      if (root.HLPricing && root.HLPricing.tierGapSentence) return root.HLPricing.tierGapSentence(product);
+      var tiers = product.tiers || [];
+      var first = null;
+      for (var j = 0; j < tiers.length; j++) {
+        if (typeof tiers[j].price === "number") { first = tiers[j]; break; }
+      }
+      if (!first) return "";
+      var moq = typeof product.moq === "number" ? product.moq : first.qty;
+      var qty = function (n) { return Number(n).toLocaleString("en-US"); };
+      if (first.qty > moq) {
+        return "Published prices start at " + qty(first.qty) + ", above the " + qty(moq) + "-unit minimum; quantities in that gap are confirmed with the quote.";
+      }
+      return "Published prices start at the " + qty(moq) + "-unit minimum ($" + Number(first.price).toFixed(2) + ").";
+    });
+  }
+
   function apply() {
     if (!data || !root) return;
     (root.HL_CATEGORIES || []).forEach(function (cat) {
@@ -107,7 +129,7 @@
       if (!block) return;
       if (block.intro) cat.catalogSubtitle = dropMarked(block.intro);
       if (cat.directAnswer) cat.directAnswer = trimDirectAnswer(cat.directAnswer, cat.slug);
-      if (faqs[cat.slug]) cat.faqs = faqs[cat.slug].slice();
+      if (faqs[cat.slug]) cat.faqs = faqs[cat.slug].map(function (f) { return { q: f.q, a: expandTierGap(f.a) }; });
     });
   }
 

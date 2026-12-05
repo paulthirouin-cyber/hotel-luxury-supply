@@ -431,7 +431,11 @@ t.ok(catalogDom("#/products/nope").window.document.getElementById("categoryHero"
   t.ok(prodBy["concierge-valet-tray"].moq === 100 && prodBy["concierge-valet-tray"].tiers.map((tier) => tier.qty + ":" + tier.price).join() === "100:14.5,250:13.25,500:12.25,1000:11.25", "valet tray stops at 1,000");
   t.ok(prodBy["cloud-fleece-slipper"].tiers[0].qty === 1000 && prodBy["verdant-eco-friendly-slipper"].tiers[0].price === 3.1 && prodBy["lattice-waffle-slipper"].tiers.length === 3, "slippers start at 1,000 and follow the four-style rate card");
   t.ok(prodBy["hideaway-tissue-box-cover"].tiers.map((tier) => tier.price).join() === "59,52,45,39" && prodBy["vanity-bathroom-box"].tiers.map((tier) => tier.price).join() === "65,57,49,43", "tissue cover and vanity box ladders");
-  t.ok(prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella has a 200 tier at $23.75");
+  t.ok(prodBy["canopy-premium-umbrella"].moq === 200 && prodBy["canopy-premium-umbrella"].tiers[0].qty === 200 && prodBy["canopy-premium-umbrella"].tiers[0].price === 23.75, "umbrella minimum and first price are both 200 at $23.75");
+  t.ok(catalogDom().window.HLPricing.tierGapSentence(prodBy["canopy-premium-umbrella"]) === "Published prices start at the 200-unit minimum ($23.75).", "umbrella pricing sentence is derived from that ladder");
+  const umbrellaCopy = read("dist/guides/custom-hotel-accessories/index.html") + read("dist/products/accessories/index.html");
+  t.ok(umbrellaCopy.includes("Published prices start at the 200-unit minimum ($23.75)."), "accessories guide and category FAQ use the derived umbrella sentence");
+  t.ok(!/prices start at 250|prices start above its minimum|above its 200-unit minimum|\{\{tier-gap:/.test(umbrellaCopy), "umbrella copy does not say prices start above the minimum");
   const cloud = P.resolve(prodBy["cloud-fleece-slipper"], 1000);
   t.ok(cloud.unitPrice === 2.65 && cloud.total === 2650, "fleece slipper 1,000 uses $2.65");
   const ladders = {
@@ -617,8 +621,11 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
   const rules = [
     [/gift wrap/i, "gift wrap"],
     [/gift packaging/i, "gift packaging"],
-    [/\d+\s?oz canvas/i, "a canvas weight in ounces"],
-    [/Madeira|Isacord|Gütermann|Gutermann|Robison-Anton|\bCoats\b/i, "a thread brand"]
+    [/\d+\s?oz\b/i, "a weight in ounces"],
+    [/Gunold|Madeira|Isacord|Gütermann|Gutermann|Robison-Anton|\bCoats\b/i, "a thread brand"],
+    [/\$\d[\d,.]*\s*=\s*\$\d/, "an order total (price equals price)"],
+    [/comes to\s+\$\d/i, "an order total (comes to $)"],
+    [/\border of \d[\d,]*[^.\n]{0,80}\$\d/i, "an order total (order of N … $)"]
   ];
   const hits = [];
   for (const file of files) {

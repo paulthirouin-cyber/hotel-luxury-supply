@@ -101,11 +101,10 @@ window.HLQuotePDF = (function () {
       '  <dl class="qdoc__summary">' +
       "    <div><dt>Product subtotal</dt><dd>" + esc(data.summary.subtotal) + "</dd></div>" +
       "    <div><dt>Customization review</dt><dd>Pending</dd></div>" +
-      "    <div><dt>Setup fees</dt><dd>Pending review</dd></div>" +
       "    <div><dt>Shipping</dt><dd>Calculated after review</dd></div>" +
       '    <div class="qdoc__total"><dt>Estimated total</dt><dd>' + esc(data.summary.subtotal) + "</dd></div>" +
       "  </dl>" +
-      '  <p class="qdoc__disclaimer">This is a preliminary instant quote generated from current selections. Final pricing, artwork suitability, setup fees, shipping, production timing, and customization details are confirmed after Hotel Luxury Supply review.</p>' +
+      '  <p class="qdoc__disclaimer">This is a preliminary instant quote generated from current selections. Final pricing is confirmed at quote review, along with artwork suitability, shipping, production timing, and customization details.</p>' +
       '  <footer class="qdoc__foot">Hotel Luxury Supply &mdash; Bespoke product design for luxury hospitality.<br />info@hotelluxurysupply.com &middot; +1 (302) 203-9882 &middot; hotelluxurysupply.com<br />24a Trolley Sq. Unit #4143 &middot; Wilmington, DE 19806</footer>' +
       "</div>";
 

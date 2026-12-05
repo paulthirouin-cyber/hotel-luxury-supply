@@ -216,6 +216,25 @@ window.HLPricing = (function () {
     return "Above " + formatQty(last.qty) + ": quoted on request";
   }
 
+  /**
+   * One sentence for a product whose copy talks about the gap between the
+   * minimum and the first published price. Derived from the ladder, so a
+   * later price change cannot leave the sentence behind.
+   */
+  function tierGapSentence(product) {
+    var tiers = (product && product.tiers) || [];
+    var first = null;
+    for (var i = 0; i < tiers.length; i++) {
+      if (typeof tiers[i].price === "number") { first = tiers[i]; break; }
+    }
+    if (!first) return "";
+    var moq = typeof product.moq === "number" ? product.moq : first.qty;
+    if (first.qty > moq) {
+      return "Published prices start at " + formatQty(first.qty) + ", above the " + formatQty(moq) + "-unit minimum; quantities in that gap are confirmed with the quote.";
+    }
+    return "Published prices start at the " + formatQty(moq) + "-unit minimum (" + formatUnit(first.price) + ").";
+  }
+
   return {
     moq: moqOf,
     resolve: resolve,
@@ -229,6 +248,7 @@ window.HLPricing = (function () {
     formatQty: formatQty,
     ladderQtyLabel: ladderQtyLabel,
     activeTierLabel: activeTierLabel,
-    aboveMaxNote: aboveMaxNote
+    aboveMaxNote: aboveMaxNote,
+    tierGapSentence: tierGapSentence
   };
 })();

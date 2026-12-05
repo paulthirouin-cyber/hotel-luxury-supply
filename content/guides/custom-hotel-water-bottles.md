@@ -98,7 +98,7 @@ The mockup stage is where a bottle program either looks like an object or like a
 
 ### What is the minimum order for custom hotel water bottles?
 
-Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed by the design studio after artwork and finish review.
+Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500 units. Final pricing is confirmed at quote review.
 
 ### What sizes are available?
 

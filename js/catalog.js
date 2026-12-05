@@ -166,6 +166,7 @@
       '<div class="pt" data-tiers="' + product.slug + '">' +
       '  <span class="pt__label">Quantity Pricing</span>' +
       '  <div class="pt__rows pt__rows--' + cols + '">' + rows + "</div>" +
+      '  <p class="pt__logo">Tier prices include the embroidered logo.</p>' +
       (note ? '<p class="pt__above">' + esc(note) + "</p>" : "") +
       "</div>"
     );
@@ -255,6 +256,13 @@
   }
 
   // FAQ block (real buyer questions; the build emits matching FAQPage schema)
+  function expandTierGap(text) {
+    return String(text || "").replace(/\{\{tier-gap:([a-z0-9-]+)\}\}/g, function (_, slug) {
+      var product = prodBySlug(slug);
+      return product && P.tierGapSentence ? P.tierGapSentence(product) : "";
+    });
+  }
+
   function faqHTML(faqs, heading) {
     if (!faqs || !faqs.length) return "";
     return (
@@ -262,7 +270,7 @@
       '  <div class="section-head"><span class="eyebrow">Questions</span><h2 id="faqTitle">' + esc(heading || "Frequently asked questions") + "</h2></div>" +
       '  <div class="faq__list">' +
       faqs.map(function (f) {
-        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + esc(f.a) + "</p></details>";
+        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + esc(expandTierGap(f.a)) + "</p></details>";
       }).join("") +
       "  </div>" +
       "</section>"
@@ -711,7 +719,7 @@
       "      <div><dt>Customization</dt><dd>" + esc(product.customization.join(", ")) + "</dd></div>" +
       "    </dl>" +
       tiersHTML(product, res.tierIndex) +
-      '    <p class="pd__pricenote">Final pricing is confirmed after artwork, customization, and production review.</p>' +
+      '    <p class="pd__pricenote">Final pricing is confirmed at quote review.</p>' +
       '    <div class="pcard__qtyrow">' +
       '      <label for="qty-' + product.slug + '">Quantity (' + esc(product.unitLabel) + ")</label>" +
       '      <span class="qty-stepper">' +

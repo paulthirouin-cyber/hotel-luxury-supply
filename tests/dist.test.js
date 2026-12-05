@@ -172,6 +172,8 @@ for (const p of PRODS) {
   const pd = doc.getElementById("productDetail");
   t.ok(pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + ": h1 in source");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
+  const logoLine = pd.querySelector(".pt .pt__logo");
+  t.ok(logoLine && logoLine.textContent.includes("Tier prices include the embroidered logo"), p.slug + ": tier prices include the embroidered logo, next to the ladder");
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
   t.ok(doc.title === p.metaTitle, p.slug + ": title from metaTitle");

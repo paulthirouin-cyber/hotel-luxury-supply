@@ -178,7 +178,7 @@ window.HL_PAGES = (function () {
       "</section>" +
       '<section class="page-section">' +
       "<h2>Minimums and quantity tiers</h2>" +
-      "<p>Every product carries per-piece quantity tiers, listed on its product page, and the published price includes the logo. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. A quantity between two tiers takes the lower tier's per-piece price. Where the first published price starts above the minimum, quantities in that gap are confirmed with the quote. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed by the design studio at quote review.</p>" +
+      "<p>Every product carries per-piece quantity tiers, listed on its product page, and the published price includes the logo. Minimum order quantities by category: hats 100, leather goods 100, bags 200, bottles 200, flip-flops 500, slippers 1,000 pairs, and accessories from 100 to 250 depending on the item. A quantity between two tiers takes the lower tier's per-piece price. Where the first published price starts above the minimum, quantities in that gap are confirmed with the quote. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed at quote review.</p>" +
       '<p><a class="tlink" href="' + U("#/products") + '">Browse the catalog</a></p>' +
       "</section>" +
       processFaqHTML() +
@@ -332,7 +332,7 @@ window.HL_PAGES = (function () {
       "      <li>A price index of the whole collection on two pages</li>" +
       "      <li>How a project runs, the five collections, and the route to a bespoke piece</li>" +
       "    </ul>" +
-      '    <p class="page-note">The prices are the tier prices on each <a href="' + U("#/products") + '">product page</a>. Final pricing is confirmed with your quote.</p>' +
+      '    <p class="page-note">The prices are the tier prices on each <a href="' + U("#/products") + '">product page</a>. Final pricing is confirmed at quote review.</p>' +
       "  </aside>" +
       '  <section class="qcard contact-form" aria-labelledby="catalogFormTitle">' +
       '    <h2 id="catalogFormTitle">Download the catalog</h2>' +

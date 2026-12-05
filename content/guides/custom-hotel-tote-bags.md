@@ -73,7 +73,7 @@ For a different logo treatment, such as a woven label, a leather patch, or a pri
 
 ## Minimums, tiers, and how pricing works
 
-Every tote style starts at **200 units**. Quantity tiers and per-piece prices are on each product page, and the published price includes the embroidered logo. Canvas styles other than the Sovereign break at 200, 500, 1,000, 2,500, and 5,000. The Sovereign and the Atelier are tiered at 200, 500, and 1,000; quantities above 1,000 are quoted on request. A quantity between two tiers takes the lower tier's per-piece price, so 480 canvas bags are priced at the 200-unit rate and 500 bags at the 500-unit rate. Final pricing is confirmed by the design studio at quote review. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+Every tote style starts at **200 units**. Quantity tiers and per-piece prices are on each product page, and the published price includes the embroidered logo. Canvas styles other than the Sovereign break at 200, 500, 1,000, 2,500, and 5,000. The Sovereign and the Atelier are tiered at 200, 500, and 1,000; quantities above 1,000 are quoted on request. A quantity between two tiers takes the lower tier's per-piece price, so 480 canvas bags are priced at the 200-unit rate and 500 bags at the 500-unit rate. Final pricing is confirmed at quote review. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
 
 ## Timelines
 
@@ -108,7 +108,7 @@ The catalog is a starting point, not a limit. Most tote projects begin with one 
 
 ### What is the minimum order for custom hotel tote bags?
 
-Every Hotel Luxury Supply tote style starts at 200 units. Per-piece tiers are on each product page and include the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed by the design studio at quote review.
+Every Hotel Luxury Supply tote style starts at 200 units. Per-piece tiers are on each product page and include the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed at quote review.
 
 ### How long do custom totes take to produce?
 
