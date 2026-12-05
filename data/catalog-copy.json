@@ -145,7 +145,8 @@
     "bags": [
       {
         "q": "What is the minimum order for custom hotel tote bags?",
-        "a": "Every Hotel Luxury Supply bag style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled."
+        "a": "Every Hotel Luxury Supply bag style starts at 200 units. Quantity tiers and unit prices are on each product page. Pricing is confirmed by the design studio at quote review, after artwork and customization are settled. Published per-piece prices and quantity tiers are in How Much Do Custom Hotel Tote Bags Cost?.",
+        "links": [{ "text": "How Much Do Custom Hotel Tote Bags Cost?", "href": "/guides/custom-hotel-tote-bag-cost/" }]
       },
       {
         "q": "Which materials are available for resort totes?",
@@ -153,7 +154,8 @@
       },
       {
         "q": "How is a hotel logo applied to a tote bag?",
-        "a": "Embroidery is the standard finish across the bag collection: a precise, durable, premium-feeling mark that suits resort retail and guest gifting. Placement, thread colors, and size are confirmed on the proof before production."
+        "a": "Embroidery is the standard finish across the bag collection: a precise, durable, premium-feeling mark that suits resort retail and guest gifting. Placement, thread colors, and size are confirmed on the proof before production. What to specify — placement, size, thread color and canvas style — is in Embroidered Canvas Tote Bags for Hotels: What to Specify.",
+        "links": [{ "text": "Embroidered Canvas Tote Bags for Hotels: What to Specify", "href": "/guides/embroidered-canvas-totes-for-hotels/" }]
       },
       {
         "q": "Can the tote be made in our property’s exact colors?",
@@ -209,7 +211,8 @@
       },
       {
         "q": "Which slipper materials are available?",
-        "a": "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color."
+        "a": "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color. For the natural-fiber style in a spa or suite program, see What Makes Hotel Slippers Eco-Friendly?.",
+        "links": [{ "text": "What Makes Hotel Slippers Eco-Friendly?", "href": "/guides/eco-friendly-hotel-slippers-amenity-program/" }]
       },
       {
         "q": "How is the hotel logo applied?",
@@ -221,7 +224,8 @@
       },
       {
         "q": "Are the slippers suitable for spa and wellness programs?",
-        "a": "Yes. The collection is designed for spa, suite, and wellness use: anti-slip soles, machine-washable terry, lightweight waffle weave, and a cushioned ribbed knit, each embroidered to match the program."
+        "a": "Yes. The collection is designed for spa, suite, and wellness use: anti-slip soles, machine-washable terry, lightweight waffle weave, and a cushioned ribbed knit, each embroidered to match the program. For how to pair each slipper with a bag, a sleep mask, a bottle and a yoga mat in one color, see Luxury Spa and Resort Slippers in a Full Amenity Program.",
+        "links": [{ "text": "Luxury Spa and Resort Slippers in a Full Amenity Program", "href": "/guides/luxury-spa-resort-slippers-amenity-program/" }]
       },
       {
         "q": "How long does production take?",

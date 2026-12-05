@@ -381,6 +381,19 @@ function versionAssetUrlsInScripts() {
 
 /* ---------------- main ---------------- */
 
+// A guide's own front-matter image wins for Open Graph and the image sitemap.
+// JPEG masters are published as the WebP written beside them.
+function guideOgImage(meta, category) {
+  const declared = meta && meta.image ? String(meta.image).trim() : "";
+  if (declared) {
+    const rel = declared.replace(/^\//, "");
+    const webp = rel.replace(/\.jpe?g$/i, ".webp");
+    if (webp !== rel && fs.existsSync(path.join(ROOT, webp))) return "/" + webp;
+    return declared.startsWith("/") ? declared : "/" + declared;
+  }
+  return category && category.image ? "/" + String(category.image).replace(/^\//, "") : undefined;
+}
+
 function build() {
   const { CATS, PRODS, COLS, PARKED } = loadData();
   const WORK = content.loadWork();
@@ -482,7 +495,7 @@ function build() {
 
     for (const g of GUIDES) {
       const r = content.renderGuide(g, data, helpers);
-      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: r.category && r.category.image ? "/" + r.category.image.replace(/^\//, "") : undefined, ogType: "article" };
+      const meta = { title: r.meta.metaTitle || r.meta.title, description: r.meta.description, keywords: r.meta.keywords, path: g.path, image: guideOgImage(r.meta, r.category), ogType: "article" };
       emit(g.path.replace(/^\//, "") + "index.html", renderCatalogPage("#/guides/" + g.slug, meta, {
         view: "viewPage",
         mutate(doc) { doc.getElementById("pageMount").innerHTML = r.html; doc.getElementById("pageMount").setAttribute("data-page", "guide"); },

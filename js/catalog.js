@@ -250,6 +250,18 @@
     );
   }
 
+  // The answer string stays plain text so FAQPage schema matches textContent.
+  // Optional f.links wrap an exact phrase in that string with an anchor.
+  function faqAnswerHTML(f) {
+    var html = esc(f.a);
+    (f.links || []).forEach(function (link) {
+      if (!link || !link.text || !link.href) return;
+      var needle = esc(link.text);
+      html = html.replace(needle, '<a href="' + esc(U(link.href)) + '">' + needle + "</a>");
+    });
+    return html;
+  }
+
   // FAQ block (real buyer questions; the build emits matching FAQPage schema)
   function faqHTML(faqs, heading) {
     if (!faqs || !faqs.length) return "";
@@ -258,7 +270,7 @@
       '  <div class="section-head"><span class="eyebrow">Questions</span><h2 id="faqTitle">' + esc(heading || "Frequently asked questions") + "</h2></div>" +
       '  <div class="faq__list">' +
       faqs.map(function (f) {
-        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + esc(f.a) + "</p></details>";
+        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + faqAnswerHTML(f) + "</p></details>";
       }).join("") +
       "  </div>" +
       "</section>"
@@ -734,7 +746,10 @@
       "    </div>" +
       '    <p class="pd__logonote">Logo upload happens at quote submission.</p>' +
       (cat && cat.guide
-        ? '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>"
+        ? '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>."
+          + (cat.slug === "bags" ? ' Published prices and tiers are in <a href="' + U("#/guides/custom-hotel-tote-bag-cost") + '">How Much Do Custom Hotel Tote Bags Cost?</a>.' : "")
+          + (product.slug === "verdant-eco-friendly-slipper" ? ' How to brief the natural-fiber style without unverified environmental claims is in <a href="' + U("#/guides/eco-friendly-hotel-slippers-amenity-program") + '">What Makes Hotel Slippers Eco-Friendly?</a>.' : "")
+          + "</p>"
         : "") +
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"

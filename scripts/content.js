@@ -6,6 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const md = require("./markdown");
+const { readDims } = require("./perf");
 
 const ROOT = path.join(__dirname, "..");
 const esc = md.esc;
@@ -178,12 +179,35 @@ function relatedWorkHTML(data, ref) {
 
 /* ---------------- guide page ---------------- */
 
+// Guide photographs live in assets/guides/. A JPEG is served as its WebP sibling
+// when one exists. A -1200 sibling is the responsive hero (srcset, not lazy).
+function guideImageFor(src) {
+  const clean = String(src || "").replace(/&amp;/g, "&");
+  if (!clean.startsWith("/assets/guides/")) return null;
+  let rel = clean.replace(/^\//, "");
+  const webpRel = rel.replace(/\.jpe?g$/i, ".webp");
+  if (webpRel !== rel && fs.existsSync(path.join(ROOT, webpRel))) rel = webpRel;
+  const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) return null;
+  const dims = readDims(file);
+  const smallRel = rel.replace(/\.webp$/i, "-1200.webp");
+  const smallFile = path.join(ROOT, smallRel);
+  const hasSmall = smallRel !== rel && fs.existsSync(smallFile);
+  const out = { src: "/" + rel, width: dims && dims.width, height: dims && dims.height, eager: hasSmall };
+  if (hasSmall && dims) {
+    const small = readDims(smallFile) || { width: 1200 };
+    out.srcset = "/" + smallRel + " " + small.width + "w, /" + rel + " " + dims.width + "w";
+    out.sizes = "(max-width: 900px) 100vw, 760px";
+  }
+  return out;
+}
+
 function renderGuide(guide, data, helpers) {
   const { CATS, PRODS, GUIDES, GLOSSARY } = data;
   const resolver = makeResolver(data);
   const links = new Set();
   const terms = GLOSSARY.terms.map((t) => ({ slug: t.slug, term: t.term, pattern: t.pattern }));
-  const r = md.render(guide.src, { resolver, onLink: (h) => links.add(h), terms, glossaryHref: "/glossary/", maxAutoLinks: 12 });
+  const r = md.render(guide.src, { resolver, onLink: (h) => links.add(h), terms, glossaryHref: "/glossary/", maxAutoLinks: 12, imageFor: guideImageFor });
   const meta = r.meta;
   const cat = CATS.find((c) => c.slug === meta.category);
   const listed = meta.products ? String(meta.products).split(",").map((s) => s.trim()).filter(Boolean) : null;

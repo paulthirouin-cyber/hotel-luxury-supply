@@ -57,7 +57,9 @@
     if (!f || /\[NEEDS PAUL\]/i.test(f.q || "")) return null;
     var a = dropMarked(f.a || "");
     if (!a) return null;
-    return { q: String(f.q).trim(), a: a };
+    var out = { q: String(f.q).trim(), a: a };
+    if (f.links && f.links.length) out.links = f.links.map(function (l) { return { text: String(l.text), href: String(l.href) }; });
+    return out;
   }
 
   function inline(text) {
