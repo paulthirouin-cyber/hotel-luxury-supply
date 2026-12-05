@@ -135,8 +135,11 @@ function isReleased(publishDate, now) {
 function previewAllEnabled(env) {
   env = env || process.env;
   if (String(env.BLOG_PREVIEW_ALL || "") !== "1") return false;
-  const branch = env.CF_PAGES_BRANCH;
-  if (typeof branch !== "string" || !branch || branch === "main" || env.NODE_ENV === "production") {
+  if (env.NODE_ENV === "production") {
+    throw new Error("BLOG_PREVIEW_ALL is only allowed when CF_PAGES_BRANCH is set to a preview branch");
+  }
+  const branch = typeof env.CF_PAGES_BRANCH === "string" ? env.CF_PAGES_BRANCH.trim().toLowerCase() : "";
+  if (!branch || branch === "main" || branch === "master" || branch === "production") {
     throw new Error("BLOG_PREVIEW_ALL is only allowed when CF_PAGES_BRANCH is set to a preview branch");
   }
   return true;
@@ -203,7 +206,7 @@ function relatedSlug(entry, file) {
 }
 
 function journalSlugFromHref(href) {
-  const pathOnly = String(href).replace(/^https?:\/\/[^/]+/, "").split("#")[0].split("?")[0];
+  const pathOnly = String(href).replace(/^https?:\/\/[^/]+/i, "").split("#")[0].split("?")[0].toLowerCase();
   const m = pathOnly.match(/^\/journal\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
   return m ? m[1] : null;
 }
@@ -247,8 +250,8 @@ function parseFile(dir, file) {
   if (!title) throw new Error(file + ": title is required");
   if (title.includes("|")) throw new Error(file + ": title must not include a brand suffix; the build adds one");
   const metaTitle = documentTitle(title, seoTitle, file);
-  if (description.length < 120 || description.length > 170) {
-    throw new Error(file + ": description must be 120–170 characters (" + description.length + ")");
+  if (description.length < 120 || description.length > 155) {
+    throw new Error(file + ": description must be 120–155 characters (" + description.length + ")");
   }
   if (!validDate(publishDate)) throw new Error(file + ": publishDate must be a real YYYY-MM-DD date");
   if (updated && !validDate(updated)) throw new Error(file + ": updated must be a real YYYY-MM-DD date");

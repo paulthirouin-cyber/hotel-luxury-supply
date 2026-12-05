@@ -64,7 +64,8 @@ that build is what publishes the note.
 
 `BLOG_PREVIEW_ALL=1` includes every note, including future ones, so a
 preview can be read before the date. It applies only when `CF_PAGES_BRANCH`
-is set to a branch other than `main`. Otherwise the build refuses it.
+is set and, ignoring case, is not `main`, `master`, or `production`, and
+the build is not a production context. Otherwise the build refuses it.
 
 A related note, or an inline link to `/journal/<slug>/`, that is not
 published yet is omitted. The related card is dropped. The inline link is
