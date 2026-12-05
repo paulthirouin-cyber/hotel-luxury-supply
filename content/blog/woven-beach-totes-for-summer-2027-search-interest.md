@@ -20,27 +20,15 @@ author: Hotel Luxury Supply
 
 # Woven beach totes for summer 2027: what search interest says, and what it does not
 
-People search for woven beach totes. In a Google Keyword Planner export we pulled on December 5, 2026, "woven beach tote" sits in the 100 to 1,000 monthly U.S. searches range and "woven beach bag" in the 1,000 to 10,000 range. Those are Planner's broad ranges, not exact counts. Most of that interest is consumer and fashion-led. For a resort, it supports a small woven retail run beside the canvas program, not a replacement for it.
+People search for woven beach totes, and most of that interest is consumer and fashion-led. A Google Keyword Planner export we pulled on December 5, 2026, showed searches for woven beach totes and woven leather totes holding steady over the year. For a resort, that supports a small woven retail run beside the canvas program, not a replacement for it.
 
 ## What does the search data show?
 
-It shows steady consumer interest in woven bags, including straw, raffia and leather. We pulled U.S. Google Keyword Planner data covering November 2025 to October 2026 on December 5, 2026. Planner reports volume in broad ranges, so that is how we show it.
+It shows steady consumer interest in woven bags, including straw, raffia and leather. We pulled U.S. Google Keyword Planner data covering November 2025 to October 2026 on December 5, 2026. Planner is a logged-in advertiser tool with no public page, so this post does not publish search volumes.
 
-| Search term | Avg. U.S. monthly searches (Planner range) |
-|---|---|
-| woven beach bag | 1,000 to 10,000 |
-| woven leather tote | 1,000 to 10,000 |
-| woven beach tote | 100 to 1,000 |
-| woven straw tote | 100 to 1,000 |
-| plastic woven beach bag | 100 to 1,000 |
-| large woven beach bag | 10 to 100 |
-| custom beach bags with logo | 10 to 100 |
+Two things stand out in that export. Planner's list of related woven terms includes many designer names, among them Prada, Loewe, Tory Burch and Naghedi. And the business-intent phrase, "custom beach bags with logo," sits well below those consumer terms. The demand is shoppers looking for a bag for themselves.
 
-Source: Google Keyword Planner, United States, November 1, 2025 to October 31, 2026, exported December 5, 2026. Ranges are Google's own buckets and should not be added together. Planner is a logged-in advertiser tool with no public page, so these ranges cannot be looked up independently. Treat them as directional.
-
-Two things stand out. Planner's list of related woven terms includes many designer names, among them Prada, Loewe, Tory Burch and Naghedi. And the business-intent phrase, "custom beach bags with logo," sits at the bottom of the table. The demand is shoppers looking for a bag for themselves.
-
-Planner also rates every one of these terms "High" competition. That is advertiser competition for paid clicks. It says retailers are bidding on woven bag searches. It says nothing about how hard the term is to rank for or how a hotel shop will sell.
+The same export shows retailers bidding on woven bag searches. That says nothing about how hard a term is to rank for or how a hotel shop will sell.
 
 ## What does the data not tell a resort?
 

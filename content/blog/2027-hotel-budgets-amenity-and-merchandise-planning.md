@@ -31,9 +31,7 @@ Both forecasts expect growth to continue, well below the 2026 pace. STR and Tour
 | RevPAR growth | 2.7% | 3.0% |
 | Demand growth | 1.3% | 1.4% |
 | ADR growth | 1.8% | Not stated for 2027 |
-| Supply growth | 0.4% | 1.2% |
-
-Two details in the STR release matter more to a luxury operator than the headline. First, luxury chains are projected at 4.1% RevPAR growth in 2027 and upper upscale at 3.0%, down from 9.2% and 5.6% projected for 2026. Second, group booking windows are tightening, with the typical 60-day window shifting closer to 30 to 40 days.
+One detail in the STR release matters more to a luxury operator than the headline. Luxury chains are projected at 4.1% RevPAR growth in 2027 and upper upscale at 3.0%, down from 9.2% and 5.6% projected for 2026.
 
 PwC puts it bluntly: "every dollar of growth may be harder to earn." It also flags rising operating costs as the squeeze on owner returns.
 
@@ -79,9 +77,9 @@ Place orders by the date the item has to be on property, working back from it. T
 | Late-winter and spring retail | Early January | 20 to 30 days of production after proof, plus transit |
 | A woven tote on shelf for Memorial Day | Early March | About 60 days of production after proof |
 | Summer issued amenities at the pool and beach | March | Leaves room for a second proof or a color change |
-| Group amenities for 2027 | Keep a standing stock | Booking windows of 30 to 40 days leave little time to make anything per group |
+| Group amenities for 2027 | Keep a standing stock | A custom run for one group rarely fits once the reservation is in, given 20 to 30 days of production after proof |
 
-That last row comes straight from the STR release. If a group books 35 days out and production alone takes 20 to 30 days after a proof, a custom run for that group is a gamble. A standing stock of a house tote in the property color, reordered at the tier that fits your annual volume, removes the gamble. Our [process page](/process/) shows where the proof and approval fall in that timeline.
+That last row is about lead time, not about a forecast number. If a group books only a few weeks out and production alone takes 20 to 30 days after a proof, a custom run for that group is a gamble. A standing stock of a house tote in the property color, reordered at the tier that fits your annual volume, removes the gamble. Our [process page](/process/) shows where the proof and approval fall in that timeline.
 
 ## Where should a 2027 merchandise plan start?
 
