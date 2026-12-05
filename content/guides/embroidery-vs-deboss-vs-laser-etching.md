@@ -31,7 +31,7 @@ Embroidery is the oldest of the three: the logo on a cap, the monogram on a slip
 
 **What to know.** Fine detail is the limit. Hairline type, gradients, and photographic marks are simplified at digitizing, and the mockup shows exactly how. Thread color is a brand decision: tone-on-tone (a thread one shade off the fabric) reads as understated luxury; a contrast mark reads as club or retail. Textured fabrics such as terry and waffle soften fine lines further, so a wordmark or a simplified mark embroiders more cleanly than a detailed emblem.
 
-**Durability.** Stitches do not crack, peel, or fade. Embroidered goods survive laundering, sunscreen, and years of use, which matters on slippers that are washed and reissued.
+**Durability.** Stitches do not crack, peel, or fade. Embroidered caps, slippers and the sleep mask survive laundering, sunscreen, and years of use, which matters on slippers that are washed and reissued.
 
 ## Debossing
 
@@ -55,7 +55,7 @@ Laser etching uses a focused beam to remove or mark the top layer of a surface, 
 
 ## How to choose
 
-In practice the material chooses. Textiles are embroidered, leather is debossed, hard surfaces are etched, and the catalog reflects that across every product. The decisions left to the buyer are about expression rather than method:
+In practice the material usually guides the method. Canvas totes are screen-printed, with embroidery on request; caps, slippers and the sleep mask are embroidered; the Atelier carries a printed leather logo tag; leather goods are debossed; hard surfaces are etched. The decisions left to the buyer are about expression rather than method:
 
 1. **How loud should the mark be?** Tone-on-tone thread, a blind deboss, and a small etch are the quiet options. Contrast thread, a foil deboss on a bespoke piece, and a large etch on a light body are the loud ones.
 2. **How detailed is the logo?** Etching holds the most detail; embroidery the least on textured fabrics. If the master logo is intricate, prepare a simplified version for stitched products and use the full version where it is etched.
