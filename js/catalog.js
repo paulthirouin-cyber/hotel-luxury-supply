@@ -543,6 +543,8 @@
       var gridM = document.getElementById("categoryGrid");
       var introM = document.getElementById("categoryIntro");
       if (introM) introM.textContent = "";
+      var useM = document.getElementById("categoryUseCases");
+      if (useM) useM.innerHTML = "";
       var headM = document.getElementById("categoryHeading");
       if (headM) headM.textContent = "";
       if (gridM) gridM.innerHTML = "";
@@ -581,6 +583,11 @@
       if (cat.slug === "slippers") {
         intro.insertAdjacentHTML("beforeend", " For slipper-only programs, see our dedicated studio, <a href=\"https://customhotelslippers.com/\">Custom Hotel Slippers</a>.");
       }
+    }
+    var useCases = document.getElementById("categoryUseCases");
+    if (useCases) {
+      var copyApi = window.HLCatalogCopy;
+      useCases.innerHTML = (cat.useCases && copyApi && copyApi.storyHTML) ? copyApi.storyHTML(cat.useCases) : "";
     }
     var heading = document.getElementById("categoryHeading");
     if (heading) heading.textContent = cat.collectionTitle || ("Custom " + cat.name.toLowerCase() + " for hotels, resorts, and clubs");

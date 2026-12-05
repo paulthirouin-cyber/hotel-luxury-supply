@@ -773,6 +773,8 @@ for (const c of COLS) {
   t.ok(!readDist("sitemap.xml").includes(key) && !readDist("llms.txt").includes(key), "IndexNow key is absent from sitemap and llms.txt");
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
   const home = readDist("index.html");
+  t.ok(home.includes('class="hero__facts"') && home.includes("Designed in-house. Made with a specialist manufacturing partner.") && home.includes("Orders start at 100 units, depending on the category.") && home.includes("A project lead replies the same business day."), "homepage facts strip is in the static HTML");
+  t.ok(home.includes("A project lead replies the same business day, with a direction and the questions that shape the piece."), "homepage closing CTA is in the static HTML");
   // Plausible / GA4 (config/site.json) stays off the noindex pages. The Google Ads
   // tag (config/google-ads.id, id=AW-) is a separate snippet and is allowed on /quote/.
   const analyticsSnippet = /plausible\.io|googletagmanager\.com\/gtag\/js\?id=G-/;
@@ -801,7 +803,9 @@ for (const c of COLS) {
 }
 {
   const doc = liveDom("/products/bags/").window.document;
-  t.ok(doc.querySelector("#categoryGrid .pcard a.tlink").getAttribute("href") === "/products/bags/signature-tote/", "runtime links stay clean after hydration");
+  t.ok(doc.querySelector("#categoryGrid .pcard a.tlink").getAttribute("href") === "/products/bags/atelier-woven-tote/", "runtime links stay clean after hydration");
+  t.ok(doc.querySelector("#categoryGrid .pcard").getAttribute("data-product") === "atelier-woven-tote" && doc.querySelectorAll("#categoryGrid .pcard")[1].getAttribute("data-product") === "signature-tote", "built bags page: Atelier first, Signature second");
+  t.ok(doc.querySelector("#categoryUseCases h2") && doc.querySelector("#categoryUseCases h2").textContent === "How hotels use these bags" && doc.querySelectorAll("h1").length === 1, "built bags page: use-cases H2 and one H1");
 }
 
 
