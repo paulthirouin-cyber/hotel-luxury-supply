@@ -45,11 +45,11 @@ Slippers are the spa amenity every guest uses. All four of ours are closed-toe, 
 | Cloud Fleece, terry cotton fleece | $2.65 | $2.15 | $1.95 |
 | Lattice Waffle, waffle-weave cotton | $2.95 | $2.45 | $2.25 |
 | Linear Ribbed, ribbed knit | $2.80 | $2.30 | $2.10 |
-| Verdant, woven herringbone natural-fiber sole, linen-toned upper | $3.10 | $2.60 | $2.40 |
+| Verdant, linen upper, cork sole | $3.10 | $2.60 | $2.40 |
 
 Quantities between tiers are priced at the lower tier. Between 1,000 and 2,500 pairs, the Cloud is $2.65 per pair.
 
-Which one? The choice depends on how your spa runs. If you launder and reissue, choose the plush [Cloud Fleece](/products/slippers/cloud-fleece-slipper/). If guests keep their pair, the lightweight [Lattice Waffle](/products/slippers/lattice-waffle-slipper/) usually makes more sense, because it is a pair the guest wears for an afternoon and packs. The [Verdant](/products/slippers/verdant-eco-friendly-slipper/) is for a spa whose interiors already lean on natural fibers. Describe it by what it is made of, and make no environmental claims for it.
+Which one? The choice depends on how your spa runs. If you launder and reissue, choose the plush [Cloud Fleece](/products/slippers/cloud-fleece-slipper/). If guests keep their pair, the lightweight [Lattice Waffle](/products/slippers/lattice-waffle-slipper/) usually makes more sense, because it is a pair the guest wears for an afternoon and packs. The [Verdant](/products/slippers/verdant-eco-friendly-slipper/) has a linen upper and a cork sole. Describe it by those materials, and make no environmental claims for it.
 
 ### A bag to carry them
 

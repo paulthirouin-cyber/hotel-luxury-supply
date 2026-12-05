@@ -166,7 +166,7 @@ The Essential Flip Flop: high-density foam and a discreet printed mark on the fo
 
 ### Can slippers, flip-flops and totes be made in the same color?
 
-Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the published price includes your logo; screen printing is the usual method, and embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request, and its published price includes your logo. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
+Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the published price includes your logo; screen printing is the usual method, and embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; its published tier price includes the screen-printed branded patch; debossing is available on request. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
 
 ### What are the minimums for each piece?
 
