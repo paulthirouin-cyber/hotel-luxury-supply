@@ -140,21 +140,50 @@ function factsHTML(prods, cat) {
   if (!prods || !prods.length) return "";
   const fmt = (n) => n.toLocaleString("en-US");
   const moqOf = (p) => (p.moq != null ? p.moq : p.tiers[0].qty);
-  // The minimum is the guide's own category. A companion from another
-  // category (a tray on a slipper guide) must not pull it down.
-  const subject = cat ? prods.filter((p) => p.category === cat.slug) : [];
-  const basis = subject.length ? subject : prods;
-  const moqs = basis.map(moqOf);
-  const lo = Math.min(...moqs), hi = Math.max(...moqs);
-  const units = [...new Set(basis.map((p) => p.unitLabel))];
-  const unit = units.length === 1 ? units[0] : "units";
-  const minimum = (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
+  const CAT_LABEL = { bags: "Totes", hats: "Hats", bottles: "Bottles", "flip-flops": "Flip-flops", "leather-goods": "Leather", slippers: "Slippers", accessories: "Accessories", pets: "Pets" };
+  const CAT_ORDER = ["bags", "hats", "bottles", "flip-flops", "leather-goods", "slippers", "accessories", "pets"];
+  function span(list) {
+    const moqs = list.map(moqOf);
+    const lo = Math.min(...moqs), hi = Math.max(...moqs);
+    const units = [...new Set(list.map((p) => p.unitLabel))];
+    const unit = units.length === 1 ? units[0] : "units";
+    return (lo === hi ? fmt(lo) : fmt(lo) + "\u2013" + fmt(hi)) + " " + unit;
+  }
+  const byCat = new Map();
+  prods.forEach((p) => {
+    if (!byCat.has(p.category)) byCat.set(p.category, []);
+    byCat.get(p.category).push(p);
+  });
+  const catKeys = [...byCat.keys()].sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+  const minimum = catKeys.length > 1
+    ? catKeys.map((slug) => (CAT_LABEL[slug] || slug) + " " + span(byCat.get(slug))).join(" \u00b7 ")
+    : span(prods);
+  // Logo methods follow the same pieces. A single-category guide stays on its own products.
+  const basis = cat && byCat.size > 1 && byCat.has(cat.slug) ? byCat.get(cat.slug) : prods;
   const METHODS = [[/embroidery on request/i, "Embroidery on request"], [/printed leather logo tag/i, "Printed leather logo tag"], [/screen-print/i, "Screen print"], [/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
-  const methods = [];
+  let methods = [];
   basis.forEach((p) => (p.customization || []).forEach((c) => {
     const hit = METHODS.find(([re]) => re.test(c));
     if (hit && !methods.includes(hit[1])) methods.push(hit[1]);
   }));
+  // "Embroidery" and "Embroidery on request" are different jobs. Name each once.
+  if (methods.includes("Embroidery") && methods.includes("Embroidery on request")) {
+    const emb = [];
+    const screen = [];
+    const add = (list, name) => { if (name && !list.includes(name)) list.push(name); };
+    basis.forEach((p) => {
+      const text = (p.customization || []).join("\n");
+      if (/embroidery on request/i.test(text)) {
+        if (/screen-print/i.test(text)) add(screen, "canvas totes");
+      } else if (/embroider/i.test(text)) {
+        add(emb, p.category === "hats" ? "caps" : p.category === "slippers" ? "slippers" : p.slug === "solace-sleeping-mask" ? "sleep masks" : (CAT_LABEL[p.category] || p.category));
+      }
+    });
+    const clarified = [];
+    if (emb.length) clarified.push("Embroidery (" + emb.join(", ") + ")");
+    if (screen.length) clarified.push("Screen print (" + screen.join(", ") + ", embroidery on request)");
+    methods = clarified.concat(methods.filter((m) => m !== "Embroidery" && m !== "Embroidery on request" && m !== "Screen print"));
+  }
   const tierCounts = [...new Set(prods.map((p) => p.tiers.length))];
   const tierLabel = tierCounts.length === 1 ? tierCounts[0] + " per piece" : "On each product";
   const leadValues = new Set(prods.map((p) => {

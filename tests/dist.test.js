@@ -584,32 +584,46 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
   t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("tiered at 200, 500, and 1,000") && !staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes("beginning at 250"), "tote buyer's guide: Atelier ladder is tiered at 200");
   ["How Much Do Custom Hotel Tote Bags Cost?", "Custom Canvas Tote Bags for Hotels: Screen Printing"].forEach((anchor) => t.ok(staticDom("/guides/custom-hotel-tote-bags/").window.document.body.textContent.includes(anchor), "tote buyer's guide links “" + anchor + "”"));
   {
-    // The facts-strip minimum is the guide's category, not the lowest companion.
+    // One category: a single minimum. Several categories: each category's own minimum.
     const moqOf = (p) => (p.moq != null ? p.moq : p.tiers[0].qty);
+    const CAT_LABEL = { bags: "Totes", hats: "Hats", bottles: "Bottles", "flip-flops": "Flip-flops", "leather-goods": "Leather", slippers: "Slippers", accessories: "Accessories", pets: "Pets" };
+    const CAT_ORDER = ["bags", "hats", "bottles", "flip-flops", "leather-goods", "slippers", "accessories", "pets"];
+    function span(list) {
+      const moqs = list.map(moqOf);
+      const lo = Math.min(...moqs), hi = Math.max(...moqs);
+      const labels = [...new Set(list.map((p) => p.unitLabel))];
+      const unit = labels.length === 1 ? labels[0] : "units";
+      return (lo === hi ? lo.toLocaleString("en-US") : lo.toLocaleString("en-US") + "\u2013" + hi.toLocaleString("en-US")) + " " + unit;
+    }
     GUIDES.forEach((slug) => {
       const src = fs.readFileSync(path.join(ROOT, "content", "guides", slug + ".md"), "utf8");
       const cat = (src.match(/^category:\s*(\S+)/m) || [])[1];
-      if (!cat) return;
       const listed = (src.match(/^products:\s*(.+)$/m) || [])[1];
       const pool = listed
         ? listed.split(",").map((s) => PRODS.find((p) => p.slug === s.trim())).filter(Boolean)
         : PRODS.filter((p) => p.category === cat);
-      const subject = pool.filter((p) => p.category === cat);
-      const use = subject.length ? subject : pool;
-      const moqs = use.map(moqOf);
-      const lo = Math.min(...moqs), hi = Math.max(...moqs);
-      const labels = [...new Set(use.map((p) => p.unitLabel))];
-      const unit = labels.length === 1 ? labels[0] : "units";
-      const want = (lo === hi ? lo.toLocaleString("en-US") : lo.toLocaleString("en-US") + "\u2013" + hi.toLocaleString("en-US")) + " " + unit;
+      if (!pool.length) return;
+      const byCat = new Map();
+      pool.forEach((p) => { if (!byCat.has(p.category)) byCat.set(p.category, []); byCat.get(p.category).push(p); });
+      const keys = [...byCat.keys()].sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+      const want = keys.length > 1 ? keys.map((s) => (CAT_LABEL[s] || s) + " " + span(byCat.get(s))).join(" · ") : span(pool);
       const got = staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent;
-      t.ok(got === want, slug + ": facts minimum follows the category (" + got + ", want " + want + ")");
+      t.ok(got === want, slug + ": facts minimum (" + got + ", want " + want + ")");
     });
-    ["custom-hotel-slippers", "luxury-spa-resort-slippers-amenity-program", "eco-friendly-hotel-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "hotel-slipper-materials-compared"].forEach((slug) => {
+    ["custom-hotel-slippers", "hotel-slipper-materials-compared"].forEach((slug) => {
       t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "1,000 pairs", slug + ": slipper facts minimum is 1,000 pairs");
     });
-    ["custom-hotel-tote-bags", "custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "turndown-spa-arrival-amenity-sets"].forEach((slug) => {
+    ["custom-hotel-tote-bags", "custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels"].forEach((slug) => {
       t.ok(staticDom("/guides/" + slug + "/").window.document.querySelector(".facts div:first-child dd").textContent === "200 units", slug + ": bag facts minimum is 200 units");
     });
+    ["beach-clubs", "incentive-travel", "golf-resorts"].forEach((slug) => {
+      const logo = staticDom("/for/" + slug + "/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
+      t.ok((logo.match(/Embroidery/g) || []).length === 1 && /Screen print \(canvas totes, embroidery on request\)/.test(logo), slug + ": one embroidery meaning (" + logo + ")");
+    });
+    const spaMeta = "Branded goods for spas and wellness programs: embroidered slippers and sleep masks, plus insulated bottles, yoga mats and screen-printed drawstring totes.";
+    const spaDoc = staticDom("/for/spa-wellness/").window.document;
+    const spaArticle = ldOf("/for/spa-wellness/").graph.find((n) => n["@type"] === "Article");
+    t.ok(spaDoc.querySelector('meta[name="description"]').content === spaMeta && spaArticle.description === spaMeta && spaMeta.length === 154, "spa program meta and Article description");
     const canvasLogo = staticDom("/guides/embroidered-canvas-totes-for-hotels/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
     t.ok(canvasLogo === "Screen print · Embroidery on request", "canvas guide facts: " + canvasLogo);
     const bagLogo = staticDom("/guides/custom-hotel-tote-bags/").window.document.querySelector(".facts div:nth-child(3) dd").textContent;
