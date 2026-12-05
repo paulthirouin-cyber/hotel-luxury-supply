@@ -19,7 +19,7 @@ A golf property has three places where branded goods do real work: the pro shop,
 
 ## Three surfaces, one collection
 
-The mistake most properties make is to brief the three surfaces separately: a sponsor-style cap for an event, a different cap for the shop, and a generic bottle on the cart. The stronger approach is one collection, one mark, one embroidery standard, and a seasonal colorway that moves across all three.
+The mistake most properties make is to brief the three surfaces separately: a sponsor-style cap for an event, a different cap for the shop, and a generic bottle on the cart. The stronger approach is one collection, one mark, and a seasonal colorway that moves across all three. Caps are embroidered. Canvas totes are screen-printed.
 
 - **Pro shop retail.** A hat family of two or three silhouettes in two colorways, a tote, a bottle, and a leather piece: the pieces a member buys for a guest and a guest buys to remember the round.
 - **Member gifts.** The same pieces in a presentation box: the renewal gift, the new-member welcome, the owners' weekend keepsake.
@@ -37,7 +37,7 @@ The Fairway, Regent, Heritage, Canopy, Wayfarer, and Vanguard also form the [Gol
 
 ## Seasonal colorway, a permanent mark
 
-Lasting club programs keep the mark and the embroidery standard fixed and change only the color each season. The cap and tote arrive in the year's colorway; the pro shop sells the previous season's as a limited run; the member gift carries the current one. Every style in the catalog is produced in any custom color, with two-tone combinations on caps, so matching a club tartan, a course signature color, or a quiet heritage palette is straightforward. Where an event at the property needs its own edition, a side embroidery with the event name and date is added to the standard cap rather than a new design being briefed.
+Lasting club programs keep the mark fixed and change only the color each season. Caps stay embroidered, and canvas totes stay screen-printed. The cap and tote arrive in the year's colorway; the pro shop sells the previous season's as a limited run; the member gift carries the current one. Every style in the catalog is produced in any custom color, with two-tone combinations on caps, so matching a club tartan, a course signature color, or a quiet heritage palette is straightforward. Where an event at the property needs its own edition, a side embroidery with the event name and date is added to the standard cap rather than a new design being briefed.
 
 ## Embroidery for the mark
 

@@ -58,18 +58,27 @@
     if (!f || /\[NEEDS OWNER\]/i.test(f.q || "")) return null;
     var a = dropMarked(f.a || "");
     if (!a) return null;
-    return { q: String(f.q).trim(), a: a };
+    var out = { q: String(f.q).trim(), a: a };
+    if (f.links && f.links.length) out.links = f.links.map(function (l) { return { text: String(l.text), href: String(l.href) }; });
+    return out;
   }
 
   function inline(text) {
     var out = "";
-    var re = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    var re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
     var last = 0;
     var match;
     while ((match = re.exec(text))) {
       out += esc(text.slice(last, match.index));
-      if (match[1] != null) out += "<strong>" + esc(match[1]) + "</strong>";
-      else out += "<em>" + esc(match[2]) + "</em>";
+      if (match[1]) {
+        var href = match[2];
+        if (root.HLRoutes && (href.charAt(0) === "/" || href.charAt(0) === "#")) href = root.HLRoutes.href(href);
+        out += '<a href="' + esc(href) + '">' + esc(match[1]) + "</a>";
+      } else if (match[3] != null) {
+        out += "<strong>" + esc(match[3]) + "</strong>";
+      } else {
+        out += "<em>" + esc(match[4]) + "</em>";
+      }
       last = match.index + match[0].length;
     }
     return out + esc(text.slice(last));
@@ -132,7 +141,11 @@
       if (block.intro) cat.catalogSubtitle = dropMarked(block.intro);
       if (block.useCases) cat.useCases = block.useCases;
       if (cat.directAnswer) cat.directAnswer = trimDirectAnswer(cat.directAnswer, cat.slug);
-      if (faqs[cat.slug]) cat.faqs = faqs[cat.slug].map(function (f) { return { q: f.q, a: expandTierGap(f.a) }; });
+      if (faqs[cat.slug]) cat.faqs = faqs[cat.slug].map(function (f) {
+        var out = { q: f.q, a: expandTierGap(f.a) };
+        if (f.links && f.links.length) out.links = f.links;
+        return out;
+      });
     });
   }
 

@@ -19,7 +19,7 @@ An incentive trip is a reward, and the gifts are the part of the reward the qual
 
 ## The room drop is the format
 
-Incentive programs gift differently from conferences. Instead of one registration bag, the group receives a welcome kit on arrival and then a small gift in the room each night: the room drop. That format favors a specific set of pieces: small, finishable in the property's colors, light enough to pack, and good enough to keep. It also favors one vehicle. [The Petite Mini Tote](product:petite-mini-tote) is the room-drop carrier in the catalog: it holds a night's gift, stands on a bed or a desk, and is used afterwards for the beach, the pool, and the flight home. Brief one Petite per qualifier per drop, or one per stay with a new gift inside each night.
+Incentive programs gift differently from conferences. Instead of one registration bag, the group receives a welcome kit on arrival and then a small gift in the room each night: the room drop. That format favors a specific set of pieces: small, finishable in the property's colors, light enough to pack, and good enough to keep. It also favors one vehicle. [The Petite Mini Tote](product:petite-mini-tote) is the room-drop carrier in the catalog: it holds a night's gift, stands on a bed or a desk, and is used afterwards for the beach, the pool, and the flight home. Brief one Petite per qualifier per drop, or one per stay with a new gift inside each night. For a nightly turndown or spa-arrival set rather than a group welcome kit, see [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
 ## The welcome kit
 

@@ -22,6 +22,8 @@ Flip-flops are the most democratic item in a resort's branded collection: everyo
 - **Retail.** The boutique's summer bestseller, often in two colorways.
 - **Events.** Destination weddings and beach-side retreats use a custom pair as the welcome-kit anchor.
 
+For the zone-by-zone split between in-room slippers, spa slippers and resort flip-flops, see [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
+
 ## The four Hotel Luxury Supply flip-flop styles
 
 Every style is produced in any custom color. The differences are the foam, the strap, and the logo method.

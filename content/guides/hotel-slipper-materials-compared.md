@@ -87,7 +87,7 @@ The Cloud Fleece Slipper is machine washable with an anti-slip sole, built for a
 
 ### Is there a natural-fiber hotel slipper?
 
-Yes. The Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo in any custom color.
+Yes. The Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo in any custom color. How to brief a natural-fiber slipper, and how to describe it without unverified environmental claims, is in [Natural-Fiber Hotel Slippers](guide:eco-friendly-hotel-slippers-amenity-program).
 
 ### Can we run two textures in one program?
 

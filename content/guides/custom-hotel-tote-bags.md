@@ -71,9 +71,13 @@ Canvas totes usually carry a screen-printed logo; embroidery is available on req
 
 For a different logo treatment, such as a woven label or a printed interior, start a bespoke request from the product page and the design studio will advise what is feasible at your quantity.
 
+For logo options, placement, size, color and how the canvas styles differ, see [Custom Canvas Tote Bags for Hotels: Screen Printing](guide:embroidered-canvas-totes-for-hotels).
+
 ## Minimums, tiers, and how pricing works
 
 Every tote style starts at **200 units**. Quantity tiers and per-piece prices are on each product page, and the published price includes your logo. Canvas styles other than the Sovereign break at 200, 500, 1,000, 2,500, and 5,000. The Sovereign and the Atelier are tiered at 200, 500, and 1,000; quantities above 1,000 are quoted on request. A quantity between two tiers takes the lower tier's per-piece price, so 480 canvas bags are priced at the 200-unit rate and 500 bags at the 500-unit rate. Final pricing is confirmed at quote review. The [quote cart](quote) lets a buyer assemble several styles and quantities into one project and generate a preliminary instant quote to circulate internally.
+
+For the published per-piece price at each quantity tier, see [How Much Do Custom Hotel Tote Bags Cost?](guide:custom-hotel-tote-bag-cost).
 
 ## Timelines
 
