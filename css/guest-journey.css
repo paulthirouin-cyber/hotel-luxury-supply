@@ -423,16 +423,22 @@
   transform: translateY(0);
 }
 
-/* when stacked mode is active on wide screens (reduced motion), cap width */
-@media (min-width: 900px) {
-  .journey__stack { max-width: 760px; }
+/* Both layouts are in the HTML so the scene copy is in the first byte
+   stream and the right one is on screen before JavaScript. The hidden
+   layout takes no space (display:none), so switching viewport does not
+   shift the page. Reduced motion on a wide screen uses the stack, which
+   is what the scroll script used to swap in. */
+@media (max-width: 899px) {
+  .journey__scroll { display: none; }
 }
 
-/* ---------- desktop-only guards ---------- */
+@media (min-width: 900px) {
+  .journey__stack { display: none; max-width: 760px; }
+}
 
-@media (max-width: 899px) {
-  .journey__scroll { height: auto; }
-  .journey__sticky { position: relative; height: auto; }
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .journey__scroll { display: none; }
+  .journey__stack { display: grid; }
 }
 
 /* ---------- reduced motion ---------- */
