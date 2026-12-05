@@ -14,7 +14,7 @@ image: /assets/catalog/nautical-striped-beach-club-tote-bag.webp
 imageAlt: "The Nautical Striped Tote, a custom striped canvas resort beach tote shown in a custom color pairing."
 related:
   - /journal/spring-break-2027-order-beach-club-totes-by-january/
-  - /journal/woven-beach-totes-for-summer-2027-search-interest/
+  - /journal/woven-totes-summer-2027-resort-retail-run/
 author: Hotel Luxury Supply
 ---
 

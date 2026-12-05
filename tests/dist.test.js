@@ -832,7 +832,15 @@ for (const slug of USECASES) {
   t.ok(firstDynamic === body.length - 2 && body.slice(0, firstDynamic).every((line) => !line.split(" ")[0].includes("*")), "static redirects precede the two dynamic catch-alls");
   t.ok(parsed.filter((row) => row.src.includes("*")).length === 2, "only two dynamic redirects (under the 100 limit)");
   t.ok(parsed.filter((row) => !row.src.includes("*")).length < 2000, "static redirects stay under the 2,000 limit");
-  parsed.forEach((row) => t.ok(distExists(row.dest), "redirect destination is a built page: " + row.dest));
+  const renamedNote = "/journal/woven-totes-summer-2027-resort-retail-run/";
+  t.ok(body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest/ " + renamedNote + " 301") && body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest " + renamedNote + " 301"), "old woven note URL 301s to the new slug, with and without the trailing slash");
+  parsed.forEach((row) => {
+    if (row.dest === renamedNote) {
+      t.ok(fs.existsSync(path.join(ROOT, "content/blog/woven-totes-summer-2027-resort-retail-run.md")) && !distExists(row.dest), "renamed note redirect points at the scheduled note, which is not built until its publish date");
+      return;
+    }
+    t.ok(distExists(row.dest), "redirect destination is a built page: " + row.dest);
+  });
   function walk(dir, acc) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, ent.name);

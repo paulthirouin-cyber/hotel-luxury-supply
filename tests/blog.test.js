@@ -35,7 +35,7 @@ const t = harness("BLOG SUITE");
     "hotel-spa-amenities-to-hand-every-guest-in-2027",
     "2027-hotel-budgets-amenity-and-merchandise-planning",
     "spring-break-2027-order-beach-club-totes-by-january",
-    "woven-beach-totes-for-summer-2027-search-interest",
+    "woven-totes-summer-2027-resort-retail-run",
     "ski-mountain-resort-boutiques-totes-and-hats",
     "micro-trips-and-calm-stays-hilton-2027-trends",
     "eco-friendly-tote-claims-what-suppliers-must-prove",
@@ -343,6 +343,8 @@ const t = harness("BLOG SUITE");
     });
     t.ok(missing.length === 0, "every internal link and image in the twenty notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
     t.ok(journalHrefs.length >= NOTES.length && journalHrefs.every((h) => h === "/journal/" || h.startsWith("/journal/?") || /\/journal\/[a-z0-9-]+\/$/.test(h.split("?")[0])), "the link check includes /journal/ links, and each note URL has a trailing slash (" + journalHrefs.length + ")");
+    const publishedIndex = ["sitemap.xml", "journal/rss.xml", "journal/index.json", "llms.txt"].map((rel) => fs.readFileSync(path.join(previewDir, rel), "utf8")).join("\n");
+    t.ok(publishedIndex.includes("/journal/woven-totes-summer-2027-resort-retail-run/") && !publishedIndex.includes("woven-beach-totes-for-summer-2027-search-interest"), "sitemap, feed, index, and llms.txt use the renamed note only");
   } catch (e) {
     t.ok(false, "preview-all build failed: " + (e.stderr ? e.stderr.toString().slice(-600) : e.message));
   } finally {

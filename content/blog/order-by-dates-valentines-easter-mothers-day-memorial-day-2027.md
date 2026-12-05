@@ -36,7 +36,7 @@ Every date below is a proof-approval date, counted back from the occasion. "Othe
 | Memorial Day, Monday, May 31 | Thursday, April 1 | Saturday, May 1 | Tuesday, May 11 |
 | Father's Day, Sunday, June 20 | Wednesday, April 21 | Friday, May 21 | Monday, May 31 |
 
-The occasion dates are fixed by the calendar. Easter falls on March 28 in 2027. Federal law sets Mother's Day on the second Sunday in May, Memorial Day on the last Monday in May and Father's Day on the third Sunday in June.
+The occasion dates are fixed by the calendar. Easter falls on March 28 in 2027. Memorial Day is the last Monday in May, as set by [5 U.S.C. 6103](https://www.law.cornell.edu/uscode/text/5/6103). Mother's Day is the second Sunday in May, and Father's Day is the third Sunday in June.
 
 ## How to use the table without missing a date
 
@@ -54,7 +54,7 @@ Lead with a bag, then add one piece that fits the day. These are suggestions, no
 
 **Valentine's Day.** A couples' turndown touch for the Friday and Saturday stays: a [Solace sleep mask](/products/accessories/solace-sleeping-mask/), embroidered and from $12.95 per piece at the 250 tier, with a Petite Mini Tote to carry it. At this point only the 20-to-30-day pieces can still make February 14.
 
-**Easter.** Easter Sunday closes the 2027 spring break window, which Springbreak.com puts at March 6 to 28. A canvas tote for the pool or the beach is the safe buy. The [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/), which carries your brand on a printed leather tag, is still possible for an Easter boutique window if its proof is approved by January 27.
+**Easter.** Easter Sunday closes the 2027 spring break window, which [Springbreak.com](https://springbreak.com/topics/dates.html) puts at March 6 to 28. A canvas tote for the pool or the beach is the safe buy. The [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/), which carries your brand on a printed leather tag, is still possible for an Easter boutique window if its proof is approved by January 27.
 
 **Mother's Day.** A gift with Mother's Day brunch, or a boutique piece. The [Petite Mini Tote](/products/bags/petite-mini-tote/), from $17.99 per piece at the 200 tier, is the right size for a small gift and something a guest carries afterward.
 

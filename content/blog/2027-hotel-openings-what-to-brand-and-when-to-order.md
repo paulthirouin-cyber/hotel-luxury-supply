@@ -14,7 +14,7 @@ image: /assets/catalog/woven-leather-luxury-resort-tote-bag.webp
 imageAlt: "The Atelier, a hand-woven vegan leather tote for hotels, shown in a custom color."
 related:
   - /journal/2027-hotel-budgets-amenity-and-merchandise-planning/
-  - /journal/woven-beach-totes-for-summer-2027-search-interest/
+  - /journal/woven-totes-summer-2027-resort-retail-run/
 author: Hotel Luxury Supply
 ---
 
