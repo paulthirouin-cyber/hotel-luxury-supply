@@ -152,6 +152,11 @@
 .guide-link p a { color: var(--navy); border-bottom: 1px solid var(--terracotta-text); }
 .guide-link small { font-size: 13.5px; color: var(--chrome-text); }
 .guide-link small a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
+/* Compact guide list on /products/bags/, using the guide-link panel. Sits after the product grid. */
+.bag-guides { margin-top: clamp(36px, 4.5vw, 56px); }
+.bag-guides h2 { font-size: clamp(25.9px, 2.8vw, 34.6px); margin: 0 0 14px; }
+.bag-guides ul { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.bag-guides a { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 19.4px; line-height: 1.4; color: var(--navy); border-bottom: 1px solid var(--terracotta-text); }
 .pd__guide { font-size: 14px; color: var(--chrome-text); margin-top: 10px; }
 .pd__guide a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
 

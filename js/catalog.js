@@ -235,6 +235,59 @@
     );
   }
 
+  // Bag buying guides (content/guides). Titles are the guides' own titles, used as anchor text.
+  // The block on /products/bags/ lists all three. Each bag product page links the one
+  // that matches the decision that piece poses. The map lives here, not on the product
+  // records, so the product array order and the JSON-LD builders stay untouched.
+  var BAG_GUIDES = {
+    "custom-hotel-tote-bags": "Custom Hotel Tote Bags: The Complete Buyer's Guide",
+    "hotel-tote-styles-compared": "Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring",
+    "canvas-vs-woven-leather-tote": "Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?"
+  };
+  var BAG_GUIDE_ORDER = ["custom-hotel-tote-bags", "hotel-tote-styles-compared", "canvas-vs-woven-leather-tote"];
+  // Signature is the plain solid canvas tote, so it points at the buyer's guide.
+  // Atelier is the hand-woven vegan leather piece (material field); the sentence does not rename it or restate that material. It points at the canvas comparison.
+  // Sovereign is canvas with genuine leather straps, the third material in that same comparison.
+  // Nautical, Pavilion, Envoy, Petite, and Nomad differ by silhouette, so they point at the styles comparison.
+  var BAG_PRODUCT_GUIDE = {
+    "signature-tote": { slug: "custom-hotel-tote-bags", before: "Materials, minimums, and timelines for this solid canvas tote are in " },
+    "atelier-woven-tote": { slug: "canvas-vs-woven-leather-tote", before: "How this tote compares with the canvas styles is in " },
+    "sovereign-leather-strap-tote": { slug: "canvas-vs-woven-leather-tote", before: "How canvas with genuine leather straps compares with the other tote materials is in " },
+    "nautical-striped-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "pavilion-squared-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "envoy-accent-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "petite-mini-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "nomad-drawstring-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " }
+  };
+
+  function bagGuidesHTML() {
+    return (
+      '<section class="guide-link bag-guides" id="bagGuides" aria-labelledby="bagGuidesTitle">' +
+      '<h2 id="bagGuidesTitle">Bag buying guides</h2>' +
+      "<ul>" +
+      BAG_GUIDE_ORDER.map(function (slug) {
+        return '<li><a href="' + U("#/guides/" + slug) + '">' + esc(BAG_GUIDES[slug]) + "</a></li>";
+      }).join("") +
+      "</ul></section>"
+    );
+  }
+
+  function clearBagGuides() {
+    var old = document.getElementById("bagGuides");
+    if (old) old.remove();
+  }
+
+  function productGuideHTML(product, cat) {
+    var mapped = BAG_PRODUCT_GUIDE[product.slug];
+    if (product.category === "bags" && mapped && BAG_GUIDES[mapped.slug]) {
+      return '    <p class="pd__guide">' + esc(mapped.before) + '<a href="' + U("#/guides/" + mapped.slug) + '">' + esc(BAG_GUIDES[mapped.slug]) + "</a>.</p>";
+    }
+    if (cat && cat.guide) {
+      return '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>";
+    }
+    return "";
+  }
+
   // Guide + glossary pointer (internal-link mesh: category → guide → glossary)
   function guideLinkHTML(cat) {
     if (!cat || !cat.guide) return "";
@@ -537,6 +590,7 @@
   }
 
   function renderCategory(slug) {
+    clearBagGuides();
     var cat = catBySlug(slug);
     if (!cat) {
       var heroM = document.getElementById("categoryHero");
@@ -612,6 +666,11 @@
             '<a class="btn btn--solid" href="' + U("#/bespoke?category=" + cat.slug) + '">' + bc[2] + "</a>" +
             "</div>"
           : "");
+    }
+    // After the product grid, so a use-cases block elsewhere in this section does not share the spot.
+    if (cat.slug === "bags") {
+      var gridEl = document.getElementById("categoryGrid");
+      if (gridEl) gridEl.insertAdjacentHTML("afterend", bagGuidesHTML());
     }
 
     // mark active nav crumb
@@ -733,9 +792,7 @@
       '      <button type="button" class="btn" data-mockup="' + product.slug + '">Request Mockup</button>' +
       "    </div>" +
       '    <p class="pd__logonote">Logo upload happens at quote submission.</p>' +
-      (cat && cat.guide
-        ? '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>"
-        : "") +
+      productGuideHTML(product, cat) +
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"
         : "") +

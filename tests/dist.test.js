@@ -467,6 +467,40 @@ for (const c of CATS) {
   PRODS.forEach((p) => { const u = "/products/" + p.category + "/" + p.slug + "/"; const n = inbound[u] ? inbound[u].size : 0; t.ok(n >= 3, p.slug + ": >= 3 inbound internal links (" + n + ")"); });
   const pd = staticDom("/products/hats/riviera-bucket-hat/").window.document;
   t.ok(pd.querySelector('.pd__guide a[href="/guides/custom-hotel-hats/"]'), "product page links its category guide");
+  {
+    // Bag pages: one contextual guide each, and the bags category lists all three.
+    const BAG_GUIDE = {
+      "signature-tote": "/guides/custom-hotel-tote-bags/",
+      "atelier-woven-tote": "/guides/canvas-vs-woven-leather-tote/",
+      "sovereign-leather-strap-tote": "/guides/canvas-vs-woven-leather-tote/",
+      "nautical-striped-tote": "/guides/hotel-tote-styles-compared/",
+      "pavilion-squared-tote": "/guides/hotel-tote-styles-compared/",
+      "envoy-accent-tote": "/guides/hotel-tote-styles-compared/",
+      "petite-mini-tote": "/guides/hotel-tote-styles-compared/",
+      "nomad-drawstring-tote": "/guides/hotel-tote-styles-compared/"
+    };
+    const bags = PRODS.filter((p) => p.category === "bags");
+    t.ok(bags.length === 8 && bags.every((p) => BAG_GUIDE[p.slug]), "every live bag has a guide mapping");
+    bags.forEach((p) => {
+      const doc = staticDom("/products/bags/" + p.slug + "/").window.document;
+      const a = doc.querySelector(".pd__guide a");
+      const line = doc.querySelector(".pd__guide");
+      t.ok(a && a.getAttribute("href") === BAG_GUIDE[p.slug], p.slug + " links its guide (" + (a && a.getAttribute("href")) + ")");
+      t.ok(a && a.textContent.trim().length > 20 && !/click here/i.test(a.textContent), p.slug + " guide anchor is descriptive");
+      t.ok(line && !/guest[-\s]+goods/i.test(line.textContent), p.slug + " guide line has no guest goods");
+    });
+    const bagsPage = staticDom("/products/bags/").window.document;
+    const block = bagsPage.querySelector("#bagGuides");
+    const grid = bagsPage.querySelector("#categoryGrid");
+    t.ok(block && block.querySelector("h2") && block.querySelector("h2").textContent === "Bag buying guides", "bags page: Bag buying guides heading");
+    const hrefs = block ? [...block.querySelectorAll("a")].map((a) => a.getAttribute("href")) : [];
+    ["/guides/custom-hotel-tote-bags/", "/guides/hotel-tote-styles-compared/", "/guides/canvas-vs-woven-leather-tote/"].forEach((href) => {
+      t.ok(hrefs.includes(href), "bags page links " + href);
+    });
+    t.ok(hrefs.length === 3 && hrefs.every((href) => !/click here/i.test(bagsPage.querySelector('#bagGuides a[href="' + href + '"]').textContent)), "bags page guide block is three descriptive links");
+    t.ok(grid && block && (grid.compareDocumentPosition(block) & 4) === 4, "bag guides block follows the product grid");
+    t.ok(!staticDom("/products/hats/").window.document.querySelector("#bagGuides"), "hats page has no bag guides block");
+  }
   { // favicon files: ico container, circular PNGs, Apple square, manifest that resolves
     const ico = fs.readFileSync(path.join(DIST, "favicon.ico"));
     t.ok(ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 3, "favicon.ico is an icon container with 16/32/48 entries");
@@ -1050,6 +1084,31 @@ for (const p of PRODS) {
     if (/guest[-\s]+goods/i.test(text)) hits.push(path.relative(DIST, file));
   }
   t.ok(hits.length === 0, "dist has no guest goods (" + hits.slice(0, 8).join(", ") + ")");
+}
+
+/* ---------- product hero images: rendered-width sizes, 1080 variant ---------- */
+{
+  const { PRODUCT_HERO_SIZES, readDims } = require("../scripts/perf");
+  t.ok(!/200vw|130vw/.test(PRODUCT_HERO_SIZES), "product hero sizes follows the column, not the loupe");
+  const heroes = PRODS.filter((p) => p.image);
+  t.ok(heroes.length >= 39, "live products with photographs (" + heroes.length + ")");
+  heroes.forEach((p) => {
+    const url = "/products/" + p.category + "/" + p.slug + "/";
+    const img = staticDom(url).window.document.querySelector(".pd__ph img");
+    const ctx = p.slug + " hero";
+    t.ok(img && img.getAttribute("sizes") === PRODUCT_HERO_SIZES, ctx + " sizes match the rendered column");
+    t.ok(img && !/200vw|130vw/.test(img.getAttribute("sizes") || ""), ctx + " sizes is not the loupe scale");
+    t.ok(img && img.getAttribute("fetchpriority") === "high" && !img.hasAttribute("loading"), ctx + " stays eager and high priority");
+    t.ok(img && Number(img.getAttribute("width")) > 0 && Number(img.getAttribute("height")) > 0, ctx + " keeps width and height");
+    const src = (img.getAttribute("src") || "").split("?")[0];
+    const dims = readDims(path.join(DIST, src));
+    if (dims && dims.width > 1080) {
+      const variant = src.replace(/\.webp$/, "-1080.webp");
+      t.ok((img.getAttribute("srcset") || "").includes(variant.split("/").pop()), ctx + " srcset includes the 1080 variant");
+      const measured = readDims(path.join(DIST, variant));
+      t.ok(measured && measured.width === 1080 && measured.height > 0, ctx + " 1080 variant is 1080px wide (" + (measured && measured.width) + ")");
+    }
+  });
 }
 
 /* ---------- performance invariants ---------- */
