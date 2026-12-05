@@ -63,7 +63,7 @@ Approve the proof by about February 13, 2027 for a March 15, 2027 opening. Produ
 
 The brief timing follows the season timeline on our golf program page. Treat February 13, 2027 as the real deadline. February 23, 2027 only works if production runs at the short end and the freight is quick, and nobody should plan a shop opening on both of those going right.
 
-If the clubhouse boutique wants a statement bag, the Atelier hand-woven vegan leather tote takes about 60 days. Your brand is screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced. For a March 15, 2027 shelf, that proof needs approval by January 14, 2027.
+If the clubhouse boutique wants a statement bag, the Atelier hand-woven vegan leather tote takes about 60 days. Your brand is screen printed on a patch on the bag. Debossing into the patch is available on request. For a March 15, 2027 shelf, that proof needs approval by January 14, 2027.
 
 ## How many caps should a resort order?
 

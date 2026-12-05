@@ -59,7 +59,7 @@ When the count of bags on the shelf, in the stockroom and on order drops to 470,
 
 ## Worked example: a woven tote
 
-Woven totes take about 60 days to produce, so the cover doubles. Keep the same 10 days for proof and transit, and assume the shop sells 2 a day of a premium woven tote such as the [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/), which has your brand screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced.
+Woven totes take about 60 days to produce, so the cover doubles. Keep the same 10 days for proof and transit, and assume the shop sells 2 a day of a premium woven tote such as the [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/), which has your brand screen printed on a patch on the bag. Debossing into the patch is available on request.
 
 - Demand during replenishment: 2 x 70 = 140
 - Safety stock, one week: 14

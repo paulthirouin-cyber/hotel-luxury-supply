@@ -47,7 +47,7 @@ Most resorts run two kinds of bag in summer: a hard-working canvas tote that lea
 
 **The pool and beach bag.** [The Nautical Striped Tote](/products/bags/nautical-striped-tote/) is striped canvas in a custom color pairing. It costs $19.99 at 200 pieces, $15.99 at 500, $12.99 at 1,000, $10.99 at 2,500 and $9.50 at 5,000. The price includes your logo. Canvas totes usually carry a screen-printed logo; embroidery is available on request.
 
-**The boutique bag.** [The Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/) costs $69.99 at 200, $60.99 at 500 and $58.99 at 1,000. The price includes your hotel's name, screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced. Runs above 1,000 are quoted on request. This is the bag with the 60-day clock, so it decides your calendar.
+**The boutique bag.** [The Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/) costs $69.99 at 200, $60.99 at 500 and $58.99 at 1,000. The price includes your hotel's name, screen printed on a patch on the bag. Debossing into the patch is available on request. Runs above 1,000 are quoted on request. This is the bag with the 60-day clock, so it decides your calendar.
 
 If you need a plainer amenity bag alongside them, the [Signature Solid Tote](/products/bags/signature-tote/) costs $14.99 at 200 and $7.50 at 5,000, with your logo included. The [Nomad Drawstring Tote](/products/bags/nomad-drawstring-tote/), light enough for the spa and the gym, costs $13.99 at 200 and $7.50 at 5,000.
 
