@@ -9,10 +9,16 @@ const { JSDOM } = require("jsdom");
 const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"), "utf8"));
 
+const ogImage = require("../scripts/og-image");
 const t = harness("DIST SUITE");
 (async () => {
 const DIST = path.join(ROOT, "dist");
 const { CATS, PRODS, COLS } = data();
+const OG_ALTS = ogImage.altMap(
+  CATS.map((c) => ({ image: c.image, label: c.imageLabel }))
+    .concat(PRODS.map((p) => ({ image: p.image, label: p.imageLabel })))
+    .concat(COLS.map((c) => ({ image: c.image, label: c.imageLabel })))
+);
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
 
 if (!fs.existsSync(path.join(DIST, "index.html"))) {
@@ -63,13 +69,22 @@ function auditPage(url) {
   t.ok(!titles.has(title), ctx + " title unique (dup of " + titles.get(title) + ")");
   titles.set(title, url);
   const desc = doc.querySelector('meta[name="description"]');
-  t.ok(desc && desc.content.length >= 50 && desc.content.length <= 160, ctx + " description 50–160 chars (" + (desc ? desc.content.length : 0) + ")");
-  if (desc && desc.content.length < 110) t.warn(ctx + " description under 110 chars (" + desc.content.length + ")");
+  t.ok(desc && desc.content.length >= 120 && desc.content.length <= 155 && !/…/.test(desc.content), ctx + " description 120–155 chars, complete sentence (" + (desc ? desc.content.length : 0) + ")");
   t.ok(desc && !/\bacce ory\b|  /.test(desc.content), ctx + " description text intact");
   const canon = doc.querySelector('link[rel="canonical"]');
   t.ok(canon && canon.getAttribute("href") === "https://hotelluxurysupply.com" + (url === "/404.html" ? "/404.html" : url), ctx + " canonical matches URL");
+  const ogImg = doc.querySelector('meta[property="og:image"]');
   const ogAlt = doc.querySelector('meta[property="og:image:alt"]');
-  t.ok(doc.querySelector('meta[property="og:title"]') && doc.querySelector('meta[property="og:image"]') && doc.querySelector('meta[property="og:image:width"]') && doc.querySelector('meta[property="og:image:width"]').getAttribute("content") === "1672" && doc.querySelector('meta[property="og:image:height"]') && doc.querySelector('meta[property="og:image:height"]').getAttribute("content") === "941" && ogAlt && ogAlt.getAttribute("content") === "Luxury hotel suite with navy-piped linens, a brass lamp, and white hydrangeas.", ctx + " open graph image, 1672×941, and alt");
+  let ogSrc = "";
+  let ogDim = null;
+  if (ogImg) {
+    try {
+      ogSrc = new URL(ogImg.getAttribute("content")).pathname;
+      ogDim = ogImage.size(path.join(DIST, ogSrc));
+    } catch (e) { ogDim = null; }
+  }
+  const ogExpected = OG_ALTS.get(ogSrc);
+  t.ok(doc.querySelector('meta[property="og:title"]') && ogImg && ogDim && doc.querySelector('meta[property="og:image:width"]').getAttribute("content") === String(ogDim.width) && doc.querySelector('meta[property="og:image:height"]').getAttribute("content") === String(ogDim.height) && ogAlt && ogAlt.getAttribute("content") === ogExpected, ctx + " open graph " + (ogDim ? ogDim.width + "×" + ogDim.height : "unreadable") + " alt matches " + ogSrc);
   const icons = [...doc.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute("href"));
   t.ok(icons.includes("/favicon.ico") && icons.includes("/assets/icons/favicon.svg") && icons.includes("/assets/icons/icon-16.png") && icons.includes("/assets/icons/icon-32.png") && icons.includes("/assets/icons/icon-48.png") && icons.includes("/assets/icons/icon-96.png") && icons.includes("/assets/icons/icon-192.png") && doc.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]') && doc.querySelector('link[rel="manifest"][href="/site.webmanifest"]'), ctx + " favicon set (ico, png 16/32/48/96/192, svg, apple touch, manifest)");
   t.ok(doc.querySelector('link[rel="icon"][href="/favicon.ico"]').getAttribute("sizes") === "16x16 32x32 48x48", ctx + " favicon.ico declares all embedded sizes");
@@ -999,8 +1014,7 @@ for (const p of PRODS) {
     t.ok(h1s.length === 1, url + ": exactly one h1 (" + h1s.length + ")");
     const desc = doc.querySelector('meta[name="description"]');
     t.ok(doc.title.length <= 60 && / \| Hotel Luxury Supply$/.test(doc.title), url + ": title ≤60 with full brand (" + doc.title.length + ") " + doc.title);
-    t.ok(desc && desc.content.length <= 160, url + ": meta ≤160 (" + (desc ? desc.content.length : 0) + ")");
-    if (desc && desc.content.length < 110) t.warn(url + ": description under 110 chars (" + desc.content.length + ")");
+    t.ok(desc && desc.content.length >= 120 && desc.content.length <= 155 && !/…/.test(desc.content), url + ": meta 120–155, complete (" + (desc ? desc.content.length : 0) + ")");
     const spec = seoCopy.pages[url];
     if (!spec) continue;
     t.ok(doc.title.length <= seoCopy.limits.title, url + ": title ≤" + seoCopy.limits.title + " (" + doc.title.length + ") " + doc.title);

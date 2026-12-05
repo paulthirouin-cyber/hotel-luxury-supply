@@ -701,7 +701,7 @@ window.HL_PAGES = (function () {
     catalog: {
       path: "/catalog/",
       title: "Custom Hotel Supplies Catalog (PDF) | Hotel Luxury Supply",
-      description: "Download the Hotel Luxury Supply catalog (PDF): every custom hotel supply in the collection, with photographs, materials, minimum orders and quantity pricing.",
+      description: "Download the Hotel Luxury Supply catalog (PDF): every piece in the collection, with photographs, materials, minimum orders, and quantity prices.",
       keywords: ["custom hotel supplies catalog", "hotel amenities catalog pdf", "hotel supplies price list"],
       schemaType: "WebPage",
       crumb: "Catalog",
@@ -738,7 +738,7 @@ window.HL_PAGES = (function () {
     disclaimers: {
       path: "/disclaimers/",
       title: "Legal Disclaimers | Hotel Luxury Supply",
-      description: "Legal disclaimers for HL Supply LLC: origin transparency, pricing and shipping, color and placement variance, timelines, product classification, and liability.",
+      description: "Legal disclaimers for HL Supply LLC: pricing and shipping, color and placement variance, timelines, product classification, and liability.",
       schemaType: "WebPage",
       crumb: "Disclaimers",
       noindex: true,

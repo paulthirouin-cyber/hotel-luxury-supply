@@ -32,6 +32,7 @@ const indexablePages = require("./scripts/indexable-pages");
 const previewHosts = require("./scripts/preview-hosts");
 const legacyRedirects = require("./scripts/legacy-redirects");
 const googleAds = require("./scripts/google-ads");
+const ogImage = require("./scripts/og-image");
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -124,9 +125,15 @@ function verificationHTML() {
   ].filter(Boolean).join("\n");
 }
 
+let OG_ALTS = new Map();
+
 function headHTML(meta) {
   const url = SITE + meta.path;
-  const img = SITE + (meta.image || "/assets/catalog/custom-hotel-tote-bags-woven-resort.jpg");
+  const imgPath = ogImage.normalize(meta.image || ogImage.TOTE_IMAGE);
+  const img = SITE + imgPath;
+  const dim = ogImage.size(path.join(ROOT, imgPath.replace(/^\//, "")));
+  const alt = meta.imageAlt || OG_ALTS.get(imgPath) || "";
+  if (!alt) throw new Error("og:image has no alt: " + imgPath);
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -150,9 +157,9 @@ function headHTML(meta) {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(img)}" />`,
-    `<meta property="og:image:width" content="1672" />`,
-    `<meta property="og:image:height" content="941" />`,
-    `<meta property="og:image:alt" content="Luxury hotel suite with navy-piped linens, a brass lamp, and white hydrangeas." />`,
+    `<meta property="og:image:width" content="${dim.width}" />`,
+    `<meta property="og:image:height" content="${dim.height}" />`,
+    `<meta property="og:image:alt" content="${esc(alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
@@ -386,6 +393,11 @@ function versionAssetUrlsInScripts() {
 
 function build() {
   const { CATS, PRODS, COLS, PARKED } = loadData();
+  OG_ALTS = ogImage.altMap(
+    CATS.map((c) => ({ image: c.image, label: c.imageLabel }))
+      .concat(PRODS.map((p) => ({ image: p.image, label: p.imageLabel })))
+      .concat(COLS.map((c) => ({ image: c.image, label: c.imageLabel })))
+  );
   const WORK = content.loadWork();
   WORK_LIVE = WORK.length > 0;
   fs.rmSync(OUT, { recursive: true, force: true });

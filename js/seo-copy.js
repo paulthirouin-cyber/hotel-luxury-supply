@@ -83,7 +83,7 @@
     },
 
     "/products/bags/atelier-woven-tote/": {
-      title: "Atelier Hand-Woven Leather Tote | Hotel Luxury Supply",
+      title: "Atelier Hand-Woven Vegan Leather Tote | Hotel Luxury Supply",
       description: "The Atelier: a 20-inch hand-woven vegan leather tote, custom-colored with an embroidered hotel logo, for boutique retail and VIP gifts. MOQ 200.",
       h1: "The Atelier Hand-Woven Vegan Leather Tote",
       inCopy: "The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} places this woven piece beside the canvas styles. The {collection:beach-club|beach club collection} is the canvas side of that brief, with {category:flip-flops|custom hotel flip-flops} for the sand and {category:accessories|hotel guest accessories} for the deck."
@@ -111,7 +111,8 @@
       description: "The Petite is the small canvas tote for the things a guest actually carries: a phone, sunglasses, a room key. From 200 units."
     },
     "/products/bags/nomad-drawstring-tote/": {
-      title: "Custom Canvas Drawstring Bag | Hotel Luxury Supply"
+      title: "Custom Canvas Drawstring Bag | Hotel Luxury Supply",
+      description: "The Nomad is a soft, breathable canvas drawstring bag. Embroidered in your color, for the gym, the spa, and the trail. From 200 units."
     },
     "/products/slippers/cloud-fleece-slipper/": {
       title: "Terry Fleece Hotel Slippers | Hotel Luxury Supply"
@@ -132,7 +133,8 @@
       description: "The Impression carries your mark in reverse on a custom-molded outsole, so every step leaves it in the sand. High-rebound foam, from 500 units."
     },
     "/products/leather-goods/concierge-valet-tray/": {
-      title: "Debossed Vegan Leather Valet Tray | Hotel Luxury Supply"
+      title: "Debossed Vegan Leather Valet Tray | Hotel Luxury Supply",
+      description: "The Concierge is a collapsible valet tray in premium vegan leather, with hand-finished edges and snap corners. From 100 units."
     },
     "/products/leather-goods/estate-leather-tray/": {
       title: "Vegan Leather Serving Tray | Hotel Luxury Supply"
@@ -141,7 +143,8 @@
       title: "Laser-Etched Hotel Water Bottle | Hotel Luxury Supply"
     },
     "/products/hats/riviera-bucket-hat/": {
-      title: "Embroidered Resort Bucket Hat | Hotel Luxury Supply"
+      title: "Embroidered Resort Bucket Hat | Hotel Luxury Supply",
+      description: "The Riviera is a relaxed-crown bucket hat in premium cotton twill with a wide brim. Embroidered in the club\u2019s color. From 100 units."
     },
     "/products/hats/fairway-golf-cap/": {
       title: "Custom Golf Cap for Resorts | Hotel Luxury Supply"
@@ -169,7 +172,8 @@
       title: "Hotel Bottle with Swing Handle | Hotel Luxury Supply"
     },
     "/products/bottles/lumiere-bottle/": {
-      title: "Travel Bottle with Wrist Strap | Hotel Luxury Supply"
+      title: "Travel Bottle with Wrist Strap | Hotel Luxury Supply",
+      description: "The Lumi\u00e8re is a slim travel bottle in vacuum-insulated stainless steel with an accent wrist strap, in 350 ml or 500 ml. Laser-etched. From 200 units."
     },
     "/products/flip-flops/essential-flip-flop/": {
       title: "Hotel Flip-Flops with Footbed Logo | Hotel Luxury Supply"
@@ -178,19 +182,23 @@
       title: "Soft-Strap Flip-Flops, Dual Logo | Hotel Luxury Supply"
     },
     "/products/flip-flops/canvas-flip-flop/": {
-      title: "Printed Canvas Footbed Flip-Flops | Hotel Luxury Supply"
+      title: "Printed Canvas Footbed Flip-Flops | Hotel Luxury Supply",
+      description: "The Canvas has a printed canvas footbed on premium foam, for a stripe, a tile, or a drawing of the property. Fade-resistant. From 500 units."
     },
     "/products/leather-goods/wayfarer-luggage-tag/": {
-      title: "Debossed Vegan Leather Luggage Tag | Hotel Luxury Supply"
+      title: "Debossed Vegan Leather Luggage Tag | Hotel Luxury Supply",
+      description: "The Wayfarer is a vegan leather luggage tag with a privacy flap, a stainless buckle, and reinforced stitching. Debossed in your color. From 100 units."
     },
     "/products/leather-goods/link-cable-snap/": {
-      title: "Debossed Leather Cable Organizer | Hotel Luxury Supply"
+      title: "Debossed Vegan Leather Cable Snap | Hotel Luxury Supply",
+      description: "The Link is a folded vegan leather snap with a soft-touch interior that keeps a charging cable coiled on the desk. Debossed in your color. From 100 units."
     },
     "/products/leather-goods/hideaway-tissue-box-cover/": {
-      title: "Debossed Leather Tissue Box Cover | Hotel Luxury Supply"
+      title: "Vegan Leather Tissue Box Cover | Hotel Luxury Supply"
     },
     "/products/leather-goods/vanity-bathroom-box/": {
-      title: "Leather Bathroom Storage Box | Hotel Luxury Supply"
+      title: "Vegan Leather Bathroom Storage Box | Hotel Luxury Supply",
+      description: "The Vanity is a lidded box in moisture-resistant vegan leather with a plush lining, for a bathroom counter or a treatment ledge. Debossed. From 100 units."
     },
     "/products/accessories/pilot-aviator-sunglasses/": {
       title: "Polarized Aviator Sunglasses | Hotel Luxury Supply"
@@ -210,10 +218,12 @@
       title: "Microfiber Lens Cloth & Pouch | Hotel Luxury Supply"
     },
     "/products/accessories/solace-sleeping-mask/": {
-      title: "Embroidered Light-Blocking Sleep Mask | Hotel Luxury Supply"
+      title: "Embroidered Light-Blocking Sleep Mask | Hotel Luxury Supply",
+      description: "The Solace is a plush, light-blocking sleep mask with an adjustable silk strap, embroidered in the suite\u2019s color. From 250 units."
     },
     "/products/accessories/zenith-yoga-mat/": {
-      title: "Extra-Thick Non-Slip Yoga Mat | Hotel Luxury Supply"
+      title: "Extra-Thick Non-Slip Yoga Mat | Hotel Luxury Supply",
+      description: "The Zenith is an extra-thick, non-slip yoga mat, laser-etched with your mark. It unrolls in the suite, the studio, and on the terrace. From 100 units."
     }
   };
 

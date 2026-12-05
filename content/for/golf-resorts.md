@@ -1,7 +1,7 @@
 ---
 title: Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
 metaTitle: Custom Golf Resort Merchandise | Hotel Luxury Supply
-description: Embroidered caps, totes, bottles, and leather tags for golf resorts and private clubs: pro shop retail, member gifts, and the amenity program, from 100 units.
+description: Embroidered caps, totes, bottles, and leather tags for golf resorts and private clubs: pro shop retail, member gifts, and the amenity program.
 type: usecase
 audience: golf resorts and private clubs
 keywords: golf resort merchandise, pro shop branded goods, custom golf club gifts, golf club member gifts, custom golf caps for clubs

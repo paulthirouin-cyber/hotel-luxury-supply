@@ -1,7 +1,7 @@
 ---
 title: Custom Spa and Wellness Amenities for Hotels and Resorts
 metaTitle: Custom Spa & Wellness Amenities | Hotel Luxury Supply
-description: Branded goods for spas and wellness programs: embroidered slippers, sleep masks, insulated bottles, yoga mats, and drawstring totes in the property's colors.
+description: Branded goods for spas and wellness programs: embroidered slippers, sleep masks, insulated bottles, yoga mats, and drawstring totes in your colors.
 type: usecase
 audience: spas and wellness programs
 keywords: custom spa amenities, spa slippers with logo, hotel wellness program merchandise, branded yoga mat hotel

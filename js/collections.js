@@ -86,7 +86,7 @@
       },
       products: ["fairway-golf-cap", "regent-classic-cap", "heritage-dad-hat", "canopy-premium-umbrella", "wayfarer-luggage-tag", "vanguard-bottle"],
       metaTitle: "Golf Resort Merchandise | Hotel Luxury Supply",
-      metaDescription: "Golf resort and private club merchandise: embroidered golf caps, umbrellas, leather luggage tags, and bottles in the club's colors. Quote-based, from 100 units.",
+      metaDescription: "Golf resort and private club merchandise: embroidered golf caps, umbrellas, leather luggage tags, and bottles in the club's colors. Quote-based.",
       keywords: ["golf resort merchandise", "golf club pro shop merchandise", "custom golf club gifts"],
       image: A("assets/catalog/custom-embroidered-resort-caps-poolside.jpg"),
       imageLabel: "Embroidered club cap resting on a travertine pool edge in soft resort light.",

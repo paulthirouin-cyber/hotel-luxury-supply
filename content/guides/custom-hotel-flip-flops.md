@@ -1,7 +1,7 @@
 ---
 title: Custom Hotel & Resort Flip-Flops: The Complete Buyer's Guide
 metaTitle: Custom Hotel Flip-Flops: Buyer's Guide | Hotel Luxury Supply
-description: How to commission custom flip-flops for a resort, spa, or beach club: foam grades, printed footbeds, strap logos, sand-print outsoles, sizes, 500-pair minimums.
+description: How to commission custom flip-flops for a resort, spa, or beach club: foam grades, printed footbeds, strap logos, sand-print outsoles, 500-pair minimums.
 category: flip-flops
 keywords: custom hotel flip flops, branded resort flip flops, spa flip flops with logo, sand print flip flops
 published: 2026-10-20
