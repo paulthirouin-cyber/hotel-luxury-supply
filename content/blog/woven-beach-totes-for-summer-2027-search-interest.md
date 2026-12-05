@@ -1,7 +1,7 @@
 ---
-title: "Woven Beach Totes for Summer 2027: What Search Interest Says, and What It Does Not"
-seoTitle: Woven Beach Totes for Summer 2027 | Hotel Luxury Supply
-description: "Search interest in woven beach totes is real, and mostly consumer. Here is what that means, and does not mean, for a hotel or resort tote program."
+title: "Woven Totes for Summer 2027: Adding a Small Retail Run Beside the Canvas Program"
+seoTitle: "Woven Totes for Summer 2027 Retail | Hotel Luxury Supply"
+description: "Add a small woven retail run beside the canvas tote program for summer 2027. How to size a 200-piece test, time the 60-day lead, and price it."
 publishDate: 2026-12-16
 slug: woven-beach-totes-for-summer-2027-search-interest
 category: Bags
@@ -18,33 +18,64 @@ related:
 author: Hotel Luxury Supply
 ---
 
-# Woven beach totes for summer 2027: what search interest says, and what it does not
+# Woven totes for summer 2027: adding a small retail run beside the canvas program
 
-People search for woven beach totes, and most of that interest is consumer and fashion-led. A Google Keyword Planner export we pulled on December 5, 2026, showed searches for woven beach totes and woven leather totes holding steady over the year. For a resort, that supports a small woven retail run beside the canvas program, not a replacement for it.
+Our view for summer 2027 is to keep canvas as the volume bag and add a small woven retail run beside it. Start at the 200-piece minimum, in one color. Brief the woven style in the first quarter: it takes about 60 days after proof approval, plus transit. The Atelier's first tier is $69.99 a piece.
 
-## What does the search data show?
+This post is for the resort retail manager and the purchasing lead who share the summer bag budget. It is a buying view, not a market forecast. The canvas program does the daily work at the pool and in the shop. The woven tote is the piece we would put in the window.
 
-It shows steady consumer interest in woven bags, including straw, raffia and leather. We pulled U.S. Google Keyword Planner data covering November 2025 to October 2026 on December 5, 2026. Planner is a logged-in advertiser tool with no public page, so this post does not publish search volumes.
+## What does a woven tote do differently on the shelf?
 
-Two things stand out in that export. Planner's list of related woven terms includes many designer names, among them Prada, Loewe, Tory Burch and Naghedi. And the business-intent phrase, "custom beach bags with logo," sits well below those consumer terms. The demand is shoppers looking for a bag for themselves.
+Canvas is the bag guests are handed at the pool, and the easy everyday purchase in the shop. It folds, it stacks, and it leaves the property in large numbers. A woven tote behaves differently, and that is the point.
 
-The same export shows retailers bidding on woven bag searches. That says nothing about how hard a term is to rank for or how a hotel shop will sell.
+It has a thicker presence on a table or in a window. The weave reads from a few feet away, so a guest walking the boutique aisle notices it before they pick it up. Once it is in their hands, the structure holds a beach day or a dinner reservation without going limp. That is our view of why it belongs in retail and VIP gifting, and not in the issued stack at the cabana desk.
 
-## What does the data not tell a resort?
+Care and storage follow from the material. Our [canvas vs hand-woven vegan leather tote guide](/guides/canvas-vs-woven-leather-tote/) compares the two in detail. The short version for a shop: a canvas tote can live in a tight stack. A woven tote should be stored flat rather than crushed, which means it needs a shelf or a cupboard that will not cave it in. Plan that space before the boxes arrive, especially if the back room is already spoken for by the canvas run.
 
-It does not tell you when to sell, at what price, or to whom. Here is what we can and cannot read from it.
+Color is worth a separate decision. Our opinion is to buy one deep property color well, rather than three colors thinly. A full shelf of one color looks like a choice. Three half-empty stacks look like leftovers. If you already have a house color on the canvas tote, you can match it or pick a darker companion that sits next to it without competing.
 
-**It does not prove a summer peak.** The monthly columns in our export are blank. The one hint is "woven beach bag," which Planner shows sharply lower in the three months to October than in the three months before. That fits a summer-heavy term, but "woven beach tote" shows no change over the same period. Treat seasonality as likely, not proven.
+## Where does it fit next to the canvas program?
 
-**It does not say what material people want.** Straw, raffia and plastic all show up in the list. A guest searching "woven beach bag" may picture a straw basket. A hand-woven vegan leather tote is a different object at a different price, and it has to earn its spot on the shelf on its own terms.
+It fits as the retail statement piece, with canvas doing the volume work. That is our opinion. Keep the issued and high-volume retail buy in canvas, and add the woven tote as a smaller shop and VIP run. The two can be proofed in related colors at the same time, so the shelf looks like one program rather than two separate buys.
 
-**It does not measure hotel demand.** No keyword tool separates a guest who would buy a woven tote in a resort boutique from one who buys online. What the data does support is familiarity. Guests arriving in summer 2027 are likely to have seen woven bags in stores and online, so a woven piece in the property's colors should read as current rather than as a novelty.
-
-## Where does a woven tote fit in a resort program?
-
-It fits as the retail statement piece, with canvas doing the volume work. That is our opinion. Canvas is the bag guests are handed at the pool and the easy everyday purchase in the shop. A woven tote is the piece you put in the window. The [canvas vs hand-woven vegan leather tote guide](/guides/canvas-vs-woven-leather-tote/) compares the two materials in detail.
+If you are planning the whole summer bag purchase, browse the full [bag collection](/products/bags/) so the woven and canvas styles are specified together. The canvas styles still follow the usual 20 to 30 days after proof approval. The woven style sets the calendar, because it takes longer.
 
 Our woven style is the [Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/). It is hand-woven vegan leather, and at 20 inches wide by 13 inches high it is the widest bag in our collection. The Atelier carries your logo on a printed leather tag, and the published tier price includes your logo tag. The product page notes that it wipes clean and should be stored flat rather than crushed, which matters for a boutique that keeps back stock in a cupboard.
+
+## How should a first 200-piece test be sized?
+
+Start at the 200-piece minimum unless you already have sell-through data for a comparable bag. A first run should be sized to test, not to cover the whole season. That is how we would do it.
+
+A resort with two shops might split one 200-piece run between them, in a single deep property color, then reorder only if the first weeks support it. With about 60 days of production after proof, a midsummer reorder lands in late summer. Decide in the first quarter whether that timing still serves you, or whether the first run should simply carry the shop through the close of the season.
+
+A few practical checks before you approve the quantity:
+
+- Look at last summer's unit sales for any higher-priced bag in the shop, even if it was not woven. That is the closest guide you have.
+- Decide whether this run is for one shop or two, and whether a VIP gift allocation comes out of the same 200.
+- Leave room in the stockroom to store the bags flat.
+- If you are tempted to go past 200 on a guess, price the next tier before you do. Quantities between tiers take the lower tier's price, so 400 pieces are priced at $69.99 each, the 200 tier. The 500 tier is $60.99.
+
+We would rather see a clean 200 in one color than a stretched count that leaves the shop with two thin shades in August.
+
+## When does the woven tote need to be briefed for summer 2027?
+
+The Atelier takes about 60 days after proof approval. Transit to your property is quoted on top, by destination. Count backward from the date the bags must be on the shelf, not from the date the season feels busy.
+
+The table below uses the long end of the 60-day range and does not include transit or the time your team needs to sign off a proof. Treat it as a planning view, not a delivery promise.
+
+| Bags on property by | Approve the woven tote proof by |
+|---|---|
+| Saturday, May 1, 2027 | Tuesday, March 2, 2027 |
+| Saturday, May 15, 2027 | Tuesday, March 16, 2027 |
+| Monday, May 31, 2027 (Memorial Day) | Thursday, April 1, 2027 |
+
+Two things push those dates earlier. Subtract shipping time for your address. Then subtract a proof round. Color on a woven bag is as easy to debate as color on a canvas bag, and one extra review can take a week.
+
+If the woven tote cannot make your first shelf date, open the season with canvas and bring the Atelier in for the later summer weeks. That is a respectable sequence. What we would not do is swap the canvas program out to chase the woven piece. Canvas still carries the volume.
+
+## What does the Atelier cost per piece?
+
+Prices below are per piece, as published on the product page on December 5, 2026.
 
 | Quantity | Atelier, per piece |
 |---|---|
@@ -52,15 +83,9 @@ Our woven style is the [Atelier Hand-Woven Vegan Leather Tote](/products/bags/at
 | 500 | $60.99 |
 | 1,000 | $58.99 |
 
-Prices are per piece as published on December 5, 2026. Runs above 1,000 are quoted on request. Quantities between tiers take the lower tier's price, so 400 pieces are priced at $69.99 each.
+Runs above 1,000 are quoted on request. Quantities between tiers take the lower tier's price, so 400 pieces are priced at $69.99 each.
 
-At those numbers, the Atelier belongs in the retail plan, priced by your shop team against what woven bags sell for at retail, and in VIP gifting. It is not the tote to hand every arriving family.
-
-## How many woven totes should a resort order for summer 2027?
-
-Start at the 200-piece minimum unless you already have sell-through data for a comparable bag. With no hotel-specific demand signal in the search data, a first run should be sized to test, not to cover the season. A resort with two shops might split one 200 run between them in a single deep property color, then reorder for 2028 at the tier its numbers support.
-
-Lead time is the constraint that decides the order date. The Atelier takes about 60 days after proof approval, against 20 to 30 days for our canvas styles. For a summer shelf, that means briefing in the first quarter, with a proof round and shipping added on top. If you are planning the whole summer bag buy, browse the full [bag collection](/products/bags/) so the woven and canvas styles are proofed in the same colors at the same time.
+At those numbers, the Atelier belongs in the retail plan, priced by your shop team against what similar bags sell for in the boutique, and in VIP gifting. It is not the tote to hand every arriving family. Final pricing is confirmed after artwork, customization, and production review.
 
 ## FAQ
 

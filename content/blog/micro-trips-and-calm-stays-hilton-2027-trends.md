@@ -27,7 +27,7 @@ This post is for rooms division leaders, brand and marketing teams, and whoever 
 
 ## What did Hilton's 2027 Trends Report find?
 
-In our view, two of the report's five trends bear directly on the room. Hilton published *The Great Rebalance* on September 29, 2026. It is based on a Morning Consult survey of 14,744 travelers in 14 countries, carried out between May 18 and June 1, 2026. The figures below come from Hilton's own press release.
+In our view, two of the report's five trends bear directly on the room. Hilton published *The Great Rebalance* on September 29, 2026. It is based on a Morning Consult survey of 14,744 travelers in 14 countries, carried out between May 18 and June 1, 2026. The figures below come from [Hilton's own press release](https://stories.hilton.com/releases/2027-trends-release).
 
 | Hilton trend | Finding (Hilton, 2027 Trends Report) | What it suggests for the room |
 |---|---|---|
