@@ -485,6 +485,20 @@
   margin-bottom: 14px;
 }
 
+/* Line under the product name. Same secondary color as the category lede
+   (.page-hero p, .page-intro__lede). A paragraph, not a heading. */
+.pd__info h1:has(+ .pd__subhead) { margin-bottom: 6px; }
+.pd__subhead {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--navy-soft, #2A3A66);
+  margin: 0 0 16px;
+  max-width: 52ch; /* same measure as the description under it */
+  text-wrap: pretty;
+}
+
 .pd__desc { font-size: 16px; line-height: 1.7; color: var(--ink, #222B45); margin-bottom: 20px; max-width: 52ch; }
 
 .pd__meta { margin-bottom: 22px; }

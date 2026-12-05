@@ -34,6 +34,16 @@
     return PRODS.filter(function (p) { return p.slug === slug; })[0] || null;
   }
 
+  // Visible line under the product-name H1. Copy lives in data/product-subheadings.json
+  // (window.HL_PRODUCT_SUBHEADINGS), set by the build and the test harness, so this
+  // file does not edit product records. Not a heading: the name stays the only H1.
+  function productSubheading(slug) {
+    var data = window.HL_PRODUCT_SUBHEADINGS;
+    var entry = data && data.products && data.products[slug];
+    var line = entry && entry.subheading;
+    return line ? String(line) : "";
+  }
+
   function prodsInCat(slug) {
     return PRODS.filter(function (p) { return p.category === slug; });
   }
@@ -755,6 +765,7 @@
     var cat = catBySlug(product.category);
     var moq = product.moq;
     var res = P.resolve(product, moq);
+    var subheading = productSubheading(product.slug);
 
     if (!STATIC) document.title = product.metaTitle || (product.name + " \u2014 Hotel Luxury Supply");
 
@@ -782,6 +793,7 @@
       '  <div class="pd__info">' +
       '    <span class="pcard__cat">' + esc(cat ? cat.name : "") + " \u2014 " + esc(product.type || "") + "</span>" +
       "    <h1>" + esc(product.h1 || product.name) + "</h1>" +
+      (subheading ? '    <p class="pd__subhead">' + esc(subheading) + "</p>" : "") +
       '    <p class="pd__desc">' + esc(product.description) + (seoInCopy("/products/" + product.category + "/" + product.slug + "/") ? " " + seoInCopy("/products/" + product.category + "/" + product.slug + "/") : "") + "</p>" +
       '    <dl class="pcard__meta pd__meta">' +
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(moq) + " " + esc(product.unitLabel) + "</dd></div>" +

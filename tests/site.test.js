@@ -8,6 +8,7 @@ const t = harness("SITE SUITE");
 (async () => {
 const { CATS, PRODS, COLS, ALL_CATS, ALL_PRODS } = data();
 const COPY = JSON.parse(read("data/catalog-copy.json"));
+const SUBS = JSON.parse(read("data/product-subheadings.json"));
 const catSlugs = new Set(CATS.map((c) => c.slug));
 const colSlugs = new Set(COLS.map((c) => c.slug));
 const prodBy = Object.fromEntries(ALL_PRODS.map((p) => [p.slug, p]));
@@ -70,6 +71,24 @@ for (const c of ALL_CATS) {
 // spot-check official catalog names + real dimensions survived
 t.ok(prodBy["signature-tote"].name === "The Signature Solid Tote", "catalog name: Signature Solid Tote");
 t.ok(prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote", "catalog name: Atelier Woven Leather Tote");
+{
+  const block = read("js/products.js").split('slug: "atelier-woven-tote"')[1].split('slug: "nautical-striped-tote"')[0];
+  t.ok(block.includes('name: "The Atelier Woven Leather Tote"') && block.includes('type: "Woven Leather Tote"') && block.includes('material: "Hand-woven vegan leather"'), "atelier name, type and material fields are unchanged");
+}
+{
+  const missing = PRODS.filter((p) => !(SUBS.products[p.slug] && String(SUBS.products[p.slug].subheading || "").trim()));
+  t.ok(missing.length === 0, "every live product has a subheading (" + missing.map((p) => p.slug).join(", ") + ")");
+  t.ok(Object.keys(SUBS.products).length === PRODS.length && Object.keys(SUBS.products).every((slug) => PRODS.some((p) => p.slug === slug)), "subheadings cover the live products and no others");
+  t.ok(SUBS.products["atelier-woven-tote"].subheading === "Hand-woven vegan leather tote for hotel boutique retail", "atelier subheading is the confirmed material line");
+  PRODS.forEach((p) => {
+    const material = ((p.specifications || []).find((s) => s.label === "Material") || {}).value || "";
+    if (!/vegan/i.test(material)) return;
+    const sub = SUBS.products[p.slug] && SUBS.products[p.slug].subheading;
+    const bare = String(sub || "").replace(/vegan leather/gi, "");
+    t.ok(sub && !/leather/i.test(bare), p.slug + " subheading does not say bare leather");
+  });
+  t.ok(/hand-woven vegan leather/i.test(SUBS.products["atelier-woven-tote"].subheading), "atelier subheading says hand-woven vegan leather");
+}
 t.ok(prodBy["link-cable-snap"].name === "The Link Leather Cable Snap", "catalog name: Link Leather Cable Snap");
 t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label === "Dimensions").value), "B-001 real dimensions");
 
@@ -242,6 +261,10 @@ for (const p of PRODS) {
   const doc = catalogDom("#/products/" + p.category + "/" + p.slug).window.document;
   const pd = doc.getElementById("productDetail");
   t.ok(pd.querySelector("h1") && pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + " name renders");
+  const sub = pd.querySelector(".pd__subhead");
+  t.ok(sub && sub.tagName === "P" && sub.textContent === SUBS.products[p.slug].subheading && sub.previousElementSibling === pd.querySelector("h1"), p.slug + " subheading paragraph directly under the h1");
+  t.ok(pd.querySelectorAll("h1").length === 1, p.slug + " product view has exactly one h1");
+  t.ok([...doc.querySelectorAll("h1")].filter((h) => !h.closest("[hidden]")).length === 1, p.slug + " exactly one visible h1");
   t.ok(p.image ? pd.querySelector(".pd__ph img.ph__img") : pd.querySelector(".pd__ph .ph__cap"), p.slug + " main catalog photo (or draft placeholder)");
   t.ok(pd.textContent.includes(p.description.slice(0, 40)), p.slug + " catalog description");
   const leadTime = (p.specifications.find((s) => s.label === "Lead time") || {}).value;

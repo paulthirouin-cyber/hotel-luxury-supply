@@ -9,6 +9,7 @@ const { JSDOM } = require("jsdom");
 const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 const { pdfPlainText } = require("./pdf-text");
 const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"), "utf8"));
+const SUBS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/product-subheadings.json"), "utf8"));
 
 const ogImage = require("../scripts/og-image");
 const t = harness("DIST SUITE");
@@ -229,6 +230,10 @@ for (const p of PRODS) {
   const doc = auditPage(url);
   const pd = doc.getElementById("productDetail");
   t.ok(pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + ": h1 in source");
+  const sub = pd.querySelector(".pd__subhead");
+  t.ok(SUBS.products[p.slug] && sub && sub.tagName === "P" && sub.textContent === SUBS.products[p.slug].subheading && sub.previousElementSibling === pd.querySelector("h1"), p.slug + ": subheading in source, directly under the product-name h1");
+  t.ok(doc.querySelectorAll("h1").length === 1, p.slug + ": exactly one h1 (" + doc.querySelectorAll("h1").length + ")");
+  t.ok(doc.querySelector('meta[name="description"]').content === p.metaDescription, p.slug + ": meta description unchanged");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
   const logoLine = pd.querySelector(".pt .pt__logo");
   const logoExpected = logoSentenceFromData(p);
@@ -1060,6 +1065,7 @@ for (const p of PRODS) {
   t.ok(lead && (lead.value === "20 to 30 days" || lead.value === "About 60 days") && lead.value === approvedLead && lead.minValue === leadDays[0] && lead.maxValue === leadDays[1] && lead.unitCode === "DAY" && lead.unitText === "days" && doc.querySelector(".pd__specs").textContent.includes(approvedLead), p.slug + ": page and schema show the approved lead time");
   t.ok(!("shippingDetails" in prod) && !(prod.offers && "shippingDetails" in prod.offers), p.slug + ": no shippingDetails without a rate or destination");
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "Hotel Luxury Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
+  t.ok(prod.description === p.description && !JSON.stringify(graph).includes(SUBS.products[p.slug].subheading), p.slug + ": schema description unchanged; subheading is not in JSON-LD");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   const priced = p.tiers.filter((tier) => typeof tier.price === "number");
