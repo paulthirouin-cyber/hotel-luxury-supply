@@ -274,7 +274,7 @@
   font-size: 15px;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 10px 12px;
 }
@@ -490,7 +490,7 @@
   line-height: 1.6;
   color: var(--navy, #11224B);
   background: var(--field-bg, #FFFFFF);
-  border: 1px solid rgba(228, 217, 194, 0.95);
+  border: 1px solid #8c8573;
   border-radius: 2px;
   padding: 12px 14px;
   resize: vertical;
@@ -895,6 +895,17 @@
 .pd__collections { margin-top: 10px; font-size: 14px; color: var(--navy-soft, #203f8b); }
 .pd__collections a { color: var(--green, #1D4E9E); text-decoration: underline; text-underline-offset: 3px; }
 .guide-link__collections { display: block; margin-top: 6px; }
+/* 2.5.8: collection links (Poolside, Beach Club, and the rest) are at least 24×24 CSS px, with space between them. */
+.col-chips { display: inline-flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; vertical-align: middle; }
+.col-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 2px 8px;
+}
+.col-chip__sep { color: var(--chrome-text, #56617A); }
 .collection-framing { max-width: 68ch; font-size: 16.5px; line-height: 1.7; color: var(--navy-soft, #203f8b); margin: 0 0 clamp(28px, 4vw, 44px); }
 .collection-hook { margin: clamp(28px, 4vw, 44px) 0; }
-.gcard--collection h3 { font-size: 23.8px; font-weight: 600; }
+.gcard--collection h2 { font-size: 23.8px; font-weight: 600; }

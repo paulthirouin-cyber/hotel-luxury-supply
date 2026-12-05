@@ -69,9 +69,8 @@
       .map(function (scene, i) {
         return (
           '<li><button type="button" class="journey__stop ' + (i === 0 ? "is-active" : "") + '" data-stop="' + i + '"' +
-          ' aria-label="Go to scene ' + scene.number + ", " + esc(scene.name) + '"' +
           (i === 0 ? ' aria-current="true"' : "") + ">" +
-          '<span class="journey__stop-num">' + scene.number + "</span>" +
+          '<span class="journey__stop-num">' + scene.number + "</span> " +
           '<span class="journey__stop-name">' + esc(scene.name) + "</span>" +
           "</button></li>"
         );

@@ -50,9 +50,10 @@
   }
 
   function colLinksHTML(cols) {
-    return cols.map(function (c) {
-      return '<a href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
-    }).join(", ");
+    return '<span class="col-chips">' + cols.map(function (c, i) {
+      return (i ? '<span class="col-chip__sep" aria-hidden="true">,</span>' : "") +
+        '<a class="col-chip" href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
+    }).join("") + "</span>";
   }
 
   function colBySlug(slug) {
@@ -67,9 +68,10 @@
   }
 
   function colLinksHTML(cols) {
-    return cols.map(function (c) {
-      return '<a href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
-    }).join(", ");
+    return '<span class="col-chips">' + cols.map(function (c, i) {
+      return (i ? '<span class="col-chip__sep" aria-hidden="true">,</span>' : "") +
+        '<a class="col-chip" href="' + U("#/collections/" + c.slug) + '">' + esc(c.name) + "</a>";
+    }).join("") + "</span>";
   }
 
   /* ---------------- toast ---------------- */
@@ -164,7 +166,7 @@
     return (
       '<div class="pt" data-tiers="' + product.slug + '">' +
       '  <span class="pt__label">Quantity Pricing</span>' +
-      '  <div class="pt__rows pt__rows--' + cols + '">' + rows + "</div>" +
+      '  <div class="pt__rows pt__rows--' + cols + '" role="group" aria-label="Quantity pricing tiers">' + rows + "</div>" +
       "</div>"
     );
   }
@@ -268,7 +270,7 @@
   function categoryCardHTML(cat) {
     return (
       '<a class="ccard" href="' + U("#/products/" + cat.slug) + '">' +
-      phHTML(cat.tint, cat.imageLabel, "ccard__media", cat.landingImage === "wide" ? cat.image : (cat.imageSquare || cat.image), true) + // 4:2.9 box: square crop by default (keeps the cap centred); a category can opt into the landscape hero when its subject fills the square top to bottom
+      phHTML(cat.tint, "", "ccard__media", cat.landingImage === "wide" ? cat.image : (cat.imageSquare || cat.image), true) + // decorative: the card heading is the link name. 4:2.9 box: square crop by default (keeps the cap centred); a category can opt into the landscape hero when its subject fills the square top to bottom
       '  <div class="ccard__body">' +
       "    <h3>" + esc(cat.name) + "</h3>" +
       "    <p>" + esc(cat.line) + "</p>" +
@@ -488,7 +490,7 @@
       if (routeStr.indexOf("#/products") !== 0 && routeStr.indexOf("#/quote") !== 0 &&
           routeStr.indexOf("#/bespoke") !== 0 && first !== "guides" && first !== "glossary" && first !== "for" && first !== "for" &&
           !(window.HL_PAGES && window.HL_PAGES[first])) return;
-      if (!document.getElementById("catalogViews")) return;
+      if (!document.querySelector("[data-catalog]")) return;
       e.preventDefault();
       navigate(routeStr);
     });
@@ -633,7 +635,7 @@
       .map(function (p) {
         return (
           '<a class="rel-card" href="' + U("#/products/" + p.category + "/" + p.slug) + '">' +
-          phHTML(p.tint, p.imageLabel, "rel-card__media", p.image, false, p.flat) +
+          phHTML(p.tint, "", "rel-card__media", p.image, false, p.flat) +
           '  <div class="rel-card__body"><h3>' + esc(p.name) + '</h3><span class="tlink">View Details</span></div>' +
           "</a>"
         );
@@ -762,7 +764,7 @@
     return (
       '<a class="gcard gcard--collection" href="' + U("#/collections/" + col.slug) + '">' +
       '<span class="eyebrow">Collection</span>' +
-      "<h3>" + esc(col.title) + "</h3>" +
+      "<h2>" + esc(col.title) + "</h2>" +
       "<p>" + esc(col.line) + "</p>" +
       '<span class="tlink">See the pieces</span></a>'
     );
@@ -851,7 +853,7 @@
   }
 
   function route(forcedHash) {
-    if (!document.getElementById("catalogViews")) return;
+    if (!document.querySelector("[data-catalog]")) return;
 
     var hash = (typeof forcedHash === "string" ? forcedHash : (R ? R.current() : window.location.hash)) || "";
     if (hash && hash.indexOf("#/") !== 0) return; // plain #anchor — native scroll
@@ -956,7 +958,7 @@
     bindGlobalHandlers();
     refreshCount();
 
-    if (document.getElementById("catalogViews")) {
+    if (document.querySelector("[data-catalog]")) {
       window.addEventListener("hashchange", function () { route(); });
       route();
     }

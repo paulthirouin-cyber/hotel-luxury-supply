@@ -97,7 +97,9 @@ function auditPage(url) {
     const src = (srcRaw || "").split("?")[0];
     t.ok(src && src.startsWith("/assets/") && fs.existsSync(path.join(DIST, src)), ctx + " image absolute + exists: " + src);
     t.ok(/\?v=[0-9a-f]{8}$/.test(srcRaw), ctx + " image URL is content-hashed (immutable cache safety): " + srcRaw);
-    t.ok((img.getAttribute("alt") || "").length > 5, ctx + " image alt");
+    const link = img.closest("a");
+    const decorative = img.getAttribute("alt") === "" && link && link.querySelector("h2, h3");
+    t.ok(decorative || (img.getAttribute("alt") || "").length > 5, ctx + " image alt, or decorative inside a headed link");
     const ss = img.getAttribute("srcset");
     if (ss) ss.split(",").forEach((c) => { const u = c.trim().split(/\s+/)[0].split("?")[0]; t.ok(fs.existsSync(path.join(DIST, u)) && img.getAttribute("sizes"), ctx + " srcset candidate exists + sizes: " + u); });
     const variant = src.replace(/\.webp$/, "-480.webp");

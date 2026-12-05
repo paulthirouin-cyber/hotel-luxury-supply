@@ -224,6 +224,8 @@
   gap: 10px;
   background: none;
   border: none;
+  min-width: 24px;
+  min-height: 24px;
   padding: 4px 2px;
   cursor: pointer;
   font-family: var(--sans, "Hanken Grotesk", sans-serif);

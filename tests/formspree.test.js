@@ -122,6 +122,7 @@ function fillContact(win, doc) {
     const sent = spyFormspree(win);
     type(win, doc.getElementById("cbellName"), "Bot");
     type(win, doc.getElementById("cbellEmail"), "bot@spam.test");
+    type(win, doc.getElementById("cbellMessage"), "A note.");
     doc.getElementById("cbellWebsite").value = "http://spam.example";
     click(win, doc.querySelector(".cbell-submit"));
     await flush();

@@ -80,7 +80,8 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
     const img = card.querySelector("img.ph__img");
     const href = card.getAttribute("href");
     const soon = card.classList.contains("at-card--soon");
-    t.ok(img && img.getAttribute("alt") && (soon ? (!href && card.tagName === "DIV" && /coming soon/i.test(card.textContent)) : href), "homepage card has a real image with alt and either links or says coming soon: " + (href || card.querySelector("h3").textContent));
+    const named = card.querySelector("h2, h3");
+    t.ok(img && named && (soon ? (img.getAttribute("alt") && !href && card.tagName === "DIV" && /coming soon/i.test(card.textContent)) : (href && img.getAttribute("alt") === "")), "homepage card image is named by its heading, or keeps alt when it is not a link: " + named.textContent);
   });
   const hero = doc.querySelector(".hero__img");
   t.ok(hero && exists(hero.getAttribute("src")) && hero.getAttribute("alt"), "hero uses real catalog photo with alt");
@@ -145,7 +146,9 @@ function auditDoc(doc, ctx) {
   // every rendered catalog image must exist and carry alt
   doc.querySelectorAll("img.ph__img").forEach((img) => {
     t.ok(exists(img.getAttribute("src")), ctx + " image exists: " + img.getAttribute("src"));
-    t.ok((img.getAttribute("alt") || "").length > 5, ctx + " image has alt");
+    const link = img.closest("a");
+    const decorative = img.getAttribute("alt") === "" && link && link.querySelector("h2, h3");
+    t.ok(decorative || (img.getAttribute("alt") || "").length > 5, ctx + " image has alt, or is decorative inside a headed link");
   });
 }
 auditDoc(homeDom().window.document, "[home]");

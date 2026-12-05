@@ -22,6 +22,8 @@
 </head>
 <body data-page="catalog">
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <div class="ribbon" aria-hidden="true"></div>
 
   <header class="header" id="header">
@@ -39,7 +41,7 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="mobile-menu__ribbon" aria-hidden="true"></div>
     <nav class="mobile-menu__nav" aria-label="Mobile">
       <a href="products.html#/products">Products</a>
@@ -54,7 +56,7 @@
     </div>
   </div>
 
-  <main id="catalogViews">
+  <main id="main" data-catalog tabindex="-1">
 
     <!-- ============ /products : landing ============ -->
     <div id="viewLanding">
@@ -213,7 +215,7 @@
           <div class="footer__seal" aria-hidden="true"></div>
         </div>
         <div class="footer__col">
-          <h3>The Collection</h3>
+          <h2>The Collection</h2>
           <ul>
             <li><a href="products.html#/products">Products</a></li>
             <li><a href="products.html#/collections">Collections</a></li>
@@ -223,7 +225,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h3>Design Studio</h3>
+          <h2>Design Studio</h2>
           <ul>
             <li><a href="products.html#/bespoke">Bespoke Design Studio</a></li>
             <li><a href="products.html#/process">Process</a></li>
@@ -232,7 +234,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h3>Programs</h3>
+          <h2>Programs</h2>
           <ul>
             <li><a href="products.html#/for/golf-resorts">Golf Resorts</a></li>
             <li><a href="products.html#/for/beach-clubs">Beach Clubs</a></li>
@@ -243,7 +245,7 @@
           </ul>
         </div>
         <div class="footer__col">
-          <h3>Contact</h3>
+          <h2>Contact</h2>
           <p class="footer__contact">
             <a href="mailto:info@hotelluxurysupply.com">info@hotelluxurysupply.com</a><br />
             <a href="tel:+13022039882">+1 (302) 203-9882</a><br />
