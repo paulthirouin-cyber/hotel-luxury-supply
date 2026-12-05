@@ -1,6 +1,6 @@
 ---
 title: Custom Hotel Pet Amenities: Building a Hotel Pet Program
-metaTitle: Custom Hotel Pet Amenities: Building a Pet Program | HL Supply
+metaTitle: Hotel Pet Amenities Buyer's Guide | Hotel Luxury Supply
 description: How a hotel builds a branded pet program: etched steel bowls, bandanas, leads, travel bowls, pouches, and rope toys; in-room versus retail; minimums from 100 units.
 category: pets
 keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supplies, custom dog bandana, branded pet amenities

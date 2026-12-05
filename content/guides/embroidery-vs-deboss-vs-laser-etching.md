@@ -1,6 +1,6 @@
 ---
 title: Embroidery vs Debossing vs Laser Etching: Which Logo Method for Hotel Products?
-metaTitle: Embroidery vs Deboss vs Laser Etching for Hotel Products | HL Supply
+metaTitle: Embroidery vs Deboss vs Laser | Hotel Luxury Supply
 description: The three logo methods on custom hospitality goods: how each works, durability, artwork needs, and which Hotel Luxury Supply products use which.
 type: comparison
 keywords: embroidery vs debossing, laser etching vs embroidery, logo methods for custom hotel products, debossed vs embossed logo

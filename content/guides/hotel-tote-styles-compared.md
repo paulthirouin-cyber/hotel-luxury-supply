@@ -1,6 +1,6 @@
 ---
 title: Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring
-metaTitle: Resort Tote Styles Compared: Which Custom Tote? | HL Supply
+metaTitle: Resort Tote Styles Compared | Hotel Luxury Supply
 description: Eight Hotel Luxury Supply tote silhouettes by shape, size, and program: solid, woven, striped, leather-strap, squared, accent, mini, and drawstring.
 type: comparison
 keywords: tote bag styles, resort tote comparison, custom tote shapes, hotel welcome bag styles

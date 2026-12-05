@@ -1,7 +1,7 @@
 ---
 title: Custom Hotel Supplies for Hotel Openings and Renovations
-metaTitle: Custom Hotel Supplies for Openings & Renovations | HL Supply
-description: How a new or renovated hotel commissions its first branded collection: suite leather set, slippers, bottles, totes, and boutique pieces briefed with the interiors.
+metaTitle: Custom Supplies for Hotel Openings | Hotel Luxury Supply
+description: How a new or renovated hotel commissions its first branded collection: suite leather, slippers, bottles, totes, and boutique pieces.
 type: usecase
 audience: openings and renovations
 keywords: hotel opening amenities, new hotel branded products, hotel pre-opening merchandise, hotel renovation guest amenities

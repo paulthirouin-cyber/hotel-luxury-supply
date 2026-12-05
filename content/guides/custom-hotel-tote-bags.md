@@ -1,7 +1,7 @@
 ---
 title: Custom Hotel Tote Bags: The Complete Buyer's Guide
 metaTitle: Custom Hotel Tote Bags: Buyer's Guide | Hotel Luxury Supply
-description: How to commission custom tote bags for a hotel, resort, or beach club: canvas, woven, and leather-trim styles, sizes, embroidery, 200-unit minimums, and timelines.
+description: How to commission custom tote bags for a hotel, resort, or beach club: canvas, woven, and leather-trim styles, embroidery, and 200-unit minimums.
 category: bags
 keywords: custom hotel tote bags, branded resort totes, custom beach bags for resorts, hotel boutique tote
 published: 2026-10-20

@@ -59,15 +59,17 @@ function auditPage(url) {
 
   t.ok(doc.documentElement.hasAttribute("data-static"), ctx + " html[data-static]");
   const title = doc.title;
-  t.ok(title && title.length <= 75 && (url === "/" || /Hotel Luxury Supply|HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
+  t.ok(title && title.length <= 60 && / \| Hotel Luxury Supply$/.test(title), ctx + " title ≤60 chars with | Hotel Luxury Supply (" + title.length + "): " + title);
   t.ok(!titles.has(title), ctx + " title unique (dup of " + titles.get(title) + ")");
   titles.set(title, url);
   const desc = doc.querySelector('meta[name="description"]');
-  t.ok(desc && desc.content.length >= 50 && desc.content.length <= 170, ctx + " description 50–170 chars");
+  t.ok(desc && desc.content.length >= 50 && desc.content.length <= 160, ctx + " description 50–160 chars (" + (desc ? desc.content.length : 0) + ")");
+  if (desc && desc.content.length < 110) t.warn(ctx + " description under 110 chars (" + desc.content.length + ")");
   t.ok(desc && !/\bacce ory\b|  /.test(desc.content), ctx + " description text intact");
   const canon = doc.querySelector('link[rel="canonical"]');
   t.ok(canon && canon.getAttribute("href") === "https://hotelluxurysupply.com" + (url === "/404.html" ? "/404.html" : url), ctx + " canonical matches URL");
-  t.ok(doc.querySelector('meta[property="og:title"]') && doc.querySelector('meta[property="og:image"]'), ctx + " open graph tags");
+  const ogAlt = doc.querySelector('meta[property="og:image:alt"]');
+  t.ok(doc.querySelector('meta[property="og:title"]') && doc.querySelector('meta[property="og:image"]') && doc.querySelector('meta[property="og:image:width"]') && doc.querySelector('meta[property="og:image:width"]').getAttribute("content") === "1672" && doc.querySelector('meta[property="og:image:height"]') && doc.querySelector('meta[property="og:image:height"]').getAttribute("content") === "941" && ogAlt && ogAlt.getAttribute("content") === "Luxury hotel suite with navy-piped linens, a brass lamp, and white hydrangeas.", ctx + " open graph image, 1672×941, and alt");
   const icons = [...doc.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute("href"));
   t.ok(icons.includes("/favicon.ico") && icons.includes("/assets/icons/favicon.svg") && icons.includes("/assets/icons/icon-16.png") && icons.includes("/assets/icons/icon-32.png") && icons.includes("/assets/icons/icon-48.png") && icons.includes("/assets/icons/icon-96.png") && icons.includes("/assets/icons/icon-192.png") && doc.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]') && doc.querySelector('link[rel="manifest"][href="/site.webmanifest"]'), ctx + " favicon set (ico, png 16/32/48/96/192, svg, apple touch, manifest)");
   t.ok(doc.querySelector('link[rel="icon"][href="/favicon.ico"]').getAttribute("sizes") === "16x16 32x32 48x48", ctx + " favicon.ico declares all embedded sizes");
@@ -689,7 +691,7 @@ for (const c of COLS) {
   const fixture = path.join(ROOT, "content", "work", "_test-sample.md");
   const outDir = path.join(ROOT, "dist-worktest");
   fs.writeFileSync(fixture, [
-    "---", "title: Test fixture: a pool-deck collection for a beach club", "metaTitle: Test Fixture Case Study | HL Supply",
+    "---", "title: Test fixture: a pool-deck collection for a beach club", "metaTitle: Test Fixture Case Study | Hotel Luxury Supply",
     "description: Build-test fixture for the case-study pipeline; never shipped (draft-prefixed file, written and deleted by the test suite).",
     "type: work", "propertyType: Beach club (fixture)", "programs: beach-clubs", "collections: poolside", "products: nautical-striped-tote, riviera-bucket-hat, marquis-bottle",
     "keywords: fixture", "published: 2026-10-21", "updated: 2026-10-21", "summary: Fixture summary for the card.", "---", "",
@@ -995,9 +997,12 @@ for (const p of PRODS) {
     const doc = staticDom(url).window.document;
     const h1s = [...doc.querySelectorAll("h1")];
     t.ok(h1s.length === 1, url + ": exactly one h1 (" + h1s.length + ")");
+    const desc = doc.querySelector('meta[name="description"]');
+    t.ok(doc.title.length <= 60 && / \| Hotel Luxury Supply$/.test(doc.title), url + ": title ≤60 with full brand (" + doc.title.length + ") " + doc.title);
+    t.ok(desc && desc.content.length <= 160, url + ": meta ≤160 (" + (desc ? desc.content.length : 0) + ")");
+    if (desc && desc.content.length < 110) t.warn(url + ": description under 110 chars (" + desc.content.length + ")");
     const spec = seoCopy.pages[url];
     if (!spec) continue;
-    const desc = doc.querySelector('meta[name="description"]');
     t.ok(doc.title.length <= seoCopy.limits.title, url + ": title ≤" + seoCopy.limits.title + " (" + doc.title.length + ") " + doc.title);
     t.ok(desc && desc.content.length <= seoCopy.limits.description, url + ": meta ≤" + seoCopy.limits.description + " (" + (desc ? desc.content.length : 0) + ")");
     if (spec.title) {

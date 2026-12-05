@@ -1,6 +1,6 @@
 ---
 title: Custom Hotel Water Bottles: The Complete Buyer's Guide
-metaTitle: Custom Hotel Water Bottles: Buyer's Guide | HL Supply
+metaTitle: Hotel Water Bottles Buyer's Guide | Hotel Luxury Supply
 description: How to commission custom insulated bottles for a hotel, spa, or resort: 350 ml vs 500 ml, vacuum insulation, laser-etched logos, 200-unit minimums, timelines.
 category: bottles
 keywords: custom hotel water bottles, branded insulated bottles for resorts, laser etched logo bottles, hotel suite water bottle

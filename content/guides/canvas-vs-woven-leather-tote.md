@@ -1,6 +1,6 @@
 ---
 title: Canvas vs Woven Leather Totes: Which Custom Tote for a Hotel Boutique?
-metaTitle: Canvas vs Woven Leather Hotel Totes Compared | HL Supply
+metaTitle: Canvas vs Woven Leather Totes | Hotel Luxury Supply
 description: Cotton canvas vs hand-woven vegan leather totes: hand, durability, positioning, and which Hotel Luxury Supply styles fit retail or amenity use.
 type: comparison
 keywords: canvas vs leather tote, woven leather tote hotel, cotton canvas resort tote, hotel boutique tote bag

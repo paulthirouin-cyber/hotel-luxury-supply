@@ -1,6 +1,6 @@
 ---
 title: Custom Beach Club Merchandise and Pool Deck Amenities
-metaTitle: Custom Beach Club Merchandise & Pool Amenities | HL Supply
+metaTitle: Custom Beach Club Merchandise | Hotel Luxury Supply
 description: Branded goods for beach clubs and pool decks: striped totes, bucket hats, sand-print flip-flops, sunglasses, bottles, and umbrellas in the club's colors.
 type: usecase
 audience: beach clubs and pool decks

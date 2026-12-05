@@ -238,7 +238,7 @@ function collectionLd(meta, col, prods) {
       primaryImageOfPage: col.image ? { "@type": "ImageObject", url: abs(col.image) } : undefined,
       mainEntity: {
         "@type": "ItemList",
-        name: col.title,
+        name: col.slug === "beach-club" && col.h1 ? col.h1 : col.title,
         numberOfItems: prods.length,
         itemListElement: prods.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: SITE + "/products/" + p.category + "/" + p.slug + "/" }))
       }

@@ -43,7 +43,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   PRODS.forEach((p) => {
     const page = seo.pages["/products/" + p.category + "/" + p.slug + "/"];
     if (!page || !page.title) return;
-    t.ok(page.title.length <= 60 && / \| (HL Supply|Hotel Luxury Supply)$/.test(page.title), p.slug + " SEO title is within 60 (" + page.title.length + ")");
+    t.ok(page.title.length <= 60 && / \| Hotel Luxury Supply$/.test(page.title), p.slug + " SEO title is within 60 (" + page.title.length + ")");
   });
 }
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };

@@ -1,7 +1,7 @@
 ---
 title: Custom Hotel Slippers: The Complete Buyer's Guide
-metaTitle: Custom Hotel Slippers with Logo: Buyer's Guide | HL Supply
-description: How to commission custom embroidered slippers for a hotel, spa, or wellness program: terry, waffle, ribbed, and natural fiber; 1,000-pair minimums; staged deliveries.
+metaTitle: Custom Hotel Slippers Buyer's Guide | Hotel Luxury Supply
+description: How to commission custom embroidered hotel slippers: terry, waffle, ribbed, and natural fiber, with 1,000-pair minimums and staged deliveries.
 category: slippers
 keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers with logo, natural fiber hotel slippers
 published: 2026-10-20

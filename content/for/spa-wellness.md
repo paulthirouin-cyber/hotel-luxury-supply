@@ -1,6 +1,6 @@
 ---
 title: Custom Spa and Wellness Amenities for Hotels and Resorts
-metaTitle: Custom Spa & Wellness Amenities for Hotels | HL Supply
+metaTitle: Custom Spa & Wellness Amenities | Hotel Luxury Supply
 description: Branded goods for spas and wellness programs: embroidered slippers, sleep masks, insulated bottles, yoga mats, and drawstring totes in the property's colors.
 type: usecase
 audience: spas and wellness programs

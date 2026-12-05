@@ -1,6 +1,6 @@
 ---
 title: Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs
-metaTitle: Incentive Trip Gifts & Room Drops for Luxury Hotels | HL Supply
+metaTitle: Incentive Trip Gifts & Room Drops | Hotel Luxury Supply
 description: Welcome gifts and room drops for incentive travel programs, DMCs, and event agencies: mini totes, caps, leather tags, sleep masks, and bottles from 100 units.
 type: usecase
 audience: incentive travel houses, DMCs, and event agencies

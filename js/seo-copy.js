@@ -4,7 +4,8 @@
 // apply it at render time, so a wording change here is the change that ships.
 //
 // Titles must be 60 characters or fewer. Meta descriptions must be 155 or fewer.
-// Titles use " | Hotel Luxury Supply" when the full title stays within 60 characters, and " | HL Supply" otherwise. The homepage already uses the full name.
+// Every title ends with " | Hotel Luxury Supply". Shorten the wording in front of
+// that suffix so the full title stays within 60 characters.
 // Leave title or description off a page to keep the wording already in the
 // catalog data. h1 is the visible heading; it does not rename the product
 // or the category card.
@@ -29,19 +30,19 @@
       inCopy: "A day at the beach is often briefed as {category:flip-flops|custom hotel flip-flops} together with the {collection:beach-club|beach club collection}, while {category:accessories|hotel guest accessories} cover the umbrella and the sunglasses, and the {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} sets out how the bag itself is chosen."
     },
     "/products/": {
-      title: "Custom Hotel Supplies: Totes, Slippers & More | HL Supply",
+      title: "Custom Hotel Supplies: Totes & More | Hotel Luxury Supply",
       description: "Custom hotel supplies: totes and beach bags, hats, bottles, flip-flops, slippers, leather goods and accessories. MOQs and tiers shown.",
       h1: "Custom Hotel Supplies Catalog for Hotels and Resorts",
       inCopy: "It runs from {category:flip-flops|custom hotel flip-flops} and {category:accessories|hotel guest accessories} to the {collection:beach-club|beach club collection}, and the {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} is there when a tote program is the brief."
     },
     "/products/bags/": {
-      title: "Custom Hotel Tote Bags & Resort Beach Bags | HL Supply",
+      title: "Custom Hotel Tote Bags & Beach Bags | Hotel Luxury Supply",
       description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. Starts at 200 units.",
       h1: "Custom Hotel Tote Bags and Resort Beach Bags",
       inCopy: "Beach clubs usually order these beside {category:flip-flops|custom hotel flip-flops} from the {collection:beach-club|beach club collection}, with {category:accessories|hotel guest accessories} in the same colors. The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} covers materials, minimums, and where the embroidery sits."
     },
     "/products/slippers/": {
-      title: "Custom Hotel Slippers with Embroidered Logo | HL Supply",
+      title: "Custom Hotel Slippers with Logo | Hotel Luxury Supply",
       description: "Custom hotel and spa slippers with an embroidered logo: terry, waffle, ribbed knit and natural-fiber styles in your colors. From 1,000 pairs, quote-based.",
       h1: "Custom Hotel Slippers with Embroidered Logo"
     },
@@ -54,12 +55,12 @@
       h1: "Custom Hotel and Resort Hats with Embroidered Logo"
     },
     "/products/bottles/": {
-      title: "Custom Insulated Hotel Water Bottles with Logo | HL Supply",
+      title: "Custom Hotel Water Bottles with Logo | Hotel Luxury Supply",
       description: "Custom insulated hotel water bottles, triple-wall vacuum stainless steel, 350 or 500 ml, laser-etched with your logo in your colors. MOQ 200 units.",
       h1: "Custom Insulated Hotel Water Bottles with Logo"
     },
     "/products/leather-goods/": {
-      title: "Custom Leather Valet Trays for Hotel Suites | HL Supply",
+      title: "Custom Hotel Leather Goods | Hotel Luxury Supply",
       description: "Debossed vegan leather valet trays, luggage tags, tissue box covers and bathroom boxes for luxury hotel suites, in your colors. MOQ 100 units, quote-based.",
       h1: "Custom Leather Valet Trays and Suite Goods for Hotels"
     },
@@ -67,138 +68,152 @@
       h1: "Custom Hotel Guest Accessories with Logo"
     },
     "/bespoke/": {
-      title: "Bespoke Hotel Products & Custom Hotel Supplies | HL Supply",
+      title: "Bespoke Hotel Products & Supplies | Hotel Luxury Supply",
       description: "Bespoke hotel products developed from your brief: custom dimensions, materials, colors, trims, packaging and logo treatments. Start a bespoke project.",
       h1: "Bespoke Hotel Products and Custom Hotel Supplies"
     },
     "/collections/beach-club/": {
-      title: "Beach Club Collection: Custom Resort Beach Bags | HL Supply",
-      description: "Custom beach club goods for resorts and private clubs: beach bags and totes, sand-print flip-flops, trucker hats and mini totes in the club's colors.",
-      h1: "Beach Club Collection: Custom Beach Bags and Amenities"
+      title: "Beach Club Amenities for Resorts | Hotel Luxury Supply",
+      description: "Coordinated beach club amenities for resorts and private clubs: sand-print flip-flops, trucker hats, totes and mini totes in your club\u2019s colors.",
+      h1: "Beach Club Amenities and Merchandise in Your Club\u2019s Colors",
+      bagsCaption: "The drawstring tote and the mini tote are resort beach bags."
     },
     "/collections/spa-suite/": {
       h1: "Spa Suite Collection: Custom Hotel Spa Amenities and Retail"
     },
 
     "/products/bags/atelier-woven-tote/": {
-      title: "Atelier Hand-Woven Vegan Leather Tote for Hotels | HL Supply",
+      title: "Atelier Hand-Woven Leather Tote | Hotel Luxury Supply",
       description: "The Atelier: a 20-inch hand-woven vegan leather tote, custom-colored with an embroidered hotel logo, for boutique retail and VIP gifts. MOQ 200.",
       h1: "The Atelier Hand-Woven Vegan Leather Tote",
       inCopy: "The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} places this woven piece beside the canvas styles. The {collection:beach-club|beach club collection} is the canvas side of that brief, with {category:flip-flops|custom hotel flip-flops} for the sand and {category:accessories|hotel guest accessories} for the deck."
     },
     "/products/bags/signature-tote/": {
-      title: "Canvas Hotel Tote Bag, Custom Embroidered | HL Supply"
+      title: "Custom Embroidered Canvas Tote | Hotel Luxury Supply"
     },
     "/products/bags/nautical-striped-tote/": {
-      title: "Striped Resort Beach Tote, Custom Logo | Hotel Luxury Supply"
+      title: "Striped Resort Beach Tote, Custom Logo | Hotel Luxury Supply",
+      description: "The Nautical takes the stripe from the umbrellas and the cabana curtains and puts it on sturdy cotton canvas. Embroidered, from 200 units."
     },
     "/products/bags/sovereign-leather-strap-tote/": {
-      title: "Canvas Tote with Leather Straps, Custom Logo | HL Supply"
+      title: "Canvas Tote with Leather Straps | Hotel Luxury Supply",
+      description: "The Sovereign pairs a 100% cotton canvas body with genuine leather straps that darken and soften with use. Embroidered, from 200 units."
     },
     "/products/bags/pavilion-squared-tote/": {
-      title: "Structured Square Canvas Tote for Resorts | HL Supply"
+      title: "Structured Square Canvas Tote | Hotel Luxury Supply"
     },
     "/products/bags/envoy-accent-tote/": {
-      title: "Two-Tone Accent Canvas Tote, Custom Hotel Logo | HL Supply"
+      title: "Two-Tone Accent Canvas Tote | Hotel Luxury Supply",
+      description: "The Envoy is a clean cotton canvas tote drawn in two colors: the body in one, the straps and trim in another. Embroidered, from 200 units."
     },
     "/products/bags/petite-mini-tote/": {
-      title: "Mini Canvas Tote, Custom Hotel Logo | Hotel Luxury Supply"
+      title: "Mini Canvas Tote, Custom Hotel Logo | Hotel Luxury Supply",
+      description: "The Petite is the small canvas tote for the things a guest actually carries: a phone, sunglasses, a room key. From 200 units."
     },
     "/products/bags/nomad-drawstring-tote/": {
-      title: "Canvas Drawstring Bag, Custom Hotel Logo | HL Supply"
+      title: "Custom Canvas Drawstring Bag | Hotel Luxury Supply"
     },
     "/products/slippers/cloud-fleece-slipper/": {
-      title: "Terry Fleece Hotel Slippers, Custom Embroidered | HL Supply"
+      title: "Terry Fleece Hotel Slippers | Hotel Luxury Supply"
     },
     "/products/slippers/lattice-waffle-slipper/": {
-      title: "Waffle-Weave Hotel Slippers, Custom Logo | HL Supply"
+      title: "Waffle-Weave Hotel Slippers | Hotel Luxury Supply"
     },
     "/products/slippers/linear-ribbed-slipper/": {
-      title: "Ribbed Knit Hotel Slippers, Custom Logo | HL Supply"
+      title: "Ribbed Knit Hotel Slippers | Hotel Luxury Supply",
+      description: "The Linear is a ribbed knit slipper with a cushioned footbed and a more tailored line than terry. Embroidered, from 1,000 pairs."
     },
     "/products/slippers/verdant-eco-friendly-slipper/": {
-      title: "Natural-Fiber Hotel Slippers, Custom Logo | HL Supply"
+      title: "Natural-Fiber Hotel Slippers | Hotel Luxury Supply",
+      description: "The Verdant is a closed-toe slipper with a woven herringbone natural-fiber sole and a linen-toned upper. Embroidered, from 1,000 pairs."
     },
     "/products/flip-flops/impression-sand-print-flip-flop/": {
-      title: "Sand-Print Logo Flip-Flops for Resorts | Hotel Luxury Supply"
+      title: "Sand-Print Logo Flip-Flops for Resorts | Hotel Luxury Supply",
+      description: "The Impression carries your mark in reverse on a custom-molded outsole, so every step leaves it in the sand. High-rebound foam, from 500 units."
     },
     "/products/leather-goods/concierge-valet-tray/": {
-      title: "Vegan Leather Valet Tray, Custom Debossed | HL Supply"
+      title: "Debossed Vegan Leather Valet Tray | Hotel Luxury Supply"
     },
     "/products/leather-goods/estate-leather-tray/": {
-      title: "Vegan Leather Serving Tray for Hotel Suites | HL Supply"
+      title: "Vegan Leather Serving Tray | Hotel Luxury Supply"
     },
     "/products/bottles/marquis-bottle/": {
-      title: "Insulated Hotel Water Bottle, Laser-Etched Logo | HL Supply"
+      title: "Laser-Etched Hotel Water Bottle | Hotel Luxury Supply"
     },
     "/products/hats/riviera-bucket-hat/": {
-      title: "Bucket Hat for Resorts, Custom Embroidered | HL Supply"
+      title: "Embroidered Resort Bucket Hat | Hotel Luxury Supply"
     },
     "/products/hats/fairway-golf-cap/": {
-      title: "Golf Cap for Resorts & Clubs, Custom Logo | HL Supply"
+      title: "Custom Golf Cap for Resorts | Hotel Luxury Supply"
     },
     "/products/hats/regent-classic-cap/": {
-      title: "Structured Cotton Twill Cap, Custom Embroidered | HL Supply"
+      title: "Structured Cotton Twill Cap | Hotel Luxury Supply",
+      description: "The Regent is a structured six-panel cap in cotton twill with a brass buckle closure. Any color, with an embroidered mark. From 100 units."
     },
     "/products/hats/heritage-dad-hat/": {
-      title: "Washed Cotton Dad Hat for Resorts, Custom Logo | HL Supply"
+      title: "Custom Washed Cotton Dad Hat | Hotel Luxury Supply",
+      description: "The Heritage is an unstructured cap in washed cotton twill with a curved brim and an antique metal clasp. Embroidered, from 100 units."
     },
     "/products/hats/aero-sports-cap/": {
-      title: "Performance Sports Cap for Hotels, Custom Logo | HL Supply"
+      title: "Custom Performance Sports Cap | Hotel Luxury Supply",
+      description: "The Aero is a lightweight cap in moisture-wicking performance fabric with a flexible fit. For the court, the run, and the morning class. From 100 units."
     },
     "/products/hats/summit-trucker-hat/": {
-      title: "Mesh-Back Trucker Hat for Resorts, Custom Logo | HL Supply"
+      title: "Custom Mesh-Back Trucker Hat | Hotel Luxury Supply",
+      description: "The Summit pairs a structured cotton front crown with breathable mesh backing and an adjustable snap. Embroidered, in any color pairing. From 100 units."
     },
     "/products/bottles/aura-bottle/": {
-      title: "Insulated Stainless Steel Bottle with Flush Lid | HL Supply"
+      title: "Stainless Bottle with Flush Lid | Hotel Luxury Supply"
     },
     "/products/bottles/vanguard-bottle/": {
-      title: "Rugged Insulated Hotel Bottle with Swing Handle | HL Supply"
+      title: "Hotel Bottle with Swing Handle | Hotel Luxury Supply"
     },
     "/products/bottles/lumiere-bottle/": {
-      title: "Slim Insulated Travel Bottle with Wrist Strap | HL Supply"
+      title: "Travel Bottle with Wrist Strap | Hotel Luxury Supply"
     },
     "/products/flip-flops/essential-flip-flop/": {
-      title: "High-Density Foam Hotel Flip-Flops, Footbed Logo | HL Supply"
+      title: "Hotel Flip-Flops with Footbed Logo | Hotel Luxury Supply"
     },
     "/products/flip-flops/signature-flip-flop/": {
-      title: "Soft-Strap Flip-Flops, Dual Logo Placement | HL Supply"
+      title: "Soft-Strap Flip-Flops, Dual Logo | Hotel Luxury Supply"
     },
     "/products/flip-flops/canvas-flip-flop/": {
-      title: "Printed Canvas Footbed Flip-Flops for Resorts | HL Supply"
+      title: "Printed Canvas Footbed Flip-Flops | Hotel Luxury Supply"
     },
     "/products/leather-goods/wayfarer-luggage-tag/": {
-      title: "Vegan Leather Luggage Tag, Custom Debossed | HL Supply"
+      title: "Debossed Vegan Leather Luggage Tag | Hotel Luxury Supply"
     },
     "/products/leather-goods/link-cable-snap/": {
-      title: "Vegan Leather Cable Organizer, Custom Debossed | HL Supply"
+      title: "Debossed Leather Cable Organizer | Hotel Luxury Supply"
     },
     "/products/leather-goods/hideaway-tissue-box-cover/": {
-      title: "Vegan Leather Tissue Box Cover, Custom Debossed | HL Supply"
+      title: "Debossed Leather Tissue Box Cover | Hotel Luxury Supply"
     },
     "/products/leather-goods/vanity-bathroom-box/": {
-      title: "Vegan Leather Bathroom Storage Box for Suites | HL Supply"
+      title: "Leather Bathroom Storage Box | Hotel Luxury Supply"
     },
     "/products/accessories/pilot-aviator-sunglasses/": {
-      title: "Polarized Aviator Sunglasses, Laser-Etched Logo | HL Supply"
+      title: "Polarized Aviator Sunglasses | Hotel Luxury Supply"
     },
     "/products/accessories/icon-classic-sunglasses/": {
-      title: "Classic Acetate Sunglasses, Laser-Etched Logo | HL Supply"
+      title: "Classic Acetate Sunglasses | Hotel Luxury Supply",
+      description: "The Icon is the classic acetate frame with integrated nose pads, the shape that suits almost everyone. Laser-etched, from 250 units."
     },
     "/products/accessories/avant-modern-sunglasses/": {
-      title: "Matte Acetate Sunglasses, Laser-Etched Logo | HL Supply"
+      title: "Matte Acetate Sunglasses | Hotel Luxury Supply",
+      description: "The Avant is a matte acetate frame with scratch-resistant lenses and a sharper, more contemporary profile. Laser-etched, from 250 units."
     },
     "/products/accessories/canopy-premium-umbrella/": {
-      title: "Windproof Hotel Umbrella with Wood Grip | HL Supply"
+      title: "Hotel Umbrella with Wood Grip | Hotel Luxury Supply"
     },
     "/products/accessories/clarity-lens-cloth/": {
-      title: "Microfiber Lens Cloth with Travel Pouch | HL Supply"
+      title: "Microfiber Lens Cloth & Pouch | Hotel Luxury Supply"
     },
     "/products/accessories/solace-sleeping-mask/": {
-      title: "Light-Blocking Sleep Mask, Custom Embroidered | HL Supply"
+      title: "Embroidered Light-Blocking Sleep Mask | Hotel Luxury Supply"
     },
     "/products/accessories/zenith-yoga-mat/": {
-      title: "Extra-Thick Non-Slip Yoga Mat, Laser-Etched Logo | HL Supply"
+      title: "Extra-Thick Non-Slip Yoga Mat | Hotel Luxury Supply"
     }
   };
 
@@ -253,6 +268,7 @@
       if (page.title) c.metaTitle = page.title;
       if (page.description) c.metaDescription = page.description;
       if (page.h1) c.h1 = page.h1;
+      if (page.bagsCaption) c.bagsCaption = page.bagsCaption;
     });
   }
 

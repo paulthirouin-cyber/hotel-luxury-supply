@@ -12,7 +12,7 @@ Front matter (all on one line each):
 ```
 ---
 title: A pool-deck collection for a Riviera beach club
-metaTitle: Beach Club Pool Deck Collection Case Study | HL Supply
+metaTitle: Beach Club Pool Deck Case Study | Hotel Luxury Supply
 description: 120–160 characters for search results.
 type: work
 propertyType: Beach club, French Riviera

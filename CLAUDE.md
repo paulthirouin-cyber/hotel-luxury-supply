@@ -33,10 +33,10 @@ builds `dist/` from `main` (production) and `dev` (preview). `npm test` =
 build + preview + eight suites (site, flows, dist, catalog-pdf, formspree,
 lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
 
-- URLs: `/`, `/products/`, `/products/:cat/` ×8, `/products/:cat/:slug/` ×45,
+- URLs: `/`, `/products/`, `/products/:cat/` ×7, `/products/:cat/:slug/` ×39,
   `/collections/` + 5 collections, `/bespoke/`, `/quote/` (noindex),
   `/about/`, `/process/`, `/contact/`, `/catalog/` (the catalog PDF download), legal pages `/privacy/`, `/terms/`, `/cookie-policy/`, `/disclaimers/`, `/accessibility/`, `/refund-return-policy/` (noindex, ported from customhotelslippers.com, same company),
-  `/guides/` + 13 guides (8 buying guides, 5 comparisons),
+  `/guides/` + 12 guides (7 buying guides, 5 comparisons; the pets guide is not built),
   `/for/` + 6 program pages (golf-resorts, beach-clubs, spa-wellness,
   hotel-openings, corporate-retreats, incentive-travel), `/glossary/`,
   `/404.html`, legacy `.html` shims, `sitemap.xml`, `robots.txt`, `llms.txt`,
@@ -124,9 +124,10 @@ lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
   use thousands separators. The MOQ row stays as it is and is not repeated in
   the price lines. A product with no tiers, or a null first price, shows
   "Request a quote". Every live product has a ladder, including the three
-  sunglasses and the Wayfarer tag, Estate tray, and Link cable snap. Schema
-  has no `offers`; the number on the page is a preliminary tier, confirmed
-  on the quote.
+  sunglasses and the Wayfarer tag, Estate tray, and Link cable snap. Product
+  JSON-LD includes an AggregateOffer from those published tiers. `price`,
+  `availability`, and `url` on that offer are being added in PR #35. The
+  number on the page is a preliminary tier, confirmed on the quote.
 
 ## Brand system (non-negotiable)
 

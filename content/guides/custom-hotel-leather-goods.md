@@ -1,7 +1,7 @@
 ---
 title: Custom Leather Goods for Hotels & Suites: The Complete Buyer's Guide
-metaTitle: Custom Hotel Leather Goods: Buyer's Guide | HL Supply
-description: How to commission debossed leather goods for a hotel suite: valet trays, luggage tags, tissue covers, cable snaps, bathroom boxes; vegan leather, 100-unit minimums.
+metaTitle: Hotel Leather Goods Buyer's Guide | Hotel Luxury Supply
+description: How to commission debossed leather goods for a hotel suite: valet trays, luggage tags, tissue covers, cable snaps, and bathroom boxes.
 category: leather-goods
 keywords: custom hotel leather goods, debossed leather valet tray, hotel luggage tags with logo, leather suite accessories
 published: 2026-10-20
