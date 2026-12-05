@@ -34,6 +34,16 @@
     return PRODS.filter(function (p) { return p.slug === slug; })[0] || null;
   }
 
+  // Visible line under the product-name H1. Copy lives in data/product-subheadings.json
+  // (window.HL_PRODUCT_SUBHEADINGS), set by the build and the test harness, so this
+  // file does not edit product records. Not a heading: the name stays the only H1.
+  function productSubheading(slug) {
+    var data = window.HL_PRODUCT_SUBHEADINGS;
+    var entry = data && data.products && data.products[slug];
+    var line = entry && entry.subheading;
+    return line ? String(line) : "";
+  }
+
   function prodsInCat(slug) {
     return PRODS.filter(function (p) { return p.category === slug; });
   }
@@ -152,8 +162,8 @@
           ' data-tier-qty="' + t.qty + '" data-tier-for="' + product.slug + '"' +
           ' aria-pressed="' + (active ? "true" : "false") + '"' +
           ' title="Set quantity to ' + P.formatQty(t.qty) + " " + product.unitLabel + '">' +
-          '  <span class="pt-tier__qty">' + P.formatQty(t.qty) + "</span>" +
-          '  <span class="pt-tier__price">' + tierPriceText(t.price) + "</span>" +
+          '  <span class="pt-tier__qty">' + P.ladderQtyLabel(product, t) + "</span>" +
+          '  <span class="pt-tier__price">' + tierPriceText(product, t.price) + "</span>" +
           (active ? '<span class="pt-tier__mark">Active tier</span>' : "") +
           "</button>"
         );
@@ -161,10 +171,13 @@
       .join("");
     var n = product.tiers.length;
     var cols = n <= 5 ? n : (n % 3 === 0 ? 3 : 4);
+    var note = P.aboveMaxNote(product);
     return (
       '<div class="pt" data-tiers="' + product.slug + '">' +
       '  <span class="pt__label">Quantity Pricing</span>' +
-      '  <div class="pt__rows pt__rows--' + cols + '">' + rows + "</div>" +
+      '  <div class="pt__rows pt__rows--' + cols + '" role="group" aria-label="Quantity pricing tiers">' + rows + "</div>" +
+      '  <p class="pt__logo">' + esc(P.logoIncludedSentence(product)) + "</p>" +
+      (note ? '<p class="pt__above">' + esc(note) + "</p>" : "") +
       "</div>"
     );
   }
@@ -205,7 +218,9 @@
       '<span class="pcard__from">From ' + P.formatUnit(first.price) + " at " + P.formatQty(first.qty) + " " + unit + "</span>";
     var last = tiers[tiers.length - 1];
     if (tiers.length > 1 && last && typeof last.price === "number") {
-      html += '<span class="pcard__low">As low as ' + P.formatUnit(last.price) + " at " + P.formatQty(last.qty) + "+</span>";
+      html += '<span class="pcard__low">As low as ' + P.formatUnit(last.price) + " at " + P.ladderQtyLabel(product, last) + "</span>";
+      var note = P.aboveMaxNote(product);
+      if (note) html += '<span class="pcard__above">' + esc(note) + "</span>";
     }
     return html + "</p>";
   }
@@ -235,6 +250,62 @@
     );
   }
 
+  // Bag buying guides (content/guides). Titles are the guides' own titles, used as anchor text.
+  // The block on /products/bags/ lists all three. Each bag product page links the one
+  // that matches the decision that piece poses. The map lives here, not on the product
+  // records, so the product array order and the JSON-LD builders stay untouched.
+  var BAG_GUIDES = {
+    "custom-hotel-tote-bags": "Custom Hotel Tote Bags: The Complete Buyer's Guide",
+    "hotel-tote-styles-compared": "Resort Tote Styles Compared: Solid, Striped, Structured, Mini, and Drawstring",
+    "canvas-vs-woven-leather-tote": "Canvas vs Woven Vegan Leather Totes"
+  };
+  var BAG_GUIDE_ORDER = ["custom-hotel-tote-bags", "hotel-tote-styles-compared", "canvas-vs-woven-leather-tote"];
+  // Signature is the plain solid canvas tote, so it points at the buyer's guide.
+  // Atelier is the hand-woven vegan leather piece (material field); the sentence does not rename it or restate that material. It points at the canvas comparison.
+  // Sovereign is canvas with genuine leather straps, the third material in that same comparison.
+  // Nautical, Pavilion, Envoy, Petite, and Nomad differ by silhouette, so they point at the styles comparison.
+  var BAG_PRODUCT_GUIDE = {
+    "signature-tote": { slug: "custom-hotel-tote-bags", before: "Materials, minimums, and timelines for this solid canvas tote are in " },
+    "atelier-woven-tote": { slug: "canvas-vs-woven-leather-tote", before: "How this tote compares with the canvas styles is in " },
+    "sovereign-leather-strap-tote": { slug: "canvas-vs-woven-leather-tote", before: "How canvas with genuine leather straps compares with the other tote materials is in " },
+    "nautical-striped-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "pavilion-squared-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "envoy-accent-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "petite-mini-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " },
+    "nomad-drawstring-tote": { slug: "hotel-tote-styles-compared", before: "Where this shape sits among the eight tote silhouettes is in " }
+  };
+
+  function bagGuidesHTML() {
+    return (
+      '<section class="guide-link bag-guides" id="bagGuides" aria-labelledby="bagGuidesTitle">' +
+      '<h2 id="bagGuidesTitle">Bag buying guides</h2>' +
+      "<ul>" +
+      BAG_GUIDE_ORDER.map(function (slug) {
+        return '<li><a href="' + U("#/guides/" + slug) + '">' + esc(BAG_GUIDES[slug]) + "</a></li>";
+      }).join("") +
+      "</ul></section>"
+    );
+  }
+
+  function clearBagGuides() {
+    var old = document.getElementById("bagGuides");
+    if (old) old.remove();
+  }
+
+  function productGuideHTML(product, cat) {
+    var mapped = BAG_PRODUCT_GUIDE[product.slug];
+    if (product.category === "bags" && mapped && BAG_GUIDES[mapped.slug]) {
+      var title = BAG_GUIDES[mapped.slug];
+      // A title that already ends in punctuation does not get a second stop.
+      var stop = /[.?!]$/.test(title) ? "" : ".";
+      return '    <p class="pd__guide">' + esc(mapped.before) + '<a href="' + U("#/guides/" + mapped.slug) + '">' + esc(title) + "</a>" + stop + "</p>";
+    }
+    if (cat && cat.guide) {
+      return '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>";
+    }
+    return "";
+  }
+
   // Guide + glossary pointer (internal-link mesh: category → guide → glossary)
   function guideLinkHTML(cat) {
     if (!cat || !cat.guide) return "";
@@ -251,6 +322,13 @@
   }
 
   // FAQ block (real buyer questions; the build emits matching FAQPage schema)
+  function expandTierGap(text) {
+    return String(text || "").replace(/\{\{tier-gap:([a-z0-9-]+)\}\}/g, function (_, slug) {
+      var product = prodBySlug(slug);
+      return product && P.tierGapSentence ? P.tierGapSentence(product) : "";
+    });
+  }
+
   function faqHTML(faqs, heading) {
     if (!faqs || !faqs.length) return "";
     return (
@@ -258,7 +336,7 @@
       '  <div class="section-head"><span class="eyebrow">Questions</span><h2 id="faqTitle">' + esc(heading || "Frequently asked questions") + "</h2></div>" +
       '  <div class="faq__list">' +
       faqs.map(function (f) {
-        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + esc(f.a) + "</p></details>";
+        return '<details class="faq__item"><summary class="faq__q">' + esc(f.q) + '</summary><p class="faq__a">' + esc(expandTierGap(f.a)) + "</p></details>";
       }).join("") +
       "  </div>" +
       "</section>"
@@ -268,7 +346,7 @@
   function categoryCardHTML(cat) {
     return (
       '<a class="ccard" href="' + U("#/products/" + cat.slug) + '">' +
-      phHTML(cat.tint, cat.imageLabel, "ccard__media", cat.landingImage === "wide" ? cat.image : (cat.imageSquare || cat.image), true) + // 4:2.9 box: square crop by default (keeps the cap centred); a category can opt into the landscape hero when its subject fills the square top to bottom
+      phHTML(cat.tint, "", "ccard__media", cat.landingImage === "wide" ? cat.image : (cat.imageSquare || cat.image), true) + // decorative: the card heading is the link name. 4:2.9 box: square crop by default (keeps the cap centred); a category can opt into the landscape hero when its subject fills the square top to bottom
       '  <div class="ccard__body">' +
       "    <h3>" + esc(cat.name) + "</h3>" +
       "    <p>" + esc(cat.line) + "</p>" +
@@ -316,9 +394,8 @@
     if (input) syncQtyStep(input, product);
   }
 
-  function tierPriceText(price) {
-    if (typeof price !== "number") return "Request a quote";
-    return P.formatUnit(price) + " / unit";
+  function tierPriceText(product, price) {
+    return P.formatPer(product, price);
   }
 
   function isProductQty(t) {
@@ -488,7 +565,7 @@
       if (routeStr.indexOf("#/products") !== 0 && routeStr.indexOf("#/quote") !== 0 &&
           routeStr.indexOf("#/bespoke") !== 0 && first !== "guides" && first !== "glossary" && first !== "for" && first !== "for" &&
           !(window.HL_PAGES && window.HL_PAGES[first])) return;
-      if (!document.getElementById("catalogViews")) return;
+      if (!document.querySelector("[data-catalog]")) return;
       e.preventDefault();
       navigate(routeStr);
     });
@@ -537,12 +614,15 @@
   }
 
   function renderCategory(slug) {
+    clearBagGuides();
     var cat = catBySlug(slug);
     if (!cat) {
       var heroM = document.getElementById("categoryHero");
       var gridM = document.getElementById("categoryGrid");
       var introM = document.getElementById("categoryIntro");
       if (introM) introM.textContent = "";
+      var useM = document.getElementById("categoryUseCases");
+      if (useM) useM.innerHTML = "";
       var headM = document.getElementById("categoryHeading");
       if (headM) headM.textContent = "";
       if (gridM) gridM.innerHTML = "";
@@ -582,6 +662,11 @@
         intro.insertAdjacentHTML("beforeend", " For slipper-only programs, see our dedicated studio, <a href=\"https://customhotelslippers.com/\">Custom Hotel Slippers</a>.");
       }
     }
+    var useCases = document.getElementById("categoryUseCases");
+    if (useCases) {
+      var copyApi = window.HLCatalogCopy;
+      useCases.innerHTML = (cat.useCases && copyApi && copyApi.storyHTML) ? copyApi.storyHTML(cat.useCases) : "";
+    }
     var heading = document.getElementById("categoryHeading");
     if (heading) heading.textContent = cat.collectionTitle || ("Custom " + cat.name.toLowerCase() + " for hotels, resorts, and clubs");
     var answer = document.getElementById("categoryAnswer");
@@ -613,6 +698,11 @@
             "</div>"
           : "");
     }
+    // After the product grid, so a use-cases block elsewhere in this section does not share the spot.
+    if (cat.slug === "bags") {
+      var gridEl = document.getElementById("categoryGrid");
+      if (gridEl) gridEl.insertAdjacentHTML("afterend", bagGuidesHTML());
+    }
 
     // mark active nav crumb
     var crumb = document.getElementById("categoryCrumb");
@@ -633,7 +723,7 @@
       .map(function (p) {
         return (
           '<a class="rel-card" href="' + U("#/products/" + p.category + "/" + p.slug) + '">' +
-          phHTML(p.tint, p.imageLabel, "rel-card__media", p.image, false, p.flat) +
+          phHTML(p.tint, "", "rel-card__media", p.image, false, p.flat) +
           '  <div class="rel-card__body"><h3>' + esc(p.name) + '</h3><span class="tlink">View Details</span></div>' +
           "</a>"
         );
@@ -674,6 +764,7 @@
     var cat = catBySlug(product.category);
     var moq = product.moq;
     var res = P.resolve(product, moq);
+    var subheading = productSubheading(product.slug);
 
     if (!STATIC) document.title = product.metaTitle || (product.name + " \u2014 Hotel Luxury Supply");
 
@@ -701,13 +792,14 @@
       '  <div class="pd__info">' +
       '    <span class="pcard__cat">' + esc(cat ? cat.name : "") + " \u2014 " + esc(product.type || "") + "</span>" +
       "    <h1>" + esc(product.h1 || product.name) + "</h1>" +
+      (subheading ? '    <p class="pd__subhead">' + esc(subheading) + "</p>" : "") +
       '    <p class="pd__desc">' + esc(product.description) + (seoInCopy("/products/" + product.category + "/" + product.slug + "/") ? " " + seoInCopy("/products/" + product.category + "/" + product.slug + "/") : "") + "</p>" +
       '    <dl class="pcard__meta pd__meta">' +
       "      <div><dt>MOQ</dt><dd>" + P.formatQty(moq) + " " + esc(product.unitLabel) + "</dd></div>" +
       "      <div><dt>Customization</dt><dd>" + esc(product.customization.join(", ")) + "</dd></div>" +
       "    </dl>" +
       tiersHTML(product, res.tierIndex) +
-      '    <p class="pd__pricenote">Final pricing is confirmed after artwork, customization, and production review.</p>' +
+      '    <p class="pd__pricenote">Final pricing is confirmed at quote review.</p>' +
       '    <div class="pcard__qtyrow">' +
       '      <label for="qty-' + product.slug + '">Quantity (' + esc(product.unitLabel) + ")</label>" +
       '      <span class="qty-stepper">' +
@@ -733,9 +825,7 @@
       '      <button type="button" class="btn" data-mockup="' + product.slug + '">Request Mockup</button>' +
       "    </div>" +
       '    <p class="pd__logonote">Logo upload happens at quote submission.</p>' +
-      (cat && cat.guide
-        ? '    <p class="pd__guide">Planning a program? Read <a href="' + U("#/guides/" + cat.guide) + '">' + esc(cat.guideTitle || "the buying guide") + "</a>.</p>"
-        : "") +
+      productGuideHTML(product, cat) +
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"
         : "") +
@@ -762,7 +852,7 @@
     return (
       '<a class="gcard gcard--collection" href="' + U("#/collections/" + col.slug) + '">' +
       '<span class="eyebrow">Collection</span>' +
-      "<h3>" + esc(col.title) + "</h3>" +
+      "<h2>" + esc(col.title) + "</h2>" +
       "<p>" + esc(col.line) + "</p>" +
       '<span class="tlink">See the pieces</span></a>'
     );
@@ -799,6 +889,7 @@
       "<h1>" + esc(col.h1 || col.title) + "</h1>" +
       '<p class="page-intro__lede">' + esc(col.intro) + "</p></header>" +
       '<p class="category-answer">' + esc(col.directAnswer) + "</p>" +
+      (col.bagsCaption ? "<p>" + esc(col.bagsCaption).replace("resort beach bags", '<a href="' + U("#/products/bags") + '">resort beach bags</a>') + "</p>" : "") +
       '<p class="collection-framing"><span class="eyebrow">Who it is for</span>' + esc(col.framing) + "</p>" +
       '<section class="guide-products collection-products" aria-labelledby="colProductsTitle">' +
       '<div class="section-head"><span class="eyebrow">The pieces</span><h2 id="colProductsTitle">' + prods.length + " catalog pieces, one colorway</h2></div>" +
@@ -851,7 +942,7 @@
   }
 
   function route(forcedHash) {
-    if (!document.getElementById("catalogViews")) return;
+    if (!document.querySelector("[data-catalog]")) return;
 
     var hash = (typeof forcedHash === "string" ? forcedHash : (R ? R.current() : window.location.hash)) || "";
     if (hash && hash.indexOf("#/") !== 0) return; // plain #anchor — native scroll
@@ -906,6 +997,14 @@
       return;
     }
 
+    if (seg[0] === "catalog" && seg[1] === "accessible" && window.HL_PAGES && window.HL_PAGES["catalog-accessible"]) {
+      showView("viewPage");
+      if (!STATIC) document.title = window.HL_PAGES["catalog-accessible"].title;
+      if (!prerendered("viewPage")) window.HL_PAGES.__render("catalog-accessible", document.getElementById("pageMount"));
+      scrollTop();
+      return;
+    }
+
     if (window.HL_PAGES && window.HL_PAGES[seg[0]] && seg.length === 1) {
       showView("viewPage");
       if (!STATIC) document.title = window.HL_PAGES[seg[0]].title;
@@ -956,7 +1055,7 @@
     bindGlobalHandlers();
     refreshCount();
 
-    if (document.getElementById("catalogViews")) {
+    if (document.querySelector("[data-catalog]")) {
       window.addEventListener("hashchange", function () { route(); });
       route();
     }
@@ -980,22 +1079,63 @@
     toast: toast
   };
 
-  // Product-page loupe: the enlarged image follows the pointer (CSS does the scale; this only moves the origin).
+  // Product-page loupe. CSS scales the photograph 2.2× inside its frame. The hero's srcset
+  // stays sized to the column so the first paint stays small. On a fine pointer, the first
+  // hover fetches the original file (the img src, which is the full master) and lays it over
+  // the hero. Until that file arrives, the zoom uses the sized image already on screen.
+  function loupeFinePointer() {
+    return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }
+  function armLoupe(ph) {
+    if (!ph || ph.getAttribute("data-loupe") || !loupeFinePointer()) return;
+    var img = ph.querySelector(".ph__img");
+    if (!img) return;
+    var full = img.getAttribute("src");
+    if (!full || !img.getAttribute("srcset")) return;
+    ph.setAttribute("data-loupe", "loading");
+    var pre = new Image();
+    pre.onload = function () {
+      if (!ph.querySelector(".ph__loupe")) {
+        var overlay = document.createElement("img");
+        overlay.className = "ph__loupe";
+        overlay.alt = "";
+        overlay.setAttribute("aria-hidden", "true");
+        overlay.style.transformOrigin = img.style.transformOrigin || "50% 50%";
+        overlay.src = full;
+        ph.appendChild(overlay);
+        var show = function () { overlay.classList.add("is-ready"); };
+        if (overlay.decode) overlay.decode().then(show, show);
+        else show();
+      }
+    };
+    pre.onerror = function () { ph.removeAttribute("data-loupe"); };
+    pre.src = full;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
+    if (ph) armLoupe(ph);
+  });
   document.addEventListener("mousemove", function (e) {
     var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
     if (!ph) return;
+    armLoupe(ph);
     var img = ph.querySelector(".ph__img");
     if (!img) return;
     var r = ph.getBoundingClientRect();
     var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
     var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-    img.style.transformOrigin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    var origin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    img.style.transformOrigin = origin;
+    var loupe = ph.querySelector(".ph__loupe");
+    if (loupe) loupe.style.transformOrigin = origin;
   });
   document.addEventListener("mouseout", function (e) {
     var ph = e.target && e.target.closest ? e.target.closest(".pd__media .pd__ph") : null;
     if (!ph || (e.relatedTarget && ph.contains(e.relatedTarget))) return;
     var img = ph.querySelector(".ph__img");
     if (img) img.style.transformOrigin = "50% 50%";
+    var loupe = ph.querySelector(".ph__loupe");
+    if (loupe) loupe.style.transformOrigin = "50% 50%";
   });
 
   init();

@@ -1,14 +1,14 @@
 ---
 title: Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
-metaTitle: Custom Golf Resort Merchandise & Pro Shop Goods | HL Supply
-description: Embroidered caps, totes, bottles, and leather tags for golf resorts and private clubs: pro shop retail, member gifts, and the amenity program, from 100 units.
+metaTitle: Custom Golf Resort Merchandise | Hotel Luxury Supply
+description: Embroidered caps, totes, bottles, and leather tags for golf resorts and private clubs: pro shop retail, member gifts, and the amenity program.
 type: usecase
 audience: golf resorts and private clubs
 keywords: golf resort merchandise, pro shop branded goods, custom golf club gifts, golf club member gifts, custom golf caps for clubs
 products: fairway-golf-cap, regent-classic-cap, aero-sports-cap, summit-trucker-hat, signature-tote, pavilion-squared-tote, vanguard-bottle, lumiere-bottle, wayfarer-luggage-tag, concierge-valet-tray, canopy-premium-umbrella, clarity-lens-cloth
 categories: hats, bags, bottles, leather-goods, accessories
 published: 2026-10-20
-updated: 2026-10-21
+updated: 2026-12-05
 summary: Pro shop retail, member gifts, and the on-course amenity program, briefed as one collection that looks like the club rather than a sponsor.
 answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. Hotel Luxury Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, so a season's collection is briefed in winter and on the shelf by opening day.
 ---
@@ -45,7 +45,7 @@ All hats and bags carry an embroidered mark. For a club crest, three decisions m
 
 ## Quantities and tiers
 
-A pro shop season, a member program, and an amenity restock each sit on the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles start at 200. Quantity tiers are on each product page. The caps are tiered at 100, 250, 500, 1,000, and 2,500. A club with 300 members typically orders caps at the 250 tier (shop plus gifts), tags at 100, and totes and bottles at 200 with cart stock included. The unit price follows the highest tier reached, so combining the shop order, the member gift, and the amenity restock into one run usually reaches the next price break. Pricing is confirmed at quote review once artwork and colors are set.
+A pro shop season, a member program, and an amenity restock each sit on the catalog's lowest minimums: hats and leather goods start at 100 units; bags and bottles start at 200. Quantity tiers are on each product page. The caps are tiered at 100, 250, 500, 1,000, and 2,500. A club with 300 members typically orders caps at the 250 tier (shop plus gifts), tags at 100, and totes and bottles at 200 with cart stock included. The published per-piece price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price, so combining the shop order, the member gift, and the amenity restock into one run usually reaches the next price break. Pricing is confirmed at quote review once colors are set.
 
 ## Timeline for a golf season
 
@@ -62,7 +62,7 @@ Share the opening date or renewal date in the quote notes and a project lead pla
 
 ## Presentation
 
-Shop pieces arrive individually wrapped with a hangtag on request. Member gifts take custom gift packaging: a box for the tag or the tray, a card carrying the member's name or the season. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a gift into a keepsake. Amenity pieces ship without retail packaging so the locker room and the cart fleet restock quickly.
+Shop pieces arrive individually wrapped with a hangtag on request. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a gift into a keepsake. Amenity pieces ship without retail packaging so the locker room and the cart fleet restock quickly.
 
 ## Beyond the catalog
 

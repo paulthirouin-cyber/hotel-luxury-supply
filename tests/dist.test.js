@@ -9,11 +9,18 @@ const { JSDOM } = require("jsdom");
 const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
 const { pdfPlainText } = require("./pdf-text");
 const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"), "utf8"));
+const SUBS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/product-subheadings.json"), "utf8"));
 
+const ogImage = require("../scripts/og-image");
 const t = harness("DIST SUITE");
 (async () => {
 const DIST = path.join(ROOT, "dist");
 const { CATS, PRODS, COLS } = data();
+const OG_ALTS = ogImage.altMap(
+  CATS.map((c) => ({ image: c.image, label: c.imageLabel }))
+    .concat(PRODS.map((p) => ({ image: p.image, label: p.imageLabel })))
+    .concat(COLS.map((c) => ({ image: c.image, label: c.imageLabel })))
+);
 const COUNTS = { bags: 8, hats: 6, bottles: 4, "flip-flops": 4, "leather-goods": 6, slippers: 4, accessories: 7, pets: 6 };
 
 if (!fs.existsSync(path.join(DIST, "index.html"))) {
@@ -31,9 +38,9 @@ const distExists = (url) => fs.existsSync(distFile(url));
 const readDist = (rel) => fs.readFileSync(path.join(DIST, rel), "utf8");
 
 /* ---------- 1. every expected URL exists ---------- */
-const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
+const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/catalog/accessible/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
-const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
+const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
 const USECASES = ["golf-resorts", "beach-clubs", "spa-wellness", "hotel-openings", "corporate-retreats", "incentive-travel"];
@@ -51,6 +58,7 @@ function staticDom(url) {
 }
 const homeIds = new Set([...staticDom("/").window.document.querySelectorAll("[id]")].map((e) => e.id));
 const titles = new Map();
+const NOINDEX_EXTRA = ["/catalog/accessible/"];
 let links = 0;
 
 function auditPage(url) {
@@ -60,21 +68,32 @@ function auditPage(url) {
 
   t.ok(doc.documentElement.hasAttribute("data-static"), ctx + " html[data-static]");
   const title = doc.title;
-  t.ok(title && title.length <= 75 && (url === "/" || /Hotel Luxury Supply|HL Supply/.test(title)), ctx + " title present ≤75 chars" + (url === "/" ? "" : " with brand") + ": " + title);
+  t.ok(title && title.length <= 60 && / \| Hotel Luxury Supply$/.test(title), ctx + " title ≤60 chars with | Hotel Luxury Supply (" + title.length + "): " + title);
   t.ok(!titles.has(title), ctx + " title unique (dup of " + titles.get(title) + ")");
   titles.set(title, url);
   const desc = doc.querySelector('meta[name="description"]');
-  t.ok(desc && desc.content.length >= 50 && desc.content.length <= 170, ctx + " description 50–170 chars");
+  t.ok(desc && desc.content.length >= 120 && desc.content.length <= 155 && !/…/.test(desc.content), ctx + " description 120–155 chars, complete sentence (" + (desc ? desc.content.length : 0) + ")");
   t.ok(desc && !/\bacce ory\b|  /.test(desc.content), ctx + " description text intact");
   const canon = doc.querySelector('link[rel="canonical"]');
   t.ok(canon && canon.getAttribute("href") === "https://hotelluxurysupply.com" + (url === "/404.html" ? "/404.html" : url), ctx + " canonical matches URL");
-  t.ok(doc.querySelector('meta[property="og:title"]') && doc.querySelector('meta[property="og:image"]'), ctx + " open graph tags");
+  const ogImg = doc.querySelector('meta[property="og:image"]');
+  const ogAlt = doc.querySelector('meta[property="og:image:alt"]');
+  let ogSrc = "";
+  let ogDim = null;
+  if (ogImg) {
+    try {
+      ogSrc = new URL(ogImg.getAttribute("content")).pathname;
+      ogDim = ogImage.size(path.join(DIST, ogSrc));
+    } catch (e) { ogDim = null; }
+  }
+  const ogExpected = OG_ALTS.get(ogSrc);
+  t.ok(doc.querySelector('meta[property="og:title"]') && ogImg && ogDim && doc.querySelector('meta[property="og:image:width"]').getAttribute("content") === String(ogDim.width) && doc.querySelector('meta[property="og:image:height"]').getAttribute("content") === String(ogDim.height) && ogAlt && ogAlt.getAttribute("content") === ogExpected, ctx + " open graph " + (ogDim ? ogDim.width + "×" + ogDim.height : "unreadable") + " alt matches " + ogSrc);
   const icons = [...doc.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute("href"));
   t.ok(icons.includes("/favicon.ico") && icons.includes("/assets/icons/favicon.svg") && icons.includes("/assets/icons/icon-16.png") && icons.includes("/assets/icons/icon-32.png") && icons.includes("/assets/icons/icon-48.png") && icons.includes("/assets/icons/icon-96.png") && icons.includes("/assets/icons/icon-192.png") && doc.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]') && doc.querySelector('link[rel="manifest"][href="/site.webmanifest"]'), ctx + " favicon set (ico, png 16/32/48/96/192, svg, apple touch, manifest)");
   t.ok(doc.querySelector('link[rel="icon"][href="/favicon.ico"]').getAttribute("sizes") === "16x16 32x32 48x48", ctx + " favicon.ico declares all embedded sizes");
   t.ok(doc.querySelectorAll('link[rel="icon"]').length === 7 && doc.querySelectorAll('link[rel="manifest"]').length === 1, ctx + " favicon tags not duplicated");
   const robots = doc.querySelector('meta[name="robots"]');
-  if (url === "/quote/" || url === "/404.html" || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
+  if (url === "/quote/" || url === "/404.html" || NOINDEX_EXTRA.includes(url) || LEGAL_PAGES.includes(url)) t.ok(robots && /noindex/.test(robots.content), ctx + " noindex");
   else t.ok(!robots, ctx + " indexable");
   t.ok(doc.querySelectorAll("h1").length === 1, ctx + " exactly one h1 (" + doc.querySelectorAll("h1").length + ")");
   t.ok(!/products\.html#|index\.html#|"index\.html"|data-pv=/.test(html), ctx + " no legacy SPA hrefs or preview markup");
@@ -98,7 +117,12 @@ function auditPage(url) {
     const src = (srcRaw || "").split("?")[0];
     t.ok(src && src.startsWith("/assets/") && fs.existsSync(path.join(DIST, src)), ctx + " image absolute + exists: " + src);
     t.ok(/\?v=[0-9a-f]{8}$/.test(srcRaw), ctx + " image URL is content-hashed (immutable cache safety): " + srcRaw);
-    t.ok((img.getAttribute("alt") || "").length > 5, ctx + " image alt");
+    const alt = (img.getAttribute("alt") || "").trim();
+    const link = img.closest("a");
+    const heading = link && link.querySelector("h1, h2, h3, h4");
+    const name = link ? (link.getAttribute("aria-label") || link.textContent || "") : "";
+    const namedByLink = !!(heading && name.replace(/\s+/g, " ").indexOf(heading.textContent.replace(/\s+/g, " ").trim()) !== -1);
+    t.ok(alt.length > 0 || namedByLink, ctx + " image has alt, or sits in a link whose name contains its heading");
     const ss = img.getAttribute("srcset");
     if (ss) ss.split(",").forEach((c) => { const u = c.trim().split(/\s+/)[0].split("?")[0]; t.ok(fs.existsSync(path.join(DIST, u)) && img.getAttribute("sizes"), ctx + " srcset candidate exists + sizes: " + u); });
     const variant = src.replace(/\.webp$/, "-480.webp");
@@ -127,6 +151,25 @@ function auditPage(url) {
   const span = { feature: 6, small: 3, wide: 6 };
   t.ok(sizes.reduce((n, s) => n + span[s], 0) + span.feature === 36, "home: atelier grid closes with no orphan row (" + sizes.join(",") + ")");
   t.ok(doc.querySelector('#atelierGrid a[href="/products/hats/"]'), "home: category card links clean URL");
+  // Guest Journey copy is in the HTML. Both layouts are present; CSS shows one.
+  const sceneDom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
+  sceneDom.window.eval(fs.readFileSync(path.join(ROOT, "js/routes.js"), "utf8"));
+  sceneDom.window.eval(fs.readFileSync(path.join(ROOT, "js/homepage-scenes.js"), "utf8"));
+  const sceneData = sceneDom.window.HL_SCENES;
+  t.ok(sceneData.length === 5 && doc.getElementById("guestJourney").hasAttribute("data-prerendered"), "home: five scenes pre-rendered");
+  const sticky = doc.querySelector(".journey__scroll");
+  const stack = doc.querySelector(".journey__stack");
+  t.ok(sticky && stack && sticky.querySelectorAll(".journey__text").length === 5 && stack.querySelectorAll(".journey__panel").length === 5, "home: sticky and stacked scene markup both in source");
+  const sceneLabels = [...doc.querySelectorAll(".journey__scroll .journey__scene-label")].map((el) => el.textContent);
+  sceneData.forEach((s) => {
+    t.ok(sticky.textContent.includes(s.headline) && sticky.textContent.includes(s.copy) && stack.textContent.includes(s.headline) && stack.textContent.includes(s.copy), "home: scene copy in source without JS: " + s.name);
+    const alt = [...doc.querySelectorAll(".journey__scroll img")].some((img) => img.getAttribute("alt") === s.imageLabel);
+    t.ok(alt && sceneLabels.some((label) => label.includes("Scene " + s.number) && label.includes(s.name)), s.name + ": label and photo alt in source");
+  });
+  const sceneWords = sticky.textContent.split(/\s+/).filter(Boolean).length;
+  const copyWords = sceneData.reduce((n, s) => n + (s.headline + " " + s.copy + " " + s.chips.join(" ")).split(/\s+/).filter(Boolean).length, 0);
+  t.ok(sceneWords >= copyWords, "home: sticky scene copy includes every headline, paragraph and chip (" + sceneWords + " words, of which the copy is " + copyWords + ")");
+  t.ok(!doc.querySelector("#guestJourney .will-reveal"), "home: pre-rendered scenes are not hidden pending a fade");
 }
 {
   const doc = auditPage("/products/");
@@ -156,21 +199,63 @@ for (const c of CATS) {
       t.ok(!low, p.slug + ": single tier shows only the From line");
     } else {
       const last = p.tiers[p.tiers.length - 1];
-      t.ok(low && low.textContent === "As low as " + money(last.price) + " at " + qty(last.qty) + "+", p.slug + ": As low as is the last tier");
+      const plus = p.quoteAboveMax ? "" : "+";
+      t.ok(low && low.textContent === "As low as " + money(last.price) + " at " + qty(last.qty) + plus, p.slug + ": As low as is the last tier");
+      const above = card.querySelector(".pcard__above");
+      if (p.quoteAboveMax) t.ok(above && above.textContent === "Above " + qty(last.qty) + ": quoted on request", p.slug + ": card notes the ceiling");
+      else t.ok(!above, p.slug + ": open ladder has no ceiling note");
     }
     t.ok((card.textContent.match(/MOQ/g) || []).length === 1, p.slug + ": MOQ shown once");
     t.ok(!card.textContent.includes("Request a quote"), p.slug + ": priced card does not fall back to a quote");
   });
 }
+/* One decoration method named in customization. Two, or none, are not a clear method. */
+function logoSentenceFromData(p) {
+  const methods = [];
+  const add = (m) => { if (!methods.includes(m)) methods.push(m); };
+  for (const item of p.customization || []) {
+    const s = String(item);
+    if (/embroidered logo/i.test(s)) add("embroidered");
+    if (/laser-etched/i.test(s)) add("laser-etched");
+    if (/debossed logo/i.test(s)) add("debossed");
+    if (/printed(?: [\w-]+)? logo/i.test(s)) add("printed");
+    if (/molded logo/i.test(s)) add("molded");
+  }
+  if (methods.length !== 1) return "Tier prices include your logo.";
+  return "Tier prices include the " + methods[0] + " logo.";
+}
+
 for (const p of PRODS) {
   const url = "/products/" + p.category + "/" + p.slug + "/";
   const doc = auditPage(url);
   const pd = doc.getElementById("productDetail");
   t.ok(pd.querySelector("h1").textContent === (p.h1 || p.name), p.slug + ": h1 in source");
+  const sub = pd.querySelector(".pd__subhead");
+  t.ok(SUBS.products[p.slug] && sub && sub.tagName === "P" && sub.textContent === SUBS.products[p.slug].subheading && sub.previousElementSibling === pd.querySelector("h1"), p.slug + ": subheading in source, directly under the product-name h1");
+  t.ok(doc.querySelectorAll("h1").length === 1, p.slug + ": exactly one h1 (" + doc.querySelectorAll("h1").length + ")");
+  t.ok(doc.querySelector('meta[name="description"]').content === p.metaDescription, p.slug + ": meta description unchanged");
   t.ok(pd.querySelectorAll(".pt-tier").length === p.tiers.length && pd.textContent.includes(p.ref), p.slug + ": tiers + ref in source");
+  const logoLine = pd.querySelector(".pt .pt__logo");
+  const logoExpected = logoSentenceFromData(p);
+  t.ok(logoLine && logoLine.textContent === logoExpected, p.slug + ": logo line follows customization (" + (p.customization || []).join("; ") + ") → " + logoExpected + (logoLine ? ", page says " + logoLine.textContent : ", missing"));
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
   t.ok(doc.title === p.metaTitle, p.slug + ": title from metaTitle");
+}
+{
+  const by = Object.fromEntries(PRODS.map((p) => [p.slug, logoSentenceFromData(p)]));
+  const pinned = {
+    "regent-classic-cap": "Tier prices include the embroidered logo.",
+    "pilot-aviator-sunglasses": "Tier prices include the laser-etched logo.",
+    "clarity-lens-cloth": "Tier prices include the laser-etched logo.",
+    "canopy-premium-umbrella": "Tier prices include the laser-etched logo.",
+    "concierge-valet-tray": "Tier prices include the debossed logo.",
+    "essential-flip-flop": "Tier prices include the printed logo.",
+    "signature-flip-flop": "Tier prices include your logo.",
+    "canvas-flip-flop": "Tier prices include your logo.",
+    "impression-sand-print-flip-flop": "Tier prices include the molded logo."
+  };
+  Object.entries(pinned).forEach(([slug, sentence]) => t.ok(by[slug] === sentence, slug + ": decoration method from customization is " + sentence));
 }
 {
   const doc = auditPage("/bespoke/");
@@ -468,6 +553,44 @@ for (const c of CATS) {
   PRODS.forEach((p) => { const u = "/products/" + p.category + "/" + p.slug + "/"; const n = inbound[u] ? inbound[u].size : 0; t.ok(n >= 3, p.slug + ": >= 3 inbound internal links (" + n + ")"); });
   const pd = staticDom("/products/hats/riviera-bucket-hat/").window.document;
   t.ok(pd.querySelector('.pd__guide a[href="/guides/custom-hotel-hats/"]'), "product page links its category guide");
+  {
+    // Bag pages: one contextual guide each, and the bags category lists all three.
+    const BAG_GUIDE = {
+      "signature-tote": "/guides/custom-hotel-tote-bags/",
+      "atelier-woven-tote": "/guides/canvas-vs-woven-leather-tote/",
+      "sovereign-leather-strap-tote": "/guides/canvas-vs-woven-leather-tote/",
+      "nautical-striped-tote": "/guides/hotel-tote-styles-compared/",
+      "pavilion-squared-tote": "/guides/hotel-tote-styles-compared/",
+      "envoy-accent-tote": "/guides/hotel-tote-styles-compared/",
+      "petite-mini-tote": "/guides/hotel-tote-styles-compared/",
+      "nomad-drawstring-tote": "/guides/hotel-tote-styles-compared/"
+    };
+    const bags = PRODS.filter((p) => p.category === "bags");
+    t.ok(bags.length === 8 && bags.every((p) => BAG_GUIDE[p.slug]), "every live bag has a guide mapping");
+    bags.forEach((p) => {
+      const doc = staticDom("/products/bags/" + p.slug + "/").window.document;
+      const a = doc.querySelector(".pd__guide a");
+      const line = doc.querySelector(".pd__guide");
+      t.ok(a && a.getAttribute("href") === BAG_GUIDE[p.slug], p.slug + " links its guide (" + (a && a.getAttribute("href")) + ")");
+      t.ok(a && a.textContent.trim().length > 20 && !/click here/i.test(a.textContent), p.slug + " guide anchor is descriptive");
+      t.ok(line && !/guest[-\s]+goods/i.test(line.textContent), p.slug + " guide line has no guest goods");
+      t.ok(line && !/\?\./.test(line.textContent), p.slug + " guide line has no doubled punctuation");
+      if (p.slug === "atelier-woven-tote" || p.slug === "sovereign-leather-strap-tote") {
+        t.ok(/Canvas vs Woven Vegan Leather Totes\.$/.test(line.textContent.trim()), p.slug + " guide line ends on the vegan-leather comparison title");
+      }
+    });
+    const bagsPage = staticDom("/products/bags/").window.document;
+    const block = bagsPage.querySelector("#bagGuides");
+    const grid = bagsPage.querySelector("#categoryGrid");
+    t.ok(block && block.querySelector("h2") && block.querySelector("h2").textContent === "Bag buying guides", "bags page: Bag buying guides heading");
+    const hrefs = block ? [...block.querySelectorAll("a")].map((a) => a.getAttribute("href")) : [];
+    ["/guides/custom-hotel-tote-bags/", "/guides/hotel-tote-styles-compared/", "/guides/canvas-vs-woven-leather-tote/"].forEach((href) => {
+      t.ok(hrefs.includes(href), "bags page links " + href);
+    });
+    t.ok(hrefs.length === 3 && hrefs.every((href) => !/click here/i.test(bagsPage.querySelector('#bagGuides a[href="' + href + '"]').textContent)), "bags page guide block is three descriptive links");
+    t.ok(grid && block && (grid.compareDocumentPosition(block) & 4) === 4, "bag guides block follows the product grid");
+    t.ok(!staticDom("/products/hats/").window.document.querySelector("#bagGuides"), "hats page has no bag guides block");
+  }
   { // favicon files: ico container, circular PNGs, Apple square, manifest that resolves
     const ico = fs.readFileSync(path.join(DIST, "favicon.ico"));
     t.ok(ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 3, "favicon.ico is an icon container with 16/32/48 entries");
@@ -641,7 +764,7 @@ for (const c of COLS) {
   t.ok(fs.readdirSync(path.join(DIST, "downloads")).length === 1 && !distExists("/lookbook/"), "catalog: the only download; the retired lookbook has no page");
   const h = readDist("_headers");
   t.ok(/\/downloads\/\*\s+Cache-Control: public, max-age=86400\s+X-Robots-Tag: noindex/.test(h) && /Disallow: \/downloads\//.test(readDist("robots.txt")), "catalog: downloads noindex + one-day cache, robots disallow");
-  t.ok(!readDist("sitemap.xml").includes("/downloads/") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/catalog/</loc>"), "catalog: the page is in the sitemap, the file is not");
+  t.ok(!readDist("sitemap.xml").includes("/downloads/") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/catalog/</loc>") && !readDist("sitemap.xml").includes("/catalog/accessible/") && !readDist("llms.txt").includes("/catalog/accessible/"), "catalog page is in the sitemap; the PDF and the HTML alternative are not");
   // the footer of every template offers it
   for (const u of ["/", "/products/", "/products/hats/", "/products/hats/riviera-bucket-hat/", "/bespoke/", "/quote/", "/about/", "/guides/", "/for/golf-resorts/", "/collections/poolside/"]) {
     const a = staticDom(u).window.document.querySelector('.footer a[href="/catalog/"]');
@@ -690,7 +813,7 @@ for (const c of COLS) {
   const fixture = path.join(ROOT, "content", "work", "_test-sample.md");
   const outDir = path.join(ROOT, "dist-worktest");
   fs.writeFileSync(fixture, [
-    "---", "title: Test fixture: a pool-deck collection for a beach club", "metaTitle: Test Fixture Case Study | HL Supply",
+    "---", "title: Test fixture: a pool-deck collection for a beach club", "metaTitle: Test Fixture Case Study | Hotel Luxury Supply",
     "description: Build-test fixture for the case-study pipeline; never shipped (draft-prefixed file, written and deleted by the test suite).",
     "type: work", "propertyType: Beach club (fixture)", "programs: beach-clubs", "collections: poolside", "products: nautical-striped-tote, riviera-bucket-hat, marquis-bottle",
     "keywords: fixture", "published: 2026-10-21", "updated: 2026-10-21", "summary: Fixture summary for the card.", "---", "",
@@ -734,7 +857,7 @@ for (const c of COLS) {
       seen.add(h); queue.push(h);
     });
   }
-  const shims = new Set(["/products.html", "/category.html", "/product.html", "/404.html"]);
+  const shims = new Set(["/404.html"]);
   const orphans = pages.filter((p) => !seen.has(p) && !shims.has(p));
   t.ok(orphans.length === 0, "no orphan pages (unreachable from home): " + orphans.join(", "));
   t.ok(seen.size >= 70, "crawl from home reaches " + seen.size + " pages");
@@ -774,6 +897,8 @@ for (const c of COLS) {
   t.ok(!readDist("sitemap.xml").includes(key) && !readDist("llms.txt").includes(key), "IndexNow key is absent from sitemap and llms.txt");
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "site.json"), "utf8"));
   const home = readDist("index.html");
+  t.ok(home.includes('class="hero__facts"') && home.includes("Designed in-house. Made with a specialist manufacturing partner.") && home.includes("Orders start at 100 units, depending on the category.") && home.includes("A project lead replies the same business day."), "homepage facts strip is in the static HTML");
+  t.ok(home.includes("A project lead replies the same business day, with a direction and the questions that shape the piece."), "homepage closing CTA is in the static HTML");
   // Plausible / GA4 (config/site.json) stays off the noindex pages. The Google Ads
   // tag (config/google-ads.id, id=AW-) is a separate snippet and is allowed on /quote/.
   const analyticsSnippet = /plausible\.io|googletagmanager\.com\/gtag\/js\?id=G-/;
@@ -785,24 +910,87 @@ for (const c of COLS) {
 
 /* ---------- 4. legacy redirects ---------- */
 {
-  const dom = liveDom("/", { suffix: "#/products/hats" });
-  t.ok(dom.window.__nav.some((n) => n.url === "/products/hats/" && n.replace), "hash shim: /#/products/hats -> /products/hats/");
-}
-{
-  const dom = liveDom("/products.html", { suffix: "#/products/hats/riviera-bucket-hat" });
-  t.ok(dom.window.__nav.some((n) => n.url === "/products/hats/riviera-bucket-hat/"), "products.html#/... -> clean product URL");
-  const dom2 = liveDom("/products.html");
-  t.ok(dom2.window.__nav.some((n) => n.url === "/products/"), "products.html -> /products/");
-}
-{
-  const dom = liveDom("/category.html", { suffix: "?cat=slippers" });
-  t.ok(dom.window.__nav.some((n) => n.url === "/products/slippers/"), "category.html?cat= -> category URL");
-  const dom2 = liveDom("/product.html", { suffix: "?item=zenith-yoga-mat" });
-  t.ok(dom2.window.__nav.some((n) => n.url === "/products/accessories/zenith-yoga-mat/"), "product.html?item= -> product URL");
+  // One HTTP hop, straight to /products/. The .html form must not detour
+  // through the extensionless path (Pages would then add a second hop).
+  const legacySpa = require("../scripts/legacy-spa-routes");
+  const content = require("../scripts/content");
+  t.ok(!distExists("/products.html") && !distExists("/category.html") && !distExists("/product.html"), "legacy shim files are gone");
+  const redirectRows = readDist("_redirects").split("\n").filter((line) => line.trim() && !line.startsWith("#"));
+  legacySpa.REDIRECT_LINES.forEach((line) => {
+    t.ok(redirectRows.includes(line), "single-hop redirect present: " + line);
+    const parts = line.split(" ");
+    t.ok(parts[1] === "/products/" && parts[2] === "301", "redirect lands on /products/ in one hop: " + line);
+  });
+  ["/products.html", "/products", "/category.html", "/category", "/category/", "/product.html", "/product", "/product/"].forEach((src) => {
+    const hits = redirectRows.filter((line) => line.split(" ")[0] === src);
+    t.ok(hits.length === 1 && hits[0].endsWith(" /products/ 301"), src + " has exactly one 301 and it is direct");
+    const dest = hits[0].split(" ")[1];
+    t.ok(!redirectRows.some((line) => line.split(" ")[0] === dest), src + " destination is not itself redirected");
+  });
+  t.ok(!redirectRows.some((line) => line.startsWith("/products.html /products ") || line.startsWith("/category.html /category ") || line.startsWith("/product.html /product ")), "html legacy URLs do not redirect via the extensionless path");
+
+  const guides = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category));
+  const pageDom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", { runScripts: "outside-only" });
+  pageDom.window.eval(fs.readFileSync(path.join(ROOT, "js/routes.js"), "utf8"));
+  pageDom.window.eval(fs.readFileSync(path.join(ROOT, "js/pages.js"), "utf8"));
+  const inventory = legacySpa.hashRoutes({
+    CATS, PRODS, COLS,
+    GUIDES: guides,
+    USECASES: content.loadUseCases(),
+    WORK: content.loadWork(),
+    PAGES: pageDom.window.HL_PAGES.__list()
+  });
+  t.ok(inventory.length > 70, "legacy hash inventory covers the router (" + inventory.length + ")");
+  const routesSrc = fs.readFileSync(path.join(ROOT, "js/routes.js"), "utf8");
+  const script = legacySpa.productsScript({ CATS, PRODS });
+  function boot(url, source, before) {
+    const dom = new JSDOM("<!DOCTYPE html><html data-static><body></body></html>", {
+      runScripts: "outside-only",
+      url: "https://hotelluxurysupply.com" + url
+    });
+    const nav = [];
+    dom.window.HL_NAVIGATE = (u, replace) => nav.push({ url: u, replace: !!replace });
+    if (before) before(dom.window);
+    dom.window.eval(source);
+    return nav;
+  }
+  inventory.forEach((route) => {
+    t.ok(legacySpa.hashDest(route.hash) === route.dest, "inventory dest matches the hash mapper: " + route.hash);
+    const viaRoutes = boot("/products.html" + route.hash, routesSrc);
+    const viaProducts = boot("/products/" + route.hash, script);
+    const viaHome = boot("/" + route.hash, routesSrc);
+    t.ok(viaRoutes.length === 1 && viaRoutes[0].url === route.dest && viaRoutes[0].replace, "products.html" + route.hash + " -> " + route.dest);
+    t.ok(viaProducts.length === 1 && viaProducts[0].url === route.dest && viaProducts[0].replace, "/products/" + route.hash + " -> " + route.dest);
+    t.ok(viaHome.length === 1 && viaHome[0].url === route.dest && viaHome[0].replace, "/" + route.hash + " -> " + route.dest);
+  });
+  CATS.forEach((c) => {
+    const nav = boot("/products/?cat=" + c.slug, script);
+    t.ok(nav.length === 1 && nav[0].url === "/products/" + c.slug + "/" && nav[0].replace, "preserved ?cat=" + c.slug + " -> /products/" + c.slug + "/");
+  });
+  PRODS.forEach((p) => {
+    const nav = boot("/products/?item=" + p.slug, script);
+    t.ok(nav.length === 1 && nav[0].url === "/products/" + p.category + "/" + p.slug + "/" && nav[0].replace, "preserved ?item=" + p.slug);
+  });
+  t.ok(boot("/products/?cat=not-a-category", script).length === 0, "unknown ?cat= stays on the catalog");
+  t.ok(boot("/products/?item=not-a-product", script).length === 0, "unknown ?item= stays on the catalog");
+  t.ok(boot("/products/", script).length === 0, "bare /products/ is not redirected by the script");
+  t.ok(boot("/products/?cat=slippers#/about", script)[0].url === "/about/", "hash wins over a preserved ?cat=");
+  const builtLanding = readDist("products/index.html");
+  t.ok(builtLanding.includes('id="legacy-spa"') && builtLanding.includes("zenith-yoga-mat") && builtLanding.includes('"#/"'), "products page carries the legacy hash and query script");
+  const landed = liveDom("/products/", { suffix: "?item=zenith-yoga-mat" });
+  t.ok(landed.window.__nav.some((n) => n.url === "/products/accessories/zenith-yoga-mat/" && n.replace), "built /products/?item= finishes at the product URL");
+  const landedHash = liveDom("/products/", { suffix: "#/products/hats/riviera-bucket-hat" });
+  t.ok(landedHash.window.__nav.some((n) => n.url === "/products/hats/riviera-bucket-hat/" && n.replace), "built /products/#/products/hats/... finishes at the product URL");
+  const homeHash = liveDom("/", { suffix: "#/products/hats" });
+  t.ok(homeHash.window.__nav.some((n) => n.url === "/products/hats/" && n.replace), "hash shim: /#/products/hats -> /products/hats/");
+  const homeLive = liveDom("/");
+  t.ok(homeLive.window.document.querySelectorAll("#guestJourney .journey__scroll .journey__text").length === 5 && homeLive.window.document.querySelectorAll("#guestJourney .journey__stack .journey__panel").length === 5, "home JS binds the pre-rendered scenes and does not write them again");
 }
 {
   const doc = liveDom("/products/bags/").window.document;
-  t.ok(doc.querySelector("#categoryGrid .pcard a.tlink").getAttribute("href") === "/products/bags/signature-tote/", "runtime links stay clean after hydration");
+  t.ok(doc.querySelector("#categoryGrid .pcard a.tlink").getAttribute("href") === "/products/bags/atelier-woven-tote/", "runtime links stay clean after hydration");
+  t.ok(doc.querySelector("#categoryGrid .pcard").getAttribute("data-product") === "atelier-woven-tote" && doc.querySelectorAll("#categoryGrid .pcard")[1].getAttribute("data-product") === "signature-tote", "built bags page: Atelier first, Signature second");
+  t.ok(doc.querySelector("#categoryUseCases h2") && doc.querySelector("#categoryUseCases h2").textContent === "How hotels use these bags" && doc.querySelectorAll("h1").length === 1, "built bags page: use-cases H2 and one H1");
 }
 
 
@@ -877,6 +1065,7 @@ for (const p of PRODS) {
   t.ok(lead && (lead.value === "20 to 30 days" || lead.value === "About 60 days") && lead.value === approvedLead && lead.minValue === leadDays[0] && lead.maxValue === leadDays[1] && lead.unitCode === "DAY" && lead.unitText === "days" && doc.querySelector(".pd__specs").textContent.includes(approvedLead), p.slug + ": page and schema show the approved lead time");
   t.ok(!("shippingDetails" in prod) && !(prod.offers && "shippingDetails" in prod.offers), p.slug + ": no shippingDetails without a rate or destination");
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "Hotel Luxury Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
+  t.ok(prod.description === p.description && !JSON.stringify(graph).includes(SUBS.products[p.slug].subheading), p.slug + ": schema description unchanged; subheading is not in JSON-LD");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   const priced = p.tiers.filter((tier) => typeof tier.price === "number");
@@ -911,11 +1100,74 @@ for (const p of PRODS) {
 {
   const sm = readDist("sitemap.xml");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace("https://hotelluxurysupply.com", ""));
-  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/"].concat(LEGAL_PAGES).includes(u));
+  const indexable = expected.filter((u) => u.endsWith("/") && !["/quote/"].concat(LEGAL_PAGES, NOINDEX_EXTRA).includes(u));
   t.ok(locs.length === indexable.length && indexable.every((u) => locs.includes(u)), "sitemap lists every indexable URL (" + locs.length + ")");
   t.ok(!locs.includes("/quote/") && !locs.some((l) => l.endsWith(".html")), "sitemap excludes /quote/ and .html shims");
   t.ok(locs.every((u) => distExists(u)), "sitemap URLs all exist");
   t.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sm), "sitemap lastmod");
+  // Freshness: lastmod is a per-page content or source date, never the build clock.
+  {
+    const freshness = require("../scripts/freshness");
+    const sourceDates = require("../scripts/source-dates");
+    const content = require("../scripts/content");
+    const buildDate = new Date().toISOString().slice(0, 10);
+    const dateMap = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "source-dates.json"), "utf8"));
+    const entries = [...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1].replace("https://hotelluxurysupply.com", ""), m[2]]);
+    t.ok(entries.length === locs.length, "every sitemap url has its own lastmod (" + entries.length + ")");
+    const guides = content.loadGuides().filter((g) => !g.meta.category || CATS.some((c) => c.slug === g.meta.category));
+    const usecases = content.loadUseCases();
+    const glossary = content.loadGlossary();
+    const byPath = {};
+    guides.forEach((g) => { byPath[g.path] = g.meta; });
+    usecases.forEach((g) => { byPath[g.path] = g.meta; });
+    byPath["/glossary/"] = { published: glossary.published, updated: glossary.updated };
+    const allowed = new Set(Object.keys(dateMap.files).map((f) => dateMap.files[f]));
+    Object.keys(byPath).forEach((p) => { allowed.add(byPath[p].updated); allowed.add(byPath[p].published); });
+    function expectedLastmod(url) {
+      if (byPath[url]) return freshness.lastmodFor({ path: url, updated: byPath[url].updated });
+      if (url === "/guides/") return freshness.lastmodFor({ path: url, contentDates: guides.map((g) => g.meta.updated) });
+      if (url === "/for/") return freshness.lastmodFor({ path: url, contentDates: usecases.map((g) => g.meta.updated) });
+      return freshness.lastmodFor({ path: url });
+    }
+    entries.forEach(([url, lastmod]) => {
+      t.ok(allowed.has(lastmod), url + ": lastmod " + lastmod + " is a recorded content or source change date");
+      t.ok(lastmod !== buildDate || allowed.has(lastmod), url + ": lastmod is the build date " + buildDate + " but not a real change date");
+      t.ok(lastmod === expectedLastmod(url), url + ": sitemap lastmod " + lastmod + " matches its content or source date (" + expectedLastmod(url) + ")");
+    });
+    Object.keys(byPath).sort().forEach((url) => {
+      const meta = byPath[url];
+      t.ok(meta.updated >= meta.published, url + ": updated " + meta.updated + " is on or after published " + meta.published);
+      const html = fs.readFileSync(distFile(url), "utf8");
+      const ld = JSON.parse((html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1] || "{}");
+      const modified = (ld["@graph"] || []).map((n) => n.dateModified).filter(Boolean);
+      t.ok(modified.length === 1 && modified[0] === meta.updated, url + ": dateModified is the updated date (" + modified.join(",") + ")");
+      const row = entries.find((e) => e[0] === url);
+      t.ok(row && row[1] === modified[0], url + ": dateModified matches sitemap lastmod");
+      const doc = staticDom(url).window.document;
+      const publishedTime = doc.querySelector(".guide-meta time[datetime=\"" + meta.published + "\"]");
+      t.ok(publishedTime && /Published/.test(publishedTime.parentElement.textContent), url + ": visible Published date");
+      if (meta.updated !== meta.published) {
+        const updatedTime = [...doc.querySelectorAll(".guide-meta time")].find((el) => el.getAttribute("datetime") === meta.updated && /Updated/.test(el.parentElement.textContent));
+        t.ok(updatedTime && updatedTime.getAttribute("datetime") === row[1], url + ": visible Updated date matches sitemap lastmod");
+      }
+    });
+    if (!sourceDates.historyAvailable()) {
+      t.ok(true, "git freshness check skipped (shallow clone or no history); build uses config/source-dates.json");
+    } else {
+      freshness.SOURCE_FILES.forEach((f) => {
+        const got = dateMap.files[f];
+        const want = sourceDates.substantiveDate(f).date;
+        t.ok(got === want, f + ": source-dates.json " + got + " is the last substantive commit " + want);
+      });
+      Object.keys(byPath).forEach((url) => {
+        const meta = byPath[url];
+        const slug = url.split("/").filter(Boolean).pop();
+        const file = url === "/glossary/" ? "content/glossary.json" : (url.startsWith("/for/") ? "content/for/" : "content/guides/") + slug + ".md";
+        const want = sourceDates.substantiveDate(file).date;
+        t.ok(meta.updated === want, file + ": updated " + meta.updated + " is the last substantive commit " + want);
+      });
+    }
+  }
   // Sitemap locs are exactly the apex canonicals of built pages that are
   // allowed to be indexed. Derived from the HTML, not from a hand list.
   {
@@ -996,9 +1248,11 @@ for (const p of PRODS) {
     const doc = staticDom(url).window.document;
     const h1s = [...doc.querySelectorAll("h1")];
     t.ok(h1s.length === 1, url + ": exactly one h1 (" + h1s.length + ")");
+    const desc = doc.querySelector('meta[name="description"]');
+    t.ok(doc.title.length <= 60 && / \| Hotel Luxury Supply$/.test(doc.title), url + ": title ≤60 with full brand (" + doc.title.length + ") " + doc.title);
+    t.ok(desc && desc.content.length >= 120 && desc.content.length <= 155 && !/…/.test(desc.content), url + ": meta 120–155, complete (" + (desc ? desc.content.length : 0) + ")");
     const spec = seoCopy.pages[url];
     if (!spec) continue;
-    const desc = doc.querySelector('meta[name="description"]');
     t.ok(doc.title.length <= seoCopy.limits.title, url + ": title ≤" + seoCopy.limits.title + " (" + doc.title.length + ") " + doc.title);
     t.ok(desc && desc.content.length <= seoCopy.limits.description, url + ": meta ≤" + seoCopy.limits.description + " (" + (desc ? desc.content.length : 0) + ")");
     if (spec.title) {
@@ -1051,6 +1305,60 @@ for (const p of PRODS) {
     if (/guest[-\s]+goods/i.test(text)) hits.push(path.relative(DIST, file));
   }
   t.ok(hits.length === 0, "dist has no guest goods (" + hits.slice(0, 8).join(", ") + ")");
+}
+
+/* ---------- product hero images: rendered-width sizes, 1080 variant ---------- */
+{
+  const { PRODUCT_HERO_SIZES, readDims } = require("../scripts/perf");
+  t.ok(!/200vw|130vw/.test(PRODUCT_HERO_SIZES), "product hero sizes follows the column, not the loupe");
+  const heroes = PRODS.filter((p) => p.image);
+  t.ok(heroes.length >= 39, "live products with photographs (" + heroes.length + ")");
+  heroes.forEach((p) => {
+    const url = "/products/" + p.category + "/" + p.slug + "/";
+    const img = staticDom(url).window.document.querySelector(".pd__ph img");
+    const ctx = p.slug + " hero";
+    t.ok(img && img.getAttribute("sizes") === PRODUCT_HERO_SIZES, ctx + " sizes match the rendered column");
+    t.ok(img && !/200vw|130vw/.test(img.getAttribute("sizes") || ""), ctx + " sizes is not the loupe scale");
+    t.ok(img && img.getAttribute("fetchpriority") === "high" && !img.hasAttribute("loading"), ctx + " stays eager and high priority");
+    t.ok(img && Number(img.getAttribute("width")) > 0 && Number(img.getAttribute("height")) > 0, ctx + " keeps width and height");
+    const src = (img.getAttribute("src") || "").split("?")[0];
+    const dims = readDims(path.join(DIST, src));
+    if (dims && dims.width > 1080) {
+      const variant = src.replace(/\.webp$/, "-1080.webp");
+      t.ok((img.getAttribute("srcset") || "").includes(variant.split("/").pop()), ctx + " srcset includes the 1080 variant");
+      const measured = readDims(path.join(DIST, variant));
+      t.ok(measured && measured.width === 1080 && measured.height > 0, ctx + " 1080 variant is 1080px wide (" + (measured && measured.width) + ")");
+    }
+  });
+  // Hover zoom fetches the original file only after a fine pointer enters. The hero markup is unchanged.
+  const loupeDom = liveDom("/products/bags/atelier-woven-tote/", {
+    before(win) {
+      win.matchMedia = (q) => ({ matches: q === "(hover: hover) and (pointer: fine)", media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } });
+    }
+  });
+  const loupeWin = loupeDom.window;
+  const loupeDoc = loupeWin.document;
+  const frame = loupeDoc.querySelector(".pd__media .pd__ph");
+  const hero = frame.querySelector(".ph__img");
+  const full = hero.getAttribute("src");
+  const heroSet = hero.getAttribute("srcset");
+  const heroSizes = hero.getAttribute("sizes");
+  t.ok(heroSet && /1080w/.test(heroSet) && /1600w/.test(heroSet) && heroSizes && !frame.querySelector(".ph__loupe"), "atelier hero is the sized srcset, with no zoom image in the initial HTML");
+  let requested = null;
+  loupeWin.Image = function () {
+    this.onload = null;
+    this.onerror = null;
+    Object.defineProperty(this, "src", {
+      set(v) { requested = v; if (this.onload) this.onload(); }
+    });
+  };
+  frame.dispatchEvent(new loupeWin.MouseEvent("mouseover", { bubbles: true }));
+  const overlay = frame.querySelector(".ph__loupe");
+  t.ok(requested === full && overlay && overlay.getAttribute("src") === full && !overlay.hasAttribute("srcset") && overlay.getAttribute("alt") === "", "hover requests the full master and paints it without a srcset");
+  t.ok(hero.getAttribute("srcset") === heroSet && hero.getAttribute("sizes") === heroSizes && hero.getAttribute("fetchpriority") === "high", "hover leaves the LCP image's srcset, sizes and priority in place");
+  t.ok(frame.getAttribute("data-loupe") === "loading", "the full file is requested once");
+  frame.dispatchEvent(new loupeWin.MouseEvent("mouseover", { bubbles: true }));
+  t.ok(frame.querySelectorAll(".ph__loupe").length === 1, "a second hover does not add another zoom image");
 }
 
 /* ---------- performance invariants ---------- */
@@ -1154,6 +1462,37 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     offenders.push(rel + (at.length ? ":" + at.slice(0, 6).join(",") : ""));
   }
   t.ok(offenders.length === 0, "dist never contains the owner's name" + (offenders.length ? ": " + offenders.slice(0, 8).join("; ") : ""));
+}
+
+{
+  // Bare "woven leather" reads as a real-leather claim. "woven vegan leather" is the material.
+  // Hyphenated slugs and URLs (the guide path, the photo filename) are not that claim.
+  function walkCopy(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkCopy(p, acc);
+      else if (/\.(html|js|css|txt|xml|json|svg)$/.test(ent.name)) acc.push(p);
+    }
+    return acc;
+  }
+  function bareWovenLeather(text) {
+    const masked = text
+      .replace(/https?:\/\/[^\s"'<>)]+/gi, (s) => " ".repeat(s.length))
+      .replace(/(?:href|src|content)\s*=\s*["'][^"']*["']/gi, (s) => " ".repeat(s.length))
+      .replace(/[A-Za-z0-9_.%-]*woven-leather[A-Za-z0-9_.%-]*/gi, (s) => " ".repeat(s.length))
+      .replace(/[A-Za-z0-9_.%-]*atelier-woven[A-Za-z0-9_.%-]*/gi, (s) => " ".repeat(s.length));
+    const hits = [];
+    const re = /woven leather(?!\s*vegan)/gi;
+    let m;
+    while ((m = re.exec(masked))) hits.push(text.slice(Math.max(0, m.index - 48), m.index + m[0].length + 48).replace(/\s+/g, " ").trim());
+    return hits;
+  }
+  const found = [];
+  walkCopy(DIST, []).forEach((file) => {
+    const hits = bareWovenLeather(fs.readFileSync(file, "utf8"));
+    if (hits.length) found.push(path.relative(DIST, file) + ": " + hits.slice(0, 2).join(" || "));
+  });
+  t.ok(found.length === 0, "dist has no bare woven leather claim outside URLs and slugs" + (found.length ? ": " + found.slice(0, 8).join(" | ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

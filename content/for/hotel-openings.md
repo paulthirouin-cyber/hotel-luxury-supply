@@ -1,14 +1,14 @@
 ---
 title: Custom Hotel Supplies for Hotel Openings and Renovations
-metaTitle: Custom Hotel Supplies for Openings & Renovations | HL Supply
-description: How a new or renovated hotel commissions its first branded collection: suite leather set, slippers, bottles, totes, and boutique pieces briefed with the interiors.
+metaTitle: Custom Supplies for Hotel Openings | Hotel Luxury Supply
+description: How a new or renovated hotel commissions its first branded collection: suite leather, slippers, bottles, totes, and boutique pieces.
 type: usecase
 audience: openings and renovations
 keywords: hotel opening amenities, new hotel branded products, hotel pre-opening merchandise, hotel renovation guest amenities
 products: concierge-valet-tray, hideaway-tissue-box-cover, link-cable-snap, wayfarer-luggage-tag, aura-bottle, cloud-fleece-slipper, linear-ribbed-slipper, signature-tote, petite-mini-tote, atelier-woven-tote, solace-sleeping-mask, regent-classic-cap
 categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
 answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---
@@ -25,7 +25,7 @@ Most pre-opening programs come down to five groups.
 2. **Turndown.** [The Cloud Fleece Slipper](product:cloud-fleece-slipper) or, for a contemporary scheme, [The Linear Ribbed Slipper](product:linear-ribbed-slipper), with [The Solace Sleeping Mask](product:solace-sleeping-mask) on the pillow.
 3. **Hydration.** [The Aura Bottle](product:aura-bottle) in 350 ml beside a filtered-water station, replacing single-use plastic from day one.
 4. **Arrival.** [The Signature Solid Tote](product:signature-tote) in the room, or [The Petite Mini Tote](product:petite-mini-tote) holding the mask, a lens cloth, and a welcome card.
-5. **The boutique's first shelf.** [The Atelier Woven Leather Tote](product:atelier-woven-tote), [The Regent Classic Cap](product:regent-classic-cap), and the Aura in a retail size, in the signature color.
+5. **The boutique's first shelf.** [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote), [The Regent Classic Cap](product:regent-classic-cap), and the Aura in a retail size, in the signature color.
 
 ## Brief it with the interiors
 
@@ -55,7 +55,7 @@ A renovation is an opening for part of the property, and the same logic applies:
 
 ## Presentation on opening day
 
-Suite pieces are placed, not packaged; the room is the presentation. Arrival gifts take custom packaging: the Petite with a card, or the Signature tote folded on the bed. The boutique's first pieces take hangtags and pouches. A short printed card in the room naming the materials (debossed leather, terry cotton, 304 stainless steel) tells the opening story quietly.
+Suite pieces are placed in the room. Arrival gifts are the Petite or the Signature tote folded on the bed. A short printed card in the room naming the materials (debossed leather, terry cotton, 304 stainless steel) tells the opening story quietly.
 
 ## Beyond the catalog
 

@@ -21,7 +21,7 @@
     '  <span class="cbell-label">Talk to the Concierge</span>' +
     "</button>" +
     '<div class="cbell-overlay" id="cbellOverlay" hidden></div>' +
-    '<aside class="cbell-drawer" id="cbellDrawer" role="dialog" aria-modal="true" aria-labelledby="cbellTitle" hidden>' +
+    '<div class="cbell-drawer" id="cbellDrawer" role="dialog" aria-modal="true" aria-labelledby="cbellTitle" hidden>' +
     '  <div class="cbell-drawer__inner">' +
     '    <div class="cbell-drawer__top">' +
     "      <div>" +
@@ -33,12 +33,12 @@
     '    <p class="cbell-drawer__intro">Tell us about the property and the moment you have in mind. The concierge replies with a direction and the questions that shape it.</p>' +
     '    <div class="cbell-divider" aria-hidden="true"></div>' +
     '    <form class="cbell-form" id="cbellForm" novalidate>' +
-    '      <div class="cbell-field">' +
-    '        <label for="cbellName">Name</label>' +
+    '      <div class="cbell-field" data-field="name">' +
+    '        <label for="cbellName">Name <span>(required)</span></label>' +
     '        <input id="cbellName" name="name" type="text" autocomplete="name" required />' +
     "      </div>" +
-    '      <div class="cbell-field">' +
-    '        <label for="cbellEmail">Email</label>' +
+    '      <div class="cbell-field" data-field="email">' +
+    '        <label for="cbellEmail">Email <span>(required)</span></label>' +
     '        <input id="cbellEmail" name="email" type="email" autocomplete="email" required />' +
     "      </div>" +
     '      <div class="cbell-field">' +
@@ -57,9 +57,9 @@
     '          <option value="Other">Other</option>' +
     "        </select>" +
     "      </div>" +
-    '      <div class="cbell-field">' +
-    '        <label for="cbellMessage">Message</label>' +
-    '        <textarea id="cbellMessage" name="message"></textarea>' +
+    '      <div class="cbell-field" data-field="message">' +
+    '        <label for="cbellMessage">Message <span>(required)</span></label>' +
+    '        <textarea id="cbellMessage" name="message" required></textarea>' +
     "      </div>" +
     '      <input type="text" name="website" id="cbellWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
     '      <div class="cbell-error" id="cbellError" role="alert" hidden></div>' +
@@ -70,7 +70,7 @@
     "      <p>The concierge has your request. We'll reply the same business day.</p>" +
     "    </div>" +
     "  </div>" +
-    "</aside>";
+    "</div>";
 
   while (root.firstChild) document.body.appendChild(root.firstChild);
 
@@ -198,24 +198,53 @@
 
   // ---------- submit (frontend-only success state) ----------
 
+  function clearConciergeField(el) {
+    var field = el.closest(".cbell-field");
+    if (!field) return;
+    field.classList.remove("is-invalid");
+    el.removeAttribute("aria-invalid");
+    el.removeAttribute("aria-describedby");
+    var note = field.querySelector(".field-error");
+    if (note) note.remove();
+  }
+  function markConciergeField(el, message) {
+    var field = el.closest(".cbell-field");
+    if (field) {
+      field.classList.add("is-invalid");
+      var note = document.createElement("span");
+      note.id = el.id + "-error";
+      note.className = "field-error";
+      note.textContent = message;
+      field.appendChild(note);
+      el.setAttribute("aria-describedby", note.id);
+    }
+    el.setAttribute("aria-invalid", "true");
+  }
+  form.addEventListener("input", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".cbell-field")) clearConciergeField(e.target);
+  });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
     var name = document.getElementById("cbellName");
     var email = document.getElementById("cbellEmail");
-
-    if (!name.value.trim()) {
-      name.focus();
-      return;
-    }
-    if (!email.value.trim() || email.value.indexOf("@") === -1) {
-      email.focus();
+    var message = document.getElementById("cbellMessage");
+    var errBox = document.getElementById("cbellError");
+    [name, email, message].forEach(clearConciergeField);
+    var problems = [];
+    if (!name.value.trim()) problems.push({ el: name, message: "Please enter your name." });
+    if (!email.value.trim() || email.value.indexOf("@") === -1) problems.push({ el: email, message: "Please enter a valid email." });
+    if (!message.value.trim()) problems.push({ el: message, message: "Please enter your message." });
+    if (problems.length) {
+      problems.forEach(function (p) { markConciergeField(p.el, p.message); });
+      errBox.textContent = problems.map(function (p) { return p.message; }).join(" ");
+      errBox.hidden = false;
+      try { problems[0].el.focus(); } catch (err) { /* ignore */ }
       return;
     }
 
     var HL = window.HLLeads;
     var submitBtn = form.querySelector(".cbell-submit");
-    var errBox = document.getElementById("cbellError");
     if (submitBtn.disabled) return;
     HL.clearFailure(errBox);
     HL.busy(submitBtn, true);

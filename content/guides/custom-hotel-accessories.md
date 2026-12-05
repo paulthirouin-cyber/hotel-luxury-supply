@@ -1,11 +1,11 @@
 ---
 title: Custom Hotel Guest Accessories: The Complete Buyer's Guide
-metaTitle: Custom Hotel Accessories with Logo: Buyer's Guide | HL Supply
-description: How to commission custom guest accessories for a hotel: sunglasses, umbrellas, sleep masks, lens cloths, and yoga mats; etching and embroidery; minimums from 100 units.
+metaTitle: Custom Hotel Accessories Guide | Hotel Luxury Supply
+description: How to commission custom guest accessories: sunglasses, umbrellas, sleep masks, lens cloths, and yoga mats, with etching and embroidery.
 category: accessories
 keywords: custom hotel accessories, branded resort accessories, hotel guest amenities with logo, custom resort sunglasses
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-05
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
 answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. Hotel Luxury Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page. Turnaround is typically 20 to 30 days. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
@@ -71,7 +71,7 @@ Specifying a set in one quote keeps colors, logos, and delivery aligned; the [qu
 
 ## Minimums, tiers, and pricing
 
-Minimums depend on the item: the yoga mat starts at **100** units, the umbrella at **200**, and the sunglasses, lens cloth, and sleep mask at **250**. Quantity tiers are on each product page (the sunglasses, for example, at 250, 500, 1,000, and 2,500), and the unit price follows the highest tier an order qualifies for. The umbrella’s published prices start at 250, above its 200-unit minimum; quantities in between are confirmed with the quote. Pricing is confirmed at quote review once colors, artwork, and packaging are set. A coordinated set is quoted as one project so tiers are easy to compare across pieces.
+Minimums depend on the item: the yoga mat starts at **100** units, the umbrella at **200**, and the sunglasses, lens cloth, and sleep mask at **250**. Quantity tiers are on each product page (the sunglasses, for example, at 250, 500, 1,000, and 2,500). The published per-piece price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. {{tier-gap:canopy-premium-umbrella}} Pricing is confirmed at quote review once colors are set. A coordinated set is quoted as one project so tiers are easy to compare across pieces.
 
 ## Timelines
 
@@ -79,7 +79,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Packaging and presentation
 
-Pieces ship individually wrapped; the Pilot includes a premium carry case and the Clarity a travel pouch. Custom gift packaging is available on every piece and is the usual choice for arrival gifts and retail. For in-room placement, the presentation is the tray, the pillow, or the wardrobe rather than a box.
+Pieces ship individually wrapped; the Pilot includes a premium carry case and the Clarity a travel pouch. For in-room placement, the presentation is the tray, the pillow, or the wardrobe rather than a box.
 
 ## Beyond the catalog
 
@@ -119,8 +119,8 @@ Yes. Many properties pair a sleep mask and lens cloth for suites, sunglasses and
 
 ### Are the accessories suitable as arrival gifts?
 
-Yes. The Solace sleep mask and Clarity lens cloth in a Petite mini tote is a frequent arrival presentation; sunglasses suit VIP arrivals. Custom gift packaging is available on every piece.
+Yes. The Solace sleep mask and Clarity lens cloth in a Petite mini tote is a frequent arrival presentation; sunglasses suit VIP arrivals.
 
 ### How long does production take?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property. Custom packaging is available and quoted with the pieces.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery to the property.

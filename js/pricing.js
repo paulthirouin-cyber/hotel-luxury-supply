@@ -166,10 +166,25 @@ window.HLPricing = (function () {
     return "Maximum order is " + formatQty(QTY_MAX) + " " + unit + ".";
   }
 
+  /**
+   * Singular price label from the product's unitLabel.
+   * "pairs" → "pair", "units" → "unit". A label that is already singular stays.
+   */
+  function priceUnit(product) {
+    var label = String((product && product.unitLabel) || "units").toLowerCase();
+    return /s$/.test(label) ? label.slice(0, -1) : label;
+  }
+
   /** Format a unit price. Unpublished prices say "Request a quote". */
   function formatUnit(price) {
     if (typeof price !== "number") return "Request a quote";
     return "$" + price.toFixed(2);
+  }
+
+  /** "$2.65 / pair". Unpublished prices stay "Request a quote", with no unit. */
+  function formatPer(product, price) {
+    if (typeof price !== "number") return formatUnit(price);
+    return formatUnit(price) + " / " + priceUnit(product);
   }
 
   /** Format an estimated total; pending prices render as text. */
@@ -183,6 +198,81 @@ window.HLPricing = (function () {
     return Number(qty).toLocaleString("en-US");
   }
 
+  function lastTier(product) {
+    var tiers = (product && product.tiers) || [];
+    return tiers.length ? tiers[tiers.length - 1] : null;
+  }
+
+  /**
+   * The last published tier is open-ended ("1,000+") unless the product
+   * is flagged quoteAboveMax, in which case that tier is a ceiling.
+   * Earlier tiers stay open ("200+") because the next tier is still published.
+   */
+  /** Ladder label: only the last tier of an open ladder carries "+". A single tier has no "+". */
+  function ladderQtyLabel(product, tier) {
+    var tiers = (product && product.tiers) || [];
+    var last = lastTier(product);
+    var plus = tiers.length > 1 && last && tier && tier.qty === last.qty && !(product && product.quoteAboveMax);
+    return formatQty(tier.qty) + (plus ? "+" : "");
+  }
+
+  /** Active-tier hint on the quote: "250+", or "1,000" when that ceiling is quoted on request. */
+  function activeTierLabel(product, tier) {
+    if (!tier) return "";
+    var last = lastTier(product);
+    var closed = !!(product && product.quoteAboveMax && last && tier.qty === last.qty);
+    return formatQty(tier.qty) + (closed ? "" : "+");
+  }
+
+  function aboveMaxNote(product) {
+    if (!product || !product.quoteAboveMax) return "";
+    var last = lastTier(product);
+    if (!last) return "";
+    return "Above " + formatQty(last.qty) + ": quoted on request";
+  }
+
+  /**
+   * One sentence for a product whose copy talks about the gap between the
+   * minimum and the first published price. Derived from the ladder, so a
+   * later price change cannot leave the sentence behind.
+   */
+  /**
+   * The price-ladder line. One decoration method named in customization
+   * becomes "the embroidered logo" (or laser-etched, debossed, printed,
+   * molded). Two methods, or none, stay "your logo".
+   */
+  function logoIncludedSentence(product) {
+    var items = (product && product.customization) || [];
+    var methods = [];
+    function add(method) {
+      if (methods.indexOf(method) < 0) methods.push(method);
+    }
+    items.forEach(function (item) {
+      var s = String(item);
+      if (/embroidered logo/i.test(s)) add("embroidered");
+      if (/laser-etched/i.test(s)) add("laser-etched");
+      if (/debossed logo/i.test(s)) add("debossed");
+      if (/printed(?: [\w-]+)? logo/i.test(s)) add("printed");
+      if (/molded logo/i.test(s)) add("molded");
+    });
+    if (methods.length !== 1) return "Tier prices include your logo.";
+    return "Tier prices include the " + methods[0] + " logo.";
+  }
+
+  function tierGapSentence(product) {
+    var tiers = (product && product.tiers) || [];
+    var first = null;
+    for (var i = 0; i < tiers.length; i++) {
+      if (typeof tiers[i].price === "number") { first = tiers[i]; break; }
+    }
+    if (!first) return "";
+    var moq = typeof product.moq === "number" ? product.moq : first.qty;
+    if (first.qty > moq) {
+      return "Published prices start at " + formatQty(first.qty) + ", above the " + formatQty(moq) + "-unit minimum; quantities in that gap are confirmed with the quote.";
+    }
+    return "Published prices start at the " + formatQty(moq) + "-unit minimum (" + formatUnit(first.price) + ").";
+  }
+
   return {
     moq: moqOf,
     resolve: resolve,
@@ -191,8 +281,15 @@ window.HLPricing = (function () {
     readQty: readQty,
     minimumNote: minimumNote,
     maximumNote: maximumNote,
+    priceUnit: priceUnit,
     formatUnit: formatUnit,
+    formatPer: formatPer,
     formatTotal: formatTotal,
-    formatQty: formatQty
+    formatQty: formatQty,
+    ladderQtyLabel: ladderQtyLabel,
+    activeTierLabel: activeTierLabel,
+    aboveMaxNote: aboveMaxNote,
+    logoIncludedSentence: logoIncludedSentence,
+    tierGapSentence: tierGapSentence
   };
 })();

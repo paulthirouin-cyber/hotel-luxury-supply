@@ -1,11 +1,11 @@
 ---
 title: Custom Hotel Pet Amenities: Building a Hotel Pet Program
-metaTitle: Custom Hotel Pet Amenities: Building a Pet Program | HL Supply
+metaTitle: Hotel Pet Amenities Buyer's Guide | Hotel Luxury Supply
 description: How a hotel builds a branded pet program: etched steel bowls, bandanas, leads, travel bowls, pouches, and rope toys; in-room versus retail; minimums from 100 units.
 category: pets
 keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supplies, custom dog bandana, branded pet amenities
 published: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-05
 summary: The six pieces of a pet program, which finish suits which use, how in-room and retail differ, and the brief that gets the collection produced.
 answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround is typically 20 to 30 days. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
 ---
@@ -83,7 +83,7 @@ Put the pieces in the [quote cart](quote) with notes on each, and a project lead
 
 ## Common mistakes
 
-- **Branding clothing.** Coats and sweaters need sizes and fit; a one-size bandana does the same job in photographs with none of the inventory.
+- **Branding clothing.** Jackets and sweaters need sizes and fit; a one-size bandana does the same job in photographs with none of the inventory.
 - **Choosing a bowl by look alone.** A polished bowl without a non-slip base slides on stone and marks timber; housekeeping notices before the guest does.
 - **Mixing colorways between room and shop.** The guest who met a navy bowl in the suite does not connect it to a terracotta lead in the boutique.
 - **Skipping the proof on textile.** A print that is not colorfast fades on the first wash; approve the finish on the proof, not the mockup.
