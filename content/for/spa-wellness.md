@@ -49,7 +49,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. The Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
+Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. For retreats and VIP wellness packages, the Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
 
 ## Beyond the catalog
 

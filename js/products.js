@@ -133,21 +133,6 @@
   }
 
   window.HL_PRODUCTS = [
-    make({ ref: "B-001",
-      slug: "signature-tote",
-      imageFile: "custom-canvas-hotel-tote-bag",
-      flat: true,
-      name: "The Signature Solid Tote",
-      category: "bags",
-      type: "Solid Tote",
-      material: "100% cotton canvas",
-      dimensions: "16\u2033 W \u00d7 14\u2033 H",
-      description: "The Signature is the tote in its plainest form: classic cotton canvas, reinforced stitching, your color and an embroidered mark. It is the bag a property hands over at arrival and sees again on the beach, at the market, and on the flight home.",
-      customization: ["Any custom color", "Embroidered logo"],
-      features: ["100% cotton canvas", "Reinforced stitching"],
-      alt: "The Signature Solid Tote \u2014 solid tote for luxury hotels and resorts, shown in a custom color",
-      tint: "tint-poolside" }),
-
     make({ ref: "B-002",
       slug: "atelier-woven-tote",
       imageFile: "woven-leather-luxury-resort-tote-bag",
@@ -162,6 +147,21 @@
       features: ["Vegan leather", "Hand-crafted weave"],
       alt: "The Atelier Woven Leather Tote \u2014 woven leather tote for luxury hotels and resorts, shown in a custom color",
       tint: "tint-sand" }),
+
+    make({ ref: "B-001",
+      slug: "signature-tote",
+      imageFile: "custom-canvas-hotel-tote-bag",
+      flat: true,
+      name: "The Signature Solid Tote",
+      category: "bags",
+      type: "Solid Tote",
+      material: "100% cotton canvas",
+      dimensions: "16\u2033 W \u00d7 14\u2033 H",
+      description: "The Signature is the tote in its plainest form: classic cotton canvas, reinforced stitching, your color and an embroidered mark. It is the bag a property hands over at arrival and sees again on the beach, at the market, and on the flight home.",
+      customization: ["Any custom color", "Embroidered logo"],
+      features: ["100% cotton canvas", "Reinforced stitching"],
+      alt: "The Signature Solid Tote \u2014 solid tote for luxury hotels and resorts, shown in a custom color",
+      tint: "tint-poolside" }),
 
     make({ ref: "B-003",
       slug: "nautical-striped-tote",

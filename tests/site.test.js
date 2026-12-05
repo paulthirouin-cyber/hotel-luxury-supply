@@ -89,6 +89,12 @@ t.ok(/16.+14/.test(prodBy["signature-tote"].specifications.find((s) => s.label =
   t.ok(!/\$--|MOQ|Quantity Pricing|Add to Quote/.test(doc.body.textContent), "homepage is pricing-free");
   t.ok(doc.querySelectorAll("h1").length === 1 && doc.querySelector("h1").textContent === "Custom products worthy of carrying your name.", "homepage h1");
   t.ok(doc.querySelector("h1 em") && doc.querySelector("h1 em").textContent === "your" && !doc.querySelector(".hero__tagline"), "homepage h1 italicizes your and has no separate tagline");
+  t.ok(doc.querySelector("title").textContent === "Custom Hotel Supplies & Amenities | Hotel Luxury Supply", "homepage title unchanged");
+  const facts = [...doc.querySelectorAll(".hero__facts li")].map((li) => li.textContent);
+  t.ok(facts.length === 4 && facts[0] === "Designed in-house. Made with a specialist manufacturing partner." && facts[1] === "A mockup and a proof come before anything is produced." && facts[2] === "Orders start at 100 units, depending on the category." && facts[3] === "A project lead replies the same business day.", "homepage facts strip is in the hero HTML");
+  t.ok(!!doc.querySelector(".hero__content .btn-row + .hero__facts"), "facts strip follows the hero buttons");
+  t.ok(doc.querySelector("#concierge h2").textContent === "Ready to create the custom hotel supplies your property is remembered for?" && doc.querySelector("#concierge p").textContent === "Bring a brief, a sketch, or only a sense of the place. A project lead replies the same business day, with a direction and the questions that shape the piece. A mockup and a proof come before anything is produced.", "closing CTA names the same-business-day reply and the proof");
+  t.ok(!/guest goods/i.test(doc.body.textContent), "homepage has no guest goods");
   const logos = [...doc.querySelectorAll("#clients .logo-box img")].map((img) => img.getAttribute("src"));
   t.ok(logos.join(",") === "assets/clients/four-seasons.webp,assets/clients/relais-chateaux.webp,assets/clients/conrad-hotels.webp,assets/clients/montage.webp,assets/clients/loews-hotels.webp,assets/clients/the-ned-london.webp,assets/clients/coupa.webp", "homepage client-logo strip unchanged");
   t.ok(/hotelluxurysupply\.com/.test(doc.body.textContent) && /\+1 \(302\) 203-9882/.test(doc.body.textContent) && /Wilmington, DE 19806/.test(doc.body.textContent), "real contact in footer (email, phone, address)");
@@ -198,6 +204,29 @@ for (const c of CATS) {
       c.slug + " card has no pricing UI / Add to Quote");
     t.ok(/MOQ/.test(card.textContent), c.slug + " card shows MOQ");
   });
+  if (c.slug === "bags") {
+    const bagOrder = [...cards].map((card) => card.getAttribute("data-product"));
+    t.ok(bagOrder[0] === "atelier-woven-tote" && bagOrder[1] === "signature-tote", "bags: Atelier first, Signature second");
+    t.ok(prodBy["atelier-woven-tote"].ref === "B-002" && prodBy["atelier-woven-tote"].name === "The Atelier Woven Leather Tote" && prodBy["atelier-woven-tote"].type === "Woven Leather Tote" && (prodBy["atelier-woven-tote"].specifications.find((s) => s.label === "Material") || {}).value === "Hand-woven vegan leather", "Atelier name, type and material unchanged");
+    t.ok(prodBy["signature-tote"].ref === "B-001", "Signature keeps B-001");
+    const use = doc.getElementById("categoryUseCases");
+    t.ok(use && use.querySelectorAll("h2").length === 1 && use.querySelector("h2").tagName === "H2" && use.querySelector("h2").textContent === "How hotels use these bags", "bags use-cases heading is one H2");
+    t.ok(!use.querySelector("h1") && doc.querySelectorAll("#viewCategory h1").length === 1, "bags page keeps one H1");
+    t.ok([...use.querySelectorAll("strong")].map((s) => s.textContent).join("|") === "Guest amenity totes.|Boutique and resort retail.|VIP gifts and welcome bags.", "bags use-cases three labels");
+    t.ok(/Hotel beach bags/.test(use.textContent) && /resort tote bags/.test(use.textContent), "bags use-cases carries hotel beach bags and resort tote bags");
+    t.ok((doc.getElementById("categoryIntro").compareDocumentPosition(use) & 4) === 4 && (use.compareDocumentPosition(doc.getElementById("categoryGrid")) & 4) === 4, "use-cases sit under the intro and above the cards");
+    t.ok(/guest amenities, boutique retail and VIP gifts\.$/.test(answer.textContent), "bags direct answer names the three uses");
+    const amenity = COPY.faqs.bags.find((f) => f.q === "Are the totes for guest amenities or boutique retail?");
+    t.ok(amenity && amenity.a === "Both, and for VIP gifts. Canvas styles are the usual amenity and hotel beach bag. The Atelier, a 20-inch hand-woven vegan leather tote, is the boutique and VIP piece, with the Sovereign leather-strap tote as a mid-tier companion. A property can run more than one style in the same colors. Every style starts at 200 units.", "bags FAQ answer covers amenities, retail and VIP gifts");
+    t.ok(read("js/categories.js").includes(amenity.q) && read("js/categories.js").includes(amenity.a), "bags FAQ in categories.js matches catalog copy");
+    t.ok(/about 60 days for woven totes\./.test(COPY.categories.bags.intro) && !/including the Atelier/.test(COPY.categories.bags.intro), "bags intro lead time is unchanged");
+    t.ok(!/guest goods/i.test(doc.body.textContent), "bags page has no guest goods");
+    const bagSeo = require("../js/seo-copy").pages["/products/bags/"];
+    t.ok(bagSeo.title === "Custom Hotel Tote Bags & Resort Beach Bags | HL Supply" && bagSeo.h1 === "Custom Hotel Tote Bags and Resort Beach Bags", "bags title and h1 unchanged");
+    t.ok(/They are used as hotel beach bags, resort tote bags, boutique retail pieces and VIP gifts\.$/.test(bagSeo.inCopy), "bags inCopy names the uses");
+  } else {
+    t.ok(!doc.getElementById("categoryUseCases").textContent.trim(), c.slug + " has no use-cases block");
+  }
   auditDoc(doc, "[cat:" + c.slug + "]");
 }
 for (const p of PRODS) {

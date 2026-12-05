@@ -90,7 +90,7 @@ Share the target date in the quote notes and a project lead builds the schedule 
 
 ## Packaging and presentation
 
-Totes ship individually wrapped. The Petite Mini Tote holds smaller amenities from the accessories collection in many arrival programs.
+Totes ship individually wrapped. The Petite Mini Tote is itself the packaging in many arrival programs, holding smaller amenities from the accessories collection.
 
 ## Retail versus amenity: two briefs, one bag
 

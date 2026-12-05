@@ -890,6 +890,33 @@
   color: var(--navy);
 }
 .category-answer:empty { display: none; }
+.catalog-section .section-head:has(+ .category-use-cases:not(:empty)) { margin-bottom: 22px; }
+.category-use-cases {
+  max-width: 68ch;
+  margin: 0 0 clamp(36px, 4.5vw, 60px);
+}
+.category-use-cases:empty { display: none; }
+.category-use-cases h2 {
+  font-family: var(--serif, "Cormorant Garamond", serif);
+  font-weight: 500;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.15;
+  color: var(--navy, #11224B);
+  margin: 0 0 14px;
+}
+.category-use-cases p {
+  font-family: var(--sans, "Hanken Grotesk", sans-serif);
+  font-weight: 300;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--navy-soft, #2A3A66);
+  margin: 0 0 16px;
+}
+.category-use-cases p:last-child { margin-bottom: 0; }
+.category-use-cases strong {
+  font-weight: 500;
+  color: var(--navy, #11224B);
+}
 .catalog-section--faq:has(#categoryFaq:empty) { display: none; }
 .faq .section-head { margin-bottom: 28px; }
 .faq__list {

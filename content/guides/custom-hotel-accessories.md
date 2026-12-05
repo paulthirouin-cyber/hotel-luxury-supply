@@ -79,7 +79,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Packaging and presentation
 
-Pieces ship individually wrapped; the Pilot includes a premium carry case and the Clarity a travel pouch. For in-room placement, the presentation is the tray, the pillow, or the wardrobe.
+Pieces ship individually wrapped; the Pilot includes a premium carry case and the Clarity a travel pouch. For in-room placement, the presentation is the tray, the pillow, or the wardrobe rather than a box.
 
 ## Beyond the catalog
 

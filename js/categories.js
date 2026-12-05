@@ -10,13 +10,14 @@ window.HL_CATEGORIES = [
     landingImage: "wide", // products landing card (4:2.9): the square crop fills its height with the subject and the box cuts it; the landscape hero shows the whole piece
     guide: "custom-hotel-tote-bags",
     guideTitle: "Custom Hotel Tote Bags: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel tote bags are resort-grade canvas, woven, or leather-trimmed totes produced in your property’s colors and finished with an embroidered logo. Hotel Luxury Supply’s eight bag styles start at 200 units, with quantity tiers on each product page, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Each piece is designed as a guest object first and a branded item second.",
+    directAnswer: "Custom hotel tote bags and resort beach bags are produced in your property's colors and finished with an embroidered logo, for guest amenities, boutique retail and VIP gifts. Hotel Luxury Supply’s eight bag styles start at 200 units, in cotton canvas, canvas with genuine leather straps, and hand-woven vegan leather. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, including the Atelier.",
     faqs: [
       { q: "What is the minimum order for custom hotel tote bags?", a: "Every Hotel Luxury Supply bag style starts at 200 units. Per-piece tiers are on each product page and include the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price. The Sovereign and the Atelier are quoted on request above 1,000 units. Final pricing is confirmed at quote review." },
       { q: "Which materials are available for resort totes?", a: "The collection spans 100% cotton canvas, heavy-duty structured canvas, canvas with contrast stripes or trim, canvas with genuine leather straps, and hand-woven vegan leather. Bespoke projects can change the body fabric, lining, handles, and hardware." },
       { q: "How is a hotel logo applied to a tote bag?", a: "Embroidery is the standard finish across the bag collection: a precise, durable, premium-feeling mark that suits resort retail and guest gifting. Placement, thread colors, and size are confirmed on the proof before production." },
       { q: "Can the tote be made in our property’s exact colors?", a: "Yes. Every bag is produced in any custom color or color pairing, matched to your brand palette. Striped and trimmed styles accept bespoke color combinations for the body, stripes, straps, and trim." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Share your delivery date in the quote so a project lead can plan around an opening, season launch, or event." },
+      { q: "Are the totes for guest amenities or boutique retail?", a: "Both, and for VIP gifts. Canvas styles are the usual amenity and hotel beach bag. The Atelier, a 20-inch hand-woven vegan leather tote, is the boutique and VIP piece, with the Sovereign leather-strap tote as a mid-tier companion. A property can run more than one style in the same colors. Every style starts at 200 units." },
       { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or packaging through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
     ],
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | Hotel Luxury Supply",
@@ -26,7 +27,7 @@ window.HL_CATEGORIES = [
     image: A("assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"),
     imageSquare: A("assets/catalog/custom-hotel-tote-bags-woven-resort-square.jpg"), // square crop centred on the tote for the homepage feature card
     catalogSubtitle: "Resort totes, beach bags, and carryalls made for arrival, poolside, retail, and guest gifting.",
-    catalogIntro: "From the arrival gift to the boutique shelf, each bag is built on resort-grade canvas and finished in your property\u2019s colors and mark. Change the proportions, the handles or the stripe, and it becomes yours alone.",
+    catalogIntro: "From the arrival gift to the boutique shelf, most are built on resort-grade canvas and finished in your property\u2019s colors and mark. Change the proportions, the handles or the stripe, and it becomes yours alone.",
     name: "Bags",
     line: "Resort totes, beach bags, and carryalls made for arrival, poolside, and retail.",
     imageLabel: "Woven leather tote hanging on a sage-green door beside a stone wall, with a pool cabana beyond.",

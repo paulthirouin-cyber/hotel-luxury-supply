@@ -448,6 +448,22 @@ h4, h5, h6, b, strong, th { font-weight: 500; }
   margin-bottom: 40px;
 }
 
+.hero__facts {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 26px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(17, 34, 75, 0.28);
+  max-width: 46ch;
+}
+.hero__facts li {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--navy-soft);
+}
+
 /* ============================================================
    CATEGORY SECTION
    ============================================================ */

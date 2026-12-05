@@ -16,12 +16,13 @@
 (function (root) {
   "use strict";
 
-  // Last sentence of the existing directAnswer, except where that sentence
-  // repeats the new intro (hats: the proofing clause; leather: the deboss
-  // clause). Those two keep the opening sentence, the only one left that is
-  // not an MOQ line and not already inside the intro.
+  // One sentence of directAnswer is shown. The default is the last sentence.
+  // Where that sentence repeats the category intro, the opening sentence is
+  // kept instead: hats (the proofing clause), leather (the deboss clause),
+  // and bags (the closing sentence is the intro's lead time; the opening
+  // sentence is the three uses).
   var DIRECT_ANSWER_INDEX = {
-    bags: -1,
+    bags: 0,
     hats: 0,
     bottles: -1,
     "flip-flops": -1,
@@ -62,12 +63,13 @@
 
   function inline(text) {
     var out = "";
-    var re = /\*([^*]+)\*/g;
+    var re = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
     var last = 0;
     var match;
     while ((match = re.exec(text))) {
       out += esc(text.slice(last, match.index));
-      out += "<em>" + esc(match[1]) + "</em>";
+      if (match[1] != null) out += "<strong>" + esc(match[1]) + "</strong>";
+      else out += "<em>" + esc(match[2]) + "</em>";
       last = match.index + match[0].length;
     }
     return out + esc(text.slice(last));
@@ -128,6 +130,7 @@
       var block = data.categories && data.categories[cat.slug];
       if (!block) return;
       if (block.intro) cat.catalogSubtitle = dropMarked(block.intro);
+      if (block.useCases) cat.useCases = block.useCases;
       if (cat.directAnswer) cat.directAnswer = trimDirectAnswer(cat.directAnswer, cat.slug);
       if (faqs[cat.slug]) cat.faqs = faqs[cat.slug].map(function (f) { return { q: f.q, a: expandTierGap(f.a) }; });
     });

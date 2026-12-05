@@ -69,7 +69,7 @@ Vegan leather wipes clean, resists moisture (the Vanity box specifically), and h
 
 ## Packaging and presentation
 
-Pieces ship individually wrapped. For in-room fixtures, the presentation is the room itself.
+Pieces ship individually wrapped. For in-room fixtures, packaging is typically minimal and the presentation is the room itself.
 
 ## Beyond the catalog
 

@@ -199,6 +199,8 @@ h2 { letter-spacing: 0.012em; }
   .hero h1,
   .hero h1 em,
   .hero__sub { color: #FFFFFF; }
+  .hero__facts { border-top-color: rgba(252, 248, 238, 0.45); }
+  .hero__facts li { color: #FFFFFF; }
   .hero .btn:not(.btn--solid) {
     color: #FFFFFF;
     border-color: #FFFFFF;

@@ -62,7 +62,7 @@ Share the opening date or renewal date in the quote notes and a project lead pla
 
 ## Presentation
 
-Shop pieces arrive individually wrapped. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a member gift into a keepsake. Amenity pieces ship individually wrapped so the locker room and the cart fleet restock quickly.
+Shop pieces arrive individually wrapped with a hangtag on request. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a gift into a keepsake. Amenity pieces ship without retail packaging so the locker room and the cart fleet restock quickly.
 
 ## Beyond the catalog
 
