@@ -170,7 +170,7 @@ gets an entry in the sitemap, internal links from and to it, and schema.
 A `docs/SEO-LOG.md` ledger, updated monthly by a Claude Code session
 ("run the monthly SEO review"):
 
-1. Pull GSC data (CSV export by Paul, 2 min, or API later): queries, pages,
+1. Pull GSC data (CSV export by the owner, 2 min, or API later): queries, pages,
    CTR, position.
 2. Classify: **strike-distance** (pos 5–20 → strengthen page + add internal
    links), **CTR laggards** (impressions high, CTR low → rewrite title/meta),

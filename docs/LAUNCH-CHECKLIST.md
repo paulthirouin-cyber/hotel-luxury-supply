@@ -1,4 +1,4 @@
-# Launch checklist — Paul's clicks
+# Launch checklist — the owner's clicks
 
 Everything Claude Code can do is done and tested on `dev`. The items below
 are the ones only you can click. Each is 5–15 minutes. Do them in order;
