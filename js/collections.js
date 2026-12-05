@@ -62,7 +62,7 @@
       directAnswer: "The Spa Suite Collection curates eight catalog pieces: the Cloud, Lattice, Linear, and Verdant slippers, the Solace sleeping mask, the Vanity bathroom box, the Hideaway tissue box cover, and the Marquis bottle. Slippers start at 1,000 pairs, leather pieces at 100 units, the mask at 250, and the bottle at 200, with a typical turnaround of 20 to 30 days.",
       hook: {
         title: "Need a robe, a treatment-room set, or a turndown ritual we don’t make yet?",
-        copy: "Send the spa’s palette and materials; the design studio develops the robe program, the treatment tray, or the turndown set around these pieces.",
+        copy: "Send the spa’s palette and materials; the design studio develops the robe program, the treatment tray, or the turndown set around these pieces. For a turndown or spa-arrival set built from the pieces already in this collection, see [Turndown and Spa-Arrival Amenity Sets](/guides/turndown-spa-arrival-amenity-sets/).",
         cta: "Start a Spa Project"
       },
       products: ["cloud-fleece-slipper", "lattice-waffle-slipper", "linear-ribbed-slipper", "verdant-eco-friendly-slipper", "solace-sleeping-mask", "vanity-bathroom-box", "hideaway-tissue-box-cover", "marquis-bottle"],

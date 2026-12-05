@@ -35,7 +35,7 @@ const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/",
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/products.html", "/category.html", "/product.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
-const RESOURCE_GUIDES = ["custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "luxury-spa-resort-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "eco-friendly-hotel-slippers-amenity-program"];
+const RESOURCE_GUIDES = ["custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "luxury-spa-resort-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "eco-friendly-hotel-slippers-amenity-program", "turndown-spa-arrival-amenity-sets"];
 const USECASES = ["golf-resorts", "beach-clubs", "spa-wellness", "hotel-openings", "corporate-retreats", "incentive-travel"];
 expected.push("/for/", ...COMPARISONS.map((s) => "/guides/" + s + "/"), ...RESOURCE_GUIDES.map((s) => "/guides/" + s + "/"), ...USECASES.map((s) => "/for/" + s + "/"));
 expected.push("/collections/", ...COLS.map((c) => "/collections/" + c.slug + "/"));
@@ -462,6 +462,13 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
       if (/order total|set total|per guest/i.test(s) && /\$\s*\d/.test(s) && !denies.test(s)) t.ok(false, slug + ": order total: " + s);
       if (slug === "eco-friendly-hotel-slippers-amenity-program" && CLAIM.test(s) && /verdant|our slippers|the slipper/i.test(s) && !denies.test(s) && !/\?\s*$/.test(s)) t.ok(false, slug + ": Verdant environmental claim: " + s);
     });
+    if (slug === "turndown-spa-arrival-amenity-sets") {
+      const img = doc.querySelector(".guide-body img.guide-hero");
+      const src = (img && img.getAttribute("src") || "").split("?")[0];
+      const set = img && img.getAttribute("srcset") || "";
+      t.ok(img && !img.hasAttribute("loading") && img.getAttribute("fetchpriority") === "high" && img.getAttribute("width") && img.getAttribute("height") && (img.getAttribute("alt") || "").length > 20 && src.endsWith("hls-turndown-arrival-flatlay.webp") && /hls-turndown-arrival-flatlay-1200\.webp/.test(set) && img.getAttribute("sizes"), slug + ": hero is eager, sized, and responsive");
+      t.ok(!/gift\s*wrap|gift packaging/i.test(text) && !/per guest|set total|order total/i.test(text), slug + ": no gift wrap and no set or per-guest totals");
+    }
     if (slug === "luxury-spa-resort-slippers-amenity-program") {
       const img = doc.querySelector(".guide-body img");
       const src = (img.getAttribute("src") || "").split("?")[0];
@@ -487,6 +494,11 @@ t.ok(distExists("/guides/") && distExists("/glossary/"), "guides index + glossar
   t.ok(spa.includes("Luxury Spa and Resort Slippers in a Full Amenity Program") && spa.includes("In-Room Slippers, Spa Slippers and Resort Flip-Flops"), "spa program page links both slipper guides");
   t.ok(staticDom("/products/bags/signature-tote/").window.document.body.textContent.includes("How Much Do Custom Hotel Tote Bags Cost?"), "bag product pages link the tote cost guide");
   t.ok(staticDom("/products/slippers/verdant-eco-friendly-slipper/").window.document.body.textContent.includes("What Makes Hotel Slippers Eco-Friendly?"), "Verdant page links the eco guide");
+  t.ok(staticDom("/guides/custom-hotel-slippers/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "slipper buyer's guide links the turndown guide");
+  t.ok(staticDom("/products/bags/petite-mini-tote/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Petite page links the turndown guide");
+  t.ok(staticDom("/products/accessories/solace-sleeping-mask/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Solace page links the turndown guide");
+  t.ok(staticDom("/collections/spa-suite/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "Spa Suite collection links the turndown guide");
+  t.ok(staticDom("/for/incentive-travel/").window.document.body.textContent.includes("Turndown and Spa-Arrival Amenity Sets"), "incentive travel page links the turndown guide");
 }
 for (const c of CATS) {
   const url = "/guides/" + c.guide + "/";

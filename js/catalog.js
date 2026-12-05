@@ -250,6 +250,21 @@
     );
   }
 
+  // A hook sentence may carry one [label](#/path) link. Copy with no link is unchanged.
+  function hookCopyHTML(copy) {
+    var text = String(copy || "");
+    var re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var out = "";
+    var last = 0;
+    var match;
+    while ((match = re.exec(text))) {
+      out += esc(text.slice(last, match.index));
+      out += '<a href="' + esc(U(match[2])) + '">' + esc(match[1]) + "</a>";
+      last = match.index + match[0].length;
+    }
+    return out + esc(text.slice(last));
+  }
+
   // The answer string stays plain text so FAQPage schema matches textContent.
   // Optional f.links wrap an exact phrase in that string with an anchor.
   function faqAnswerHTML(f) {
@@ -819,7 +834,7 @@
       '<div class="section-head"><span class="eyebrow">The pieces</span><h2 id="colProductsTitle">' + prods.length + " catalog pieces, one colorway</h2></div>" +
       '<div class="pgrid">' + prods.map(cardHTML).join("") + "</div>" +
       "</section>" +
-      '<div class="cat-bespoke collection-hook"><div><h3>' + esc(col.hook.title) + "</h3><p>" + esc(col.hook.copy) + "</p></div>" +
+      '<div class="cat-bespoke collection-hook"><div><h3>' + esc(col.hook.title) + "</h3><p>" + hookCopyHTML(col.hook.copy) + "</p></div>" +
       '<a class="btn btn--solid" href="' + U("#/bespoke?collection=" + col.slug) + '">' + esc(col.hook.cta) + "</a></div>" +
       '<section class="page-section"><div class="section-head"><span class="eyebrow">Categories</span><h2>Where these pieces live</h2></div>' +
       "<p>" + cats.map(function (slug) { var c = catBySlug(slug); return '<a href="' + U("#/products/" + slug) + '">' + esc(c ? c.name : slug) + "</a>"; }).join(", ") +

@@ -98,6 +98,8 @@ Slippers rarely stand alone. A finished turndown pairs them with a sleep mask fr
 
 For a full pairing map — which bag, mask, bottle and leather piece to specify with each slipper — see [Luxury Spa and Resort Slippers in a Full Amenity Program](guide:luxury-spa-resort-slippers-amenity-program).
 
+For how to build the turndown or spa-arrival set itself — which bag carries it, which pieces go in it, and the published per-piece prices — see [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
+
 ## Frequently asked questions
 
 ### What is the minimum order for custom hotel slippers?

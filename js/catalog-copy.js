@@ -64,12 +64,18 @@
 
   function inline(text) {
     var out = "";
-    var re = /\*([^*]+)\*/g;
+    var re = /\[([^\]]+)\]\(([^)\s]+)\)|\*([^*]+)\*/g;
     var last = 0;
     var match;
     while ((match = re.exec(text))) {
       out += esc(text.slice(last, match.index));
-      out += "<em>" + esc(match[1]) + "</em>";
+      if (match[1]) {
+        var href = match[2];
+        if (root.HLRoutes && (href.charAt(0) === "/" || href.charAt(0) === "#")) href = root.HLRoutes.href(href);
+        out += '<a href="' + esc(href) + '">' + esc(match[1]) + "</a>";
+      } else {
+        out += "<em>" + esc(match[3]) + "</em>";
+      }
       last = match.index + match[0].length;
     }
     return out + esc(text.slice(last));
