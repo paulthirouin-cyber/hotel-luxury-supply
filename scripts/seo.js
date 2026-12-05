@@ -288,6 +288,8 @@ function articleLd(meta, guide) {
 function glossaryLd(meta, glossary) {
   return graph([
     webPage(meta, {
+      datePublished: glossary.published,
+      dateModified: glossary.updated || glossary.published,
       mainEntity: {
         "@type": "DefinedTermSet",
         "@id": SITE + meta.path + "#terms",
@@ -317,12 +319,18 @@ function simpleLd(meta) {
 // Image sitemap entries (2026-12-03): each indexable page lists its primary photograph with a title, so Google Images
 // and AI crawlers discover the descriptive SEO filenames straight from the sitemap.
 function xmlEsc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function sitemapXml(routes, lastmod) {
+// Each route carries its own lastmod (content `updated`, or a source-file
+// date from config/source-dates.json). One build-wide date is rejected:
+// Google drops lastmod once it learns the value is just the deploy clock.
+function sitemapXml(routes) {
   const rows = routes.filter((r) => !r.noindex).map((r) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastmod || "")) {
+      throw new Error("sitemap lastmod for " + r.path + " must be YYYY-MM-DD from the page, not the build clock (got " + r.lastmod + ")");
+    }
     const img = r.image
       ? "\n    <image:image>\n      <image:loc>" + SITE + (r.image.startsWith("/") ? r.image : "/" + r.image) + "</image:loc>\n      <image:title>" + xmlEsc(String(r.title || "").replace(/ \| (?:Hotel Luxury Supply|HL Supply)$/, "")) + "</image:title>\n    </image:image>"
       : "";
-    return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + lastmod + "</lastmod>" + img + "\n  </url>";
+    return "  <url>\n    <loc>" + SITE + r.path + "</loc>\n    <lastmod>" + r.lastmod + "</lastmod>" + img + "\n  </url>";
   }).join("\n");
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "\n</urlset>\n";
 }

@@ -6,7 +6,7 @@ type: comparison
 keywords: tote bag styles, resort tote comparison, custom tote shapes, hotel welcome bag styles
 products: signature-tote, atelier-woven-tote, nautical-striped-tote, sovereign-leather-strap-tote, pavilion-squared-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-04
 summary: Shape, size, and program fit for all eight tote silhouettes, with a decision table.
 answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are embroidered, produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
 ---

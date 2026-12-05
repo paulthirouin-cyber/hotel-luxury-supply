@@ -8,7 +8,7 @@ keywords: hotel opening amenities, new hotel branded products, hotel pre-opening
 products: concierge-valet-tray, hideaway-tissue-box-cover, link-cable-snap, wayfarer-luggage-tag, aura-bottle, cloud-fleece-slipper, linear-ribbed-slipper, signature-tote, petite-mini-tote, atelier-woven-tote, solace-sleeping-mask, regent-classic-cap
 categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-04
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
 answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---

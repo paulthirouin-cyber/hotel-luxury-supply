@@ -8,7 +8,7 @@ keywords: custom beach club merchandise, beach club branded goods, pool deck ame
 products: nautical-striped-tote, signature-tote, riviera-bucket-hat, heritage-dad-hat, impression-sand-print-flip-flop, signature-flip-flop, canvas-flip-flop, essential-flip-flop, pilot-aviator-sunglasses, icon-classic-sunglasses, marquis-bottle, canopy-premium-umbrella, lattice-waffle-slipper
 categories: bags, hats, flip-flops, accessories, bottles
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-04
 summary: The pool deck collection: what to issue at the cabana, what to sell at the club, and how to match it all to the stripes.
 answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. Hotel Luxury Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The Impression flip-flop even stamps the club's logo into the sand.
 ---

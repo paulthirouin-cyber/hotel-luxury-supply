@@ -8,7 +8,7 @@ keywords: golf resort merchandise, pro shop branded goods, custom golf club gift
 products: fairway-golf-cap, regent-classic-cap, aero-sports-cap, summit-trucker-hat, signature-tote, pavilion-squared-tote, vanguard-bottle, lumiere-bottle, wayfarer-luggage-tag, concierge-valet-tray, canopy-premium-umbrella, clarity-lens-cloth
 categories: hats, bags, bottles, leather-goods, accessories
 published: 2026-10-20
-updated: 2026-10-21
+updated: 2026-12-04
 summary: Pro shop retail, member gifts, and the on-course amenity program, briefed as one collection that looks like the club rather than a sponsor.
 answer: Custom golf resort merchandise is the embroidered caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. Hotel Luxury Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, so a season's collection is briefed in winter and on the shelf by opening day.
 ---

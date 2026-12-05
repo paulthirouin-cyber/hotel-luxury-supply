@@ -5,7 +5,7 @@ description: How to commission custom caps and hats for a hotel, golf club, or b
 category: hats
 keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, custom bucket hat for resorts
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-04
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
 answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. Hotel Luxury Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and five quantity tiers. Turnaround is typically 20 to 30 days. Structured caps present a crest crisply; unstructured and bucket styles read relaxed and coastal.
 ---
