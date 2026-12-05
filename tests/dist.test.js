@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const { ROOT, stub, data, harness, click, type, spyFormspree, flush } = require("./helpers");
+const { pdfPlainText } = require("./pdf-text");
 const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"), "utf8"));
 
 const t = harness("DIST SUITE");
@@ -332,8 +333,8 @@ function liveDom(url, opts) {
   t.ok(q.querySelector('a[href="/products/"]') || true, "quote links clean");
   click(win, doc.getElementById("btnPdf"));
   t.ok(!doc.getElementById("pdError").hidden, "static: PDF gated by project details");
-  type(win, doc.getElementById("pd-name"), "Paul");
-  type(win, doc.getElementById("pd-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("pd-name"), "Claire");
+  type(win, doc.getElementById("pd-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("pd-phone"), "+1 212 555 0100");
   type(win, doc.getElementById("pd-property"), "Grand Riviera Hotel");
   const sel = doc.getElementById("pd-propertyType"); sel.value = "Hotel / Resort"; sel.dispatchEvent(new win.Event("input", { bubbles: true }));
@@ -366,8 +367,8 @@ function liveDom(url, opts) {
   click(win, doc.getElementById("bfSubmit"));
   t.ok(!doc.getElementById("bfError").hidden, "static bespoke: validates");
   spyFormspree(win);
-  type(win, doc.getElementById("bf-name"), "Paul");
-  type(win, doc.getElementById("bf-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("bf-name"), "Claire");
+  type(win, doc.getElementById("bf-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("bf-property"), "Grand Riviera");
   const pt = doc.getElementById("bf-projectType"); pt.value = "Develop a new custom product"; pt.dispatchEvent(new win.Event("input", { bubbles: true }));
   const pc = doc.getElementById("bf-category"); pc.value = "Bags"; pc.dispatchEvent(new win.Event("input", { bubbles: true }));
@@ -392,8 +393,8 @@ function liveDom(url, opts) {
   const win = dom.window, doc = win.document;
   t.ok(doc.getElementById("contactForm") === formBefore, "static contact page NOT re-rendered by JS");
   t.ok(win.HLLeads.endpoint("contact") === "https://formspree.io/f/mgakggzj", "static mode contact endpoint is the Formspree Contact & Concierge form");
-  type(win, doc.getElementById("cf-name"), "Paul");
-  type(win, doc.getElementById("cf-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cf-name"), "Claire");
+  type(win, doc.getElementById("cf-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("cf-message"), "Arrival totes.");
   click(win, doc.getElementById("cfSubmit"));
   await flush();
@@ -662,8 +663,8 @@ for (const c of COLS) {
   t.ok(doc.getElementById("catalogForm") === formBefore, "catalog page NOT re-rendered by JS");
   click(win, doc.getElementById("catSubmit"));
   t.ok(!doc.getElementById("catError").hidden && win.__posts.length === 0 && win.__dl.length === 0, "static catalog: nothing is handed over without a name and an email");
-  type(win, doc.getElementById("cat-name"), "Paul");
-  type(win, doc.getElementById("cat-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("cat-name"), "Claire");
+  type(win, doc.getElementById("cat-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("cat-property"), "Grand Riviera");
   click(win, doc.getElementById("catSubmit"));
   await flush();
@@ -681,7 +682,7 @@ for (const c of COLS) {
   else t.ok(doc.querySelector('.contact-actions a[href^="mailto:info@hotelluxurysupply.com?subject="]') && !doc.querySelector('.contact-actions a[target="_blank"]'), "contact: call-back fallback until scheduling URL is set");
 }
 {
-  // case studies (9.1): placeholder-free — absent until Paul adds entries; pipeline proven with a draft fixture
+  // case studies (9.1): placeholder-free — absent until the owner adds entries; pipeline proven with a draft fixture
   const live = fs.readdirSync(path.join(ROOT, "content", "work")).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
   if (!live.length) {
     t.ok(!distExists("/work/") && !staticDom("/").window.document.querySelector('.footer a[href="/work/"]') && !readDist("sitemap.xml").includes("/work/") && !staticDom("/for/beach-clubs/").window.document.querySelector(".work-related"), "work: no section, footer link, sitemap entry, or related block without entries");
@@ -872,7 +873,7 @@ for (const p of PRODS) {
   const grid = doc.querySelector("#productDetail .pd__grid");
   t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + ": long-form is in the built HTML, below the grid");
   t.ok(doc.querySelectorAll("#productDetail .pd__faq .faq__item").length === (COPY.faqs[p.slug] || []).length, p.slug + ": product FAQ count matches catalog copy");
-  t.ok(!/\[NEEDS PAUL\]/i.test(story.textContent), p.slug + ": long-form has no [NEEDS PAUL]");
+  t.ok(!/\[NEEDS OWNER\]/i.test(story.textContent), p.slug + ": long-form has no [NEEDS OWNER]");
   const prod = graph.find((n) => n["@type"] === "Product");
   const lead = (prod.additionalProperty || []).find((a) => a.name === "Lead time");
   const approvedLead = p.slug === "atelier-woven-tote" ? "About 60 days" : "20 to 30 days";
@@ -1097,8 +1098,8 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
     return acc;
   }
   const files = walkDist(DIST, []);
-  const hits = files.filter((file) => /\[NEEDS PAUL\]/i.test(fs.readFileSync(file, "utf8")));
-  t.ok(hits.length === 0, "dist has no [NEEDS PAUL] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
+  const hits = files.filter((file) => /\[NEEDS OWNER\]/i.test(fs.readFileSync(file, "utf8")));
+  t.ok(hits.length === 0, "dist has no [NEEDS OWNER] text" + (hits.length ? ": " + hits.slice(0, 3).join(", ") : ""));
   // Kept on purpose: opening guidance and briefing windows that are not a production figure.
   // Production lead time is stated in days (20 to 30, or about 60 for woven totes), including on the legal pages.
   const allowedPhrases = [
@@ -1122,6 +1123,41 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   const catalogHits = leadTimeHits("scripts/catalog-pdf.js", fs.readFileSync(path.join(ROOT, "scripts/catalog-pdf.js"), "utf8"));
   if (catalogHits.length) blanket.push("scripts/catalog-pdf.js (" + catalogHits.join("; ") + ")");
   t.ok(blanket.length === 0, "no blanket week-range production lead time outside the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
+}
+
+/* ---------- the owner's name never ships ---------- */
+{
+  const nameRe = /paul|thirouin/i;
+  const textExt = new Set([".html", ".htm", ".js", ".mjs", ".css", ".txt", ".xml", ".json", ".svg", ".webmanifest", ".map", ".md"]);
+  const offenders = [];
+  function walk(dir) {
+    const out = [];
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) out.push(...walk(p));
+      else out.push(p);
+    }
+    return out;
+  }
+  for (const file of walk(DIST)) {
+    const rel = path.relative(DIST, file);
+    const ext = path.extname(file).toLowerCase();
+    const base = path.basename(file);
+    let text = "";
+    if (ext === ".pdf") {
+      try { text = pdfPlainText(fs.readFileSync(file)); }
+      catch (e) { offenders.push(rel + " (pdf text unreadable: " + e.message + ")"); continue; }
+    } else if (textExt.has(ext) || ext === "" || base.startsWith("_")) {
+      const buf = fs.readFileSync(file);
+      if (buf.includes(0)) continue; // binary with a text-like name
+      text = buf.toString("utf8");
+    } else continue;
+    if (!nameRe.test(text)) continue;
+    const at = [];
+    text.split("\n").forEach((line, i) => { if (nameRe.test(line)) at.push(String(i + 1)); });
+    offenders.push(rel + (at.length ? ":" + at.slice(0, 6).join(",") : ""));
+  }
+  t.ok(offenders.length === 0, "dist never contains the owner's name" + (offenders.length ? ": " + offenders.slice(0, 8).join("; ") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

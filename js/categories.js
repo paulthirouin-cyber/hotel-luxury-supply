@@ -228,7 +228,7 @@ window.HL_CATEGORIES = [
     catalogIntro: "Luxury properties now welcome the four-legged guest; the Pet Collection gives that welcome a branded object in the room and in the boutique.",
     name: "Pets",
     line: "Bowls, bandanas, and leads made for the four-legged guest.",
-    comingSoon: true, // 2026-12-02: shown on the homepage as "Coming soon", no pages built or linked until Paul reopens the category
+    comingSoon: true, // 2026-12-02: shown on the homepage as "Coming soon", no pages built or linked until the owner reopens the category
     image: A("assets/catalog/custom-hotel-pet-amenities-dog-toy.jpg"),
     imageSquare: A("assets/catalog/custom-hotel-pet-amenities-dog-toy-square.jpg"),
     imageLabel: "Cream canvas bone toy with navy piping on a sunlit stone ledge beside a sage linen napkin and a teak chair.",

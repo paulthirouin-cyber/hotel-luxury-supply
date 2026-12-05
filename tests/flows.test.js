@@ -44,8 +44,8 @@ function leadSpy(win) { return spyFormspree(win); }
   // PDF gated
   click(win, doc.getElementById("btnPdf"));
   t.ok(!doc.getElementById("pdError").hidden, "PDF blocked without details");
-  type(win, doc.getElementById("pd-name"), "Paul Laurent");
-  type(win, doc.getElementById("pd-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("pd-name"), "Claire Laurent");
+  type(win, doc.getElementById("pd-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("pd-phone"), "+1 212 555 0100");
   type(win, doc.getElementById("pd-property"), "Grand Riviera Hotel");
   const sel = doc.getElementById("pd-propertyType"); sel.value = "Hotel / Resort";
@@ -108,8 +108,8 @@ function leadSpy(win) { return spyFormspree(win); }
   t.ok(bm.querySelector("h1").textContent === "Bespoke Hotel Products and Custom Hotel Supplies" && bm.querySelectorAll(".bcap").length === 8, "bespoke page renders");
   click(win, doc.getElementById("bfSubmit"));
   t.ok(!doc.getElementById("bfError").hidden, "bespoke form validates");
-  type(win, doc.getElementById("bf-name"), "Paul");
-  type(win, doc.getElementById("bf-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("bf-name"), "Claire");
+  type(win, doc.getElementById("bf-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("bf-property"), "Grand Riviera");
   const pt = doc.getElementById("bf-projectType"); pt.value = "Develop a new custom product"; pt.dispatchEvent(new win.Event("input", { bubbles: true }));
   const pc = doc.getElementById("bf-category"); pc.value = "Bags"; pc.dispatchEvent(new win.Event("input", { bubbles: true }));
@@ -130,7 +130,7 @@ function leadSpy(win) { return spyFormspree(win); }
   const drawer = doc.getElementById("bdrDrawer");
   t.ok(drawer && !drawer.hidden && doc.getElementById("bdrSub").textContent.includes("The Fairway Golf Cap"), "bespoke drawer opens with product context");
   t.ok(drawer.textContent.includes("H-005"), "drawer shows ref");
-  type(win, doc.getElementById("bd-name"), "Paul");
+  type(win, doc.getElementById("bd-name"), "Claire");
   type(win, doc.getElementById("bd-email"), "p@g.com");
   type(win, doc.getElementById("bd-property"), "GR");
   click(win, doc.getElementById("bdSubmit"));
@@ -138,7 +138,7 @@ function leadSpy(win) { return spyFormspree(win); }
   t.ok(drawer.textContent.includes("Your bespoke inquiry for The Fairway Golf Cap"), "bespoke drawer success");
   click(win, doc.getElementById("bdrDone"));
   click(win, doc.querySelector('[data-mockup="fairway-golf-cap"]'));
-  type(win, doc.getElementById("bd-name"), "Paul");
+  type(win, doc.getElementById("bd-name"), "Claire");
   type(win, doc.getElementById("bd-email"), "p@g.com");
   type(win, doc.getElementById("bd-property"), "GR");
   type(win, doc.getElementById("bd-quantity"), "250");
