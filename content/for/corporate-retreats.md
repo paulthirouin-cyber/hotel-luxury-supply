@@ -8,7 +8,7 @@ keywords: corporate retreat welcome kit, hotel group welcome gifts, destination 
 products: pavilion-squared-tote, signature-tote, petite-mini-tote, lumiere-bottle, aura-bottle, regent-classic-cap, heritage-dad-hat, solace-sleeping-mask, clarity-lens-cloth, link-cable-snap, wayfarer-luggage-tag, zenith-yoga-mat
 categories: bags, bottles, hats, accessories, leather-goods
 published: 2026-10-20
-updated: 2026-12-04
+updated: 2026-12-05
 summary: Kits for the groups a property hosts, built from its own collection so they feel like the property, carry the group quietly, and survive the flight home.
 answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. Hotel Luxury Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
