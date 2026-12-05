@@ -145,7 +145,8 @@ for (const p of PRODS) {
   t.ok(f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel)), p.slug + ": minimum order");
   const lead = spec("Lead time");
   t.ok(lead && f.includes(flat("Minimum order " + qty(p.moq) + " " + p.unitLabel + "Lead time " + lead.charAt(0).toLowerCase() + lead.slice(1))), p.slug + ": its own lead time, as on its product page (" + lead + ")");
-  t.ok(f.includes(flat("USD PER " + (p.unitLabel === "pairs" ? "PAIR" : "UNIT"))), p.slug + ": prices are labelled per " + (p.unitLabel === "pairs" ? "pair" : "unit"));
+  const per = String(p.unitLabel || "units").toLowerCase().replace(/s$/, "");
+  t.ok(f.includes(flat("USD PER " + per.toUpperCase())), p.slug + ": prices are labelled per " + per);
   // the ladder, in order: quantity then price, the last quantity marked "+"
   const ladder = p.tiers.map((tier, i) => qty(tier.qty) + (i === p.tiers.length - 1 && p.tiers.length > 1 ? "+" : "") + money(tier.price)).join("");
   t.ok(f.includes(flat(ladder)), p.slug + ": every quantity tier with its unit price, in order (" + p.tiers.length + ")");

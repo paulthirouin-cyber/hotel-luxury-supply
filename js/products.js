@@ -573,7 +573,7 @@
       description: "The Lattice is a lightweight slipper in breathable waffle-weave cotton with reinforced stitching, the texture of a spa robe underfoot. In your color with an embroidered mark, it suits warm properties, pool suites and spa changing rooms.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Breathable waffle weave", "Lightweight build", "Reinforced stitching"],
-      alt: "The Lattice Waffle Slipper — white closed-toe waffle-weave cotton slipper pair with a textured anti-slip sole, for luxury hotels and spas",
+      alt: "The Lattice Waffle Slipper — white closed-toe waffle-weave cotton slipper pair with a textured sole, for luxury hotels and spas",
       tint: "tint-sand" }),
 
     make({ ref: "S-003",
@@ -589,7 +589,7 @@
       description: "The Linear is a ribbed knit slipper with a cushioned footbed and a more tailored line than terry. In the suite’s color with an embroidered mark, it belongs in contemporary rooms where the textiles are chosen as carefully as the furniture.",
       customization: ["Any custom color", "Embroidered logo"],
       features: ["Ribbed linear texture", "Cushioned footbed", "Modern aesthetic"],
-      alt: "The Linear Ribbed Slipper — white closed-toe ribbed knit slipper pair with a textured anti-slip sole, for luxury hotels and spas",
+      alt: "The Linear Ribbed Slipper — white closed-toe ribbed knit slipper pair with a textured sole, for luxury hotels and spas",
       tint: "tint-chrome" }),
 
     make({ ref: "S-004",

@@ -166,10 +166,25 @@ window.HLPricing = (function () {
     return "Maximum order is " + formatQty(QTY_MAX) + " " + unit + ".";
   }
 
+  /**
+   * Singular price label from the product's unitLabel.
+   * "pairs" → "pair", "units" → "unit". A label that is already singular stays.
+   */
+  function priceUnit(product) {
+    var label = String((product && product.unitLabel) || "units").toLowerCase();
+    return /s$/.test(label) ? label.slice(0, -1) : label;
+  }
+
   /** Format a unit price. Unpublished prices say "Request a quote". */
   function formatUnit(price) {
     if (typeof price !== "number") return "Request a quote";
     return "$" + price.toFixed(2);
+  }
+
+  /** "$2.65 / pair". Unpublished prices stay "Request a quote", with no unit. */
+  function formatPer(product, price) {
+    if (typeof price !== "number") return formatUnit(price);
+    return formatUnit(price) + " / " + priceUnit(product);
   }
 
   /** Format an estimated total; pending prices render as text. */
@@ -191,7 +206,9 @@ window.HLPricing = (function () {
     readQty: readQty,
     minimumNote: minimumNote,
     maximumNote: maximumNote,
+    priceUnit: priceUnit,
     formatUnit: formatUnit,
+    formatPer: formatPer,
     formatTotal: formatTotal,
     formatQty: formatQty
   };

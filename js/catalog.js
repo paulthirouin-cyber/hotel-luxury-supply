@@ -153,7 +153,7 @@
           ' aria-pressed="' + (active ? "true" : "false") + '"' +
           ' title="Set quantity to ' + P.formatQty(t.qty) + " " + product.unitLabel + '">' +
           '  <span class="pt-tier__qty">' + P.formatQty(t.qty) + "</span>" +
-          '  <span class="pt-tier__price">' + tierPriceText(t.price) + "</span>" +
+          '  <span class="pt-tier__price">' + tierPriceText(product, t.price) + "</span>" +
           (active ? '<span class="pt-tier__mark">Active tier</span>' : "") +
           "</button>"
         );
@@ -316,9 +316,8 @@
     if (input) syncQtyStep(input, product);
   }
 
-  function tierPriceText(price) {
-    if (typeof price !== "number") return "Request a quote";
-    return P.formatUnit(price) + " / unit";
+  function tierPriceText(product, price) {
+    return P.formatPer(product, price);
   }
 
   function isProductQty(t) {

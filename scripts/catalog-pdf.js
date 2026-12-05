@@ -47,6 +47,11 @@ const up = (s) => String(s).toUpperCase();
 const money = (n) => "$" + Number(n).toFixed(2);
 const qty = (n) => Number(n).toLocaleString("en-US");
 const bare = (name) => String(name).replace(/^The /, "");
+// Same rule as HLPricing.priceUnit: the singular of unitLabel ("pairs" → "pair", "units" → "unit").
+const priceUnit = (unitLabel) => {
+  const label = String(unitLabel || "units").toLowerCase();
+  return /s$/.test(label) ? label.slice(0, -1) : label;
+};
 
 /* ---------------- text ---------------- */
 
@@ -462,7 +467,7 @@ function compose(data, pageOf) {
     if (sy - 16.8 > y0 + MOD - 3) throw new Error("catalog: the specifications of " + x.slug + " overrun the piece");
 
     draw(doc, up("Quantity pricing"), TX, by + 14.6, S.eyebrow);
-    draw(doc, up("USD per " + (x.unitLabel === "pairs" ? "pair" : "unit")), W - M, by + 14.6, st(S.label, { align: "right" }));
+    draw(doc, up("USD per " + priceUnit(x.unitLabel)), W - M, by + 14.6, st(S.label, { align: "right" }));
     const tiers = x.tiers.filter((t) => typeof t.price === "number");
     const cy = by + 24, ch = 40;
     if (!tiers.length) {
