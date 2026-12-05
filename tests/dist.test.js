@@ -1120,4 +1120,35 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
   t.ok(blanket.length === 0, "no blanket week-range production lead time outside the kept opening guidance" + (blanket.length ? ": " + blanket.slice(0, 8).join(" | ") : ""));
 }
 
+{
+  // Bare "woven leather" reads as a real-leather claim. "woven vegan leather" is the material.
+  // Hyphenated slugs and URLs (the guide path, the photo filename) are not that claim.
+  function walkCopy(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkCopy(p, acc);
+      else if (/\.(html|js|css|txt|xml|json|svg)$/.test(ent.name)) acc.push(p);
+    }
+    return acc;
+  }
+  function bareWovenLeather(text) {
+    const masked = text
+      .replace(/https?:\/\/[^\s"'<>)]+/gi, (s) => " ".repeat(s.length))
+      .replace(/(?:href|src|content)\s*=\s*["'][^"']*["']/gi, (s) => " ".repeat(s.length))
+      .replace(/[A-Za-z0-9_.%-]*woven-leather[A-Za-z0-9_.%-]*/gi, (s) => " ".repeat(s.length))
+      .replace(/[A-Za-z0-9_.%-]*atelier-woven[A-Za-z0-9_.%-]*/gi, (s) => " ".repeat(s.length));
+    const hits = [];
+    const re = /woven leather(?!\s*vegan)/gi;
+    let m;
+    while ((m = re.exec(masked))) hits.push(text.slice(Math.max(0, m.index - 48), m.index + m[0].length + 48).replace(/\s+/g, " ").trim());
+    return hits;
+  }
+  const found = [];
+  walkCopy(DIST, []).forEach((file) => {
+    const hits = bareWovenLeather(fs.readFileSync(file, "utf8"));
+    if (hits.length) found.push(path.relative(DIST, file) + ": " + hits.slice(0, 2).join(" || "));
+  });
+  t.ok(found.length === 0, "dist has no bare woven leather claim outside URLs and slugs" + (found.length ? ": " + found.slice(0, 8).join(" | ") : ""));
+}
+
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

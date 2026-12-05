@@ -18,7 +18,7 @@ The tote is the most-photographed object a resort will ever put its name on. It 
 
 Three programs account for almost every tote project.
 
-- **Retail collections.** The boutique or pro shop sells a tote guests genuinely want. These bags carry the most design ambition: woven leather, contrast stripes, leather straps, structured shapes.
+- **Retail collections.** The boutique or pro shop sells a tote guests genuinely want. These bags carry the most design ambition: woven vegan leather, contrast stripes, leather straps, structured shapes.
 - **Guest amenities.** The tote waits in the room at arrival or is handed over at the pool desk. Here durability, a clean silhouette, and an easy fold matter more than novelty.
 - **Events and VIP programs.** Golf tournaments, destination weddings, owners' weekends, and openings use a tote as the carrier for everything else in the welcome kit.
 

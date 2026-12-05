@@ -259,6 +259,7 @@ CATS.forEach((c, i) => {
   // "checkout" alone is the hotel's, as in "in the guest's bag after checkout"
   t.ok(!/Buy Now|Add to Cart|Proceed to Checkout|Payment|\bswag\b|\bmerch\b|\bon sale\b|discount/i.test(all), "quote language only: no cart, payment, sale or discount wording");
   t.ok(!/atelier/i.test(all.replace(/The Atelier Hand-Woven Vegan Leather Tote|Atelier Hand-Woven Vegan Leather Tote|The Atelier is/g, "")), "the retired word appears only in the catalog name of the woven tote");
+  t.ok(!/woven leather(?!\s*vegan)/i.test(all), "catalog PDF has no bare woven leather claim");
   t.ok(!/\b\d+\s*(to|[–-])\s*\d+\s+weeks?\b/i.test(all), "no blanket lead time in weeks");
   t.ok(!/Four Seasons|Relais|Conrad|Montage|Loews|The Ned|Coupa/i.test(all), "no client names");
   t.ok(/Request a quote/.test(all) === false, "every piece is priced; nothing falls back to a quote placeholder");

@@ -20,7 +20,7 @@ window.HL_CATEGORIES = [
       { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or packaging through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
     ],
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | Hotel Luxury Supply",
-    metaDescription: "Custom tote bags for hotels, resorts, and beach clubs: cotton canvas, woven leather, and striped totes embroidered with your logo. Bespoke colors, low MOQs, quote-based.",
+    metaDescription: "Custom tote bags for hotels, resorts, and beach clubs: cotton canvas, woven vegan leather, and striped totes embroidered with your logo. Bespoke colors, low MOQs, quote-based.",
     keywords: ["custom hotel tote bags","branded resort totes","custom beach bags for resorts"],
     tagline: "Canvas, Woven & Striped Totes",
     image: A("assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"),
@@ -29,7 +29,7 @@ window.HL_CATEGORIES = [
     catalogIntro: "From the arrival gift to the boutique shelf, each bag is built on resort-grade canvas and finished in your property\u2019s colors and mark. Change the proportions, the handles or the stripe, and it becomes yours alone.",
     name: "Bags",
     line: "Resort totes, beach bags, and carryalls made for arrival, poolside, and retail.",
-    imageLabel: "Woven leather tote hanging on a sage-green door beside a stone wall, with a pool cabana beyond.",
+    imageLabel: "Woven vegan leather tote hanging on a sage-green door beside a stone wall, with a pool cabana beyond.",
     tint: "tint-poolside",
     accent: "pool",
     micro: "micro-stripe",
