@@ -29,7 +29,7 @@ Most pre-opening programs come down to five groups.
 
 ## Brief it with the interiors
 
-The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one crest translates across deboss, embroidery, and etching.
+The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one mark translates across deboss, embroidery, and etching.
 
 ## Quantities from the room count
 
@@ -41,7 +41,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 | Milestone | What happens | Timing before first guest |
 | --- | --- | --- |
-| Brief | Collection list, palette references, key count, brand guide, crest files | 14–16 weeks |
+| Brief | Collection list, palette references, key count, brand guide, artwork files | 14–16 weeks |
 | Mockups | Each piece shown in the matched color with the logo at scale | 12–13 weeks |
 | Proofs | Colors confirmed on actual materials; placements locked | 10–11 weeks |
 | Production | All pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
@@ -51,7 +51,7 @@ Share the opening date and the handover date in the quote notes. Soft openings o
 
 ## Renovations
 
-A renovation is an opening for part of the property, and the same logic applies: brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles in the renovated rooms while leaving other floors on the existing program. A project lead can match a new color to an existing crest so the property reads as one identity across old and new rooms.
+A renovation is an opening for part of the property, and the same logic applies: brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles in the renovated rooms while leaving other floors on the existing program. A project lead can match a new color to an existing mark so the property reads as one identity across old and new rooms.
 
 ## Presentation on opening day
 
@@ -81,4 +81,4 @@ From keys, room types, and spares: leather and hats from 100 units, bags and bot
 
 ### Does the same approach work for a renovation?
 
-Yes. Brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles on the renovated floors while keeping the crest consistent property-wide.
+Yes. Brief the goods with the new scheme, match colors to the new finishes, and replace the suite set, slippers, and bottles on the renovated floors while keeping the mark consistent property-wide.

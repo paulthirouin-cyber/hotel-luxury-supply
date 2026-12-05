@@ -46,7 +46,7 @@ All four bottles are vacuum-insulated stainless steel at either size, with tripl
 
 ## Logo and color at each size
 
-Both sizes carry a laser-etched logo in any custom body color. The practical difference is scale: a wordmark that fits comfortably on a 500 ml body may crowd a 350 ml one, and a crest sized for the smaller bottle can look timid on the larger. When a property runs both sizes, the mockup should show the etch on each, and the proof should confirm placement and scale for each size separately. Body color is chosen once and matched across both.
+Both sizes carry a laser-etched logo in any custom body color. The practical difference is scale: a wordmark that fits comfortably on a 500 ml body may crowd a 350 ml one, and a mark sized for the smaller bottle can look timid on the larger. When a property runs both sizes, the mockup should show the etch on each, and the proof should confirm placement and scale for each size separately. Body color is chosen once and matched across both.
 
 ## Deciding by program
 

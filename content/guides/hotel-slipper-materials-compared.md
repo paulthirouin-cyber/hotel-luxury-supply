@@ -36,7 +36,7 @@ Plush terry cotton fleece is the same family as the property's towels, and guest
 
 Waffle weave is a cotton with a raised grid texture that traps less heat and dries faster than terry. The Lattice uses it for a lightweight build with reinforced stitching, and it is the slipper for warm climates, poolside walks, and spas where guests move between water and treatment rooms. The texture is refined rather than plush, which suits properties whose interiors are architectural.
 
-**Watch for:** fine embroidery. The grid softens detail; a wordmark or simplified crest stitches cleanly, and the mockup will show it.
+**Watch for:** fine embroidery. The grid softens detail; a wordmark or simplified mark stitches cleanly, and the mockup will show it.
 
 ## Ribbed knit: the contemporary option
 

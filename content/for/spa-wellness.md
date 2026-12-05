@@ -10,7 +10,7 @@ categories: slippers, accessories, bottles, bags, leather-goods, flip-flops
 published: 2026-10-20
 updated: 2026-12-05
 summary: Treatment suite, changing area, studio, and take-home: a coordinated wellness collection in one palette.
-answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. Hotel Luxury Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs, finished with tone-on-tone embroidery or laser etching. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
+answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. Hotel Luxury Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs. Slippers and the sleep mask are finished with tone-on-tone embroidery; the bottle and the mat are laser-etched. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
 
 # Custom Spa and Wellness Amenities for Hotels and Resorts
@@ -49,7 +49,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. For retreats and VIP wellness packages, the Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
+Slippers and masks ship individually wrapped, which is the standard treatment-suite presentation. The Vanity box is itself a presentation piece on the vanity. A printed card naming the materials (waffle-weave cotton, a woven natural fiber, 304 stainless steel) is the detail wellness guests read.
 
 ## Beyond the catalog
 

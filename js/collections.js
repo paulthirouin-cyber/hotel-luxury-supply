@@ -76,12 +76,12 @@
       name: "Golf & Club",
       title: "The Golf & Club Collection",
       line: "Caps, leather goods, and course-day accessories for members and the pro shop.",
-      intro: "From the first tee to the member lounge: caps that carry the crest cleanly, an umbrella for the course, a luggage tag for the member who travels, and a bottle for the cart. The pro shop, the member gift, and the amenity program, briefed as one colorway.",
+      intro: "From the first tee to the member lounge: caps that carry the mark cleanly, an umbrella for the course, a luggage tag for the member who travels, and a bottle for the cart. The pro shop, the member gift, and the amenity program, briefed as one colorway.",
       framing: "For golf directors, pro shop buyers, and club managers: pieces that sell in the shop, work as member gifts, and sit in the locker room, all on property and all in the club’s colors.",
       directAnswer: "The Golf & Club Collection curates six catalog pieces for golf resorts and private clubs: the Fairway golf cap, the Regent classic cap, the Heritage dad hat, the Canopy umbrella, the Wayfarer luggage tag, and the Vanguard bottle. Hats and leather start at 100 units, the umbrella and bottle at 200, embroidered or laser-etched, with a typical turnaround of 20 to 30 days.",
       hook: {
         title: "Need a member gift, a locker-room set, or a season colorway?",
-        copy: "Send the crest, the season, and the member count; the design studio develops the gift box, the locker amenity, or the event edition around these pieces.",
+        copy: "Send the artwork, the season, and the member count; the design studio develops the gift box, the locker amenity, or the event edition around these pieces.",
         cta: "Start a Club Project"
       },
       products: ["fairway-golf-cap", "regent-classic-cap", "heritage-dad-hat", "canopy-premium-umbrella", "wayfarer-luggage-tag", "vanguard-bottle"],

@@ -37,9 +37,9 @@
     },
     "/products/bags/": {
       title: "Custom Hotel Tote Bags & Beach Bags | Hotel Luxury Supply",
-      description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, embroidered with your logo. Starts at 200 units.",
+      description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, with your logo. Starts at 200 units.",
       h1: "Custom Hotel Tote Bags and Resort Beach Bags",
-      inCopy: "Beach clubs usually order these beside {category:flip-flops|custom hotel flip-flops} from the {collection:beach-club|beach club collection}, with {category:accessories|hotel guest accessories} in the same colors. The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} covers materials, minimums, and where the embroidery sits. They are used as hotel beach bags, resort tote bags, boutique retail pieces and VIP gifts."
+      inCopy: "Beach clubs usually order these beside {category:flip-flops|custom hotel flip-flops} from the {collection:beach-club|beach club collection}, with {category:accessories|hotel guest accessories} in the same colors. The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} covers materials, minimums, and how the logo is applied. They are used as hotel beach bags, resort tote bags, boutique retail pieces and VIP gifts."
     },
     "/products/slippers/": {
       title: "Custom Hotel Slippers with Logo | Hotel Luxury Supply",
@@ -84,27 +84,28 @@
 
     "/products/bags/atelier-woven-tote/": {
       title: "Atelier Hand-Woven Vegan Leather Tote | Hotel Luxury Supply",
-      description: "The Atelier: a 20-inch hand-woven vegan leather tote, custom-colored with an embroidered hotel logo, for boutique retail and VIP gifts. MOQ 200.",
+      description: "The Atelier: a 20-inch hand-woven vegan leather tote, custom-colored, with your logo on a printed leather tag, for boutique retail and VIP gifts. MOQ 200.",
       h1: "The Atelier Hand-Woven Vegan Leather Tote",
       inCopy: "The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} places this woven piece beside the canvas styles. The {collection:beach-club|beach club collection} is the canvas side of that brief, with {category:flip-flops|custom hotel flip-flops} for the sand and {category:accessories|hotel guest accessories} for the deck."
     },
     "/products/bags/signature-tote/": {
-      title: "Custom Embroidered Canvas Tote | Hotel Luxury Supply"
+      title: "Custom Canvas Tote Bags for Hotels | Hotel Luxury Supply",
+      description: "The Signature is the tote in its plainest form: classic cotton canvas, your color and your logo. It is the bag a property hands over at arrival."
     },
     "/products/bags/nautical-striped-tote/": {
       title: "Striped Resort Beach Tote, Custom Logo | Hotel Luxury Supply",
-      description: "The Nautical takes the stripe from the umbrellas and the cabana curtains and puts it on sturdy cotton canvas. Embroidered, from 200 units."
+      description: "The Nautical takes the stripe from the umbrellas and the cabana curtains and puts it on sturdy cotton canvas. From 200 units."
     },
     "/products/bags/sovereign-leather-strap-tote/": {
       title: "Canvas Tote with Leather Straps | Hotel Luxury Supply",
-      description: "The Sovereign pairs a 100% cotton canvas body with genuine leather straps that darken and soften with use. Embroidered, from 200 units."
+      description: "The Sovereign pairs a 100% cotton canvas body with genuine leather straps that darken and soften with use. From 200 units."
     },
     "/products/bags/pavilion-squared-tote/": {
       title: "Structured Square Canvas Tote | Hotel Luxury Supply"
     },
     "/products/bags/envoy-accent-tote/": {
       title: "Two-Tone Accent Canvas Tote | Hotel Luxury Supply",
-      description: "The Envoy is a clean cotton canvas tote drawn in two colors: the body in one, the straps and trim in another. Embroidered, from 200 units."
+      description: "The Envoy is a clean cotton canvas tote drawn in two colors: the body in one, the straps and trim in another. From 200 units."
     },
     "/products/bags/petite-mini-tote/": {
       title: "Mini Canvas Tote, Custom Hotel Logo | Hotel Luxury Supply",
@@ -112,7 +113,7 @@
     },
     "/products/bags/nomad-drawstring-tote/": {
       title: "Custom Canvas Drawstring Bag | Hotel Luxury Supply",
-      description: "The Nomad is a soft, breathable canvas drawstring bag. Embroidered in your color, for the gym, the spa, and the trail. From 200 units."
+      description: "The Nomad is a soft, breathable canvas drawstring bag. In your color, for the gym, the spa, and the trail. From 200 units."
     },
     "/products/slippers/cloud-fleece-slipper/": {
       title: "Terry Fleece Hotel Slippers | Hotel Luxury Supply"
