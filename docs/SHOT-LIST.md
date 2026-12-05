@@ -93,7 +93,7 @@ Phase 8.)
 
 ## Working notes (not part of any prompt)
 
-- Structure rule (Paul, 2026-10-21): the MASTER carries image quality and
+- Structure rule (the owner, 2026-10-21): the MASTER carries image quality and
   the world only — never objects. Each INDIVIDUAL prompt carries objects,
   their materials, and the specific setting noun; the master's FS/MO
   register resolves what kind of suite/pool/veranda appears.

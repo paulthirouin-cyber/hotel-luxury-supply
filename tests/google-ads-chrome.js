@@ -24,8 +24,8 @@ function arg(name, fallback) {
 const QUOTE = {
   items: [{ slug: "fairway-golf-cap", quantity: 200, notes: "", addedAt: Date.now() }],
   details: {
-    name: "Paul Laurent",
-    email: "paul@grandriviera.com",
+    name: "Claire Laurent",
+    email: "claire@grandriviera.com",
     phone: "",
     property: "Grand Riviera Hotel",
     propertyType: "",
@@ -56,7 +56,7 @@ function isMirrorConversion(entry) {
 }
 function hasPii(entry) {
   const blob = decodeURIComponent(entry.url + "\n" + (entry.post || ""));
-  return /paul@grandriviera\.com|Grand Riviera|Paul Laurent/i.test(blob);
+  return /claire@grandriviera\.com|Grand Riviera|Claire Laurent/i.test(blob);
 }
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
