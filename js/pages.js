@@ -237,7 +237,7 @@ window.HL_PAGES = (function () {
   }
 
   // Phase 9.5: phone-call CTA + scheduling link (config/site.json → contact.schedulingUrl;
-  // until Paul pastes a Calendly-style URL the second button requests a call back by email)
+  // until the owner pastes a Calendly-style URL the second button requests a call back by email)
   function contactActionsHTML() {
     var sched = CFG.contact && CFG.contact.schedulingUrl;
     return (
