@@ -27,7 +27,7 @@ window.HL_CATEGORIES = [
     image: A("assets/catalog/custom-hotel-tote-bags-woven-resort.jpg"),
     imageSquare: A("assets/catalog/custom-hotel-tote-bags-woven-resort-square.jpg"), // square crop centred on the tote for the homepage feature card
     catalogSubtitle: "Resort totes, beach bags, and carryalls made for arrival, poolside, retail, and guest gifting.",
-    catalogIntro: "From the arrival gift to the boutique shelf, each bag is built on resort-grade canvas and finished in your property\u2019s colors and mark. Change the proportions, the handles or the stripe, and it becomes yours alone.",
+    catalogIntro: "From the arrival gift to the boutique shelf, most are built on resort-grade canvas and finished in your property\u2019s colors and mark. Change the proportions, the handles or the stripe, and it becomes yours alone.",
     name: "Bags",
     line: "Resort totes, beach bags, and carryalls made for arrival, poolside, and retail.",
     imageLabel: "Woven leather tote hanging on a sage-green door beside a stone wall, with a pool cabana beyond.",
