@@ -211,8 +211,8 @@ function payloadOk(call) {
 }
 function prepareQuote(win) {
   win.HLQuote.add("fairway-golf-cap", 200);
-  win.HLQuote.setDetail("name", "Paul Laurent");
-  win.HLQuote.setDetail("email", "paul@grandriviera.com");
+  win.HLQuote.setDetail("name", "Claire Laurent");
+  win.HLQuote.setDetail("email", "claire@grandriviera.com");
   win.HLQuote.setDetail("property", "Grand Riviera Hotel");
   win.HLQuotePage.render();
 }
@@ -231,7 +231,7 @@ function prepareQuote(win) {
   const fired = conversions(calls);
   t.ok(sent.length === 1 && sent[0].type === "quote", "a double click sends one Formspree request");
   t.ok(fired.length === 1 && payloadOk(fired[0]), "one conversion after a 2xx, send_to plus a random transaction_id (" + (fired[0] && fired[0][2] ? fired[0][2].transaction_id : "") + ")");
-  t.ok(!JSON.stringify(fired).includes("paul@grandriviera.com") && !JSON.stringify(fired).includes("Grand Riviera") && !JSON.stringify(fired).includes("HLQ-"), "the conversion payload has no email, property, quote reference, or other form fields");
+  t.ok(!JSON.stringify(fired).includes("claire@grandriviera.com") && !JSON.stringify(fired).includes("Grand Riviera") && !JSON.stringify(fired).includes("HLQ-"), "the conversion payload has no email, property, quote reference, or other form fields");
   const firstId = fired[0] && fired[0][2] ? fired[0][2].transaction_id : "";
   if (firstId) {
     click(win, doc.getElementById("btnReset"));
@@ -301,8 +301,8 @@ function prepareQuote(win) {
   const win = dom.window, doc = win.document;
   const calls = arm(win);
   const sent = spyFormspree(win);
-  type(win, doc.getElementById("bf-name"), "Paul");
-  type(win, doc.getElementById("bf-email"), "paul@grandriviera.com");
+  type(win, doc.getElementById("bf-name"), "Claire");
+  type(win, doc.getElementById("bf-email"), "claire@grandriviera.com");
   type(win, doc.getElementById("bf-property"), "Grand Riviera");
   const pt = doc.getElementById("bf-projectType"); pt.value = "Develop a new custom product"; pt.dispatchEvent(new win.Event("input", { bubbles: true }));
   const pc = doc.getElementById("bf-category"); pc.value = "Bags"; pc.dispatchEvent(new win.Event("input", { bubbles: true }));

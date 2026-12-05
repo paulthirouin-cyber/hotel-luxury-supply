@@ -5,13 +5,13 @@ private clubs, beach clubs, golf properties, spas, destination events). It sells
 custom branded hotel supplies: bags, hats, bottles, flip-flops, leather goods,
 slippers, accessories. B2B quote-based sales — **never** ecommerce checkout.
 
-The owner (Paul) is non-technical and busy with customers. He drives this repo
+The owner is non-technical and busy with customers. He drives this repo
 with one-line prompts. **When he says "run the roadmap" / "continue the
 roadmap" (or similar), open `docs/ROADMAP.md` and execute unchecked phases
 continuously, in order, without asking for new input between phases** — each
 phase: implement, pass all tests, check off with a dated note, commit, push
 `dev`, proceed to the next. Stop ONLY at the roadmap's defined blockers
-(ASK PAUL items, steps only Paul can click, or an unfixable failing test);
+(ASK THE OWNER items, steps only the owner can click, or an unfixable failing test);
 never to ask "shall I continue?". Reversible decisions: decide yourself and
 log them in the roadmap's Decision log.
 
@@ -43,7 +43,7 @@ lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
   `_headers`, `_redirects` (incl. `/for/golf-tournaments/` → golf-resorts),
   IndexNow key file.
 - Catalog: 8 categories. **Pets** (`pets`, P-001–P-006) is a DRAFT category:
-  specs pending Paul's sourcing confirmation, no photography (`noImage: true`
+  specs pending the owner's sourcing confirmation, no photography (`noImage: true`
   → designed tint placeholder; schema omits the image). Games & Leisure
   (G-001–G-006) is parked as the 9th category.
 - Collections (`js/collections.js`, Phase 8.4): poolside, beach-club,
@@ -104,11 +104,11 @@ lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
   non-draft entry exists. Files starting with `_` are drafts (never built).
 - Contact page CTA (Phase 9.5): call button + `config/site.json` →
   `contact.schedulingUrl` (empty → “Request a Call Back” mailto).
-- Favicon (2026-12-04): circular HLS monogram from `assets/icons/` (ico 16/32/48, PNG 16/32/48/96/192/512, `assets/icons/favicon.svg` wrapper with a circle clip (moved off /favicon.svg to dodge the 7-day CDN cache of the old square mark), Apple touch and maskable squares on #11224B); every built page links the full set, including the 48 and 96 PNGs (multiples of 48px for Google Search/Ads); build writes `/favicon.ico`, `/apple-touch-icon.png`, `/site.webmanifest`; Organization schema `logo` points at the 512px icon. Source master: Paul's 6000px PNG.
+- Favicon (2026-12-04): circular HLS monogram from `assets/icons/` (ico 16/32/48, PNG 16/32/48/96/192/512, `assets/icons/favicon.svg` wrapper with a circle clip (moved off /favicon.svg to dodge the 7-day CDN cache of the old square mark), Apple touch and maskable squares on #11224B); every built page links the full set, including the 48 and 96 PNGs (multiples of 48px for Google Search/Ads); build writes `/favicon.ico`, `/apple-touch-icon.png`, `/site.webmanifest`; Organization schema `logo` points at the 512px icon. Source master: the owner's 6000px PNG.
 - Config: `config/site.json` (analytics gate, verification tags),
-  `config/indexnow.key`. Paul's click-steps: `docs/LAUNCH-CHECKLIST.md`.
+  `config/indexnow.key`. The owner's click-steps: `docs/LAUNCH-CHECKLIST.md`.
   Keyword map: `docs/KEYWORD-MAP.md`. Decisions: `docs/ROADMAP.md` log.
-- Images: `assets/catalog/` holds 39 product cutouts (opaque 1200×900 or 1600×1200 WebP, item fitted with an 11% margin on a neutral beige #F1ECE6; the baked files ARE the photography Paul supplied, never rebuild them from older git versions) and the lifestyle photography (JPEG masters with -<w>.webp variants). **Every file carries a descriptive, keyword-led SEO filename** (2026-12-03; map in `docs/IMAGE-FILENAMES.md`): products via `imageFile` in `js/products.js` (the slug stays the URL), categories via `image`/`imageSquare`. New photography: name it the same way, then `npm run images`. The Pets
+- Images: `assets/catalog/` holds 39 product cutouts (opaque 1200×900 or 1600×1200 WebP, item fitted with an 11% margin on a neutral beige #F1ECE6; the baked files ARE the photography the owner supplied, never rebuild them from older git versions) and the lifestyle photography (JPEG masters with -<w>.webp variants). **Every file carries a descriptive, keyword-led SEO filename** (2026-12-03; map in `docs/IMAGE-FILENAMES.md`): products via `imageFile` in `js/products.js` (the slug stays the URL), categories via `image`/`imageSquare`. New photography: name it the same way, then `npm run images`. The Pets
   category, Guest Journey, and homepage collection cards use tint
   placeholders until photography day (`npm run images` after adding files). Product copy
   source of truth: HL Supply Product Catalog 2025-2026 + `docs/BRAND-BRIEF.md`
@@ -194,7 +194,7 @@ until all suites pass.** Add a regression test for every bug fixed.
 
 ## Branching & publish discipline (IMPORTANT)
 
-**Since 2026-12-03 every fix goes straight live** (Paul: "from now on, all fixes go
+**Since 2026-12-03 every fix goes straight live** (the owner: "from now on, all fixes go
 straight live"). The site on `main` is the full site, not a coming-soon page.
 
 - Work on the current working branch (`copy-fixes` while the copy pass runs, otherwise

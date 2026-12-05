@@ -1,4 +1,4 @@
-# START HERE — Paul's one-page launch guide
+# START HERE — the owner's one-page launch guide
 
 Your total hands-on work to launch: **~45–60 minutes, spread over a few days.**
 Everything else is one-line prompts to Claude Code while you talk to customers.
@@ -29,7 +29,7 @@ That's it. Claude Code reads CLAUDE.md and docs/ROADMAP.md on its own, then
 executes phase after phase automatically — build, test, commit, push, next
 phase — without asking you for anything between phases. It only stops when
 it genuinely needs YOU: the few Cloudflare/DNS clicks (it prints exact
-instructions), an "ASK PAUL" decision, or a problem it can't fix. Whenever
+instructions), an "ASK THE OWNER" decision, or a problem it can't fix. Whenever
 it stops or a session ends, typing `continue the roadmap` picks up exactly
 where it left off — progress is tracked inside the roadmap file itself.
 
