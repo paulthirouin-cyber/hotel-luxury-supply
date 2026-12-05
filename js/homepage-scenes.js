@@ -14,7 +14,7 @@ window.HL_SCENES = [
     copy: "A tote found on the shelf, a cap tried on in the mirror, a leather piece chosen for someone waiting at home. Objects that belong to the property first, and then to the people who loved it.",
     chips: ["Bags", "Hats", "Leather Goods", "Bottles"],
     imageLabel:
-      "Navy woven tote with a small leather logo tag on a travertine counter in a hotel boutique, folded striped linens, a panama hat and a straw bag on the oak shelves behind, arched windows open to the bay.",
+      "Navy woven tote with a small patch on a travertine counter in a hotel boutique, folded striped linens, a panama hat and a straw bag on the oak shelves behind, arched windows open to the bay.",
     tint: "jt-tint-arrival",
     image: A("assets/catalog/hotel-boutique-custom-tote-bag-display-1200.webp"),
     imageSmall: A("assets/catalog/hotel-boutique-custom-tote-bag-display-960.webp"),

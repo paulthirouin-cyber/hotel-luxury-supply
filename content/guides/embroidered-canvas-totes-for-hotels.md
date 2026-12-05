@@ -55,7 +55,7 @@ All seven canvas styles share the same minimum, the same typical lead time, and 
 
 Prices are the published 200-unit per-piece prices on each product page. The published tier price includes your logo. Final pricing is confirmed at quote review. Quantities between published tiers are priced at the lower tier’s per-piece price: 480 units of a canvas style, for example, are priced at the 200-unit per-piece price. On canvas styles, the 5,000-unit per-piece price applies at 5,000 and above — for the Nomad, Signature and Pavilion, that is $7.50 a piece. The Sovereign and the Atelier, above 1,000 units, are quoted on request. The full tier ladders are in [the tote cost guide](guide:custom-hotel-tote-bag-cost).
 
-For a boutique window, a canvas style can sit beside the Atelier, a hand-woven vegan leather tote that is the widest bag in the collection at 20″ × 13″. It carries your logo on a printed leather tag, and it takes about 60 days; our [canvas vs hand-woven vegan leather tote guide](guide:canvas-vs-woven-leather-tote) compares the two.
+For a boutique window, a canvas style can sit beside the Atelier, a hand-woven vegan leather tote that is the widest bag in the collection at 20″ × 13″. Your brand is screen-printed on a patch on the bag, and it takes about 60 days; our [canvas vs hand-woven vegan leather tote guide](guide:canvas-vs-woven-leather-tote) compares the two.
 
 ## How should we choose the canvas, if a fabric weight is not listed?
 

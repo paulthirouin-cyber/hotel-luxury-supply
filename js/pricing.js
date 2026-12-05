@@ -238,26 +238,23 @@ window.HLPricing = (function () {
    */
   /**
    * The price-ladder line.
-   * A printed leather logo tag (the Atelier) is "your logo tag."
    * One of embroidered, laser-etched, or debossed is "the {method} logo."
-   * Screen-printed canvas totes, flip-flops, molded or sand-print marks,
-   * and any other method stay "your logo." Embroidery on request is not priced.
+   * Screen-printed canvas totes, the Atelier's patch, flip-flops, molded or
+   * sand-print marks, and any other method stay "your logo."
+   * Embroidery on request, and debossing into the Atelier's patch, are not priced.
    */
   function logoIncludedSentence(product) {
     var items = (product && product.customization) || [];
-    var hasTag = false;
     var methods = [];
     function add(method) {
       if (methods.indexOf(method) < 0) methods.push(method);
     }
     items.forEach(function (item) {
       var s = String(item);
-      if (/printed leather logo tag/i.test(s)) hasTag = true;
       if (/embroidered logo/i.test(s)) add("embroidered");
       if (/laser-etched/i.test(s)) add("laser-etched");
       if (/debossed logo/i.test(s)) add("debossed");
     });
-    if (hasTag) return "Tier prices include your logo tag.";
     if (methods.length !== 1) return "Tier prices include your logo.";
     return "Tier prices include the " + methods[0] + " logo.";
   }

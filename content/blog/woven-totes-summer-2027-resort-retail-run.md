@@ -40,7 +40,7 @@ It fits as the retail statement piece, with canvas doing the volume work. That i
 
 If you are planning the whole summer bag purchase, browse the full [bag collection](/products/bags/) so the woven and canvas styles are specified together. The canvas styles still follow the usual 20 to 30 days after proof approval. The woven style sets the calendar, because it takes longer.
 
-Our woven style is the [Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/). It is hand-woven vegan leather, and at 20 inches wide by 13 inches high it is the widest bag in our collection. The Atelier carries your logo on a printed leather tag, and the published tier price includes your logo tag. The product page notes that it wipes clean and should be stored flat rather than crushed, which matters for a boutique that keeps back stock in a cupboard.
+Our woven style is the [Atelier Hand-Woven Vegan Leather Tote](/products/bags/atelier-woven-tote/). It is hand-woven vegan leather, and at 20 inches wide by 13 inches high it is the widest bag in our collection. Your hotel's name is screen printed on a patch on the bag, and the published tier price includes that print. Debossing into the patch is available on request and is never priced. The product page notes that it wipes clean and should be stored flat rather than crushed, which matters for a boutique that keeps back stock in a cupboard.
 
 ## How should a first 200-piece test be sized?
 
@@ -89,8 +89,8 @@ At those numbers, the Atelier belongs in the retail plan, priced by your shop te
 
 ## FAQ
 
-**Is the Atelier made of real leather?**
-No. The Atelier is hand-woven vegan leather.
+**What is the Atelier made of?**
+The Atelier is a hand-woven vegan leather tote. Your hotel's name is screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced.
 
 **What is the minimum order for a woven tote?**
 200 pieces, the same minimum as our canvas totes.

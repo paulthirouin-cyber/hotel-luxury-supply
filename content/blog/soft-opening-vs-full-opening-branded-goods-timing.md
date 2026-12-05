@@ -49,7 +49,7 @@ Slippers are the storage question. 1,000 pairs is the minimum, and few pre-openi
 
 The boutique, and anything sold rather than placed. A retail shelf at soft opening has few customers and costs you a month of storage and handling. By the public opening, the property is busier and the boutique is part of the story.
 
-Lead the boutique with the bag. The [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/) is 20 inches wide, the widest bag in our collection, and carries your brand on a printed leather tag. It is the piece we would put in a new boutique window. It is $69.99 per piece at the 200 tier, $60.99 per piece at the 500 tier and $58.99 per piece at the 1,000 tier, with larger runs quoted on request. It takes about 60 days to produce, so it sets the timeline for phase 2. Canvas totes and caps for the boutique take 20 to 30 days.
+Lead the boutique with the bag. The [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/) is 20 inches wide, the widest bag in our collection, and has your brand screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced. It is the piece we would put in a new boutique window. It is $69.99 per piece at the 200 tier, $60.99 per piece at the 500 tier and $58.99 per piece at the 1,000 tier, with larger runs quoted on request. It takes about 60 days to produce, so it sets the timeline for phase 2. Canvas totes and caps for the boutique take 20 to 30 days.
 
 ## When does each phase need its proofs approved?
 

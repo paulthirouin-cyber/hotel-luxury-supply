@@ -22,7 +22,7 @@ Every tote program eventually arrives at the same question: should the bag be ca
 | Hotel Luxury Supply styles | [Signature](product:signature-tote), [Nautical](product:nautical-striped-tote), [Pavilion](product:pavilion-squared-tote), [Envoy](product:envoy-accent-tote), [Petite](product:petite-mini-tote), [Nomad](product:nomad-drawstring-tote) | [The Atelier Hand-Woven Vegan Leather Tote](product:atelier-woven-tote) | [The Sovereign Leather Strap Tote](product:sovereign-leather-strap-tote) |
 | Hand | Natural, matte, softens with use | Supple, textured weave, holds deep color | Canvas body with the weight of leather handles |
 | Shape | Soft to structured depending on weight | High-capacity, holds its form | Soft body, firm straps |
-| Logo | Screen-printed; embroidery on request | Printed leather logo tag | Screen-printed; embroidery on request |
+| Logo | Screen-printed; embroidery on request | Screen-printed logo on a patch | Screen-printed; embroidery on request |
 | Best programs | Pool and beach amenity, arrival gifts, retail | Boutique retail, VIP gifts | Boutique retail, city hotels |
 | Minimum | 200 units | 200 units | 200 units |
 
@@ -38,7 +38,7 @@ Cotton canvas is a densely woven plain-weave fabric with a natural hand that rea
 
 ## Hand-woven vegan leather: the boutique statement
 
-The Atelier is the only woven piece in the collection and the largest at 20 inches wide. Its hand-crafted weave gives the surface depth that a flat material cannot, it holds a deep custom color, and the vegan leather avoids animal hide while keeping consistent color across a run. It carries your logo on a printed leather tag, and it serves as a high-capacity piece for the discerning guest, which in practice means a boutique bag priced and merchandised as a fashion object and a VIP gift that signals the property took the gesture seriously.
+The Atelier is the only woven piece in the collection and the largest at 20 inches wide. Its hand-crafted weave gives the surface depth that a flat material cannot, it holds a deep custom color, and the vegan leather avoids animal hide while keeping consistent color across a run. Your brand is screen-printed on a patch on the bag, and it serves as a high-capacity piece for the discerning guest, which in practice means a boutique bag priced and merchandised as a fashion object and a VIP gift that signals the property took the gesture seriously.
 
 **Strengths.** Presence on a shelf; a weekend-bag capacity; a material story the boutique can tell; a natural anchor for a coordinated retail collection.
 
@@ -56,7 +56,7 @@ Canvas can be spot-cleaned, laundered where construction allows, and lives happi
 
 ## Customization on each material
 
-Canvas styles usually carry a screen-printed logo; embroidery is available on request. The Atelier carries your logo on a printed leather tag. Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven vegan leather holds a rich, saturated color particularly well.
+Canvas styles usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven vegan leather holds a rich, saturated color particularly well.
 
 ## Running both
 
@@ -80,7 +80,7 @@ The Atelier uses hand-woven vegan leather, chosen for consistent color and a sur
 
 ### Can both materials carry the same logo?
 
-Yes. Canvas styles usually carry a screen-printed logo, with embroidery available on request. The Atelier carries your logo on a printed leather tag. The same artwork can be prepared for each method and is confirmed on the proof, so a canvas tote and the Atelier can share a colorway and a mark.
+Yes. Canvas styles usually carry a screen-printed logo, with embroidery available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. The same artwork can be prepared for each method and is confirmed on the proof, so a canvas tote and the Atelier can share a colorway and a mark.
 
 ### What is the minimum order?
 

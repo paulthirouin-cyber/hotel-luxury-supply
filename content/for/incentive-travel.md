@@ -1,7 +1,7 @@
 ---
 title: Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs
 metaTitle: Incentive Trip Gifts & Room Drops | Hotel Luxury Supply
-description: Welcome gifts and room drops for incentive programs, DMCs, and event agencies: mini totes, caps, leather tags, sleep masks, and bottles.
+description: Welcome gifts and room drops for incentive programs, DMCs, and event agencies: mini totes, caps, luggage tags, sleep masks, and bottles.
 type: usecase
 audience: incentive travel houses, DMCs, and event agencies
 keywords: incentive trip gifts, room drop gifts, corporate incentive travel welcome gifts, DMC welcome amenities, incentive program gifting
@@ -10,7 +10,7 @@ categories: bags, hats, leather-goods, accessories, bottles
 published: 2026-10-21
 updated: 2026-12-05
 summary: Room drops and welcome kits that look like the property, carry the program quietly, and fit an incentive group's size and timeline.
-answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, leather tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
+answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, luggage tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
 
 # Custom Room Drop Gifts and Welcome Kits for Incentive Travel Programs

@@ -73,7 +73,7 @@ Approve the proof by about April 1 for a May 1 shelf, and by about April 28 for 
 | Memorial Day weekend, May 28 | April 28 | May 8 |
 | June 1 | May 2 | May 12 |
 
-Use the 30-day column. Brief your project lead in early March so the quote, the color pairing and the proof aren't squeezed into the last week. If you want the Atelier, a hand-woven vegan leather tote, for a boutique window, it takes about 60 days. It carries your brand on a printed leather tag, and its proof needs approval by early March for May.
+Use the 30-day column. Brief your project lead in early March so the quote, the color pairing and the proof aren't squeezed into the last week. If you want the Atelier, a hand-woven vegan leather tote, for a boutique window, it takes about 60 days. Your brand is screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced. Its proof needs approval by early March for May.
 
 ## FAQ
 

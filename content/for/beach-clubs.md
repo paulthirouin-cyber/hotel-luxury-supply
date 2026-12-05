@@ -40,7 +40,7 @@ The Impression deserves its own paragraph because it is the piece that travels f
 
 ## Logo methods on the deck
 
-Hats are embroidered; canvas totes usually carry a screen-printed logo, with embroidery available on request; the Atelier carries your logo on a printed leather tag; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and a project lead prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
+Hats are embroidered; canvas totes usually carry a screen-printed logo, with embroidery available on request; your brand is screen-printed on a patch on the Atelier, with debossing into the patch available on request; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and a project lead prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
 
 ## Quantities and tiers
 

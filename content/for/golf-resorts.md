@@ -1,7 +1,7 @@
 ---
 title: Custom Pro Shop Goods and Member Gifts for Golf Resorts and Clubs
 metaTitle: Custom Golf Resort Merchandise | Hotel Luxury Supply
-description: Caps, totes, bottles, and leather tags for golf resorts and private clubs: pro shop retail, member gifts, and the amenity program.
+description: Caps, totes, bottles, and luggage tags for golf resorts and private clubs: pro shop retail, member gifts, and the amenity program.
 type: usecase
 audience: golf resorts and private clubs
 keywords: golf resort merchandise, pro shop branded goods, custom golf club gifts, golf club member gifts, custom golf caps for clubs
@@ -41,7 +41,7 @@ Lasting club programs keep the mark fixed and change only the color each season.
 
 ## Embroidery for the mark
 
-Hats carry an embroidered mark. Canvas totes usually carry a screen-printed logo, with embroidery available on request. The Atelier carries your logo on a printed leather tag. For a club mark, three decisions matter: the mark on the front panel in vector form, any secondary mark on the side (club name, founding year, or an event line), and thread colors chosen against the cap color. Structured caps present the mark crisply, which is why the Fairway and the Regent are the club standards. The [hats buying guide](guide:custom-hotel-hats) and the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) go deeper on digitizing and placement, and the [tote styles comparison](guide:hotel-tote-styles-compared) helps choose the shop tote.
+Hats carry an embroidered mark. Canvas totes usually carry a screen-printed logo, with embroidery available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. For a club mark, three decisions matter: the mark on the front panel in vector form, any secondary mark on the side (club name, founding year, or an event line), and thread colors chosen against the cap color. Structured caps present the mark crisply, which is why the Fairway and the Regent are the club standards. The [hats buying guide](guide:custom-hotel-hats) and the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) go deeper on digitizing and placement, and the [tote styles comparison](guide:hotel-tote-styles-compared) helps choose the shop tote.
 
 ## Quantities and tiers
 

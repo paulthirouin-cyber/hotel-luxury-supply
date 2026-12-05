@@ -160,7 +160,7 @@ function factsHTML(prods, cat) {
     : span(prods);
   // Logo methods follow the same pieces. A single-category guide stays on its own products.
   const basis = cat && byCat.size > 1 && byCat.has(cat.slug) ? byCat.get(cat.slug) : prods;
-  const METHODS = [[/embroidery on request/i, "Embroidery on request"], [/printed leather logo tag/i, "Printed leather logo tag"], [/screen-print/i, "Screen print"], [/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
+  const METHODS = [[/embroidery on request/i, "Embroidery on request"], [/debossing on request/i, "Debossing on request"], [/screen-print/i, "Screen print"], [/embroider/i, "Embroidery"], [/deboss/i, "Debossing"], [/laser/i, "Laser etching"], [/print/i, "Print"], [/molded|mould/i, "Molded outsole"], [/woven label/i, "Woven label"]];
   let methods = [];
   basis.forEach((p) => (p.customization || []).forEach((c) => {
     const hit = METHODS.find(([re]) => re.test(c));

@@ -61,7 +61,7 @@ For something the catalog doesn't hold, such as a key fob or a robe to match the
 
 ## Which orders should go first?
 
-Woven totes first, because they have the longest production window and the earliest deadline. A resort shop that wants the [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/) for spring break needs that proof approved on January 5. The Atelier is hand-woven vegan leather, with your brand on a printed leather tag, and is $69.99 per piece at the 200 tier.
+Woven totes first, because they have the longest production window and the earliest deadline. A resort shop that wants the [Atelier hand-woven vegan leather tote](/products/bags/atelier-woven-tote/) for spring break needs that proof approved on January 5. The Atelier is hand-woven vegan leather. Your brand is screen printed on a patch on the bag. Debossing into the patch is available on request and is never priced. It is $69.99 per piece at the 200 tier.
 
 After that, sort by need-by date, not by budget line. A Valentine's turndown piece due February 14 comes before an Easter tote due March 28, even if the tote is the bigger spend.
 

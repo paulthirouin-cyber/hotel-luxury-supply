@@ -118,7 +118,7 @@ Brief them together. Every slipper, flip-flop and bag in the catalog is produced
 | Canvas flip-flop | All-over custom print on the footbed |
 | Impression flip-flop | Molded into the outsole in reverse |
 | Canvas totes, including the Sovereign | Your logo, included in the published tier prices; embroidery on request |
-| Atelier | Printed leather logo tag; the published price includes your logo tag |
+| Atelier | Screen-printed logo on a patch; the published price includes your logo |
 
 Our collections show how this works in practice. The [Spa Suite Collection](collection:spa-suite) gathers the four slippers with the Solace sleeping mask, the Vanity bathroom box, the Hideaway tissue box cover and the Marquis insulated steel bottle. The [Beach Club Collection](collection:beach-club) pairs the Canvas and Impression flip-flops with the Nomad and Petite totes and the Summit trucker hat. The [Poolside Collection](collection:poolside) adds the Essential flip-flop to the Signature and Nautical totes. Quoting the zones as one project keeps colors, marks and delivery dates aligned. The catalog is a starting point, not a limit.
 
@@ -166,7 +166,7 @@ The Essential Flip Flop: high-density foam and a discreet printed mark on the fo
 
 ### Can slippers, flip-flops and totes be made in the same color?
 
-Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the published price includes your logo; screen printing is the usual method, and embroidery is available on request and is never priced. The Atelier carries your logo on a printed leather tag, and its published price includes your logo tag. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
+Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the published price includes your logo; screen printing is the usual method, and embroidery is available on request and is never priced. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request, and its published price includes your logo. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
 
 ### What are the minimums for each piece?
 

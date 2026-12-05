@@ -63,7 +63,7 @@ If the exact dimensions matter to a program (a specific towel, a retail shelf, a
 
 ## Logo methods and placement
 
-Canvas totes usually carry a screen-printed logo; embroidery is available on request. The Atelier carries your logo on a printed leather tag. Placement and size are confirmed on a mockup and a proof before production. Three practical points:
+Canvas totes usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Placement and size are confirmed on a mockup and a proof before production. Three practical points:
 
 1. **Supply vector artwork.** AI, EPS, SVG, or a vector PDF. The mockup will show the mark at the size of the bag.
 2. **When embroidery is requested, choose thread color deliberately.** A tone-on-tone mark in a thread one shade off the canvas reads as luxury; a contrast mark reads as retail. Both are correct, for different programs.
@@ -120,7 +120,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ### Which tote is best for a hotel boutique?
 
-The Atelier Hand-Woven Vegan Leather Tote and the Sovereign Leather Strap Tote are designed for retail: hand-woven vegan leather, with your logo on a printed leather tag, and canvas with genuine leather straps, with your logo, respectively. The Envoy Accent Tote suits a two-color brand palette.
+The Atelier Hand-Woven Vegan Leather Tote and the Sovereign Leather Strap Tote are designed for retail: hand-woven vegan leather, with your brand screen-printed on a patch on the bag, and canvas with genuine leather straps, with your logo, respectively. The Envoy Accent Tote suits a two-color brand palette.
 
 ### Which tote is best as a pool or beach amenity?
 
