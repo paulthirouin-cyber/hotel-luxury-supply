@@ -100,11 +100,11 @@ Share the expected size mix in the brief so the run covers your guests. For whic
 
 Because the slipper stays in the room and the bag leaves with the guest. A slipper is the piece a guest touches first; the bag is the piece that carries the property's name after checkout. Planning both together gives a natural-material program something to be remembered by.
 
-The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan leather, 20″ W × 13″ H, the widest bag in the collection, finished in your color with an embroidered mark, as its product page states. The shared idea is the weave: a herringbone sole underfoot, interlaced strips in the hand. The two read as one material story in a spa boutique, a VIP suite or a wellness retreat's arrival set.
+The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan leather, 20″ W × 13″ H, the widest bag in the collection, finished in your color with a printed leather logo tag. The shared idea is the weave: a herringbone sole underfoot, interlaced strips in the hand. The two read as one material story in a spa boutique, a VIP suite or a wellness retreat's arrival set.
 
 | The Atelier | 200 bags | 500 bags | 1,000 bags |
 |---|---|---|---|
-| Published price per bag, embroidered logo included | $69.99 | $60.99 | $58.99 |
+| Tier prices include your logo tag | $69.99 | $60.99 | $58.99 |
 
 Above 1,000 bags, the Atelier is quoted on request. It takes about 60 days after proof approval.
 
@@ -112,7 +112,7 @@ One honest note on wording. "Vegan leather" means the material contains no anima
 
 ### Which other bags suit a natural-material program?
 
-Not every guest needs the Atelier. The canvas styles carry the same color and your screen-printed logo at an amenity price, and the cotton styles keep the natural-fiber idea going.
+Not every guest needs the Atelier. The canvas styles carry the same color. Tier prices include your logo. The cotton styles keep the natural-fiber idea going.
 
 | Bag | Material (as published) | Size | Price per bag: 200 / 500 / 1,000 / 2,500 / 5,000+ | Role beside the Verdant |
 |---|---|---|---|---|

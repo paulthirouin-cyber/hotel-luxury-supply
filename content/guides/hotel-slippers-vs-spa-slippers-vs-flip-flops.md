@@ -8,7 +8,7 @@ keywords: closed toe spa slippers, spa slippers open toe, open toe hotel slipper
 published: 2026-12-05
 updated: 2026-12-05
 summary: Which footwear to issue in each hotel zone: closed-toe slippers for the suite and spa lounge, flip-flops for the pool, shower and beach.
-answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential Flip Flop at the pool, shower and beach. An open-toe slipper is a custom piece we design with the property. Slippers start at $2.65 a pair at 1,000 pairs, flip-flops $5.39 at 500 pairs. Slipper prices include the embroidered logo; canvas tote prices, your screen-printed logo.
+answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential Flip Flop at the pool, shower and beach. An open-toe slipper is a custom piece we design with the property. Slippers start at $2.65 a pair at 1,000 pairs, flip-flops $5.39 at 500 pairs. Slipper prices include the embroidered logo. On canvas totes, tier prices include your logo.
 ---
 
 # In-Room Slippers, Spa Slippers and Resort Flip-Flops: What to Issue in Each Zone
@@ -19,7 +19,7 @@ answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential
 | Flip-flop styles | Four: [Essential](product:essential-flip-flop), [Signature](product:signature-flip-flop), [Canvas](product:canvas-flip-flop) and [Impression](product:impression-sand-print-flip-flop) |
 | Open-toe slippers | Not in the catalog. We can design one with you as a custom piece |
 | Minimums | Slippers 1,000 pairs; flip-flops 500 pairs; bags 200 units |
-| Pricing | Per piece. Published slipper prices include the embroidered logo, and canvas tote prices include your screen-printed logo. A quantity between published tiers takes the lower tier’s per-piece price. Slipper prices are published at 1,000, 2,500 and 5,000 pairs, and the 5,000-pair price applies at 5,000 pairs and above. Flip-flop prices are published at 500, 1,000 and 2,500 pairs, and the 2,500-pair price applies at 2,500 pairs and above. Canvas bag prices are published through 5,000 units, and that price applies at 5,000 units and above. The Atelier is published through 1,000 units; quantities above 1,000 are quoted on request |
+| Pricing | Per piece. Published slipper prices include the embroidered logo, and on canvas totes, tier prices include your logo. A quantity between published tiers takes the lower tier’s per-piece price. Slipper prices are published at 1,000, 2,500 and 5,000 pairs, and the 5,000-pair price applies at 5,000 pairs and above. Flip-flop prices are published at 500, 1,000 and 2,500 pairs, and the 2,500-pair price applies at 2,500 pairs and above. Canvas bag prices are published through 5,000 units, and that price applies at 5,000 units and above. The Atelier is published through 1,000 units; quantities above 1,000 are quoted on request |
 | Lead time | Typically 20 to 30 days after proof approval. Molded sand-print outsoles add tooling time. Woven totes, including the Atelier, take about 60 days |
 | Colors | Any custom color on every piece, so the suite, the spa and the deck can share one palette |
 
@@ -50,7 +50,7 @@ A common mistake is asking one pair to cover all three. The slipper ends up soak
 | Beach and beach club | Beach | Flip-flop | Open | [Impression](product:impression-sand-print-flip-flop) from $8.49 (mark prints in the sand) or [Canvas](product:canvas-flip-flop) from $6.99 | [Nautical](product:nautical-striped-tote) in the umbrella stripe |
 | Boutique and club shop | Retail shelf | Flip-flop to sell | Open | [Canvas](product:canvas-flip-flop), [Impression](product:impression-sand-print-flip-flop) or [Signature](product:signature-flip-flop) | [Atelier](product:atelier-woven-tote), hand-woven vegan leather, from $69.99; [Petite](product:petite-mini-tote) from $17.99 |
 
-Prices in the table are the published first-tier price per piece (1,000 pairs for slippers, 500 pairs for flip-flops, 200 units for bags). Slipper prices include the embroidered logo, and canvas tote prices include your screen-printed logo. A quantity between two published tiers is priced at the lower tier's per-piece price. Each product page lists every tier: slippers at 1,000, 2,500 and 5,000 pairs, with the 5,000-pair price applying at 5,000 pairs and above; flip-flops at 500, 1,000 and 2,500 pairs, with the 2,500-pair price applying at 2,500 pairs and above; canvas bags through 5,000 units, with that price applying at 5,000 units and above. The Atelier is published through 1,000 units; quantities above 1,000 are quoted on request. Final pricing is confirmed after artwork, customization, and production review.
+Prices in the table are the published first-tier price per piece (1,000 pairs for slippers, 500 pairs for flip-flops, 200 units for bags). Slipper prices include the embroidered logo, and on canvas totes, tier prices include your logo. A quantity between two published tiers is priced at the lower tier's per-piece price. Each product page lists every tier: slippers at 1,000, 2,500 and 5,000 pairs, with the 5,000-pair price applying at 5,000 pairs and above; flip-flops at 500, 1,000 and 2,500 pairs, with the 2,500-pair price applying at 2,500 pairs and above; canvas bags through 5,000 units, with that price applying at 5,000 units and above. The Atelier is published through 1,000 units; quantities above 1,000 are quoted on request. Final pricing is confirmed after artwork, customization, and production review.
 
 ## Closed-toe or open-toe spa slippers: which should a spa issue?
 
@@ -104,7 +104,7 @@ This is the part most programs leave out. A guest walks from the suite to the sp
 2. **Spa lounge to pool or shower.** Change to the Essential Flip Flop at the spa door or the locker. The slipper stays behind or goes in a bag.
 3. **Pool back to the suite.** The guest is carrying a wet swimsuit, a towel and perhaps the slippers. This is where a bag does the work.
 
-The bag is the piece that holds the program together. The [Nomad Drawstring Tote](product:nomad-drawstring-tote) (soft breathable canvas, 14″ W × 17″ H, from $13.99 at 200 units) carries shoes, a towel or wet swimwear, and it travels on as a shoe bag in the guest's own luggage. The [Nautical Striped Tote](product:nautical-striped-tote) (sturdy cotton canvas with contrast stripes, 15″ W × 18″ H, from $19.99) repeats the stripe of the umbrellas and cabana curtains, so the bag on the lounger reads as part of the deck. The [Signature Solid Tote](product:signature-tote) (100% cotton canvas, 16″ W × 14″ H, from $14.99) is the plain bag folded on the bed at arrival that goes to the pool in the afternoon. All three come in your color with your screen-printed logo included in the published prices, they start at 200 units and typically take 20 to 30 days. Embroidery on a tote is available on request, and your project lead confirms it in the quote. You can see every style in [our custom hotel tote bags](category:bags).
+The bag is the piece that holds the program together. The [Nomad Drawstring Tote](product:nomad-drawstring-tote) (soft breathable canvas, 14″ W × 17″ H, from $13.99 at 200 units) carries shoes, a towel or wet swimwear, and it travels on as a shoe bag in the guest's own luggage. The [Nautical Striped Tote](product:nautical-striped-tote) (sturdy cotton canvas with contrast stripes, 15″ W × 18″ H, from $19.99) repeats the stripe of the umbrellas and cabana curtains, so the bag on the lounger reads as part of the deck. The [Signature Solid Tote](product:signature-tote) (100% cotton canvas, 16″ W × 14″ H, from $14.99) is the plain bag folded on the bed at arrival that goes to the pool in the afternoon. All three come in your color. Tier prices include your logo. They start at 200 units and typically take 20 to 30 days. Embroidery on a tote is available on request, and your project lead confirms it in the quote. You can see every style in [our custom hotel tote bags](category:bags).
 
 ## How do you keep slippers, flip-flops and bags in one palette?
 
@@ -117,8 +117,8 @@ Brief them together. Every slipper, flip-flop and bag in the catalog is produced
 | Signature flip-flop | On the strap and on the footbed |
 | Canvas flip-flop | All-over custom print on the footbed |
 | Impression flip-flop | Molded into the outsole in reverse |
-| Canvas totes | Your screen-printed logo, included in the published tier prices; embroidery on request, confirmed in your quote |
-| Atelier | The Atelier product page lists an embroidered logo |
+| Canvas totes, including the Sovereign | Screen printing is the usual method. Tier prices include your logo. Embroidery is available on request, confirmed in your quote |
+| Atelier | Finished in your color with a printed leather logo tag. Tier prices include your logo tag |
 
 Our collections show how this works in practice. The [Spa Suite Collection](collection:spa-suite) gathers the four slippers with the Solace sleeping mask, the Vanity bathroom box, the Hideaway tissue box cover and the Marquis insulated steel bottle. The [Beach Club Collection](collection:beach-club) pairs the Canvas and Impression flip-flops with the Nomad and Petite totes and the Summit trucker hat. The [Poolside Collection](collection:poolside) adds the Essential flip-flop to the Signature and Nautical totes. Quoting the zones as one project keeps colors, marks and delivery dates aligned. The catalog is a starting point, not a limit.
 
@@ -166,7 +166,7 @@ The Essential Flip Flop: high-density foam and a discreet printed mark on the fo
 
 ### Can slippers, flip-flops and totes be made in the same color?
 
-Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes the usual method is screen printing, included in the tier price, and embroidery is available on request; the Atelier page lists an embroidered logo. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
+Yes. Every slipper, flip-flop and bag is produced in any custom color. The mark is embroidered on slippers, and that embroidered logo is included in the published tier prices. On canvas totes, including the Sovereign, the usual method is screen printing. Tier prices include your logo. Embroidery is available on request. The Atelier is finished in your color with a printed leather logo tag. Tier prices include your logo tag. On flip-flops the mark is printed or molded. You approve colors and placement on the proof before anything is produced.
 
 ### What are the minimums for each piece?
 
