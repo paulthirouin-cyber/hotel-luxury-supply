@@ -1,0 +1,25 @@
+{
+  "reviews": [
+    {
+      "product": "atelier-woven-tote",
+      "credit": "TEST FIXTURE — Director of Rooms, luxury resort, Hawaii",
+      "date": "2026-11-12",
+      "text": "TEST FIXTURE review text, not a real client review. The woven tote was well received by our guests.",
+      "rating": 5
+    },
+    {
+      "product": "atelier-woven-tote",
+      "credit": "TEST FIXTURE — Purchasing Manager, boutique hotel, California",
+      "date": "2026-10-03",
+      "text": "TEST FIXTURE review text, not a real client review. Proofing was clear and the logo placement matched the mockup.",
+      "rating": 4
+    },
+    {
+      "product": "atelier-woven-tote",
+      "credit": "TEST FIXTURE — Spa Director, wellness resort, Florida",
+      "date": "2026-09-21",
+      "text": "TEST FIXTURE review text, not a real client review. First paragraph of the fixture.\n\nSecond paragraph of the fixture, with <angle brackets> & an ampersand.",
+      "rating": 5
+    }
+  ]
+}
