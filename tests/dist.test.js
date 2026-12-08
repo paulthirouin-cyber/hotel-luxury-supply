@@ -12,6 +12,7 @@ const COPY = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog-copy.json"
 const SUBS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/product-subheadings.json"), "utf8"));
 
 const ogImage = require("../scripts/og-image");
+const blog = require("../scripts/blog");
 const t = harness("DIST SUITE");
 (async () => {
 const DIST = path.join(ROOT, "dist");
@@ -42,6 +43,8 @@ const PAGES = ["/about/", "/process/", "/contact/", "/catalog/", "/catalog/acces
 const LEGAL_PAGES = ["/privacy/", "/terms/", "/cookie-policy/", "/disclaimers/", "/accessibility/", "/refund-return-policy/"];
 const expected = ["/", "/products/", "/bespoke/", "/quote/", "/404.html", "/_redirects", ...PAGES];
 expected.push("/guides/", "/glossary/", "/journal/", ...CATS.map((c) => "/guides/" + c.guide + "/"));
+const LIVE_POSTS = blog.loadPosts({ now: new Date() });
+LIVE_POSTS.forEach((p) => expected.push(p.path));
 const COMPARISONS = ["embroidery-vs-deboss-vs-laser-etching", "canvas-vs-woven-leather-tote", "350ml-vs-500ml-hotel-bottles", "hotel-slipper-materials-compared", "hotel-tote-styles-compared"];
 const RESOURCE_GUIDES = ["custom-hotel-tote-bag-cost", "embroidered-canvas-totes-for-hotels", "luxury-spa-resort-slippers-amenity-program", "hotel-slippers-vs-spa-slippers-vs-flip-flops", "eco-friendly-hotel-slippers-amenity-program", "turndown-spa-arrival-amenity-sets"];
 const USECASES = ["golf-resorts", "beach-clubs", "spa-wellness", "hotel-openings", "corporate-retreats", "incentive-travel"];
@@ -1283,10 +1286,17 @@ for (const p of PRODS) {
     byPath["/glossary/"] = { published: glossary.published, updated: glossary.updated };
     const allowed = new Set(Object.keys(dateMap.files).map((f) => dateMap.files[f]));
     Object.keys(byPath).forEach((p) => { allowed.add(byPath[p].updated); allowed.add(byPath[p].published); });
+    LIVE_POSTS.forEach((p) => { allowed.add(p.publishDate); allowed.add(p.lastmod); if (p.updated) allowed.add(p.updated); });
     function expectedLastmod(url) {
       if (byPath[url]) return freshness.lastmodFor({ path: url, updated: byPath[url].updated });
       if (url === "/guides/") return freshness.lastmodFor({ path: url, contentDates: guides.map((g) => g.meta.updated) });
       if (url === "/for/") return freshness.lastmodFor({ path: url, contentDates: usecases.map((g) => g.meta.updated) });
+      if (url === "/journal/") {
+        const latest = LIVE_POSTS.reduce((max, p) => (p.lastmod > max ? p.lastmod : max), "");
+        return freshness.lastmodFor({ path: url, updated: latest || undefined, contentDates: LIVE_POSTS.map((p) => p.lastmod) });
+      }
+      const post = LIVE_POSTS.find((p) => p.path === url);
+      if (post) return post.lastmod;
       return freshness.lastmodFor({ path: url });
     }
     entries.forEach(([url, lastmod]) => {
