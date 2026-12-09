@@ -100,7 +100,7 @@ window.HL_CATEGORIES = [
     faqs: [
       { q: "What is the minimum order for custom flip-flops?", a: "Each flip-flop style starts at 500 pairs, with per-piece tiers at 500, 1,000, and 2,500 pairs. The published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review after sizing is settled." },
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
-      { q: "What are the flip-flops made of?", a: "Premium high-density with soft-touch straps; the Essential uses that with a slip-resistant sole and the Impression uses high-rebound with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
+      { q: "What are the flip-flops made of?", a: "Premium high-density sole with soft-touch straps; the Essential uses that with a slip-resistant sole and the Impression uses a high-rebound sole with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Custom molded outsoles add tooling time, which a project lead confirms in the quote." }
     ],

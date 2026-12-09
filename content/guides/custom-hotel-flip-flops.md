@@ -31,9 +31,9 @@ Every style is produced in any custom color. The differences are the strap and t
 | Style | Reference | Build | Logo method | Best for |
 | --- | --- | --- | --- | --- |
 | [The Essential Flip Flop](product:essential-flip-flop) | F-001 | Premium high-density, slip-resistant sole | Printed footbed logo | Spa amenity, poolside, minimalist programs |
-| [The Signature Flip Flop](product:signature-flip-flop) | F-002 | High-density, soft-touch strap, enhanced arch support | Dual logo placement (strap and footbed) | High-visibility resort branding, retail |
-| [The Canvas Flip Flop](product:canvas-flip-flop) | F-003 | Printed canvas footbed on premium, fade-resistant finish | All-over custom print | Pattern-led identities, beach club retail |
-| [The Impression Flip Flop](product:impression-sand-print-flip-flop) | F-004 | High-rebound, custom-molded outsole | Sand-print outsole, custom molded logo | Beach properties, playful brand moments |
+| [The Signature Flip Flop](product:signature-flip-flop) | F-002 | High-density sole, soft-touch strap, enhanced arch support | Dual logo placement (strap and footbed) | High-visibility resort branding, retail |
+| [The Canvas Flip Flop](product:canvas-flip-flop) | F-003 | Printed canvas footbed on a premium sole, fade-resistant finish | All-over custom print | Pattern-led identities, beach club retail |
+| [The Impression Flip Flop](product:impression-sand-print-flip-flop) | F-004 | High-rebound sole, custom-molded outsole | Sand-print outsole, custom molded logo | Beach properties, playful brand moments |
 
 ## Four logo methods, four personalities
 
@@ -47,7 +47,7 @@ Every style is produced in any custom color. The differences are the strap and t
 
 ## Comfort
 
-All four styles are built on a premium grade, and the grade is part of the choice. The Essential uses a premium high-density, with a slip-resistant sole for wet spa floors and pool decks. The Signature adds enhanced arch support and a soft-touch strap for long days. The Canvas places a printed canvas footbed on a premium grade for a fabric feel underfoot. The Impression uses a high-rebound grade that springs back under a molded outsole built for the beach.
+All four styles are built on a premium sole, and the grade is part of the choice. The Essential uses a premium high-density, slip-resistant sole for wet spa floors and pool decks. The Signature adds enhanced arch support and a soft-touch strap for long days. The Canvas places a printed canvas footbed on a premium sole for a fabric feel underfoot. The Impression uses a high-rebound sole that springs back under a molded outsole built for the beach.
 
 ## Sizing and size runs
 
@@ -71,7 +71,7 @@ A spa amenity pair is issued, worn for a day, and often taken home; it should be
 
 ## Sustainability
 
-The Essential is produced in premium high-density, which makes it the right base for a program that will be restocked season after season. Pairs ship individually wrapped; a simple paper band often suits an amenity pair better than a box.
+The Essential is produced in a premium high-density sole, which makes it the right base for a program that will be restocked season after season. Pairs ship individually wrapped; a simple paper band often suits an amenity pair better than a box.
 
 ## Beyond the catalog
 
@@ -103,7 +103,7 @@ Printed footbed logos, dual logo placement on strap and footbed, all-over custom
 
 ### Which flip-flop is best for a spa amenity program?
 
-The Essential Flip Flop: a premium high-density, a slip-resistant sole for wet floors, and a discreet printed footbed logo.
+The Essential Flip Flop: a premium high-density, slip-resistant sole for wet floors, and a discreet printed footbed logo.
 
 ### Which flip-flop is best for a beach club?
 

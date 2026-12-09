@@ -131,7 +131,7 @@
     },
     "/products/flip-flops/impression-sand-print-flip-flop/": {
       title: "Sand-Print Logo Flip-Flops for Resorts | Hotel Luxury Supply",
-      description: "The Impression carries your mark in reverse on a custom-molded outsole, so every step leaves it in the sand. High-rebound, from 500 units."
+      description: "The Impression carries your mark in reverse on a custom-molded outsole, so every step leaves it in the sand. A high-rebound sole, from 500 units."
     },
     "/products/leather-goods/concierge-valet-tray/": {
       title: "Debossed Vegan Leather Valet Tray | Hotel Luxury Supply",
@@ -184,7 +184,7 @@
     },
     "/products/flip-flops/canvas-flip-flop/": {
       title: "Printed Canvas Footbed Flip-Flops | Hotel Luxury Supply",
-      description: "The Canvas has a printed canvas footbed on premium, for a stripe, a tile, or a drawing of the property. Fade-resistant. From 500 units."
+      description: "The Canvas has a printed canvas footbed on a premium sole, for a stripe, a tile, or a drawing of the property. Fade-resistant. From 500 units."
     },
     "/products/leather-goods/wayfarer-luggage-tag/": {
       title: "Debossed Vegan Leather Luggage Tag | Hotel Luxury Supply",
