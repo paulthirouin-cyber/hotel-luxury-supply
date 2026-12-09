@@ -1,13 +1,13 @@
 ---
 title: Custom Hotel Slippers: The Complete Buyer's Guide
 metaTitle: Custom Hotel Slippers Buyer's Guide | Hotel Luxury Supply
-description: How to commission custom embroidered hotel slippers: terry, waffle, ribbed, and natural fiber, with 1,000-pair minimums and staged deliveries.
+description: How to commission custom embroidered hotel slippers: terry, waffle, ribbed knit, and linen with a cork sole, from 1,000 pairs.
 category: slippers
-keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers with logo, natural fiber hotel slippers
+keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers with logo, linen and cork hotel slippers
 published: 2026-10-20
 updated: 2026-12-09
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
-answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a woven natural-fiber sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround is typically 20 to 30 days. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
+answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a linen upper and a cork sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround is typically 20 to 30 days. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
 
 # Custom Hotel Slippers: The Complete Buyer's Guide
@@ -108,7 +108,7 @@ Slipper styles start at 1,000 pairs. Quantity tiers differ by style and are list
 
 ### Which slipper materials are available?
 
-Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a woven natural-fiber style. Each can be made in any custom color.
+Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a linen upper with a cork sole. Each can be made in any custom color.
 
 ### How is the hotel logo applied?
 

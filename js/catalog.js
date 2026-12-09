@@ -857,7 +857,7 @@
         ? '    <p class="pd__guide">Published prices and tiers are in <a href="' + U("#/guides/custom-hotel-tote-bag-cost") + '">How Much Do Custom Hotel Tote Bags Cost?</a>.</p>'
         : "") +
       (product.slug === "verdant-eco-friendly-slipper"
-        ? '    <p class="pd__guide">How to brief the natural-fiber style without unverified environmental claims is in <a href="' + U("#/guides/eco-friendly-hotel-slippers-amenity-program") + '">Natural-Fiber Hotel Slippers</a>.</p>'
+        ? '    <p class="pd__guide">How to brief the linen upper and cork sole, without unverified environmental claims, is in <a href="' + U("#/guides/eco-friendly-hotel-slippers-amenity-program") + '">Natural-Fiber Hotel Slippers</a>.</p>'
         : "") +
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"
