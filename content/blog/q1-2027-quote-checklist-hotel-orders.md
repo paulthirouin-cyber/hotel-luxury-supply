@@ -2,7 +2,7 @@
 title: "Before January 4: A Quote Checklist for Q1 2027 Hotel Orders"
 seoTitle: "Q1 2027 Hotel Quote Checklist | Hotel Luxury Supply"
 description: "Three Q1 order deadlines fall in January 2027. What to have ready before you request a quote, so a proof can be approved in early January 2027."
-publishDate: 2026-12-24
+publishDate: 2026-12-22
 slug: q1-2027-quote-checklist-hotel-orders
 category: Process
 tags:

@@ -2,7 +2,7 @@
 title: "Spring Break 2027 Is Compressed: Order Beach Club and Resort Totes by January"
 seoTitle: Order Beach Club Totes by January | Hotel Luxury Supply
 description: "Spring break 2027 is a short window. Beach club totes need a January brief, given typical 20-to-30-day production, not a last-minute March order."
-publishDate: 2026-12-15
+publishDate: 2026-12-11
 slug: spring-break-2027-order-beach-club-totes-by-january
 category: Beach & Resort
 tags:

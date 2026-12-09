@@ -2,7 +2,7 @@
 title: "Washington's Mini-Toiletry Law Starts Jan 1: What It Covers, and What In-Room Water Bottles Have to Do With It"
 seoTitle: "Washington's Mini-Toiletry Law | Hotel Luxury Supply"
 description: "From Jan 1, 2027, Washington hotels with 50+ units can't automatically hand out mini toiletries in plastic. What the law covers, and what it doesn't."
-publishDate: 2026-12-28
+publishDate: 2026-12-23
 slug: washington-mini-toiletry-law-2027-refill-first-rooms
 category: Bottles
 tags:

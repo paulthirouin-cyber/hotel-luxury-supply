@@ -2,7 +2,7 @@
 title: "Boat Totes for Marina and Waterfront Resorts: What Dockside Retail Needs for Summer 2027"
 seoTitle: "Boat Totes for Marina Resorts | Hotel Luxury Supply"
 description: "What a boat tote has to do at a marina or waterfront resort, which canvas styles fit dockside retail, and when to approve proofs for a May 2027 shelf."
-publishDate: 2026-12-23
+publishDate: 2026-12-21
 slug: boat-totes-marina-waterfront-resorts-summer-2027
 category: Bags
 tags:
