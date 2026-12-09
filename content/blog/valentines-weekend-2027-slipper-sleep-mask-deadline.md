@@ -2,7 +2,7 @@
 title: "Valentine's Weekend 2027 (Feb 12-14): Why the Slipper-and-Sleep-Mask Order Deadline Is Mid-January"
 seoTitle: "Valentine's Weekend 2027 Dates | Hotel Luxury Supply"
 description: "Valentine's Day 2027 is a Sunday, so the stays are Feb 12 and 13. For a couples' turndown set in the room by Friday, approve proofs by about Jan 13."
-publishDate: 2027-01-05
+publishDate: 2026-12-31
 slug: valentines-weekend-2027-slipper-sleep-mask-deadline
 category: Spa & Wellness
 tags:

@@ -2,7 +2,7 @@
 title: "Soft Opening or Full Opening? Which Branded Goods Ship When"
 seoTitle: "Soft or Full Opening: Timing | Hotel Luxury Supply"
 description: "Split an opening order into three phases: soft opening essentials, the public-opening boutique, and first-90-day reorders. Lead-time math for each."
-publishDate: 2027-01-06
+publishDate: 2027-01-04
 slug: soft-opening-vs-full-opening-branded-goods-timing
 category: Openings
 tags:

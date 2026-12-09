@@ -2,7 +2,7 @@
 title: "Micro-Trips and Calm Stays: What Hilton's 2027 Trends Mean for the Amenities You Leave in the Room"
 seoTitle: Amenities for Shorter, Calmer Stays | Hotel Luxury Supply
 description: "Hilton's 2027 trends report highlights shorter trips and calmer stays. Our read on what that could mean for a mini tote and a sleep mask in the room."
-publishDate: 2026-12-18
+publishDate: 2026-12-16
 slug: micro-trips-and-calm-stays-hilton-2027-trends
 category: Spa & Wellness
 tags:

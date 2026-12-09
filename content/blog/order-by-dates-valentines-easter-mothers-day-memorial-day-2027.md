@@ -2,7 +2,7 @@
 title: "Order-By Dates for Valentine's, Easter, Mother's Day, Memorial Day and Father's Day 2027"
 seoTitle: "2027 Hotel Order-By Dates | Hotel Luxury Supply"
 description: "One table of 2027 proof-approval dates for hotel merchandise: Valentine's, Easter, Mother's Day, Memorial Day and Father's Day, for canvas and woven totes."
-publishDate: 2027-01-04
+publishDate: 2026-12-30
 slug: order-by-dates-valentines-easter-mothers-day-memorial-day-2027
 category: Planning
 tags:

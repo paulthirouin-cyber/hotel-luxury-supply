@@ -26,7 +26,10 @@ const t = harness("BLOG SUITE");
   t.ok(JOURNAL.title.length >= 44 && JOURNAL.title.length <= 60 && JOURNAL.title.endsWith(JOURNAL.brandSuffix), "hub document title is 44–60 with the brand suffix (" + JOURNAL.title.length + ")");
   t.ok(JOURNAL.description.length >= 120 && JOURNAL.description.length <= 155, "hub description length");
   const templates = fs.readFileSync(path.join(ROOT, "index.html"), "utf8") + fs.readFileSync(path.join(ROOT, "products.html"), "utf8");
-  t.ok(!templates.includes("The Turndown") && !templates.includes("/journal/"), "templates do not hard-code the hub name or slug");
+  const footerMarkup = '<li><a href="products.html#/journal">The Turndown</a></li>';
+  t.ok((templates.split(footerMarkup).length - 1) === 2, "each shell footer has one Turndown link, in the same markup as its neighbours");
+  t.ok((templates.match(/The Turndown/g) || []).length === 2, "the hub name is hard-coded only on those two footer links");
+  t.ok(!templates.includes("/journal/") && !templates.includes("data-journal-nav"), "templates use the shared hash route and have no header journal hook");
   t.ok(templates.includes('src="js/journal.js"'), "pages load the journal config");
   const NOTES = [
     "2027-hotel-openings-what-to-brand-and-when-to-order",
@@ -186,7 +189,15 @@ const t = harness("BLOG SUITE");
     t.ok(!liveDoc.querySelector("nav.jfilters").hasAttribute("hidden"), "JavaScript reveals the filter");
   }
 
-  /* ---------- shipped hub (no notes yet) ---------- */
+  function assertJournalInFooterNotHeader(page, label) {
+    const headerLinks = [...page.querySelectorAll("nav.nav a, nav.mobile-menu__nav a")];
+    t.ok(!page.querySelector("[data-journal-nav]"), label + ": no data-journal-nav");
+    t.ok(!headerLinks.some((a) => (a.textContent || "").trim() === "The Turndown" || (a.getAttribute("href") || "").split("?")[0].replace(/\/$/, "") === "/journal"), label + ": header nav has no Turndown link");
+    const foot = [...page.querySelectorAll("footer.footer a")].filter((a) => a.getAttribute("href") === "/journal/" && (a.textContent || "").trim() === JOURNAL.navLabel);
+    t.ok(foot.length === 1 && foot[0].parentElement && foot[0].parentElement.tagName === "LI" && !foot[0].getAttribute("class"), label + ": one plain footer list link to /journal/");
+  }
+
+  /* ---------- shipped hub ---------- */
   {
     const doc = new JSDOM(readDist("journal/index.html"), { url: "https://hotelluxurysupply.com/journal/" }).window.document;
     t.ok(doc.querySelector("h1").textContent === "The Turndown", "hub H1");
@@ -199,18 +210,21 @@ const t = harness("BLOG SUITE");
     const types = graph.map((n) => n["@type"]);
     t.ok(types.includes("Blog") && types.includes("ItemList") && !types.includes("CollectionPage"), "hub JSON-LD is a Blog plus an ItemList");
     const home = new JSDOM(readDist("index.html")).window.document;
-    const nav = [...home.querySelectorAll("nav.nav a[data-journal-nav]")];
-    const mobile = [...home.querySelectorAll("nav.mobile-menu__nav a[data-journal-nav]")];
-    t.ok(nav.length === 1 && nav[0].textContent === JOURNAL.navLabel && nav[0].getAttribute("href") === "/journal/", "exactly one primary nav item, from the config");
-    t.ok(mobile.length === 1 && mobile[0].getAttribute("href") === "/journal/", "the mobile nav carries the same single item");
-    t.ok(![...home.querySelectorAll("footer a")].some((a) => (a.getAttribute("href") || "").startsWith("/journal/")), "footer does not link the hub or its notes");
-    t.ok(JSON.parse(readDist("journal/index.json")).length === 0, "shipped index.json is an empty list");
+    const product = new JSDOM(readDist("products/bags/petite-mini-tote/index.html")).window.document;
+    assertJournalInFooterNotHeader(home, "home");
+    assertJournalInFooterNotHeader(product, "product");
+    assertJournalInFooterNotHeader(doc, "hub");
+    const shipped = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date() });
+    shipped.forEach((p) => assertJournalInFooterNotHeader(new JSDOM(readDist("journal/" + p.slug + "/index.html")).window.document, p.slug));
+    const index = JSON.parse(readDist("journal/index.json"));
+    t.ok(index.length === shipped.length && shipped.every((p) => index.some((row) => row.slug === p.slug)), "shipped index.json is the released notes only (" + shipped.length + ")");
     const rss = readDist("journal/rss.xml");
-    t.ok(rss.includes("<title>" + JOURNAL.rssTitle + "</title>") && !rss.includes("<item>"), "shipped feed has the channel title and no items");
+    t.ok(rss.includes("<title>" + JOURNAL.rssTitle + "</title>") && shipped.every((p) => rss.includes(p.path)) && (shipped.length === 0) === !rss.includes("<item>"), "shipped feed names the channel and lists only released notes");
     t.ok(readDist("llms.txt").includes("[" + JOURNAL.name + "](https://hotelluxurysupply.com/journal/)"), "llms.txt lists the hub");
     t.ok(!readDist("sitemap.xml").includes("/journal/a-cap") && readDist("sitemap.xml").includes("https://hotelluxurysupply.com/journal/</loc>"), "sitemap lists the hub and no fixture note");
     const quiet = readDist("sitemap.xml") + readDist("llms.txt") + readDist("journal/rss.xml") + readDist("journal/index.json") + readDist("journal/index.html");
-    t.ok(NOTES.every((slug) => !quiet.includes(slug)), "none of the thirty future notes is in the default build");
+    const future = NOTES.filter((slug) => !shipped.some((p) => p.slug === slug));
+    t.ok(future.every((slug) => !quiet.includes(slug)) && shipped.every((p) => quiet.includes(p.slug)), "the default build includes released notes and omits the rest");
     t.ok(!quiet.includes("Do not publish this comment"), "draft comment is not in the built hub");
     await axeClean(readDist("journal/index.html"), "https://hotelluxurysupply.com/journal/", "shipped hub");
   }
@@ -230,6 +244,7 @@ const t = harness("BLOG SUITE");
     t.ok(hub.querySelectorAll("[data-journal-card]").length === 1, "hub card list is the published note only");
     t.ok(hub.querySelector('[data-journal-filter="slippers"]') && !hub.querySelector('[data-journal-filter="hats"]'), "filter offers only categories that have a published note");
     t.ok(![...hub.querySelectorAll("footer a")].some((a) => /\/journal\/[^/?#]/.test(a.getAttribute("href") || "")), "fixture hub footer has no note links");
+    assertJournalInFooterNotHeader(hub, "fixture hub");
     const article = new JSDOM(readOut("journal/specifying-a-hotel-slipper/index.html"), { url: "https://hotelluxurysupply.com/journal/specifying-a-hotel-slipper/" }).window.document;
     t.ok(article.querySelectorAll("h1").length === 1 && article.querySelector("h1").textContent === "Specifying a hotel slipper", "article H1");
     t.ok(article.title === "Specifying a hotel slipper | Hotel Luxury Supply" && article.title.length >= 44 && article.title.length <= 60, "article title is 44–60 with the brand suffix");
@@ -244,6 +259,7 @@ const t = harness("BLOG SUITE");
     t.ok(article.querySelector('a[href="/products/slippers/lattice-waffle-slipper/"]'), "markdown product link rendered");
     t.ok(!article.documentElement.outerHTML.includes("a-cap-for-the-pro-shop"), "the published note does not link the future note");
     t.ok(![...article.querySelectorAll("footer a")].some((a) => /\/journal\/[^/?#]/.test(a.getAttribute("href") || "")), "article footer has no note links");
+    assertJournalInFooterNotHeader(article, "fixture article");
     const graph = JSON.parse(article.querySelector('script[type="application/ld+json"]').textContent)["@graph"];
     const posting = graph.find((n) => n["@type"] === "BlogPosting");
     const crumbsLd = graph.find((n) => n["@type"] === "BreadcrumbList");
@@ -293,8 +309,9 @@ const t = harness("BLOG SUITE");
     t.ok(longTitle, "an seoTitle over 60 characters fails the build");
     t.ok(all.every((p) => p.author === "Hotel Luxury Supply" && p.datePublished.endsWith("T07:00:00-05:00") && fs.existsSync(path.join(ROOT, p.image))), "each note is the company, 07:00 Eastern Standard Time, and a real photograph");
     const first = all.find((p) => p.slug === NOTES[0]);
-    const onlyFirst = all.filter((p) => blog.isReleased(p.publishDate, new Date("2026-12-08T17:00:00Z")));
-    t.ok(onlyFirst.length === 1 && onlyFirst[0].slug === NOTES[0], "December 8 at noon Eastern publishes only the first note");
+    const releasedDec8 = all.filter((p) => blog.isReleased(p.publishDate, new Date("2026-12-08T17:00:00Z")));
+    t.ok(releasedDec8.length === 3 && [NOTES[0], NOTES[1], NOTES[2]].every((slug) => releasedDec8.some((p) => p.slug === slug)), "the first three notes share the December 8 date");
+    const onlyFirst = releasedDec8.filter((p) => p.slug === NOTES[0]);
     const { CATS, PRODS, COLS } = data();
     const resolver = content.makeResolver({
       CATS, PRODS, COLS, GUIDES: content.loadGuides(), USECASES: content.loadUseCases(), WORK: [],
