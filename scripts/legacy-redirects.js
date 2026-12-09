@@ -22,10 +22,21 @@ const PAIRS = [
   ["/cart/", "/products/"],
   ["/guest-supplies/", "/products/"],
   ["/shop/", "/products/"],
-  ["/size/500ml/", "/guides/350ml-vs-500ml-hotel-bottles/"]
+  ["/size/500ml/", "/guides/350ml-vs-500ml-hotel-bottles/"],
+  // Old site URLs still listed by Brave Search (Dec 2026). The old /home
+  // was the front page; its cart has no equivalent on a quote-only site.
+  ["/home/", "/"],
+  ["/home/cart/", "/"],
+  // The old blog is now the journal.
+  ["/blog/", "/journal/"]
 ];
 
 const CATCHALLS = [
+  // Deeper old /home/... and /blog/... paths (e.g. /home/cart/checkout,
+  // /blog/<post>/). Each splat needs the slash before *, so these never
+  // match /products/ or any other path that merely starts with the letters.
+  ["/home/*", "/"],
+  ["/blog/*", "/journal/"],
   ["/product-category/*", "/products/"],
   ["/product/*", "/products/"]
 ];
