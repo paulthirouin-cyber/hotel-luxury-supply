@@ -2,7 +2,7 @@
 title: "2027 Hotel Budgets: What Two November 2026 U.S. Forecasts Mean for Amenity and Merchandise Planning"
 seoTitle: Two November 2026 U.S. Forecasts | Hotel Luxury Supply
 description: "STR and PwC see 2027 RevPAR growth slowing from 2026. How to line-item amenity and merchandise budgets with published per-piece tiers and real lead times."
-publishDate: 2026-12-14
+publishDate: 2026-12-10
 slug: 2027-hotel-budgets-amenity-and-merchandise-planning
 category: Planning
 tags:

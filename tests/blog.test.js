@@ -292,15 +292,16 @@ const t = harness("BLOG SUITE");
     const live = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z") });
     const all = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z"), previewAll: true });
     t.ok(live.length === 0, "on December 5 none of the twenty notes is released");
-    t.ok(all.length === 20 && all[0].publishDate === "2027-01-06" && all[19].publishDate === "2026-12-08", "preview-all returns the twenty notes, newest first");
+    t.ok(all.length === 20 && all[0].publishDate === "2027-01-04" && all[19].publishDate === "2026-12-08", "preview-all returns the twenty notes, newest first");
     t.ok(all.every((p) => p.metaTitle.length <= 60 && /\| Hotel Luxury Supply$/.test(p.metaTitle)), "each seoTitle is at most 60 characters and ends with the full brand (" + all.map((p) => p.metaTitle.length).join(",") + ")");
     let longTitle = false;
     try { blog.documentTitle("A long headline", "This written title is far too long for a search result | Hotel Luxury Supply", "note.md"); } catch (e) { longTitle = /over 60/.test(e.message); }
     t.ok(longTitle, "an seoTitle over 60 characters fails the build");
     t.ok(all.every((p) => p.author === "Hotel Luxury Supply" && p.datePublished.endsWith("T07:00:00-05:00") && fs.existsSync(path.join(ROOT, p.image))), "each note is the company, 07:00 Eastern Standard Time, and a real photograph");
     const first = all.find((p) => p.slug === NOTES[0]);
-    const onlyFirst = all.filter((p) => blog.isReleased(p.publishDate, new Date("2026-12-08T17:00:00Z")));
-    t.ok(onlyFirst.length === 1 && onlyFirst[0].slug === NOTES[0], "December 8 at noon Eastern publishes only the first note");
+    const releasedDec8 = all.filter((p) => blog.isReleased(p.publishDate, new Date("2026-12-08T17:00:00Z")));
+    t.ok(releasedDec8.length === 3 && [NOTES[0], NOTES[1], NOTES[2]].every((slug) => releasedDec8.some((p) => p.slug === slug)), "the first three notes share the December 8 date");
+    const onlyFirst = releasedDec8.filter((p) => p.slug === NOTES[0]);
     const { CATS, PRODS, COLS } = data();
     const resolver = content.makeResolver({
       CATS, PRODS, COLS, GUIDES: content.loadGuides(), USECASES: content.loadUseCases(), WORK: [],

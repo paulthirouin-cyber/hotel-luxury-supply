@@ -2,7 +2,7 @@
 title: "Spa Is Growing Faster Than Wellness Overall: What a Hotel Spa Should Hand Every Guest in 2027"
 seoTitle: What a Hotel Spa Hands Each Guest | Hotel Luxury Supply
 description: "Spa demand is outpacing broader wellness. Here is what a hotel spa can actually hand a guest in 2027, starting from the live slipper and spa-suite range."
-publishDate: 2026-12-11
+publishDate: 2026-12-09
 slug: hotel-spa-amenities-to-hand-every-guest-in-2027
 category: Spa & Wellness
 tags:

@@ -2,7 +2,7 @@
 title: "Summer 2027 Resort Tote Orders: Why the Buying Window Opens in January"
 seoTitle: Summer 2027 Resort Tote Orders | Hotel Luxury Supply
 description: "Summer resort retail is decided in January through March. Brief canvas and woven totes in January so they arrive before the 2027 beach season starts."
-publishDate: 2026-12-09
+publishDate: 2026-12-08
 slug: summer-2027-resort-tote-orders-january-window
 category: Beach & Resort
 tags:

@@ -2,7 +2,7 @@
 title: "Golf Set a Participation Record in 2026: What Resort Pro Shops Should Order Before Spring"
 seoTitle: "2026 Golf Record: Pro Shop Caps | Hotel Luxury Supply"
 description: "The NGF counted a record 30.8 million golfers in 2026. Brief caps in January 2027 and approve proofs by mid-February 2027 for a mid-March opening."
-publishDate: 2026-12-22
+publishDate: 2026-12-18
 slug: golf-participation-record-2026-pro-shop-stock
 category: Golf
 tags:
