@@ -6,16 +6,16 @@ category: slippers
 products: verdant-eco-friendly-slipper, atelier-woven-tote, signature-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote, solace-sleeping-mask, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
 keywords: eco friendly hotel slippers, biodegradable hotel slippers, natural-fiber hotel slippers, luxury spa amenity program, hand-woven vegan leather tote
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 summary: How to brief a natural-fiber hotel slipper program without unverified environmental claims, with published per-piece prices and a pairing to the Atelier tote.
-answer: A hotel slipper earns an environmental description through specifics, not adjectives: the fiber it is made from, the evidence behind each claim, and how the program uses it. Our Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper. It starts at $3.10 a pair at 1,000 pairs, logo included, and typically takes 20 to 30 days.
+answer: A hotel slipper earns an environmental description through specifics, not adjectives: the fiber it is made from, the evidence behind each claim, and how the program uses it. Our Verdant Slipper has a linen upper on a cork sole. It starts at $3.10 a pair at 1,000 pairs, logo included, and typically takes 20 to 30 days.
 ---
 
 # Natural-Fiber Hotel Slippers: What a Brief Should Prove
 
 | At a glance | What we publish |
 |---|---|
-| The natural-fiber style | [The Verdant Slipper](product:verdant-eco-friendly-slipper): closed-toe, woven herringbone natural-fiber sole, linen-toned upper |
+| The slipper | [The Verdant Slipper](product:verdant-eco-friendly-slipper): closed-toe, linen upper, cork sole |
 | Price per pair | $3.10 at 1,000 · $2.60 at 2,500 · $2.40 at 5,000 and above, embroidered logo included |
 | Customization | Any custom color; embroidered mark, tonal or contrasting thread, confirmed on the proof |
 | The bag we pair it with | [The Atelier](product:atelier-woven-tote), a hand-woven vegan leather tote, 20″ W × 13″ H, from $69.99 a bag at 200 |
@@ -35,7 +35,7 @@ The practical answer is to replace the adjective with questions. The table below
 | If a supplier says… | It should mean | Ask for | How we describe the Verdant |
 |---|---|---|---|
 | "Eco-friendly" or "green" | Nothing specific until qualified | The specific benefit, and the evidence for it | We don't use the term for the product |
-| "Natural fiber" | The named part is made from plant or animal fiber | Which part, which fiber, and what the other parts are made of | Yes: a woven herringbone natural-fiber sole (published) |
+| "Natural fiber" | The named part is made from plant or animal fiber | Which part, which fiber, and what the other parts are made of | The upper is linen. The sole is cork, which is bark, not a fiber |
 | "Biodegradable" | The whole item breaks down and returns to nature within a short time after customary disposal | Test method, conditions, timeframe, and which components | Not claimed |
 | "Compostable" | All materials become usable compost, safely and in a timely way | Home or industrial composting, and the evidence | Not claimed |
 | "Organic" | Fiber from certified organic agriculture | The certificate and its scope | Not claimed |
@@ -80,13 +80,13 @@ Two seals come up often in textile briefs, and they answer different questions. 
 
 ## Where does the Verdant fit in a spa and suite program?
 
-The Verdant is our natural-fiber slipper. It has a closed toe, a woven herringbone natural-fiber sole and a linen-toned upper, and it carries your mark in embroidery in any custom color. Our product page places it in three settings:
+The Verdant has a linen upper on a cork sole. It has a closed toe, and it carries your mark in embroidery in any custom color. Our product page places it in three settings:
 
-- **The bedside**, as the natural-fiber pair at turndown.
-- **Properties that specify natural fibers** for suite amenities.
-- **Spa and wellness**, where the woven sole and linen tone suit calm, natural interiors and wellness retreats.
+- **The bedside**, as the linen pair at turndown.
+- **Properties that specify linen** for suite amenities.
+- **Spa and wellness**, where the linen upper and cork sole suit calm interiors and wellness retreats.
 
-On a linen-toned upper, tonal thread keeps the mark soft and a contrasting thread makes it stand out. Placement and thread colors are confirmed on the proof before production.
+On the linen upper, tonal thread keeps the mark soft and a contrasting thread makes it stand out. Placement and thread colors are confirmed on the proof before production.
 
 | The Verdant Slipper | 1,000 pairs | 2,500 pairs | 5,000+ pairs |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Share the expected size mix in the brief so the run covers your guests. For whic
 
 Because the slipper stays in the room and the bag leaves with the guest. A slipper is the piece a guest touches first; the bag is the piece that carries the property's name after checkout. Planning both together gives a natural-material program something to be remembered by.
 
-The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan leather, 20″ W × 13″ H, the widest bag in the collection, finished in your color, with your brand screen-printed on a patch on the bag. The shared idea is the weave: a herringbone sole underfoot, interlaced strips in the hand. The two read as one material story in a spa boutique, a VIP suite or a wellness retreat's arrival set.
+The Atelier is the piece we pair with the Verdant first. It is hand-woven vegan leather, 20″ W × 13″ H, the widest bag in the collection, finished in your color, with your brand screen-printed on a patch on the bag. The slipper is linen and cork; the tote is hand-woven vegan leather. They sit together in a spa boutique, a VIP suite or a wellness retreat's arrival set.
 
 | The Atelier | 200 bags | 500 bags | 1,000 bags |
 |---|---|---|---|
@@ -183,13 +183,13 @@ The catalog is a starting point, not a limit. If the brief calls for a fiber, a 
 ## Frequently asked questions
 
 ### Do you make eco-friendly hotel slippers?
-Our natural-fiber style is the Verdant Slipper, which has a woven herringbone natural-fiber sole and a linen-toned upper. We describe it by its materials rather than calling it eco-friendly, because a broad environmental term says little on its own and is hard to substantiate.
+The Verdant has a linen upper on a cork sole. We describe it by those materials rather than calling it eco-friendly, because a broad environmental term says little on its own and is hard to substantiate.
 
 ### Are your hotel slippers biodegradable?
 We do not describe any of our slippers as biodegradable, and the Verdant's product page does not make that claim. If your property needs end-of-life information, raise it in the brief and your project lead will tell you what can and cannot be documented.
 
 ### What is the Verdant Slipper made of?
-The Verdant has a woven herringbone natural-fiber sole and a linen-toned upper. It is closed-toe and carries an embroidered logo in any custom color. If you need the fiber composition in writing, ask your project lead.
+The Verdant has a linen upper on a cork sole. It is closed-toe and carries an embroidered logo in any custom color. Cork is tree bark, not a fiber. If you need the material composition in writing, ask your project lead.
 
 ### How much does the Verdant Slipper cost?
 The published price per pair is $3.10 at 1,000 pairs, $2.60 at 2,500 and $2.40 at 5,000 and above, with the embroidered logo included. A quantity between tiers is priced at the lower tier's rate.
