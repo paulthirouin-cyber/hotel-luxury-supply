@@ -43,7 +43,7 @@
     },
     "/products/slippers/": {
       title: "Custom Hotel Slippers with Logo | Hotel Luxury Supply",
-      description: "Custom hotel and spa slippers with an embroidered logo: terry, waffle, ribbed knit and natural-fiber styles in your colors. From 1,000 pairs, quote-based.",
+      description: "Custom hotel and spa slippers with an embroidered logo: terry, waffle, ribbed knit and linen on a cork sole in your colors. From 1,000 pairs, quote-based.",
       h1: "Custom Hotel Slippers with Embroidered Logo"
     },
     "/products/flip-flops/": {

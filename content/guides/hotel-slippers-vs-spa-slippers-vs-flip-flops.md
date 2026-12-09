@@ -6,7 +6,7 @@ category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, essential-flip-flop, signature-flip-flop, canvas-flip-flop, impression-sand-print-flip-flop, signature-tote, nomad-drawstring-tote, nautical-striped-tote, petite-mini-tote, atelier-woven-tote
 keywords: closed toe spa slippers, spa slippers open toe, open toe hotel slippers, closed toe hotel slippers, resort flip flops, hotel flip flops
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 summary: Which footwear to issue in each hotel zone: closed-toe slippers for the suite and spa lounge, flip-flops for the pool, shower and beach.
 answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential Flip Flop at the pool, shower and beach. An open-toe slipper is a custom piece we design with the property. Slippers start at $2.65 a pair at 1,000 pairs, flip-flops $5.39 at 500 pairs. Slipper prices include the embroidered logo; canvas tote prices include your logo.
 ---
@@ -67,7 +67,7 @@ Treat the suite and the spa lounge as two different settings, even when the slip
 | Where it is set out | At turndown, or in the wardrobe at arrival | At reception or in the locker, with the robe |
 | Setting | In-room: carpet, timber, the bathroom | The changing room and the relaxation lounge |
 | What matters most | Warmth, cushioning, how it looks on the tray | Drying fast, laundering, an easy swap to flip-flops for the shower and the pool |
-| Catalog fit | [Cloud](product:cloud-fleece-slipper) (plush terry cotton fleece, as published) for cooler climates; [Linear](product:linear-ribbed-slipper) (ribbed knit, cushioned footbed) for contemporary rooms; [Verdant](product:verdant-eco-friendly-slipper) (woven natural-fiber sole) for natural interiors | [Lattice](product:lattice-waffle-slipper) (breathable waffle-weave cotton, lightweight, dries fast); [Cloud](product:cloud-fleece-slipper) where pairs are laundered and reissued |
+| Catalog fit | [Cloud](product:cloud-fleece-slipper) (plush terry cotton fleece, as published) for cooler climates; [Linear](product:linear-ribbed-slipper) (ribbed knit, cushioned footbed) for contemporary rooms; [Verdant](product:verdant-eco-friendly-slipper) (linen upper, cork sole) for calm interiors | [Lattice](product:lattice-waffle-slipper) (breathable waffle-weave cotton, lightweight, dries fast); [Cloud](product:cloud-fleece-slipper) where pairs are laundered and reissued |
 
 A property that wants one look can run the Cloud or the Linear in the suite and the Lattice in the spa lounge, in one color with the same embroidered mark on the vamp. The embroidered logo is included in the published tier prices. For the texture-by-texture detail, see [hotel slipper materials compared](guide:hotel-slipper-materials-compared). For minimums, sizing and packaging, see [the complete slipper buyer's guide](guide:custom-hotel-slippers).
 

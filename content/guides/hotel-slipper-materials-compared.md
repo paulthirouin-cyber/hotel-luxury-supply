@@ -1,9 +1,9 @@
 ---
-title: Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
+title: Terry vs Waffle vs Ribbed Knit vs Linen and Cork: Hotel Slipper Materials Compared
 metaTitle: Hotel Slipper Materials Compared | Hotel Luxury Supply
-description: Terry, waffle weave, ribbed knit, and a natural-fiber sole compared for hotel slippers: feel, climate, laundering, embroidery, and which to specify where.
+description: Terry, waffle weave, ribbed knit, and a linen upper on a cork sole, compared for hotel slippers: feel, climate, laundering, and embroidery.
 type: comparison
-keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, natural fiber hotel slippers
+keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, linen hotel slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper
 published: 2026-10-20
 updated: 2026-12-09
@@ -11,13 +11,13 @@ summary: Feel, climate, laundering, and embroidery for the four textures, with a
 answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a linen upper on a cork sole is the fourth texture, and the linen is a natural fiber. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround is typically 20 to 30 days.
 ---
 
-# Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
+# Terry vs Waffle vs Ribbed Knit vs Linen and Cork: Hotel Slipper Materials Compared
 
 A slipper is judged in the first three seconds a guest's foot is inside it, and that judgment is almost entirely about texture. The Hotel Luxury Supply collection offers four, each built for a different room, climate, and program. This comparison sets them side by side so a director of rooms or a spa director can specify by setting rather than by photograph.
 
 ## At a glance
 
-| | Terry fleece | Waffle weave | Ribbed knit | Natural fiber |
+| | Terry fleece | Waffle weave | Ribbed knit | Linen and cork |
 | --- | --- | --- | --- | --- |
 | Hotel Luxury Supply style | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | [The Verdant Slipper](product:verdant-eco-friendly-slipper) |
 | Feel | Plush, towel-like, warm | Light, airy, textured | Structured, cushioned, modern | Soft, natural, understated |
@@ -52,7 +52,7 @@ The Verdant has a linen upper on a cork sole, and it still carries an embroidere
 
 ## Embroidery across the four
 
-All four are embroidered on the vamp. Tone-on-tone thread is the luxury default on every texture; contrast thread reads as retail. Because terry and waffle soften detail, a simplified mark is used on those two; ribbed knit and the Verdant's fibers hold slightly more. Supply vector artwork, share Pantone references for the slipper and the thread, and approve the result on the mockup for each texture if more than one is specified.
+All four are embroidered on the vamp. Tone-on-tone thread is the luxury default on every texture; contrast thread reads as retail. Because terry and waffle soften detail, a simplified mark is used on those two; ribbed knit and the Verdant's linen hold slightly more. Supply vector artwork, share Pantone references for the slipper and the thread, and approve the result on the mockup for each texture if more than one is specified.
 
 ## Color
 
@@ -64,7 +64,7 @@ Every texture is produced in any custom color. White and ivory match linens; a s
 - **Turndown, warm climate:** Lattice, or Linear for a contemporary suite.
 - **Spa and pool:** Lattice; Cloud where slippers are laundered and reissued.
 - **Design-led suites:** Linear.
-- **Natural-fiber programs:** Verdant across the property.
+- **Linen and cork:** Verdant across the property.
 - **Two-texture properties:** Cloud or Linear in the suite, Lattice in the spa, one color across both.
 
 ## Minimums, laundering, and deliveries

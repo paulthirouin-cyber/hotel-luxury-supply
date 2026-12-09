@@ -15,7 +15,7 @@ answer: Buying a spa slipper program means choosing a closed-toe style and a qua
 
 | At a glance | |
 |---|---|
-| Slipper styles | Four closed-toe styles: terry fleece, waffle weave, ribbed knit, natural fiber |
+| Slipper styles | Four closed-toe styles: terry fleece, waffle weave, ribbed knit, linen and cork |
 | Published slipper prices | $2.65 to $3.10 a pair at 1,000 pairs, including the embroidered logo; $1.95 to $2.40 a pair at 5,000+ pairs |
 | Pieces that pair with them | Bags, sleep mask, yoga mat, bottles, lens cloth, leather suite pieces, flip-flops |
 | Logo methods | Embroidery on slippers and the mask; screen printing on canvas totes (tier prices include your logo; embroidery is available on request); the Atelier carries your brand on a screen-printed patch, with debossing on request (tier prices include your branded patch); laser etching on bottles and the mat; debossing on leather pieces |
@@ -76,9 +76,9 @@ Ribbed knit is the order for a spa whose rooms are architectural rather than plu
 The Verdant has a linen upper on a cork sole. The linen upper is a natural fiber, and the cork sole is bark, not a fiber. Its pairing is linen and cork beside canvas, not a glossy finish.
 
 - [The Signature Solid Tote](product:signature-tote) in 100% cotton canvas (16″ W × 14″ H), the everyday bag in the same palette.
-- [The Atelier](product:atelier-woven-tote), our hand-woven vegan leather tote at 20″ W × 13″ H, for spa retail and VIP gifts where a woven slipper and a woven bag sit side by side.
+- [The Atelier](product:atelier-woven-tote), our hand-woven vegan leather tote at 20″ W × 13″ H, for spa retail and VIP gifts where a linen slipper and a woven bag sit side by side.
 
-We describe the Verdant as natural-fiber because that is what its product page supports. If your program has a material standard, state it in the brief so a project lead can confirm it before the proof.
+The Verdant's upper is linen, a natural fiber, on a cork sole. The cork sole is bark, not a fiber. If your program has a material standard, state it in the brief so a project lead can confirm it before the proof.
 
 ## Which bag should leave the spa with the guest?
 
@@ -172,7 +172,7 @@ For the shop, a bag on its own quantity ladder: the Nomad, the Signature, or the
 
 ### Which of your slippers is best for a spa?
 
-The [spa and wellness program page](for:spa-wellness) covers which slipper suits which spa job, including launder-and-reissue versus replace-per-stay programs. When specifying, start from that page, then use the table above: Lattice for changing rooms and warm climates, Cloud where pairs are laundered, Linear for contemporary suites, and Verdant when a brief specifies a natural fiber. All four are closed-toe, and the published price includes the embroidered mark.
+The [spa and wellness program page](for:spa-wellness) covers which slipper suits which spa job, including launder-and-reissue versus replace-per-stay programs. When specifying, start from that page, then use the table above: Lattice for changing rooms and warm climates, Cloud where pairs are laundered, Linear for contemporary suites, and Verdant when a brief specifies linen. All four are closed-toe, and the published price includes the embroidered mark.
 
 ### Which pieces go in which zone?
 
