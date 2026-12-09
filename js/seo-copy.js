@@ -126,8 +126,8 @@
       description: "The Linear is a ribbed knit slipper with a cushioned footbed and a more tailored line than terry. Embroidered, from 1,000 pairs."
     },
     "/products/slippers/verdant-eco-friendly-slipper/": {
-      title: "Natural-Fiber Hotel Slippers | Hotel Luxury Supply",
-      description: "The Verdant is a closed-toe slipper with a woven herringbone natural-fiber sole and a linen-toned upper. Embroidered, from 1,000 pairs."
+      title: "Linen and Cork Hotel Slippers | Hotel Luxury Supply",
+      description: "The Verdant is a closed-toe slipper with a linen upper on a cork sole. In your color, with your hotel's name embroidered, from 1,000 pairs."
     },
     "/products/flip-flops/impression-sand-print-flip-flop/": {
       title: "Sand-Print Logo Flip-Flops for Resorts | Hotel Luxury Supply",

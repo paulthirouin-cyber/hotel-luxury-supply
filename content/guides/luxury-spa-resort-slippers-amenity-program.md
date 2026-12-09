@@ -6,7 +6,7 @@ category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, nomad-drawstring-tote, solace-sleeping-mask, marquis-bottle, zenith-yoga-mat, essential-flip-flop, concierge-valet-tray, vanity-bathroom-box, aura-bottle
 keywords: hotel spa slippers, spa hotel slippers, spa amenity program, resort spa amenities
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 summary: Which closed-toe style to order, at what quantity, and at what published price, for a spa that issues slippers and sells a bag.
 answer: Buying a spa slipper program means choosing a closed-toe style and a quantity. Published prices start at $2.65 a pair at 1,000 pairs, logo included, and the bag for the shop is a separate order from 200 units. Typical orders take 20 to 30 days.
 ---
@@ -45,7 +45,7 @@ The [spa and wellness program page](for:spa-wellness) walks the spa journey zone
 | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | Plush terry cotton fleece, machine washable | $2.65 / $2.15 / $1.95 | Suites and lounges; programs that launder and reissue |
 | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | Breathable waffle-weave cotton, lightweight, reinforced stitching | $2.95 / $2.45 / $2.25 | Spa changing rooms, pool suites, warm climates |
 | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | Ribbed knit with a cushioned footbed | $2.80 / $2.30 / $2.10 | Contemporary suites and design-led spas |
-| [The Verdant Slipper](product:verdant-eco-friendly-slipper) | Woven herringbone natural-fiber sole, linen-toned upper | $3.10 / $2.60 / $2.40 | Bedside and suite programs that specify a natural fiber |
+| [The Verdant Slipper](product:verdant-eco-friendly-slipper) | Linen upper, cork sole | $3.10 / $2.60 / $2.40 | Bedside and suite programs that specify linen |
 
 Each published price is per pair and includes the embroidered logo. A quantity that falls between two published tiers is priced at the lower of those two tiers: 3,000 pairs, for example, is priced at the 2,500-pair figure. The 5,000-pair price applies at 5,000 pairs and above.
 
@@ -71,9 +71,9 @@ Waffle weave is light and breathable, the texture of a spa robe underfoot. It is
 
 Ribbed knit is the order for a spa whose rooms are architectural rather than plush. It is a separate quantity from the Lattice. The tray and mask placed with it at night are in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets).
 
-### The Verdant: the natural-fiber brief
+### The Verdant: linen and cork
 
-The Verdant has a woven herringbone natural-fiber sole and a linen-toned upper. Its pairing is about material language: woven and natural textures beside it, not glossy ones.
+The Verdant has a linen upper on a cork sole. The linen upper is a natural fiber, and the cork sole is bark, not a fiber. Its pairing is linen and cork beside canvas, not a glossy finish.
 
 - [The Signature Solid Tote](product:signature-tote) in 100% cotton canvas (16″ W × 14″ H), the everyday bag in the same palette.
 - [The Atelier](product:atelier-woven-tote), our hand-woven vegan leather tote at 20″ W × 13″ H, for spa retail and VIP gifts where a woven slipper and a woven bag sit side by side.

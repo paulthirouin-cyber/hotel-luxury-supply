@@ -6,9 +6,9 @@ type: comparison
 keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, natural fiber hotel slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-09
 summary: Feel, climate, laundering, and embroidery for the four textures, with a program-by-program recommendation.
-answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a woven natural-fiber sole is the fourth texture, with a herringbone sole and a linen-toned upper, and it keeps embroidery and custom color. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround is typically 20 to 30 days.
+answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a linen upper on a cork sole is the fourth texture, and the linen is a natural fiber. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround is typically 20 to 30 days.
 ---
 
 # Terry vs Waffle vs Ribbed Knit vs Natural Fiber: Hotel Slipper Materials Compared
@@ -22,9 +22,9 @@ A slipper is judged in the first three seconds a guest's foot is inside it, and 
 | Hotel Luxury Supply style | [The Cloud Fleece Slipper](product:cloud-fleece-slipper) | [The Lattice Waffle Slipper](product:lattice-waffle-slipper) | [The Linear Ribbed Slipper](product:linear-ribbed-slipper) | [The Verdant Slipper](product:verdant-eco-friendly-slipper) |
 | Feel | Plush, towel-like, warm | Light, airy, textured | Structured, cushioned, modern | Soft, natural, understated |
 | Climate | Cooler rooms, classic spa | Warm climates, poolside | Any; suits stone floors | Any |
-| Laundering | Machine washable, reissue-ready | Lightweight, dries fast | Cushioned footbed, suite use | Woven herringbone sole |
-| Sole | Anti-slip | Reinforced stitching | Cushioned footbed | Natural-fiber sole |
-| Signature use | Turndown, spa | Spa, pool | Design-led suites | Natural-fiber programs |
+| Laundering | Machine washable, reissue-ready | Lightweight, dries fast | Cushioned footbed, suite use | Linen upper, cork sole |
+| Sole | Anti-slip | Reinforced stitching | Cushioned footbed | Cork sole |
+| Signature use | Turndown, spa | Spa, pool | Design-led suites | Linen and cork programs |
 
 ## Terry fleece: the classic
 
@@ -44,11 +44,11 @@ The Linear's ribbed knit upper reads as fashion rather than bathrobe. Its linear
 
 **Watch for:** program fit. It is a suite slipper first; spa programs usually pair it with the Lattice.
 
-## Natural fiber: the woven sole
+## Linen and cork
 
-The Verdant has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo and any custom color. It is the slipper to specify when the brief calls for a natural fiber. The mockup and a sample confirm the hand.
+The Verdant has a linen upper on a cork sole, and it still carries an embroidered logo and any custom color. The linen upper is a natural fiber. The cork sole is bark, not a fiber. It is the slipper to specify when the brief calls for linen. The mockup and a sample confirm the hand.
 
-**Watch for:** expectations. Natural fibers feel softer and more matte than terry; the mockup and a sample confirm the hand.
+**Watch for:** expectations. The linen upper feels softer and more matte than terry; the mockup and a sample confirm the hand.
 
 ## Embroidery across the four
 
@@ -85,9 +85,9 @@ The Lattice Waffle Slipper: breathable waffle-weave cotton, a lightweight build,
 
 The Cloud Fleece Slipper is machine washable with an anti-slip sole, built for a launder-and-reissue program. State the operating model in the brief so quantities and texture match it.
 
-### Is there a natural-fiber hotel slipper?
+### Is there a linen hotel slipper?
 
-Yes. The Verdant Slipper has a woven herringbone natural-fiber sole and a linen-toned upper, and it still carries an embroidered logo in any custom color. How to brief a natural-fiber slipper, and how to describe it without unverified environmental claims, is in [Natural-Fiber Hotel Slippers](guide:eco-friendly-hotel-slippers-amenity-program).
+Yes. The Verdant Slipper has a linen upper, which is a natural fiber, on a cork sole. Cork is bark, not a fiber. It still carries an embroidered logo in any custom color. How to brief it, and how to describe it without unverified environmental claims, is in [Natural-Fiber Hotel Slippers](guide:eco-friendly-hotel-slippers-amenity-program).
 
 ### Can we run two textures in one program?
 
