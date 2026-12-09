@@ -38,6 +38,7 @@ const legacyRedirects = require("./scripts/legacy-redirects");
 const legacySpa = require("./scripts/legacy-spa-routes");
 const googleAds = require("./scripts/google-ads");
 const ogImage = require("./scripts/og-image");
+const reviews = require("./scripts/reviews");
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "site.json"), "utf8"));
 
 const ROOT = __dirname;
@@ -261,7 +262,8 @@ function injectLd(doc, ld) {
   if (!ld) return;
   const s = doc.createElement("script");
   s.setAttribute("type", "application/ld+json");
-  s.textContent = JSON.stringify(ld);
+  // "<" as \u003c so text such as "</script>" inside JSON (e.g. a review) cannot close the tag.
+  s.textContent = JSON.stringify(ld).replace(/</g, "\\u003c");
   doc.head.appendChild(s);
 }
 
@@ -393,6 +395,9 @@ function guideOgImage(meta, category) {
 
 function build() {
   const { CATS, PRODS, COLS, PARKED } = loadData();
+  // Customer reviews (data/reviews.json). Validated before anything is written,
+  // so a malformed entry fails the build without touching the output directory.
+  const REVIEWS = reviews.load(PRODS, PARKED);
   OG_ALTS = ogImage.altMap(
     CATS.map((c) => ({ image: c.image, label: c.imageLabel }))
       .concat(PRODS.map((p) => ({ image: p.image, label: p.imageLabel })))
@@ -454,9 +459,14 @@ function build() {
       title: p.metaTitle, description: p.metaDescription, keywords: p.keywords,
       path: "/products/" + p.category + "/" + p.slug + "/", image: p.image ? "/" + p.image.replace(/^\//, "") : undefined, ogType: "product"
     };
+    const productReviews = REVIEWS.byProduct.get(p.slug);
     emit("products/" + p.category + "/" + p.slug + "/index.html",
       renderCatalogPage("#/products/" + p.category + "/" + p.slug, meta,
-        { view: "viewProduct", ld: () => seo.productLd(meta, p, CATS.find((c) => c.slug === p.category)) }), meta);
+        {
+          view: "viewProduct",
+          mutate: productReviews ? (doc) => reviews.applyToPage(doc, productReviews) : undefined,
+          ld: () => reviews.applyToLd(seo.productLd(meta, p, CATS.find((c) => c.slug === p.category)), productReviews)
+        }), meta);
   }
 
   // collections: cross-category curation rendered by catalog.js into the page view
