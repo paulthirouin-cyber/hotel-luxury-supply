@@ -85,7 +85,7 @@ Prices below are per piece, as published on the product page on December 5, 2026
 
 Runs above 1,000 are quoted on request. Quantities between tiers take the lower tier's price, so 400 pieces are priced at $69.99 each.
 
-At those numbers, the Atelier belongs in the retail plan, priced by your shop team against what similar bags sell for in the boutique, and in VIP gifting. It is not the tote to hand every arriving family. Final pricing is confirmed after artwork, customization, and production review.
+At those numbers, the Atelier belongs in the retail plan, priced by your shop team against what similar bags sell for in the boutique, and in VIP gifting. It is not the tote to hand every arriving family. Final pricing is confirmed after design, customization, and production review.
 
 ## FAQ
 

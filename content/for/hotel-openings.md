@@ -8,7 +8,7 @@ keywords: hotel opening amenities, new hotel branded products, hotel pre-opening
 products: concierge-valet-tray, hideaway-tissue-box-cover, link-cable-snap, wayfarer-luggage-tag, aura-bottle, cloud-fleece-slipper, linear-ribbed-slipper, signature-tote, petite-mini-tote, atelier-woven-tote, solace-sleeping-mask, regent-classic-cap
 categories: leather-goods, slippers, bottles, bags, accessories, hats
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-09
 summary: The pre-opening collection, briefed with the interiors and scheduled backwards from the first guest.
 answer: A hotel opening collection is the first set of custom hotel supplies a new or renovated property commissions: the suite leather set, slippers, a bottle, an arrival tote, and the first boutique pieces, all in the palette of the new interiors. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Minimums run from 100 units for leather goods and hats to 1,000 pairs for slippers, and the collection is briefed 12 to 16 weeks before the first guest and delivered in stages to the handover.
 ---
@@ -29,7 +29,7 @@ Most pre-opening programs come down to five groups.
 
 ## Brief it with the interiors
 
-The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, foam, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one mark translates across deboss, embroidery, and etching.
+The single most valuable thing an opening team can do is put the goods brief on the interior designer's desk. Share the FF&E palette, fabric and stone samples, and the brand guide at the same time; a project lead matches leather, textile, and coating colors to those references and the proof confirms them on the actual materials. Logos applied tone-on-tone on leather and textiles let the room's palette lead. The [leather goods guide](guide:custom-hotel-leather-goods) explains how a suite set is specified from room types and key count; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains how one mark translates across deboss, embroidery, and etching.
 
 ## Quantities from the room count
 
@@ -41,7 +41,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 | Milestone | What happens | Timing before first guest |
 | --- | --- | --- |
-| Brief | Collection list, palette references, key count, brand guide, artwork files | 14–16 weeks |
+| Brief | Collection list, palette references, key count, brand guide, design files | 14–16 weeks |
 | Mockups | Each piece shown in the matched color with the logo at scale | 12–13 weeks |
 | Proofs | Colors confirmed on actual materials; placements locked | 10–11 weeks |
 | Production | All pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |

@@ -618,7 +618,7 @@ function compose(data, pageOf) {
     const methods = [
       ["Screen print", "Canvas totes are screen-printed. Canvas totes may be embroidered on request."],
       ["Branded patch", "The Atelier Hand-Woven Vegan Leather Tote. Debossing on request."],
-      ["Embroidery", "Hats, slippers and the sleep mask. Thread colors are matched to your artwork."],
+      ["Embroidery", "Hats, slippers and the sleep mask. Thread colors are matched to your design."],
       ["Debossing", "Leather goods: the mark is pressed into the surface for a quiet, tactile finish."],
       ["Laser etching", "Bottles, sunglasses, the umbrella handle, the lens cloth and the yoga mat: a permanent mark with no printed layer."],
       ["Print and molding", "Flip-flops: printed footbeds and straps, all-over prints, and a custom-molded sand-print outsole."]

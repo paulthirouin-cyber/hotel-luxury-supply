@@ -174,7 +174,7 @@ Transit is quoted to the destination. Large slipper programs can be scheduled in
 4. **The operating model.** Whether pairs are issued per stay or kept by the guest, so quantities can be planned.
 5. **Pieces and quantities.** The Verdant from 1,000 pairs; the Atelier and canvas bags from 200 units each.
 6. **Size mix** for the slippers.
-7. **Colors and artwork.** Pantone references and a vector logo, with tonal or contrasting thread noted.
+7. **Colors and design.** Pantone references and a vector logo, with tonal or contrasting thread noted.
 8. **Packaging requirements**, such as a material standard, so they are evaluated from the start.
 9. **The delivery date**, and whether staged deliveries help.
 

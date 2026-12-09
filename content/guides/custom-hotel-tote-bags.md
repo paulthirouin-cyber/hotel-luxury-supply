@@ -5,7 +5,7 @@ description: How to commission custom tote bags for a hotel, resort, or beach cl
 category: bags
 keywords: custom hotel tote bags, branded resort totes, custom beach bags for resorts, hotel boutique tote
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-09
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
 answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with your logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. Hotel Luxury Supply offers eight tote styles from 200 units, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---
@@ -65,7 +65,7 @@ If the exact dimensions matter to a program (a specific towel, a retail shelf, a
 
 Canvas totes usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Placement and size are confirmed on a mockup and a proof before production. Three practical points:
 
-1. **Supply vector artwork.** AI, EPS, SVG, or a vector PDF. The mockup will show the mark at the size of the bag.
+1. **Supply vector design.** AI, EPS, SVG, or a vector PDF. The mockup will show the mark at the size of the bag.
 2. **When embroidery is requested, choose thread color deliberately.** A tone-on-tone mark in a thread one shade off the canvas reads as luxury; a contrast mark reads as retail. Both are correct, for different programs.
 3. **Placement is confirmed on the proof.** Centered on the front panel is standard; offset or near-handle placements suit smaller marks and striped bodies.
 
@@ -81,12 +81,12 @@ For the published per-piece price at each quantity tier, see [How Much Do Custom
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit to the property. The proof is the gate: artwork delays are the usual reason a tote program misses an opening. A realistic schedule for a seasonal launch looks like this.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit to the property. The proof is the gate: design delays are the usual reason a tote program misses an opening. A realistic schedule for a seasonal launch looks like this.
 
 | Milestone | What happens | Timing |
 | --- | --- | --- |
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
-| Mockup and proof | Artwork prepared, placement approved | Confirmed with the quote |
+| Mockup and proof | Design prepared, placement approved | Confirmed with the quote |
 | Production | Cutting, sewing, logo application, quality review | typically 20 to 30 days; woven totes about 60 days |
 | Delivery | Individually wrapped | Transit quoted per destination |
 
@@ -116,7 +116,7 @@ Every Hotel Luxury Supply tote style starts at 200 units. Per-piece tiers are on
 
 ### How long do custom totes take to produce?
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit to your property. Artwork readiness is the biggest factor in the overall schedule, so share logo files with the quote.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, plus transit to your property. Design readiness is the biggest factor in the overall schedule, so share logo files with the quote.
 
 ### Which tote is best for a hotel boutique?
 

@@ -93,4 +93,4 @@ Yes. Every tote is produced in any color. Send Pantone references, and you appro
 **Do the prices include our name?**
 Yes. Published tote prices include your hotel's name, screen-printed.
 
-Send your headcount, the team colorway and artwork for your hotel's name. Your project lead replies the same business day with a quote on published tiers. [Request a quote](/quote/).
+Send your headcount, the team colorway and design for your hotel's name. Your project lead replies the same business day with a quote on published tiers. [Request a quote](/quote/).

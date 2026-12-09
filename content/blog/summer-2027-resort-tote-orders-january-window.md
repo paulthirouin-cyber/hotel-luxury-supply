@@ -67,7 +67,7 @@ Our opinion: buy one color of the woven tote well rather than three colors thinl
 December is for decisions. January is for proofs.
 
 - **December.** Confirm the date bags must be on property, the split between pool and boutique, and the colors. Pull last summer's sell-through if you have it.
-- **January.** Send artwork and the color references to a project lead. Approve the Atelier proof first, because it has the longer lead time.
+- **January.** Send design and the color references to a project lead. Approve the Atelier proof first, because it has the longer lead time.
 - **February.** Approve canvas tote proofs, leaving room for transit.
 - **March.** Woven totes are in production. Canvas totes follow.
 

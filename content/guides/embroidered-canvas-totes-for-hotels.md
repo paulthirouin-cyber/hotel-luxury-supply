@@ -6,7 +6,7 @@ category: bags
 products: signature-tote, pavilion-squared-tote, nautical-striped-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote
 keywords: custom canvas tote bags for hotels, screen printed canvas tote bags, screen printed hotel totes, custom hotel canvas bags, canvas tote bags with a logo
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 summary: Logo options for custom hotel canvas totes: screen printing as the usual method, embroidery on request, style, placement, the 200-unit minimum and prices that include your logo.
 answer: A custom canvas tote is a cotton canvas bag in the property's color with your logo. At Hotel Luxury Supply the published tier price includes your logo. Screen printing is the usual method; embroidery is available on request. Every style starts at 200 units, from $13.99 to $26.99, in 20 to 30 days after approval.
 ---
@@ -71,7 +71,7 @@ Centered on the front panel is the standard placement. Offset or near-handle pla
 
 Practical consequences for a hotel mark, whichever method you use:
 
-1. **Supply vector artwork** (AI, EPS, SVG or a vector PDF). It is the safest starting point for screen printing and for embroidery.
+1. **Supply vector design** (AI, EPS, SVG or a vector PDF). It is the safest starting point for screen printing and for embroidery.
 2. **Prepare a simplified version** if the master logo carries a fine tagline, an address line or hairline detail. Keep the full version for pieces elsewhere in the program; our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains which method suits which material.
 3. **Tell us where the bag will live.** A mark that must read across a lobby is sized differently from a quiet mark on a suite arrival bag. The mockup shows the result before anything is produced.
 
@@ -89,8 +89,8 @@ Both are legitimate ways to brand canvas. On our canvas totes, screen printing i
 |---|---|---|
 | How the mark is made | Ink pushed through a stencil onto the surface | Thread stitched through the fabric |
 | Look and hand | Flat; part of the cloth's surface | Raised, textured, catches light |
-| Detail | Holds finer lines and larger artwork | Limited by thread thickness (see below) |
-| Large designs | Efficient for large artwork | Stiffness and stitch count rise with the design size |
+| Detail | Holds finer lines and larger design | Limited by thread thickness (see below) |
+| Large designs | Efficient for large design | Stiffness and stitch count rise with the design size |
 | Reads as | Graphic, clean, easy to match to a brand color | Crafted, closer to a boutique or luggage piece |
 | How we handle it | Included in the canvas tote tier price | Available on request; your project lead confirms it in the quote |
 
@@ -100,7 +100,7 @@ If your project calls for a printed interior, an all-over pattern or another log
 
 Embroidery is worth asking about when the bag is a retail piece or a keepsake, when the mark is small and simple, and when a raised, textured finish is part of the property's look. It is less suited to fine detail, gradients or a large solid badge.
 
-Embroidery is sewn with thread of a fixed thickness, so very fine detail has a limit. We do not publish a house minimum for letter height or stitch size. Trade digitizing guidance, which a project lead can confirm against your artwork, often uses figures like these:
+Embroidery is sewn with thread of a fixed thickness, so very fine detail has a limit. We do not publish a house minimum for letter height or stitch size. Trade digitizing guidance, which a project lead can confirm against your design, often uses figures like these:
 
 | Element of the logo | What trade guides often use as a floor | What happens below it |
 |---|---|---|
@@ -140,7 +140,7 @@ A complete brief shortens the path to an approved proof, and the proof is the ga
 
 1. **Styles and quantities** for each, at or above the 200-unit minimum per style.
 2. **Colors:** Pantone references for the canvas, any stripe or trim, and the logo.
-3. **Artwork:** vector files, plus a simplified version of the mark if the master logo carries fine detail.
+3. **Design:** vector files, plus a simplified version of the mark if the master logo carries fine detail.
 4. **Method, placement and size:** screen printing (the usual method) or embroidery on request; centered front panel or an alternative, with the approximate width you have in mind.
 5. **Fabric requirements:** any lining, finish or fiber standard your program needs.
 6. **Packaging:** bags ship individually wrapped.
@@ -148,7 +148,7 @@ A complete brief shortens the path to an approved proof, and the proof is the ga
 
 ## How long does a custom canvas tote order take?
 
-Production starts once you approve the proof. Canvas totes typically take 20 to 30 days from approval, plus transit to your property, which is quoted to the destination. Woven totes, including the Atelier, take about 60 days. Artwork readiness is the most common reason a program slips, so send logo files with the quote. Changes to size, pockets or straps go through the Bespoke Design Studio, and new developments add design and sampling time. Our [process page](page:process) walks through the four steps: Begin, Design, Make, Deliver.
+Production starts once you approve the proof. Canvas totes typically take 20 to 30 days from approval, plus transit to your property, which is quoted to the destination. Woven totes, including the Atelier, take about 60 days. Design readiness is the most common reason a program slips, so send logo files with the quote. Changes to size, pockets or straps go through the Bespoke Design Studio, and new developments add design and sampling time. Our [process page](page:process) walks through the four steps: Begin, Design, Make, Deliver.
 
 ## Frequently asked questions
 
@@ -168,7 +168,7 @@ Quantities between published tiers are priced at the lower tier’s per-piece pr
 Every bag is produced in any custom color or color pairing, and colors are matched to your Pantone references. Expect very slight variation between materials and dye lots, which is natural to how they are made. You approve colors on the proof.
 
 ### How small can our hotel's name be on a canvas tote?
-We do not publish a house minimum. If you choose embroidery, trade guidance often starts simple capital letters at about 0.25 inch (6 mm), with script or serif lettering larger, and we will confirm that against your artwork. Fine taglines and gradients are simplified for stitching. Your mockup shows exactly how the mark will look before anything is produced.
+We do not publish a house minimum. If you choose embroidery, trade guidance often starts simple capital letters at about 0.25 inch (6 mm), with script or serif lettering larger, and we will confirm that against your design. Fine taglines and gradients are simplified for stitching. Your mockup shows exactly how the mark will look before anything is produced.
 
 ### Do you publish a canvas weight for each tote?
 No. Our product pages describe each cloth, from soft breathable canvas on the Nomad to heavy-duty structured canvas on the Pavilion. If your brief has a specific lining, finish or fiber standard, include it in the quote and your project lead will confirm feasibility before the proof.

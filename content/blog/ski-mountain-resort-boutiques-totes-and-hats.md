@@ -93,7 +93,7 @@ Our opinion is that the tote is the piece to commit to in December, and the hat 
 
 Send these with your brief:
 
-- Artwork for your hotel's name and your brand palette, with the color reference you want matched
+- Design for your hotel's name and your brand palette, with the color reference you want matched
 - The two products and a quantity for each
 - The date you need goods on site, and the delivery address with any receiving limits
 - Any second color you are considering, so your project lead can confirm how it is quoted

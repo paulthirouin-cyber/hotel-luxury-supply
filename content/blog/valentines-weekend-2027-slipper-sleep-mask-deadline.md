@@ -58,7 +58,7 @@ Approve the proof by about January 13, 2027 if the set has to be in rooms on Fri
 
 | Milestone | Date |
 |---|---|
-| Send the quote request, with artwork and quantities | In time to approve the proof by January 13, 2027 |
+| Send the quote request, with design and quantities | In time to approve the proof by January 13, 2027 |
 | Approve the proof, 30 days of production | Wednesday, January 13, 2027 |
 | Latest approval, 20 days of production | Saturday, January 23, 2027 |
 | Set in rooms | Before Friday, February 12, 2027 |
@@ -87,4 +87,4 @@ Yes. The Solace carries your hotel's name in embroidery, with placement and thre
 **What if Valentine's falls outside our package plans?**
 Plan the same set for Mother's Day or a spring spa package. The mask and the bag aren't tied to February.
 
-Send your package room count, the dates and artwork for your hotel's name. Your project lead replies the same business day and will confirm whether February 12, 2027 is still realistic. [Request a quote](/quote/).
+Send your package room count, the dates and design for your hotel's name. Your project lead replies the same business day and will confirm whether February 12, 2027 is still realistic. [Request a quote](/quote/).

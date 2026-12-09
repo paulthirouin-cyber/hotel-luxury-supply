@@ -34,7 +34,7 @@ function autoReply(lead, email) {
 <p>${greet}</p>
 <p>Thank you. We have your ${esc(label)}.</p>
 <p>${next}</p>
-<p>Meanwhile, the <a href="${SITE}/products/">catalog</a>, the <a href="${SITE}/collections/">collections</a>, and the <a href="${SITE}/bespoke/">Bespoke Design Studio</a> are open, and you can reply to this email with artwork, a brand guide, or questions.</p>
+<p>Meanwhile, the <a href="${SITE}/products/">catalog</a>, the <a href="${SITE}/collections/">collections</a>, and the <a href="${SITE}/bespoke/">Bespoke Design Studio</a> are open, and you can reply to this email with design, a brand guide, or questions.</p>
 <p style="margin-top:24px">HL Supply<br><a href="mailto:info@hotelluxurysupply.com" style="color:#11224B">info@hotelluxurysupply.com</a> · +1 (302) 203-9882 · <a href="${SITE}/" style="color:#11224B">hotelluxurysupply.com</a><br>24a Trolley Sq. Unit #4143 · Wilmington, DE 19806</p>
 <p style="font-size:12px;color:#56617A;margin-top:24px">We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.</p>
 </div>`;
@@ -44,7 +44,7 @@ Thank you. We have your ${label}.
 
 ${next.replace(/<[^>]+>/g, "")}
 
-Meanwhile, the catalog (${SITE}/products/), the collections (${SITE}/collections/), and the Bespoke Design Studio (${SITE}/bespoke/) are open, and you can reply to this email with artwork, a brand guide, or questions.
+Meanwhile, the catalog (${SITE}/products/), the collections (${SITE}/collections/), and the Bespoke Design Studio (${SITE}/bespoke/) are open, and you can reply to this email with design, a brand guide, or questions.
 
 HL Supply · info@hotelluxurysupply.com · +1 (302) 203-9882 · hotelluxurysupply.com
 24a Trolley Sq. Unit #4143 · Wilmington, DE 19806`;
@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
   const email = String(lead.payload.email || lead.payload.details?.email || "");
   if (!email.includes("@")) return json({ ok: false, error: "email required" }, 400);
 
-  // Logo and artwork are optional. A quote or mockup with no files is a complete submission.
+  // Logo and design are optional. A quote or mockup with no files is a complete submission.
   if (lead.type === "quote" || lead.type === "mockup") {
     if (!Array.isArray(lead.payload.fileNames)) lead.payload.fileNames = [];
     if (!Array.isArray(lead.payload.logoFiles)) lead.payload.logoFiles = [];

@@ -67,7 +67,7 @@ The yoga mat from 100 units; bottles and the drawstring tote from 200; the sleep
 
 ### Can the whole collection be one color?
 
-Yes. Every piece is produced in any custom color and matched across textiles, foam, metal, and mat material on one proof, with tone-on-tone logos where a quiet mark suits the spa.
+Yes. Every piece is produced in any custom color and matched across textiles, metal, and mat material on one proof, with tone-on-tone logos where a quiet mark suits the spa.
 
 ### How is the logo applied on wellness pieces?
 

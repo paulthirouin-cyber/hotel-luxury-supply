@@ -86,4 +86,4 @@ Yes, if the design works for both and you can store the stock. Combining occasio
 **What if a date falls on a weekend or a holiday?**
 Treat it as the working day before. May 1 is a Saturday, and the last Father's Day date, May 31, is Memorial Day itself.
 
-Send the occasions you are planning, the pieces and artwork for your hotel's name. Your project lead replies the same business day and will flag which date your order has to meet. [Request a quote](/quote/).
+Send the occasions you are planning, the pieces and design for your hotel's name. Your project lead replies the same business day and will flag which date your order has to meet. [Request a quote](/quote/).

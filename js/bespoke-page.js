@@ -70,13 +70,13 @@ window.HLBespokePage = (function () {
 
   var CAPABILITIES = [
     ["Dimensions", "Adjust size, proportion, pocketing, capacity, or product structure.", "swatch-canvas"],
-    ["Materials", "Explore canvas, cotton twill, performance fabric, vegan leather, leather details, foam, terry, waffle, microfiber, and more.", "swatch-linen"],
+    ["Materials", "Explore canvas, cotton twill, performance fabric, vegan leather, leather details, terry, waffle, microfiber, and more.", "swatch-linen"],
     ["Color", "Match property colors, seasonal palettes, cabana stripes, Pantone references, or custom combinations.", "swatch-pool"],
-    ["Logo Treatment", "Embroidery, debossing, laser etching, printed logos, molded details, all-over artwork, and more.", "swatch-navy"],
+    ["Logo Treatment", "Embroidery, debossing, laser etching, printed logos, molded details, all-over design, and more.", "swatch-navy"],
     ["Trim & Hardware", "Customize straps, closures, buckles, snaps, handles, edging, woven labels, and finish details.", "swatch-chrome"],
     ["Packaging", "Retail hangtags and property-specific finishing, confirmed on the proof.", "swatch-terra"],
     ["Collections", "Build coordinated sets for poolside, spa, golf, beach club, suite, arrival, or retail moments.", "swatch-green"],
-    ["Production Review", "Our team reviews artwork, material, quantity, timing, and feasibility before confirming production.", "swatch-stone"]
+    ["Production Review", "Our team reviews design, material, quantity, timing, and feasibility before confirming production.", "swatch-stone"]
   ];
 
   var REQUIRED = [
@@ -153,7 +153,7 @@ window.HLBespokePage = (function () {
     { q: "What is the minimum order for a bespoke product?", a: "Minimums follow the closest catalog category: hats and leather goods from 100 units, bags and bottles from 200, flip-flops from 500, slippers from 1,000 pairs. Fully custom developments are quoted individually once the design is defined." },
     { q: "How long does a bespoke project take?", a: "Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware, and coordinated packaging are part of the bespoke process, evaluated against production feasibility and quantity." },
-    { q: "Do we need finished artwork to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
+    { q: "Do we need finished design to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
     { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. A project lead replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
 
@@ -284,7 +284,7 @@ window.HLBespokePage = (function () {
       inputHTML("material", "Desired Material", false) +
       inputHTML("dimensions", "Custom Dimensions", false) +
       inputHTML("packaging", "Packaging Requirements", false) +
-      uploadHTML("bfLogo", "Upload Logo / Artwork", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
+      uploadHTML("bfLogo", "Upload Logo / Design", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       uploadHTML("bfInspo", "Upload Inspiration / Reference Images", "Pantone references, sketches, inspiration images, or brand standards.") +
       '      <input type="text" name="website" id="bf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       "    </div>" +
@@ -301,7 +301,7 @@ window.HLBespokePage = (function () {
       '<div class="qsuccess bsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
       "  <h1>Your bespoke request has been sent to your project lead.</h1>" +
-      "  <p>Our team will review your product direction, customization details, artwork, quantity, and timeline before preparing next steps.</p>" +
+      "  <p>Our team will review your product direction, customization details, design, quantity, and timeline before preparing next steps.</p>" +
       '  <dl class="qsuccess__meta"><div><dt>Reference</dt><dd>' + esc(ref) + "</dd></div></dl>" +
       '  <div class="btn-row">' +
       '    <a class="btn btn--solid" href="' + U("#/products") + '">Explore Products</a>' +
