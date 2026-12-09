@@ -65,7 +65,7 @@ For clarity: the Verdant's live product page does not claim biodegradability, so
 | Material | What it is | Where it tends to appear in a slipper | What to confirm |
 |---|---|---|---|
 | Cotton | Seed fiber; the base of terry and waffle weave | Uppers and linings | The share of cotton, and whether "organic" is certified |
-| Linen (flax) | Bast fiber from the flax plant | Uppers | That the fabric is linen. "Linen-toned" describes a color, not a fiber |
+| Linen (flax) | Bast fiber from the flax plant | Uppers | That the fabric is linen, not only a linen color |
 | Jute and hemp | Bast fibers, coarse and strong | Braided or woven soles | Whether the sole has a backing or adhesive layer, and what it is |
 | Woven plant stems or leaves | Grasses, rush or palm, woven rather than spun | Woven soles | The plant, and how the weave is backed |
 | Wool | Animal fiber | Uppers and footbeds | Relevant if the brief excludes animal materials |
