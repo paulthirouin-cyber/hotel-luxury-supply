@@ -2,7 +2,7 @@
 title: "Loyalty-Tier Welcome Gifts: A Tote for Top-Tier Arrivals"
 seoTitle: "Loyalty Welcome Gift Totes | Hotel Luxury Supply"
 description: "Hilton's 2027 trends research found 29% of travelers feel jealous of friends with higher loyalty status. How to make a tote the top-tier arrival gift."
-publishDate: 2027-01-12
+publishDate: 2027-01-08
 slug: loyalty-tier-welcome-gifts-tote-top-tier
 category: Bags
 tags:

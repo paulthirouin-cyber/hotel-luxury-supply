@@ -2,7 +2,7 @@
 title: "Canvas Beach Totes for the 2027 Pool Season: What to Spec, and When to Order"
 seoTitle: "Canvas Pool Totes for 2027 | Hotel Luxury Supply"
 description: "What a canvas beach tote brief for 2027 pool season should state: style, size, colors, quantity tier and in-hand date, plus the Memorial Day proof date."
-publishDate: 2027-01-07
+publishDate: 2027-01-05
 slug: canvas-beach-totes-pool-season-2027
 category: Bags
 tags:

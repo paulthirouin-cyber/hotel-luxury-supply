@@ -2,7 +2,7 @@
 title: "Mother's Day 2027 (May 9) in the Resort Shop: Totes Ordered by March 10"
 seoTitle: "Mother's Day 2027 Resort Totes | Hotel Luxury Supply"
 description: "A Mother's Day 2027 plan for the resort shop: the Atelier as the window piece, the Petite as the add-on, and proof dates of March 10 and April 9, 2027."
-publishDate: 2027-01-18
+publishDate: 2027-01-14
 slug: mothers-day-2027-resort-shop-totes-order-by-march-10
 category: Bags
 tags:

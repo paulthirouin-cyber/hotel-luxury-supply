@@ -2,7 +2,7 @@
 title: "Men's Spa Slippers: What a Hotel Spa Should Check Before Ordering"
 seoTitle: "Men's Spa Slippers: Fit Checks | Hotel Luxury Supply"
 description: "Fit and sizing checks for men's spa slippers: the size mix to put in the brief, what to confirm at proofing, and which texture to try on larger feet."
-publishDate: 2027-01-14
+publishDate: 2027-01-12
 slug: mens-spa-slippers-what-to-check-before-ordering
 category: Slippers
 tags:

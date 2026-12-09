@@ -2,7 +2,7 @@
 title: "Small Custom Tote Bags for the Spa Shop and In-Room Gift"
 seoTitle: "Small Totes for Spa and Rooms | Hotel Luxury Supply"
 description: "Where a small custom tote works in a hotel: the spa shop and an in-room welcome. Size, per-piece prices, quantity planning and spring 2027 proof dates."
-publishDate: 2027-01-20
+publishDate: 2027-01-18
 slug: small-custom-tote-bags-spa-shop-in-room
 category: Bags
 tags:

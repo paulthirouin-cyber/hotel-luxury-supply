@@ -2,7 +2,7 @@
 title: "Hotel Fitness Centers and Spas: Building a Water Bottle Program"
 seoTitle: "Fitness and Spa Bottle Program | Hotel Luxury Supply"
 description: "How a hotel fitness center or spa runs a branded water bottle program: issue or sell, 350 or 500 ml, where to refill, how to track use, and 2027 dates."
-publishDate: 2027-01-13
+publishDate: 2027-01-11
 slug: fitness-center-spa-water-bottle-program
 category: Bottles
 tags:

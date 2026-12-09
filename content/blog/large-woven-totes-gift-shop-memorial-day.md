@@ -2,7 +2,7 @@
 title: "Large Woven Totes for the Gift Shop: Order by April 1 for Memorial Day"
 seoTitle: "Woven Totes by April 1, 2027 | Hotel Luxury Supply"
 description: "The Atelier is our widest bag at 20 inches. For a Memorial Day 2027 gift shop, approve its proof by Thursday, April 1. Plus what to do if that date slips."
-publishDate: 2027-01-19
+publishDate: 2027-01-15
 slug: large-woven-totes-gift-shop-memorial-day
 category: Bags
 tags:

@@ -2,7 +2,7 @@
 title: "Custom Large Tote Bags for Resort Shops: Room for a Beach Day, Ordered in Time for May"
 seoTitle: "Large Totes for Resort Shops | Hotel Luxury Supply"
 description: "Which of our totes count as large, how their sizes compare, and the proof dates for a resort shop that wants large totes on the shelf by May 1, 2027."
-publishDate: 2027-01-15
+publishDate: 2027-01-13
 slug: custom-large-tote-bags-resort-shops-may
 category: Bags
 tags:

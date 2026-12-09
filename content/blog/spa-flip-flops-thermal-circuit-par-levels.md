@@ -2,7 +2,7 @@
 title: "Spa Flip-Flops for the Thermal Circuit: Par Levels and Order Timing"
 seoTitle: "Spa Flip-Flops: Par Levels | Hotel Luxury Supply"
 description: "Par-level math for spa flip-flops on a thermal circuit: pairs per guest, days of cover, the size mix, and when to approve the proof for February 2027."
-publishDate: 2027-01-08
+publishDate: 2027-01-06
 slug: spa-flip-flops-thermal-circuit-par-levels
 category: Flip-flops
 tags:
