@@ -2,7 +2,7 @@
 title: "Business Travel Confidence Is Up: An Executive-Floor Welcome With a Vegan Leather Cable Snap and a Tote"
 seoTitle: "Executive-Floor Welcome Kit | Hotel Luxury Supply"
 description: "GBTA's September 2026 poll found 63% of business travel professionals optimistic about 2027. A three-piece executive-floor welcome, priced per piece."
-publishDate: 2027-01-11
+publishDate: 2027-01-07
 slug: executive-floor-welcome-cable-snap-tote
 category: Leather goods
 tags:

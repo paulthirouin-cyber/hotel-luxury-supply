@@ -2,7 +2,7 @@
 title: "Ski and Mountain Resort Boutiques: Restocking Logo Totes and Hats for February and March"
 seoTitle: Totes and Hats for Mountain Shops | Hotel Luxury Supply
 description: "Approve tote and hat proofs before Christmas and a 20-to-30-day run finishes in January, in time to restock a mountain resort boutique for February."
-publishDate: 2026-12-17
+publishDate: 2026-12-15
 slug: ski-mountain-resort-boutiques-totes-and-hats
 category: Boutique Retail
 tags:

@@ -2,7 +2,7 @@
 title: "New Year Thank-You: Custom Totes for Hotel Team Members and Department Heads"
 seoTitle: "New Year Totes for Hotel Teams | Hotel Luxury Supply"
 description: "A branded tote makes a useful New Year thank-you for a hotel team. How to size the order by headcount, and why it lands in February, not on Jan 1."
-publishDate: 2026-12-31
+publishDate: 2026-12-29
 slug: new-year-thank-you-totes-hotel-team
 category: Bags
 tags:

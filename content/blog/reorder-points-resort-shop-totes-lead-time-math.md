@@ -2,7 +2,7 @@
 title: "Reorder Points for Resort Shop Totes: Lead-Time Math for 20-30 Days and 60 Days"
 seoTitle: "Tote Reorder Points and Timing | Hotel Luxury Supply"
 description: "When should a resort shop reorder totes? The reorder-point formula, worked for canvas totes on 20 to 30 days and woven totes on about 60 days."
-publishDate: 2026-12-30
+publishDate: 2026-12-28
 slug: reorder-points-resort-shop-totes-lead-time-math
 category: Retail
 tags:

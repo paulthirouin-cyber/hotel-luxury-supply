@@ -2,7 +2,7 @@
 title: "Corporate Holiday Gifts: A Custom Tote Ordered in Mid-December Arrives in January. Plan the New Year Client Gift"
 seoTitle: Mid-December Totes Arrive in January | Hotel Luxury Supply
 description: "A tote briefed in mid-December typically arrives in January. Here is how a hotel sales team plans New Year gift totes for top accounts and group planners."
-publishDate: 2026-12-10
+publishDate: 2026-12-08
 slug: hotel-sales-new-year-gift-totes-for-corporate-accounts
 category: Planning
 tags:
