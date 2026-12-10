@@ -62,9 +62,9 @@ The Atelier takes about 60 days after proof approval, so it needs the earliest b
 | Room category | Pieces | Minimum that applies | Per piece at the minimum |
 |---|---|---|---|
 | Standard room | Cloud Fleece Slipper | 1,000 pairs | $2.65 per pair |
-| Suite | Slipper, Concierge Valet Tray, Link Cable Snap | 100 for each leather piece | $14.50 and $6.25 |
-| Suite, sleep program | Add the Solace Sleeping Mask | 250 | $12.95 |
-| Villa | Suite pieces plus a tote | 200 for the Sovereign | $26.99 |
+| Suite | Slipper, Concierge Valet Tray, Link Cable Snap | 100 for each leather piece | $14.50 per piece (valet tray) and $6.25 per piece (cable snap) |
+| Suite, sleep program | Add the Solace Sleeping Mask | 250 | $12.95 per piece |
+| Villa | Suite pieces plus a tote | 200 for the Sovereign | $26.99 per piece |
 
 Prices are per piece as published on December 9, 2026. A quantity between tiers takes the lower tier's per-piece price.
 
