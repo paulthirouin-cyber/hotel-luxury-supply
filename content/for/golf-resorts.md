@@ -8,7 +8,7 @@ keywords: golf resort merchandise, pro shop branded goods, custom golf club gift
 products: fairway-golf-cap, regent-classic-cap, aero-sports-cap, summit-trucker-hat, signature-tote, pavilion-squared-tote, vanguard-bottle, lumiere-bottle, wayfarer-luggage-tag, concierge-valet-tray, canopy-premium-umbrella, clarity-lens-cloth
 categories: hats, bags, bottles, leather-goods, accessories
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Pro shop retail, member gifts, and the on-course amenity program, briefed as one collection that looks like the club rather than a sponsor.
 answer: Custom golf resort merchandise is the caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. Hotel Luxury Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, so a season's collection is briefed in winter and on the shelf by opening day.
 ---
@@ -53,8 +53,8 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 | Milestone | What happens | Timing |
 | --- | --- | --- |
-| Brief | Shop range, member gift, amenity list, colorway, artwork files | 10–12 weeks out |
-| Mockup and proof | Artwork prepared, placements approved | Confirmed with the quote |
+| Brief | Shop range, member gift, amenity list, colorway, design files | 10–12 weeks out |
+| Mockup and proof | Design prepared, placements approved | Confirmed with the quote |
 | Production | Caps, totes, bottles, and leather pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
 | Delivery | Individually wrapped; member gifts boxed on request; cart and locker stock staged | 1–2 weeks before the season |
 
@@ -76,7 +76,7 @@ Hats and leather goods start at 100 units, bags and bottles at 200. A club's sho
 
 ### How far ahead should a season's collection be ordered?
 
-Brief 10 to 12 weeks before opening day or the member renewal date. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Artwork and proofing come before that.
+Brief 10 to 12 weeks before opening day or the member renewal date. Production begins once you approve the proof, and turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Design and proofing come before that.
 
 ### Which cap fits a pro shop?
 

@@ -89,4 +89,4 @@ Open on existing stock and schedule the new caps for the busy weeks that follow.
 **Does the record include simulators and driving ranges?**
 The 30.8 million figure counts golfers on a course. The NGF counts 39.6 million off-course participants separately, and 49.5 million golfers in total.
 
-Send your opening date, colorway and artwork for your club's name. Your project lead replies the same business day with a quote on published tiers and a schedule built back from opening day. [Request a quote](/quote/).
+Send your opening date, colorway and design for your club's name. Your project lead replies the same business day with a quote on published tiers and a schedule built back from opening day. [Request a quote](/quote/).

@@ -8,7 +8,7 @@ keywords: custom beach club merchandise, beach club branded goods, pool deck ame
 products: nautical-striped-tote, signature-tote, riviera-bucket-hat, heritage-dad-hat, impression-sand-print-flip-flop, signature-flip-flop, canvas-flip-flop, essential-flip-flop, pilot-aviator-sunglasses, icon-classic-sunglasses, marquis-bottle, canopy-premium-umbrella, lattice-waffle-slipper
 categories: bags, hats, flip-flops, accessories, bottles
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: The pool deck collection: what to issue at the cabana, what to sell at the club, and how to match it all to the stripes.
 answer: Custom beach club merchandise is the striped tote, bucket hat, flip-flops, sunglasses, and bottle a club produces in its own colors to issue at the cabana and sell at the club shop. Hotel Luxury Supply's bags and bottles start at 200 units, flip-flops at 500, hats at 100, and sunglasses at 250, each produced in any custom color or color pairing. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The Impression flip-flop even stamps the club's logo into the sand.
 ---
@@ -25,22 +25,22 @@ Beach club programs run on two tracks. **Issued** pieces come with a cabana or a
 
 - **Totes:** [The Nautical Striped Tote](product:nautical-striped-tote) is the beach club bag, its contrast stripes produced in any custom pairing to match umbrellas and cabanas, tall enough to carry a rolled towel. [The Signature Solid Tote](product:signature-tote) is the issued tote in a solid club color.
 - **Hats:** [The Riviera Bucket Hat](product:riviera-bucket-hat) for full sun protection and a relaxed crown; [The Heritage Dad Hat](product:heritage-dad-hat) for the unstructured cap guests reach for after the pool.
-- **Flip-flops:** [The Essential Flip Flop](product:essential-flip-flop) for issue (slip-resistant high-density foam, discreet footbed logo); [The Impression Flip Flop](product:impression-sand-print-flip-flop) for the shop, with a custom-molded outsole that stamps the logo in the sand; [The Signature Flip Flop](product:signature-flip-flop) with the logo on strap and footbed; [The Canvas Flip Flop](product:canvas-flip-flop) for an all-over print that mirrors the club's pattern.
+- **Flip-flops:** [The Essential Flip Flop](product:essential-flip-flop) for issue (slip-resistant high-density sole, discreet footbed logo); [The Impression Flip Flop](product:impression-sand-print-flip-flop) for the shop, with a custom-molded outsole that stamps the logo in the sand; [The Signature Flip Flop](product:signature-flip-flop) with the logo on strap and footbed; [The Canvas Flip Flop](product:canvas-flip-flop) for an all-over print that mirrors the club's pattern.
 - **Sunglasses:** [The Pilot Aviator Sunglasses](product:pilot-aviator-sunglasses) with polarized UV lenses for glare off the water; [The Icon Classic Sunglasses](product:icon-classic-sunglasses) for the classic acetate frame.
 - **Hydration and shade:** [The Marquis Bottle](product:marquis-bottle) with an integrated carry loop; [The Canopy Premium Umbrella](product:canopy-premium-umbrella) for the walk back when the weather turns.
 - **Spa crossover:** [The Lattice Waffle Slipper](product:lattice-waffle-slipper) for clubs with a spa or changing suite.
 
 ## Matching the stripes
 
-A beach club already has a palette: the umbrella canvas, the cabana curtain, the pool towel. The collection should borrow it rather than introduce a new one. Every piece in the catalog is produced in any custom color, and the Nautical accepts a custom color pairing for body and stripe, so the tote can repeat the umbrella stripe exactly. Share Pantone references or a swatch of the cabana fabric with the brief; the proof confirms the match on canvas, twill, foam, and acetate, which take color differently. The [tote styles comparison](guide:hotel-tote-styles-compared) and the [flip-flops guide](guide:custom-hotel-flip-flops) go deeper on each.
+A beach club already has a palette: the umbrella canvas, the cabana curtain, the pool towel. The collection should borrow it rather than introduce a new one. Every piece in the catalog is produced in any custom color, and the Nautical accepts a custom color pairing for body and stripe, so the tote can repeat the umbrella stripe exactly. Share Pantone references or a swatch of the cabana fabric with the brief; the proof confirms the match on canvas, twill, and acetate, which take color differently. The [tote styles comparison](guide:hotel-tote-styles-compared) and the [flip-flops guide](guide:custom-hotel-flip-flops) go deeper on each.
 
 ## The sand print
 
-The Impression deserves its own paragraph because it is the piece that travels furthest. A reversed logo is molded into the outsole so every step leaves the club's mark in the sand, which guests photograph and post. Because a custom mold is tooled for the artwork, it needs the earliest brief in the program and a logo that reads when simplified to outsole scale. Clubs usually sell it rather than issue it, in the club's signature color, beside the Riviera bucket hat.
+The Impression deserves its own paragraph because it is the piece that travels furthest. A reversed logo is molded into the outsole so every step leaves the club's mark in the sand, which guests photograph and post. Because a custom mold is tooled for the design, it needs the earliest brief in the program and a logo that reads when simplified to outsole scale. Clubs usually sell it rather than issue it, in the club's signature color, beside the Riviera bucket hat.
 
 ## Logo methods on the deck
 
-Hats are embroidered; canvas totes usually carry a screen-printed logo, with embroidery available on request; your brand is screen-printed on a patch on the Atelier, with debossing into the patch available on request; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector artwork once and a project lead prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
+Hats are embroidered; canvas totes usually carry a screen-printed logo, with embroidery available on request; your brand is screen-printed on a patch on the Atelier, with debossing into the patch available on request; flip-flops carry printed footbeds, strap logos, all-over prints, or the molded sand print; sunglasses and the umbrella handle are laser-etched; the bottle is etched. Supply vector design once and a project lead prepares the version each method needs; the [logo methods comparison](guide:embroidery-vs-deboss-vs-laser-etching) explains the differences. On the deck, a slightly larger, higher-contrast mark than a suite would use is usually right: the pieces are seen from a distance, in sun.
 
 ## Quantities and tiers
 
@@ -70,7 +70,7 @@ Yes. The Nautical Striped Tote is produced in any custom color pairing for body 
 
 ### What is the sand-print flip-flop?
 
-The Impression Flip Flop has a custom-molded outsole with a reversed logo that stamps the club's mark into the sand with every step. It needs the earliest brief because a mold is tooled for the artwork.
+The Impression Flip Flop has a custom-molded outsole with a reversed logo that stamps the club's mark into the sand with every step. It needs the earliest brief because a mold is tooled for the design.
 
 ### What are the minimum orders?
 

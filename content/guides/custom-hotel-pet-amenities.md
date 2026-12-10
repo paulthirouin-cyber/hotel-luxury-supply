@@ -5,7 +5,7 @@ description: How a hotel builds a branded pet program: etched steel bowls, banda
 category: pets
 keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supplies, custom dog bandana, branded pet amenities
 published: 2026-10-21
-updated: 2026-12-05
+updated: 2026-12-10
 summary: The six pieces of a pet program, which finish suits which use, how in-room and retail differ, and the brief that gets the collection produced.
 answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround is typically 20 to 30 days. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
 ---
@@ -65,7 +65,7 @@ The two halves of a pet program have different jobs, and the brief should treat 
 
 ## Color, logo, and coordination with the rest of the collection
 
-Every pet piece is produced in any custom color, and the program works best when it is not specified in isolation. Match the bowl to the suite bottle, the leather pieces to the valet tray and luggage tag, and the bandana to the pool-deck stripe or the spa palette. Supply vector artwork and Pantone references with the brief; the design studio produces a mockup showing the mark at bowl, handle-wrap, pouch, bandana, and label scale, then a proof on the confirmed material. The etch on steel and the deboss on leather suit a wordmark or monogram; the print on the bandana can carry a full-color mark. Tone-on-tone treatments read as the most expensive and photograph the most calmly.
+Every pet piece is produced in any custom color, and the program works best when it is not specified in isolation. Match the bowl to the suite bottle, the leather pieces to the valet tray and luggage tag, and the bandana to the pool-deck stripe or the spa palette. Supply vector design and Pantone references with the brief; the design studio produces a mockup showing the mark at bowl, handle-wrap, pouch, bandana, and label scale, then a proof on the confirmed material. The etch on steel and the deboss on leather suit a wordmark or monogram; the print on the bandana can carry a full-color mark. Tone-on-tone treatments read as the most expensive and photograph the most calmly.
 
 ## Writing the brief
 
@@ -75,7 +75,7 @@ A complete brief for a pet program covers seven things, and a brief that covers 
 2. **The pet stays.** Declared-pet stays per month, so textile consumption and bowl inventory can be sized.
 3. **The pieces.** Any of the six catalog pieces, with quantities at or above the minimums: bowl, leash, and pouch from 100; bandana, travel bowl, and rope toy from 200.
 4. **Colors.** Pantone references or the matching catalog pieces the program should sit beside.
-5. **Artwork.** Vector logo files and a note on which mark goes where: wordmark on steel and leather, the mark on textile.
+5. **Design.** Vector logo files and a note on which mark goes where: wordmark on steel and leather, the mark on textile.
 6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
 7. **The date.** A season launch, an opening, or a boutique reset. Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 
@@ -93,7 +93,7 @@ Put the pieces in the [quote cart](quote) with notes on each, and a project lead
 
 ### What is the minimum order for custom hotel pet amenities?
 
-The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the design studio at quote review once artwork and finish are set.
+The Companion Bowl, Promenade Leash, and Beacon pouch start at 100 units; the Scout Bandana, Voyager Travel Bowl, and Harbor Rope Toy at 200. Each piece has four quantity pricing tiers, confirmed by the design studio at quote review once design and finish are set.
 
 ### Which pieces make up a hotel pet program?
 

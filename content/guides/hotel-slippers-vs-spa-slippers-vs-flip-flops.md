@@ -6,7 +6,7 @@ category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, essential-flip-flop, signature-flip-flop, canvas-flip-flop, impression-sand-print-flip-flop, signature-tote, nomad-drawstring-tote, nautical-striped-tote, petite-mini-tote, atelier-woven-tote
 keywords: closed toe spa slippers, spa slippers open toe, open toe hotel slippers, closed toe hotel slippers, resort flip flops, hotel flip flops
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Which footwear to issue in each hotel zone: closed-toe slippers for the suite and spa lounge, flip-flops for the pool, shower and beach.
 answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential Flip Flop at the pool, shower and beach. An open-toe slipper is a custom piece we design with the property. Slippers start at $2.65 a pair at 1,000 pairs, flip-flops $5.39 at 500 pairs. Slipper prices include the embroidered logo; canvas tote prices include your logo.
 ---
@@ -27,7 +27,7 @@ This guide is about which footwear to issue in each zone. The commercial spa pro
 
 ## Why does each zone need its own footwear?
 
-Because the pair a guest wears in the suite is not the pair they wear in the shower or on the beach. A fabric slipper that feels right at turndown is the wrong thing in a steam room, where a terry or waffle upper takes on water. A foam flip-flop that belongs at the pool looks out of place on the turndown tray.
+Because the pair a guest wears in the suite is not the pair they wear in the shower or on the beach. A fabric slipper that feels right at turndown is the wrong thing in a steam room, where a terry or waffle upper takes on water. A flip-flop that belongs at the pool looks out of place on the turndown tray.
 
 Most properties end up with three kinds of footwear, each with a home:
 
@@ -81,7 +81,7 @@ What makes this work is placing the flip-flop where the change happens, rather t
 - **At the steam and shower entrance**, on a rack or shelf, so the guest can step out of the slipper and into the flip-flop at the threshold.
 - **At the spa door to the pool**, if the spa opens onto the deck.
 
-The Essential is made for these zones: high-density foam and a discreet printed mark on the footbed that is seen when the pair is off and stays quiet when it is on. High-density foam is also the right base for a pair that is restocked season after season. It starts at $5.39 a pair at 500 pairs.
+The Essential is made for these zones: a high-density sole and a discreet printed mark on the footbed that is seen when the pair is off and stays quiet when it is on. A high-density sole is also the right base for a pair that is restocked season after season. It starts at $5.39 a pair at 500 pairs.
 
 ## What should guests wear on the pool deck and the beach?
 
@@ -89,12 +89,12 @@ Flip-flops, and this is where they earn their keep. At the pool and the beach a 
 
 | Flip-flop | Material, as published | Logo | Published price per pair (500 / 1,000 / 2,500) | Best zone |
 |---|---|---|---|---|
-| [The Essential](product:essential-flip-flop) | High-density foam | Printed on the footbed | $5.39 / $3.29 / $3.09 | Shower, pool, beach amenity |
-| [The Signature](product:signature-flip-flop) | High-density foam, soft-touch strap | On the strap and the footbed | $5.75 / $3.55 / $3.29 | Pool deck, VIP amenity, retail |
-| [The Canvas](product:canvas-flip-flop) | Printed canvas footbed on foam | All-over custom print | $6.99 / $4.29 / $3.79 | Beach club retail, boutique |
-| [The Impression](product:impression-sand-print-flip-flop) | High-rebound foam, custom-molded outsole | Molded in reverse, so it prints in the sand | $8.49 / $4.99 / $4.49 | Beach and beach club; needs the earliest brief |
+| [The Essential](product:essential-flip-flop) | High-density sole | Printed on the footbed | $5.39 / $3.29 / $3.09 | Shower, pool, beach amenity |
+| [The Signature](product:signature-flip-flop) | High-density sole, soft-touch strap | On the strap and the footbed | $5.75 / $3.55 / $3.29 | Pool deck, VIP amenity, retail |
+| [The Canvas](product:canvas-flip-flop) | Printed canvas footbed on a sole | All-over custom print | $6.99 / $4.29 / $3.79 | Beach club retail, boutique |
+| [The Impression](product:impression-sand-print-flip-flop) | High-rebound sole, custom-molded outsole | Molded in reverse, so it prints in the sand | $8.49 / $4.99 / $4.49 | Beach and beach club; needs the earliest brief |
 
-Each flip-flop style starts at 500 pairs. A quantity between published tiers takes the lower tier’s per-piece price: for example, 750 Essential flip-flops are $5.39 a pair, and 1,500 are $3.29 a pair. The 2,500-pair price applies at 2,500 pairs and above. The Impression needs custom tooling for its outsole, which adds time a project lead confirms in the quote. If your season opens on a fixed date, brief it first. The [flip-flop buyer's guide](guide:custom-hotel-flip-flops) covers foam, size runs and logo methods in depth. Our [beach club program](for:beach-clubs) shows how the deck pieces are issued and sold.
+Each flip-flop style starts at 500 pairs. A quantity between published tiers takes the lower tier’s per-piece price: for example, 750 Essential flip-flops are $5.39 a pair, and 1,500 are $3.29 a pair. The 2,500-pair price applies at 2,500 pairs and above. The Impression needs custom tooling for its outsole, which adds time a project lead confirms in the quote. If your season opens on a fixed date, brief it first. The [flip-flop buyer's guide](guide:custom-hotel-flip-flops) covers size runs and logo methods in depth. Our [beach club program](for:beach-clubs) shows how the deck pieces are issued and sold.
 
 ## What happens on the walk between zones?
 
@@ -112,7 +112,7 @@ Brief them together. Every slipper, flip-flop and bag in the catalog is produced
 
 | Piece | How the mark is applied |
 |---|---|
-| Slippers | Embroidered on the vamp, thread matched to your artwork; tonal thread for a quieter finish. The embroidered logo is included in the published tier prices |
+| Slippers | Embroidered on the vamp, thread matched to your design; tonal thread for a quieter finish. The embroidered logo is included in the published tier prices |
 | Essential flip-flop | Printed on the footbed |
 | Signature flip-flop | On the strap and on the footbed |
 | Canvas flip-flop | All-over custom print on the footbed |
@@ -140,7 +140,7 @@ For timing, typical orders take 20 to 30 days after proof approval, plus transit
 - The zones you are equipping, and where each zone's edge sits: the spa lounge, the shower entrance, the spa door to the pool.
 - The pieces per zone, using the table above as a starting point.
 - One color reference for the program, plus any stripe or pattern for the deck.
-- Your logo as vector artwork, and whether you want it tonal or in contrast.
+- Your logo as vector design, and whether you want it tonal or in contrast.
 - The expected size mix for slippers and flip-flops, entered in the product notes.
 - Whether you want a custom open-toe slipper for treatment rooms.
 - Retail versus issued quantities for flip-flops and bags.
@@ -162,7 +162,7 @@ Issue the Essential Flip Flop in the shower and the steam room. Catalog slippers
 
 ### Which flip-flop is best for the shower, the pool and the beach?
 
-The Essential Flip Flop: high-density foam and a discreet printed mark on the footbed. It is the pair we issue at the pool, in the shower and on the beach. It starts at $5.39 a pair at 500 pairs, $3.29 at 1,000 pairs and $3.09 at 2,500 pairs. A quantity between published tiers takes the lower tier’s per-piece price: for example, 750 pairs are $5.39 each. The 2,500-pair price applies at 2,500 pairs and above.
+The Essential Flip Flop: a high-density sole and a discreet printed mark on the footbed. It is the pair we issue at the pool, in the shower and on the beach. It starts at $5.39 a pair at 500 pairs, $3.29 at 1,000 pairs and $3.09 at 2,500 pairs. A quantity between published tiers takes the lower tier’s per-piece price: for example, 750 pairs are $5.39 each. The 2,500-pair price applies at 2,500 pairs and above.
 
 ### Can slippers, flip-flops and totes be made in the same color?
 

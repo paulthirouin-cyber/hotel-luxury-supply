@@ -46,7 +46,7 @@ Five lines, in this order. A project lead can quote from them without a call.
 
 - **Style and role.** Issued at the towel desk, sold in the shop, or both. If both, give the split, because the split decides the tier.
 - **Colors.** Pantone references for the body, and for the stripe if you choose the Nautical. We match to your references and send a proof or a physical sample for approval.
-- **Your hotel's name.** Vector artwork and the placement you want. Tote prices include your name, screen-printed, which is our standard method. Embroidery is available on request.
+- **Your hotel's name.** Vector design and the placement you want. Tote prices include your name, screen-printed, which is our standard method. Embroidery is available on request.
 - **Quantity.** Canvas tiers sit at 200, 500, 1,000, 2,500 and 5,000. A quantity between tiers takes the lower tier's per-piece price. Between 500 and 1,000 units, the Nautical is $15.99 per piece.
 - **In-hand date.** The date the bags must be on property, not the date you would like them to ship. Your project lead plans backward from it.
 
