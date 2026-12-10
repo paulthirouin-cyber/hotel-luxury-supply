@@ -5,7 +5,7 @@ description: How to commission custom tote bags for a hotel, resort, or beach cl
 category: bags
 keywords: custom hotel tote bags, branded resort totes, custom beach bags for resorts, hotel boutique tote
 published: 2026-10-20
-updated: 2026-12-10
+updated: 2026-12-09
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
 answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with your logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. Hotel Luxury Supply offers eight tote styles from 200 units, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---

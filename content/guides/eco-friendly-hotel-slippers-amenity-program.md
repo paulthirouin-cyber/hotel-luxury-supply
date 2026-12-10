@@ -6,7 +6,7 @@ category: slippers
 products: verdant-eco-friendly-slipper, atelier-woven-tote, signature-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote, solace-sleeping-mask, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
 keywords: linen hotel slippers, cork sole slippers, luxury spa amenity program, hand-woven vegan leather tote
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-09
 summary: How to brief a linen hotel slipper with a cork sole, without unverified environmental claims, with published per-piece prices and a pairing to the Atelier tote.
 answer: A hotel slipper earns an environmental description through specifics, not adjectives: the fiber it is made from, the evidence behind each claim, and how the program uses it. Our Verdant Slipper has a linen upper on a cork sole. It starts at $3.10 a pair at 1,000 pairs, logo included, and typically takes 20 to 30 days.
 ---

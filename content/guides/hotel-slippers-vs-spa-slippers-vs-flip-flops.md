@@ -6,7 +6,7 @@ category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, essential-flip-flop, signature-flip-flop, canvas-flip-flop, impression-sand-print-flip-flop, signature-tote, nomad-drawstring-tote, nautical-striped-tote, petite-mini-tote, atelier-woven-tote
 keywords: closed toe spa slippers, spa slippers open toe, open toe hotel slippers, closed toe hotel slippers, resort flip flops, hotel flip flops
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-09
 summary: Which footwear to issue in each hotel zone: closed-toe slippers for the suite and spa lounge, flip-flops for the pool, shower and beach.
 answer: Issue closed-toe slippers in the suite and spa lounge, and the Essential Flip Flop at the pool, shower and beach. An open-toe slipper is a custom piece we design with the property. Slippers start at $2.65 a pair at 1,000 pairs, flip-flops $5.39 at 500 pairs. Slipper prices include the embroidered logo; canvas tote prices include your logo.
 ---
