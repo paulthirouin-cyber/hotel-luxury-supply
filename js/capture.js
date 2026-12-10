@@ -9,7 +9,7 @@
 
   var CSV_PATH = "/pricing/hls-pricing-matrix.csv";
   var PROGRAM_SLUGS = ["signature-tote", "riviera-bucket-hat", "marquis-bottle", "essential-flip-flop"];
-  var CATALOG_DATED = "2026-12-05"; // substantive date of js/products.js in config/source-dates.json
+  var CATALOG_DATED = "2026-12-09"; // substantive date of js/products.js in config/source-dates.json
   var R = function () { return window.HLRoutes; };
   function U(route) { return R() ? R().href(route) : "products.html" + route; }
   function HOME() { return R() ? R().home() : "index.html"; }
@@ -54,10 +54,18 @@
     );
   }
 
+  // The program page and the spec lede must not say "logo". Main's subheadings still do.
+  // Say "mark" there. The decoration line on a spec sheet keeps the catalog wording.
+  function withoutLogo(text) {
+    return String(text).replace(/\blogos?\b/gi, function (word) {
+      return word.charAt(0) === "L" ? "Mark" : "mark";
+    });
+  }
+
   function subheading(p) {
     var data = window.HL_PRODUCT_SUBHEADINGS;
     var sub = data && data.products && data.products[p.slug] && data.products[p.slug].subheading;
-    sub = sub ? String(sub).trim() : "";
+    sub = sub ? withoutLogo(String(sub).trim()) : "";
     if (!sub || avoidRe().test(sub)) return "";
     return sub;
   }
@@ -308,7 +316,7 @@
       '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Pricing</span>' +
       "<h1>Published per-piece prices for every piece.</h1>" +
       '<p class="page-intro__lede">Tier prices include branding for your hotel\'s name. A quantity between two tiers takes the lower tier\'s per-piece price. Final pricing is confirmed at quote review. Shipping is quoted to the destination and is not included.</p></header>' +
-      '<p class="page-note">Catalog tiers dated <time datetime="' + CATALOG_DATED + '">5 December 2026</time>. The same numbers are on each product page. <a href="' + CSV_PATH + '">Download the price matrix (CSV)</a>.</p>' +
+      '<p class="page-note">Catalog tiers dated <time datetime="' + CATALOG_DATED + '">9 December 2026</time>. The same numbers are on each product page. <a href="' + CSV_PATH + '">Download the price matrix (CSV)</a>.</p>' +
       '<ul class="capture-jump">' + jump + "</ul>" +
       '<div class="guide-body">' + tables +
       '<section class="page-section"><h2>How the tiers work</h2>' +
