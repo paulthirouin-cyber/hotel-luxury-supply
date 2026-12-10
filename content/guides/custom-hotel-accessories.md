@@ -5,7 +5,7 @@ description: How to commission custom guest accessories: sunglasses, umbrellas, 
 category: accessories
 keywords: custom hotel accessories, branded resort accessories, hotel guest amenities with logo, custom resort sunglasses
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-09
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
 answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. Hotel Luxury Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page. Turnaround is typically 20 to 30 days. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
@@ -54,7 +54,7 @@ The Zenith is a non-slip yoga mat with extra-thick cushioning and a laser-etched
 
 ## Logo methods
 
-Laser etching is the method across the collection except the sleep mask: the logo is engraved into acetate, wood, microfiber, or mat material without ink, so it is permanent and does not wear off. The Solace is embroidered, because thread suits a plush textile and feels right against the face. Supply vector artwork; the mockup shows the mark at temple, handle, cloth, mask, and mat scale before the proof is approved. Placement is confirmed on the proof.
+Laser etching is the method across the collection except the sleep mask: the logo is engraved into acetate, wood, microfiber, or mat material without ink, so it is permanent and does not wear off. The Solace is embroidered, because thread suits a plush textile and feels right against the face. Supply vector design; the mockup shows the mark at temple, handle, cloth, mask, and mat scale before the proof is approved. Placement is confirmed on the proof.
 
 ## Color and coordination
 

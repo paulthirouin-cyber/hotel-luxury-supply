@@ -52,7 +52,7 @@ window.HLBespokeDrawers = (function () {
   function upload(id, helper, optional) {
     return (
       '<div class="qd-field" data-field="' + id + '">' +
-      '  <span id="' + id + '-label">Upload Logo / Artwork' + (optional ? ' <span class="qd-optional">(optional)</span>' : "") + "</span>" +
+      '  <span id="' + id + '-label">Upload Logo / Design' + (optional ? ' <span class="qd-optional">(optional)</span>' : "") + "</span>" +
       '  <label class="qdrop qdrop--slim" for="' + id + '">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
       '    <span class="qdrop__sub">' + esc(helper) + "</span>" +
@@ -131,7 +131,7 @@ window.HLBespokeDrawers = (function () {
       field("deliveryDate", "Desired Delivery Date", false, "date") +
       field("color", "Preferred Color", false) +
       field("placement", "Logo Placement Notes", false) +
-      upload("bdLogo", "Add your logo now or send it later. Vector artwork is preferred.", true) +
+      upload("bdLogo", "Add your logo now or send it later. Vector design is preferred.", true) +
       area("notes", "Notes", false, "Placement, colors, event date, or anything the design studio should know.") +
       "</div>" +
       '<input type="text" name="website" id="bd-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +

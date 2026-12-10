@@ -52,7 +52,7 @@ Logos are embroidered on the vamp, the upper that faces the guest when the slipp
 
 1. **Tone-on-tone is the luxury default.** Thread one shade off the slipper color reads as a woven detail rather than a label. Properties that want the logo to be seen in photographs choose a contrast thread instead.
 2. **Simplify the mark.** Terry and waffle textures soften fine detail; a wordmark or a simple mark embroiders more cleanly than a detailed emblem. The mockup shows the result on the actual texture.
-3. **Supply vector artwork** for clean digitizing, and share Pantone references for both the slipper color and the thread.
+3. **Supply vector design** for clean digitizing, and share Pantone references for both the slipper color and the thread.
 
 ## Color
 
@@ -112,7 +112,7 @@ Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cu
 
 ### How is the hotel logo applied?
 
-Embroidery on the vamp is standard, with thread colors matched to your artwork. Tone-on-tone embroidery is a popular choice for a quieter, more luxurious finish.
+Embroidery on the vamp is standard, with thread colors matched to your design. Tone-on-tone embroidery is a popular choice for a quieter, more luxurious finish.
 
 ### How many pairs should a property order?
 

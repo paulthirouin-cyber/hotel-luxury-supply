@@ -95,4 +95,4 @@ Yes. The statute says nothing in it restricts refillable bulk dispensers, includ
 **Do we need branded water bottles to comply?**
 No. Drinking water isn't covered. A bottle program is a separate choice about the room, not a compliance step.
 
-If your rooms team is reviewing in-room plastic in January 2027 and wants to price a bottle program, send the room count, the model you are leaning toward and artwork for your hotel's name. Your project lead replies the same business day. [Request a quote](/quote/).
+If your rooms team is reviewing in-room plastic in January 2027 and wants to price a bottle program, send the room count, the model you are leaning toward and design for your hotel's name. Your project lead replies the same business day. [Request a quote](/quote/).

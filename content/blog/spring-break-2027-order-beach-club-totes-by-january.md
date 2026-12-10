@@ -68,7 +68,7 @@ For spring break specifically, our opinion is to keep the retail run conservativ
 
 Send enough for a project lead to quote and proof in one round:
 
-- Vector artwork for your hotel's name
+- Vector design for your hotel's name
 - Pantone references for the body and stripe, or a swatch of the cabana fabric
 - Quantities split into issued and retail
 - The date stock must be on property, not the date the season opens
@@ -90,4 +90,4 @@ Totes start at 200 pieces per style. Flip-flops start at 500 pairs and hats at 1
 **Can the stripe match our umbrellas?**
 Yes. The Nautical is produced in any custom color pairing for body and stripe. Send Pantone references or a fabric swatch, and the proof confirms the match before production.
 
-If your club is planning for March, send the stripe, the artwork and the on-property date. Your project lead replies the same business day and will come back with a quote on published tiers. [Request a quote](/quote/).
+If your club is planning for March, send the stripe, the design and the on-property date. Your project lead replies the same business day and will come back with a quote on published tiers. [Request a quote](/quote/).

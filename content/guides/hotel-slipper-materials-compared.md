@@ -52,7 +52,7 @@ The Verdant has a linen upper on a cork sole, and it still carries an embroidere
 
 ## Embroidery across the four
 
-All four are embroidered on the vamp. Tone-on-tone thread is the luxury default on every texture; contrast thread reads as retail. Because terry and waffle soften detail, a simplified mark is used on those two; ribbed knit and the Verdant's linen hold slightly more. Supply vector artwork, share Pantone references for the slipper and the thread, and approve the result on the mockup for each texture if more than one is specified.
+All four are embroidered on the vamp. Tone-on-tone thread is the luxury default on every texture; contrast thread reads as retail. Because terry and waffle soften detail, a simplified mark is used on those two; ribbed knit and the Verdant's linen hold slightly more. Supply vector design, share Pantone references for the slipper and the thread, and approve the result on the mockup for each texture if more than one is specified.
 
 ## Color
 
