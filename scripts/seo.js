@@ -314,6 +314,110 @@ function simpleLd(meta) {
   return graph([webPage(meta)]);
 }
 
+function pricingLd(meta, faqs, products) {
+  return graph([
+    webPage(meta, {
+      "@type": "CollectionPage",
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Hotel Luxury Supply price and MOQ matrix",
+        numberOfItems: products.length,
+        itemListElement: products.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: p.name,
+          url: SITE + "/specs/" + p.slug + "/"
+        }))
+      }
+    }),
+    {
+      "@type": "DataDownload",
+      name: "HL Supply pricing matrix",
+      encodingFormat: "text/csv",
+      contentUrl: SITE + "/pricing/hls-pricing-matrix.csv"
+    },
+    breadcrumb([{ name: "Home", path: "/" }, { name: "Price matrix", path: "/pricing/" }]),
+    faqPage(faqs)
+  ]);
+}
+
+function procurementLd(meta) {
+  const vendor = SITE + "/procurement/#vendor";
+  return graph([
+    webPage(meta, { "@type": "ContactPage", mainEntity: { "@id": vendor } }),
+    {
+      "@type": "Organization",
+      "@id": vendor,
+      name: "HL Supply LLC",
+      legalName: "HL Supply LLC",
+      url: SITE + "/",
+      email: "info@hotelluxurysupply.com",
+      telephone: "+1-302-203-9882",
+      address: ORG.address,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        name: "Ramzi Ali",
+        description: "Sales Manager",
+        email: "info@hotelluxurysupply.com",
+        telephone: "+1-302-203-9882",
+        availableLanguage: ["English"]
+      }
+    },
+    breadcrumb([{ name: "Home", path: "/" }, { name: "Procurement", path: "/procurement/" }])
+  ]);
+}
+
+function programLd(meta, products) {
+  return graph([
+    webPage(meta, {
+      "@type": "CollectionPage",
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Summer pool and beach set",
+        numberOfItems: products.length,
+        itemListElement: products.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: p.name,
+          url: SITE + "/products/" + p.category + "/" + p.slug + "/"
+        }))
+      }
+    }),
+    breadcrumb([{ name: "Home", path: "/" }, { name: "Summer pool and beach", path: meta.path }])
+  ]);
+}
+
+function specLd(meta, p, facts, cat) {
+  const productPath = "/products/" + p.category + "/" + p.slug + "/";
+  const product = {
+    "@type": "Product",
+    "@id": SITE + meta.path + "#spec",
+    name: p.name,
+    sku: p.ref,
+    mpn: p.ref,
+    url: SITE + productPath,
+    description: facts.description,
+    brand: { "@type": "Brand", name: "Hotel Luxury Supply" },
+    category: cat ? cat.name : p.category,
+    material: facts.material || undefined,
+    image: p.image ? abs(p.image) : undefined,
+    audience: { "@type": "BusinessAudience", audienceType: "Luxury hotels, resorts, private clubs, spas, and destination events" },
+    additionalProperty: facts.properties
+  };
+  const offer = aggregateOffer(p);
+  if (offer) product.offers = offer;
+  return graph([
+    webPage(meta, { "@type": "ItemPage", mainEntity: { "@id": product["@id"] } }),
+    product,
+    breadcrumb([
+      { name: "Home", path: "/" },
+      { name: "Price matrix", path: "/pricing/" },
+      { name: p.ref, path: meta.path }
+    ])
+  ]);
+}
+
 function orgAuthor() {
   return { "@type": "Organization", "@id": ORG_ID, name: "Hotel Luxury Supply", url: SITE + "/", logo: ORG.logo };
 }
@@ -440,6 +544,9 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [About Hotel Luxury Supply](${SITE}/about/)`,
     `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,
     `- [Talk to a project lead](${SITE}/contact/)`,
+    `- [Price and MOQ matrix](${SITE}/pricing/): every published per-piece tier, minimum, and lead time. CSV: ${SITE}/pricing/hls-pricing-matrix.csv`,
+    `- [Vendor onboarding](${SITE}/procurement/): HL Supply LLC. Ramzi Ali, Sales Manager. A W-9 and a certificate of insurance are available on request`,
+    `- [Summer pool and beach set](${SITE}/programs/summer-pool-beach/): tote, bucket hat, bottle, and flip-flop for the January through March ordering window`,
     `- [Buying guides](${SITE}/guides/)`,
     `- [Glossary of customization terms](${SITE}/glossary/)`,
     ...(extra.journal ? [`- [${extra.journal.name}](${SITE}${extra.journal.slug}): ${extra.journal.subtitle}`] : []),
@@ -467,11 +574,11 @@ function llmsTxt(CATS, PRODS, extra) {
       const above = p.quoteAboveMax && p.tiers && p.tiers.length
         ? ` Above ${Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US")}: quoted on request.`
         : "";
-      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}${above}`);
+      lines.push(`- [${p.name}](${SITE}/products/${p.category}/${p.slug}/): ${p.type}; ref ${p.ref}; MOQ ${moq} ${p.unitLabel}; ${p.customization.join(", ")}${above} Spec sheet: ${SITE}/specs/${p.slug}/`);
     }
     lines.push("");
   }
   return lines.join("\n");
 }
 
-module.exports = { SITE, ORG, aggregateOffer, homeLd, landingLd, categoryLd, productLd, collectionLd, collectionsIndexLd, bespokeLd, pageLd, articleLd, glossaryLd, simpleLd, blogIndexLd, blogPostLd, sitemapXml, robotsTxt, llmsTxt };
+module.exports = { SITE, ORG, aggregateOffer, homeLd, landingLd, categoryLd, productLd, collectionLd, collectionsIndexLd, bespokeLd, pageLd, articleLd, glossaryLd, simpleLd, pricingLd, procurementLd, programLd, specLd, blogIndexLd, blogPostLd, sitemapXml, robotsTxt, llmsTxt };

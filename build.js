@@ -52,7 +52,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 
 const CATALOG_SCRIPTS = [
   "js/routes.js", "js/journal.js", "js/leads.js", "js/main.js", "js/mobile-menu.js", "js/categories.js", "js/products.js",
-  "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
+  "js/collections.js", "js/seo-copy.js", "js/catalog-copy.js", "js/pricing.js", "js/capture.js", "js/quote-store.js", "js/pages.js", "js/catalog.js", "js/quote-pdf.js",
   "js/quote-page.js", "js/bespoke-page.js", "js/bespoke-drawers.js"
 ];
 const HOME_SCRIPTS = [
@@ -491,6 +491,51 @@ function build() {
     }
   }
 
+  // Organic capture: price matrix, vendor packet, one spec sheet per SKU, summer set.
+  // HTML comes from js/capture.js so the static pages and the SPA share one template.
+  {
+    const probe = new JSDOM(withStatic(read("products.html")), { runScripts: "outside-only", url: SITE + "/" });
+    stub(probe.window);
+    primeCopy(probe.window);
+    ["js/routes.js", "js/categories.js", "js/products.js", "js/collections.js", "js/pricing.js", "js/capture.js"].forEach((f) => probe.window.eval(read(f)));
+    const Cap = probe.window.HLCapture;
+    Cap.assertCopy();
+    const pricingMeta = Cap.metaPricing();
+    emit("pricing/index.html", renderCatalogPage("#/pricing", pricingMeta, {
+      view: "viewPage",
+      mutate(doc, win) { doc.getElementById("pageMount").innerHTML = win.HLCapture.pricingHTML(); },
+      ld: (win) => seo.pricingLd(pricingMeta, win.HLCapture.pricingFaqs(), win.HLCapture.liveProducts())
+    }), pricingMeta);
+    write("pricing/" + Cap.CSV_PATH.split("/").pop(), Cap.csvText());
+    const procurementMeta = Cap.metaProcurement();
+    emit("procurement/index.html", renderCatalogPage("#/procurement", procurementMeta, {
+      view: "viewPage",
+      mutate(doc, win) { doc.getElementById("pageMount").innerHTML = win.HLCapture.procurementHTML(); },
+      ld: () => seo.procurementLd(procurementMeta)
+    }), procurementMeta);
+    const programMeta = Cap.metaProgram();
+    emit("programs/summer-pool-beach/index.html", renderCatalogPage("#/programs/summer-pool-beach", programMeta, {
+      view: "viewPage",
+      mutate(doc, win) { doc.getElementById("pageMount").innerHTML = win.HLCapture.programHTML(); },
+      ld: (win) => seo.programLd(programMeta, win.HLCapture.programProducts())
+    }), programMeta);
+    for (const p of Cap.liveProducts()) {
+      const meta = Cap.metaSpec(p);
+      const cat = CATS.find((c) => c.slug === p.category);
+      emit("specs/" + p.slug + "/index.html", renderCatalogPage("#/specs/" + p.slug, meta, {
+        view: "viewPage",
+        mutate(doc, win) {
+          const live = win.HLCapture.liveProducts().find((x) => x.slug === p.slug);
+          doc.getElementById("pageMount").innerHTML = win.HLCapture.specHTML(live);
+        },
+        ld: (win) => {
+          const live = win.HLCapture.liveProducts().find((x) => x.slug === p.slug);
+          return seo.specLd(meta, live, win.HLCapture.facts(live), cat);
+        }
+      }), meta);
+    }
+  }
+
   // content engine: guides + glossary from content/ (Node only)
   const GUIDE_SUMMARIES = [];
   {
@@ -680,6 +725,9 @@ function build() {
     "/downloads/*",
     "  Cache-Control: public, max-age=86400",
     "  X-Robots-Tag: noindex",
+    "",
+    "/pricing/hls-pricing-matrix.csv",
+    "  Content-Type: text/csv; charset=utf-8",
     "",
     ...(indexNowOk ? ["/" + indexNowKey + ".txt", "  Content-Type: text/plain; charset=utf-8", ""] : []),
     ...previewHosts.headerLines(),

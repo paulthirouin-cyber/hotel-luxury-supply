@@ -191,6 +191,15 @@
   outline-offset: 2px;
 }
 .guide-body .ptable { min-width: 560px; font-size: 14.5px; }
+.guide-body .ptable.capture-matrix { min-width: 960px; }
+.capture-jump { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; margin: 0 0 28px; padding: 0; }
+.capture-jump a { color: var(--navy); border-bottom: 1px solid var(--hairline); }
+.capture-spec { display: grid; gap: 14px; margin: 0 0 18px; }
+.capture-spec div { display: grid; grid-template-columns: minmax(120px, 160px) 1fr; gap: 8px 18px; }
+.capture-spec dt { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--chrome-text); }
+.capture-spec dd { margin: 0; color: var(--navy-soft); }
+.capture-quote { display: inline-block; margin-top: 8px; }
+@media (max-width: 600px) { .capture-spec div { grid-template-columns: 1fr; } }
 .guide-body .ptable th, .guide-body .ptable td { padding: 10px 14px 10px 0; }
 .guide-body .faq__q { font-size: 18px; margin: 22px 0 6px; }
 .guide-body .page-quote { margin: 24px 0; }
