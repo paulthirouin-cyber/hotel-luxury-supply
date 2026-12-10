@@ -52,6 +52,8 @@ expected.push("/for/", ...COMPARISONS.map((s) => "/guides/" + s + "/"), ...RESOU
 expected.push("/collections/", ...COLS.map((c) => "/collections/" + c.slug + "/"));
 CATS.forEach((c) => expected.push("/products/" + c.slug + "/"));
 PRODS.forEach((p) => expected.push("/products/" + p.category + "/" + p.slug + "/"));
+expected.push("/pricing/", "/procurement/", "/programs/summer-pool-beach/");
+PRODS.forEach((p) => expected.push("/specs/" + p.slug + "/"));
 expected.forEach((u) => t.ok(distExists(u), "exists: " + u));
 ["css/styles.css", "js/catalog.js", "js/routes.js", "assets/catalog/custom-embroidered-resort-bucket-hat.webp"].forEach((f) =>
   t.ok(fs.existsSync(path.join(DIST, f)), "static copied: " + f));
@@ -111,7 +113,7 @@ function auditPage(url) {
     if (/^(https?:|mailto:|tel:)/.test(href)) return;
     if (href.startsWith("#")) { t.ok(ids.has(href.slice(1)), ctx + " anchor exists: " + href); return; }
     if (!href.startsWith("/")) { t.ok(false, ctx + " relative href: " + href); return; }
-    t.ok(/\/(\?[^#]*)?(#.*)?$|\.(html|pdf)$/.test(href), ctx + " clean URL form: " + href);
+    t.ok(/\/(\?[^#]*)?(#.*)?$|\.(html|pdf|csv)$/.test(href), ctx + " clean URL form: " + href);
     t.ok(distExists(href), ctx + " link resolves: " + href);
     const hi = href.indexOf("#");
     if (hi > -1 && href.slice(0, hi) === "/") t.ok(homeIds.has(href.slice(hi + 1)), ctx + " home anchor exists: " + href);
@@ -285,6 +287,49 @@ for (const url of PAGES) {
   t.ok(doc.querySelector('.pd__crumbs a[href="/"]'), url + " breadcrumb home link");
 }
 {
+  const capture = ["/pricing/", "/procurement/", "/programs/summer-pool-beach/"].concat(PRODS.map((p) => "/specs/" + p.slug + "/"));
+  capture.forEach((url) => {
+    const doc = auditPage(url);
+    t.ok(doc.getElementById("viewPage").hasAttribute("data-prerendered") && doc.querySelector("#pageMount h1"), url + " capture page in source");
+    const raw = doc.querySelector('script[type="application/ld+json"]');
+    const ld = raw && JSON.parse(raw.textContent);
+    t.ok(ld && ld["@context"] === "https://schema.org" && Array.isArray(ld["@graph"]) && ld["@graph"].length >= 2, url + " JSON-LD graph");
+    const mount = doc.getElementById("pageMount").textContent;
+    t.ok(!/\b(Paul|Thirouin)\b/.test(mount), url + " no owner name");
+    t.ok(!/\bfoam\b|\bcrest\b|guest[-\s]+goods|\bartwork\b|herringbone|biodegradable|compostable/i.test(mount), url + " banned capture words");
+  });
+  const pricing = staticDom("/pricing/").window.document;
+  t.ok(pricing.querySelector('a[href="/pricing/hls-pricing-matrix.csv"]'), "pricing links the csv");
+  t.ok(PRODS.every((p) => pricing.querySelector('a[href="/specs/' + p.slug + '/"]') && pricing.body.textContent.includes(p.ref)), "pricing lists every live ref and spec");
+  const csv = fs.readFileSync(path.join(DIST, "pricing", "hls-pricing-matrix.csv"), "utf8");
+  t.ok(csv.startsWith("Product,Ref,Category,"), "csv header");
+  PRODS.forEach((p) => {
+    t.ok(csv.includes(p.ref) && p.tiers.every((tier) => csv.includes("$" + tier.price.toFixed(2))), p.slug + " csv has its tier prices");
+  });
+  t.ok(!/\bfoam\b|crest|guest[-\s]+goods|\bartwork\b|\blogo\b/i.test(csv), "csv has no banned words or logo");
+  t.ok(!/Disallow:\s+\/pricing\/|Disallow:\s+\/procurement\/|Disallow:\s+\/specs\/|Disallow:\s+\/programs\//.test(readDist("robots.txt")), "robots allows the new sections");
+  const atelier = staticDom("/specs/atelier-woven-tote/").window.document;
+  t.ok(/hand-woven vegan leather/i.test(atelier.body.textContent) && /branded patch/i.test(atelier.body.textContent) && !/\btag\b/i.test(atelier.body.textContent), "Atelier spec is a branded patch");
+  const verdant = staticDom("/specs/verdant-eco-friendly-slipper/").window.document;
+  t.ok(verdant.querySelector("h1").textContent === "The Verdant Slipper" && /Linen upper, cork sole/i.test(verdant.body.textContent), "Verdant spec is linen and cork");
+  PRODS.filter((p) => p.category === "bottles").forEach((p) => {
+    t.ok(staticDom("/specs/" + p.slug + "/").window.document.body.textContent.includes("For anywhere and any activity."), p.slug + " spec is for anywhere");
+  });
+  ["concierge-valet-tray", "estate-leather-tray"].forEach((slug) => {
+    t.ok(/also for jewelry/i.test(staticDom("/specs/" + slug + "/").window.document.body.textContent), slug + " spec notes jewelry");
+  });
+  const summer = staticDom("/programs/summer-pool-beach/").window.document;
+  ["signature-tote", "riviera-bucket-hat", "marquis-bottle", "essential-flip-flop"].forEach((slug) => {
+    const p = PRODS.find((x) => x.slug === slug);
+    t.ok(summer.querySelector("#program-" + slug) && summer.body.textContent.includes(p.ref), "summer set includes " + slug);
+  });
+  t.ok(summer.querySelector('a[href="/journal/summer-2027-resort-tote-orders-january-window/"]'), "summer set links the January window note");
+  const packet = staticDom("/procurement/").window.document;
+  t.ok(/Ramzi Ali, Sales Manager/.test(packet.body.textContent) && /HL Supply LLC/.test(packet.body.textContent) && /W-9/.test(packet.body.textContent) && /certificate of insurance/i.test(packet.body.textContent), "procurement names the entity, Ramzi, and documents on request");
+  t.ok(!/net\s*30|same business day|within 24 hours/i.test(packet.body.textContent), "procurement makes no net-term or reply-time promise");
+  t.ok(readDist("sitemap.xml").includes("https://hotelluxurysupply.com/pricing/</loc>") && readDist("sitemap.xml").includes("/specs/atelier-woven-tote/") && readDist("llms.txt").includes("/pricing/hls-pricing-matrix.csv"), "sitemap and llms list the capture assets");
+}
+{
   const doc = staticDom("/contact/").window.document;
   t.ok(doc.getElementById("contactForm") && doc.querySelector('a[href="mailto:info@hotelluxurysupply.com"]') && doc.querySelector('a[href="tel:+13022039882"]'), "contact: form + NAP in source");
 }
@@ -323,18 +368,23 @@ console.log("dist links audited:", links);
   let footers = 0;
   htmlFiles.forEach((file) => {
     const rel = path.relative(DIST, file).split(path.sep).join("/");
-    const doc = new JSDOM(fs.readFileSync(file, "utf8")).window.document;
-    const footer = doc.querySelector("footer.footer");
-    if (!footer) return;
-    footers++;
-    const links = [...footer.querySelectorAll("a")].filter((a) => a.getAttribute("href") === STUDIO);
-    t.ok(links.length === 1, rel + ": footer has exactly one link to the slipper studio (" + links.length + ")");
-    if (links.length !== 1) return;
-    const a = links[0];
-    const relAttr = (a.getAttribute("rel") || "").toLowerCase();
-    t.ok(!/\bnofollow\b|\bsponsored\b|\bugc\b/.test(relAttr) && !a.hasAttribute("target"), rel + ": slipper studio link is followed and opens in the same tab");
-    t.ok(a.textContent === "Custom Hotel Slippers" && /Our slipper studio:/.test(a.parentElement.textContent), rel + ": slipper studio line uses the fine-print wording");
-    t.ok(a.closest(".footer__fine") && !a.closest(".btn, .footer__legal"), rel + ": slipper studio link sits in the fine print, not a button or legal row");
+    const dom = new JSDOM(fs.readFileSync(file, "utf8"));
+    try {
+      const doc = dom.window.document;
+      const footer = doc.querySelector("footer.footer");
+      if (!footer) return;
+      footers++;
+      const links = [...footer.querySelectorAll("a")].filter((a) => a.getAttribute("href") === STUDIO);
+      t.ok(links.length === 1, rel + ": footer has exactly one link to the slipper studio (" + links.length + ")");
+      if (links.length !== 1) return;
+      const a = links[0];
+      const relAttr = (a.getAttribute("rel") || "").toLowerCase();
+      t.ok(!/\bnofollow\b|\bsponsored\b|\bugc\b/.test(relAttr) && !a.hasAttribute("target"), rel + ": slipper studio link is followed and opens in the same tab");
+      t.ok(a.textContent === "Custom Hotel Slippers" && /Our slipper studio:/.test(a.parentElement.textContent), rel + ": slipper studio line uses the fine-print wording");
+      t.ok(a.closest(".footer__fine") && !a.closest(".btn, .footer__legal"), rel + ": slipper studio link sits in the fine print, not a button or legal row");
+    } finally {
+      dom.window.close();
+    }
   });
   t.ok(footers >= 80, "slipper studio link checked on every built footer (" + footers + ")");
   const slipDoc = staticDom("/products/slippers/").window.document;
