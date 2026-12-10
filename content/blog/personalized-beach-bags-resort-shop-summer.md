@@ -87,4 +87,4 @@ Yes. Published tote prices include your hotel's name, screen-printed, which is t
 **How long do woven totes take?**
 About 60 days after proof approval, plus transit. That is why the Atelier's dates come a month before the canvas dates.
 
-Send your shelf date, the stripe or palette, and artwork for your hotel's name. Your project lead replies the same business day with a quote on published tiers. [Request a quote](/quote/).
+Send your shelf date, the stripe or palette, and design for your hotel's name. Your project lead replies the same business day with a quote on published tiers. [Request a quote](/quote/).

@@ -6,7 +6,7 @@ category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, nomad-drawstring-tote, solace-sleeping-mask, marquis-bottle, zenith-yoga-mat, essential-flip-flop, concierge-valet-tray, vanity-bathroom-box, aura-bottle
 keywords: hotel spa slippers, spa hotel slippers, spa amenity program, resort spa amenities
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Which closed-toe style to order, at what quantity, and at what published price, for a spa that issues slippers and sells a bag.
 answer: Buying a spa slipper program means choosing a closed-toe style and a quantity. Published prices start at $2.65 a pair at 1,000 pairs, logo included, and the bag for the shop is a separate order from 200 units. Typical orders take 20 to 30 days.
 ---
@@ -30,7 +30,7 @@ The [spa and wellness program page](for:spa-wellness) follows the guest through 
 
 Planning the slipper with its companions fixes three things at once:
 
-1. **Color.** Every piece in our catalog is produced in any custom color, so terry, canvas, foam, steel and leather goods can be matched on one proof. Expect very slight variation between materials and dye lots, which is natural to how they are made.
+1. **Color.** Every piece in our catalog is produced in any custom color, so terry, canvas, steel and leather goods can be matched on one proof. Expect very slight variation between materials and dye lots, which is natural to how they are made.
 2. **The mark.** One logo file, scaled and applied by the right method for each material, reads as one identity across the spa.
 3. **Delivery.** One project means one production plan, so the bag does not arrive three weeks after the slippers it was meant to carry.
 
@@ -49,7 +49,7 @@ The [spa and wellness program page](for:spa-wellness) walks the spa journey zone
 
 Each published price is per pair and includes the embroidered logo. A quantity that falls between two published tiers is priced at the lower of those two tiers: 3,000 pairs, for example, is priced at the 2,500-pair figure. The 5,000-pair price applies at 5,000 pairs and above.
 
-For the pool, the shower and the beach, issue the [Essential Flip Flop](product:essential-flip-flop), a high-density foam flip-flop at $5.39 a pair at 500 pairs, $3.29 at 1,000 pairs and $3.09 at 2,500+ pairs. Quantities between published tiers are priced at the lower of the two. Flip-flop prices are listed per pair. The live page specifies a printed footbed logo, which is the mark included in those prices. For which footwear to issue in each zone — closed-toe slippers in the suite and spa lounge, flip-flops at the pool, shower and beach — see [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
+For the pool, the shower and the beach, issue the [Essential Flip Flop](product:essential-flip-flop), a high-density flip-flop at $5.39 a pair at 500 pairs, $3.29 at 1,000 pairs and $3.09 at 2,500+ pairs. Quantities between published tiers are priced at the lower of the two. Flip-flop prices are listed per pair. The live page specifies a printed footbed logo, which is the mark included in those prices. For which footwear to issue in each zone — closed-toe slippers in the suite and spa lounge, flip-flops at the pool, shower and beach — see [In-Room Slippers, Spa Slippers and Resort Flip-Flops](guide:hotel-slippers-vs-spa-slippers-vs-flip-flops).
 
 ## What should each slipper be paired with?
 
@@ -134,7 +134,7 @@ The [spa and wellness program page](for:spa-wellness) covers the one-palette, to
 
 - Share Pantone references for the base color and the thread. Every piece is produced in any custom color, and the proof shows the color on each material. Expect very slight variation between materials and dye lots.
 - Let the material decide the method: embroidery on slippers and the mask; screen printing on canvas totes; the Atelier carries your brand on a screen-printed patch, with debossing on request; laser etching on bottles and the yoga mat; debossing on leather suite pieces. Our [guide to embroidery, debossing and laser etching](guide:embroidery-vs-deboss-vs-laser-etching) explains why.
-- Keep the slipper’s thread quiet. Tone-on-tone embroidery is the usual choice for a spa. Terry and waffle soften fine lines, so a wordmark or simplified mark stitches more cleanly than a detailed emblem. Supply vector artwork.
+- Keep the slipper’s thread quiet. Tone-on-tone embroidery is the usual choice for a spa. Terry and waffle soften fine lines, so a wordmark or simplified mark stitches more cleanly than a detailed emblem. Supply vector design.
 
 A mockup and a proof come before anything is produced, for every piece in the set. Published tier prices include the logo as each live product page states it: embroidery, screen printing on canvas totes, your logo on the Atelier, laser etching, debossing or, on the Essential Flip Flop, a printed footbed mark.
 

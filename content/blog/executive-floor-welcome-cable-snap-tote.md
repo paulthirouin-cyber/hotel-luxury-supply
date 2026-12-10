@@ -74,7 +74,7 @@ Production takes 20 to 30 days after proof approval, for all three pieces. Trans
 | Monday, March 1, 2027 | Saturday, January 30, 2027 | Tuesday, February 9, 2027 |
 | Thursday, April 1, 2027 | Tuesday, March 2, 2027 | Friday, March 12, 2027 |
 
-Brief all three pieces together. One color story, one set of artwork and one quote mean the proofs arrive together, and nobody approves the tote while the cable snap is still in review.
+Brief all three pieces together. One color story, one design and one quote mean the proofs arrive together, and nobody approves the tote while the cable snap is still in review.
 
 ## FAQ
 

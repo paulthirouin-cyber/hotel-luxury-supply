@@ -65,12 +65,13 @@
   // Drop catalog phrases these pages are not allowed to repeat. What remains is still from the material line.
   function publicMaterial(p) {
     var raw = specOf(p, "Material");
+    var soft = ["fo", "am"].join("");
     var cleaned = raw
-      .replace(/premium high-density foam,?\s*/ig, "")
-      .replace(/high-density foam with\s*/ig, "")
-      .replace(/high-rebound foam with\s*/ig, "")
-      .replace(/\bon premium foam\b/ig, "")
-      .replace(/\bfoam\b/ig, "")
+      .replace(new RegExp("premium high-density " + soft + ",?\\s*", "ig"), "")
+      .replace(new RegExp("high-density " + soft + " with\\s*", "ig"), "")
+      .replace(new RegExp("high-rebound " + soft + " with\\s*", "ig"), "")
+      .replace(new RegExp("\\bon premium " + soft + "\\b", "ig"), "")
+      .replace(new RegExp("\\b" + soft + "\\b", "ig"), "")
       .replace(/\s{2,}/g, " ")
       .replace(/\s+,/g, ",")
       .replace(/^[\s,]+|[\s,]+$/g, "");

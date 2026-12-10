@@ -6,7 +6,7 @@ type: comparison
 keywords: hotel slipper materials, terry vs waffle slippers, best hotel slippers, linen hotel slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Feel, climate, laundering, and embroidery for the four textures, with a program-by-program recommendation.
 answer: Plush terry fleece is the classic spa slipper and the one that launders and reissues; waffle weave is lighter and more breathable for warm climates and poolside; ribbed knit is the contemporary option with a cushioned footbed for design-led suites; a linen upper on a cork sole is the fourth texture, and the linen is a natural fiber. All four Hotel Luxury Supply styles start at 1,000 pairs. Turnaround is typically 20 to 30 days.
 ---
@@ -52,7 +52,7 @@ The Verdant has a linen upper on a cork sole, and it still carries an embroidere
 
 ## Embroidery across the four
 
-All four are embroidered on the vamp. Tone-on-tone thread is the luxury default on every texture; contrast thread reads as retail. Because terry and waffle soften detail, a simplified mark is used on those two; ribbed knit and the Verdant's linen hold slightly more. Supply vector artwork, share Pantone references for the slipper and the thread, and approve the result on the mockup for each texture if more than one is specified.
+All four are embroidered on the vamp. Tone-on-tone thread is the luxury default on every texture; contrast thread reads as retail. Because terry and waffle soften detail, a simplified mark is used on those two; ribbed knit and the Verdant's linen hold slightly more. Supply vector design, share Pantone references for the slipper and the thread, and approve the result on the mockup for each texture if more than one is specified.
 
 ## Color
 

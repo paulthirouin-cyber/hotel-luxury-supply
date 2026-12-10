@@ -6,7 +6,7 @@ type: comparison
 keywords: 350ml vs 500ml bottle, hotel water bottle size, custom insulated bottle sizes, spa water bottle
 products: marquis-bottle, aura-bottle, vanguard-bottle, lumiere-bottle
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Capacity, weight, presentation, and program fit for the two bottle sizes, with a style-by-style recommendation.
 answer: Every Hotel Luxury Supply bottle is available in 350 ml or 500 ml. The 350 ml size suits suites, spas, and retail shelves: it fits a nightstand and a treatment-room ledge and weighs less full. The 500 ml size suits fitness, outdoor, and all-day use. Properties running more than one program usually specify the same style in both sizes so the identity stays consistent.
 ---
@@ -61,7 +61,7 @@ Properties running more than one program usually specify one style in both sizes
 
 ## Minimums and tiers
 
-Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500, and the same ladder applies to a 350 ml bottle of that style. Sizes are specified per line in the quote, so a suite program at 350 ml and a fitness program at 500 ml are quoted separately but reviewed together; a project lead can show whether combining programs into one style reaches a better tier. Pricing is confirmed at quote review once size, color, and etch artwork are set, Production begins once you approve the proof, and turnaround is typically 20 to 30 days.
+Every bottle style starts at 200 units, with quantity tiers at 200, 500, 1,000, and 2,500, and the same ladder applies to a 350 ml bottle of that style. Sizes are specified per line in the quote, so a suite program at 350 ml and a fitness program at 500 ml are quoted separately but reviewed together; a project lead can show whether combining programs into one style reaches a better tier. Pricing is confirmed at quote review once size, color, and etch design are set, Production begins once you approve the proof, and turnaround is typically 20 to 30 days.
 
 ## Frequently asked questions
 
@@ -83,4 +83,4 @@ Yes. All four bottles are vacuum-insulated stainless steel at either size, with 
 
 ### Does the logo change between sizes?
 
-The method (laser etching) and the artwork do not change, but scale and placement are confirmed separately for each size on the proof so the mark sits correctly on both bodies.
+The method (laser etching) and the design do not change, but scale and placement are confirmed separately for each size on the proof so the mark sits correctly on both bodies.

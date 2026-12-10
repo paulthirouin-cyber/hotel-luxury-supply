@@ -5,7 +5,7 @@ description: How to commission custom caps and hats for a hotel, golf club, or b
 category: hats
 keywords: custom resort hats, embroidered hotel caps, golf club hats with logo, custom bucket hat for resorts
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Six silhouettes, embroidery done well, and the quantities and timelines behind a pro shop, beach club, or boutique hat program.
 answer: Custom resort hats are embroidered caps, bucket hats, and trucker styles produced in a property's colors for pro shops, beach clubs, cabanas, and boutiques. Hotel Luxury Supply offers six silhouettes from 100 units, each in any custom color with an embroidered mark and five quantity tiers. Turnaround is typically 20 to 30 days. Structured caps present a mark crisply; unstructured and bucket styles read relaxed and coastal.
 ---
@@ -58,7 +58,7 @@ A coastal property typically pairs the Riviera and the Heritage; a golf resort p
 
 Every hat in the collection carries an embroidered mark. Embroidery stitches the logo into the fabric, so it will not crack or peel, and the raised texture is part of why an embroidered cap feels premium. Four points decide how good the result looks.
 
-1. **Vector artwork.** Supply AI, EPS, SVG, or vector PDF files. The logo is digitized into a stitch file, and clean paths produce clean stitches.
+1. **Vector design.** Supply AI, EPS, SVG, or vector PDF files. The logo is digitized into a stitch file, and clean paths produce clean stitches.
 2. **Simplify for scale.** A front-panel mark is small. Fine lines, tiny lettering, and gradients are simplified at digitizing; the mockup shows exactly how.
 3. **Thread colors.** Tone-on-tone (thread close to the cap color) reads as understated luxury; a contrast mark reads as club or team. Pantone references help match thread to a brand palette.
 4. **Placement.** Front center is standard. Side and back placements suit a secondary mark, a property name, or a tournament date, and can be combined with the front mark.
@@ -75,7 +75,7 @@ Hat styles start at **100 units**, the lowest minimum in the catalog alongside l
 
 ## Timelines
 
-Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. For a tournament or a season opening, work backwards from the date: the brief and artwork first, the mockup and proof next, then production. The [process page](page:process) lays out each milestone. Share the event date in the quote notes so a project lead can plan around it.
+Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. For a tournament or a season opening, work backwards from the date: the brief and design first, the mockup and proof next, then production. The [process page](page:process) lays out each milestone. Share the event date in the quote notes so a project lead can plan around it.
 
 ## Merchandising a hat program
 
@@ -97,7 +97,7 @@ Two things shorten the proofing cycle. First, decide the thread colors before th
 - **Detail that cannot be stitched.** Gradients, hairline type, and photographic marks lose definition in thread. The mockup will show the simplification; approve it rather than fighting it.
 - **Ignoring climate.** A structured twill cap sells on a golf course and sits unsold on a tropical beach. Match fabric and silhouette to where the hat will be worn.
 - **Ordering below the next tier.** At 240 units a program is priced per piece at the 100-unit rate; at 250 it reaches the next break. Round up when the difference is a handful of caps.
-- **Late artwork.** Production time is counted from proof approval. Sending vector files with the brief, not after the quote, is the single biggest schedule saver.
+- **Late design.** Production time is counted from proof approval. Sending vector files with the brief, not after the quote, is the single biggest schedule saver.
 
 ## Frequently asked questions
 
@@ -115,7 +115,7 @@ The Riviera Bucket Hat for full sun protection and a relaxed coastal look, often
 
 ### How is the logo applied?
 
-Every hat carries an embroidered logo. Front, side, and back placements are available, thread colors are matched to your artwork, and placement and scale are confirmed on the proof.
+Every hat carries an embroidered logo. Front, side, and back placements are available, thread colors are matched to your design, and placement and scale are confirmed on the proof.
 
 ### Can we match our brand colors exactly?
 

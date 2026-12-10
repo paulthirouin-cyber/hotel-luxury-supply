@@ -44,7 +44,7 @@ window.HL_CATEGORIES = [
     faqs: [
       { q: "What is the minimum order for custom resort hats?", a: "Hat styles start at 100 units. The caps are tiered at 100, 250, 500, 1,000, and 2,500 units. The bucket hat has its own ladder on the product page. The published per-piece price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-piece price." },
       { q: "Which hat styles can be customized for a hotel or club?", a: "Six silhouettes: a structured classic cap, a bucket hat, a golf cap, a trucker hat with mesh backing, a relaxed dad hat, and a performance sports cap. Each is produced in any custom color with an embroidered logo." },
-      { q: "How is the logo applied?", a: "Every hat carries an embroidered logo. Front, side, and back placements are available, and thread colors are matched to your artwork and confirmed on the proof." },
+      { q: "How is the logo applied?", a: "Every hat carries an embroidered logo. Front, side, and back placements are available, and thread colors are matched to your design and confirmed on the proof." },
       { q: "Can we match our brand colors exactly?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Tournament and season dates can be noted in the quote so timing is built into the production plan." }
     ],
@@ -96,11 +96,11 @@ window.HL_CATEGORIES = [
     slug: "flip-flops",
     guide: "custom-hotel-flip-flops",
     guideTitle: "Custom Hotel & Resort Flip-Flops: The Complete Buyer’s Guide",
-    directAnswer: "Custom hotel flip-flops are premium high-density foam sandals produced in your property’s colors with logo straps, printed footbeds, or sand-print outsoles that leave your mark on the beach. Hotel Luxury Supply’s four flip-flop styles start at 500 units, with quantity tiers at 500, 1,000, and 2,500. These flip-flops serve spa amenity programs, pool decks, and beach club retail.",
+    directAnswer: "Custom hotel flip-flops are premium high-density sandals produced in your property’s colors with logo straps, printed footbeds, or sand-print outsoles that leave your mark on the beach. Hotel Luxury Supply’s four flip-flop styles start at 500 units, with quantity tiers at 500, 1,000, and 2,500. These flip-flops serve spa amenity programs, pool decks, and beach club retail.",
     faqs: [
       { q: "What is the minimum order for custom flip-flops?", a: "Each flip-flop style starts at 500 pairs, with per-piece tiers at 500, 1,000, and 2,500 pairs. The published price includes the logo. A quantity between two tiers takes the lower tier's per-piece price. Pricing is confirmed at quote review after sizing is settled." },
       { q: "Which logo options are available?", a: "Printed footbed logos, dual logo placement on strap and footbed, all-over custom prints on the canvas style, and a custom molded sand-print outsole that stamps your logo into the sand with every step." },
-      { q: "What are the flip-flops made of?", a: "Premium high-density foam with soft-touch straps; the Essential uses that foam with a slip-resistant sole and the Impression uses high-rebound foam with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
+      { q: "What are the flip-flops made of?", a: "Premium high-density sole with soft-touch straps; the Essential uses that with a slip-resistant sole and the Impression uses a high-rebound sole with a custom-molded outsole. Printed-canvas footbeds are available on the Canvas style." },
       { q: "Can we order a mix of sizes?", a: "Yes. Size runs are set in the quote so a spa amenity or retail program can carry a full range. Share your expected size mix in the product notes." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Custom molded outsoles add tooling time, which a project lead confirms in the quote." }
     ],
@@ -156,7 +156,7 @@ window.HL_CATEGORIES = [
     faqs: [
       { q: "What is the minimum order for custom hotel slippers?", a: "Slipper styles start at 1,000 pairs, with per-pair tiers at 1,000, 2,500, and 5,000 pairs, reflecting their use as a property-wide amenity. The published price includes the embroidered logo. A quantity between two tiers takes the lower tier's per-pair price. Pricing is confirmed at quote review." },
       { q: "Which slipper materials are available?", a: "Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cushioned footbed, and a linen upper on a cork sole. The linen upper is a natural fiber. Each can be made in any custom color. For the linen upper and cork sole in a spa or suite program, see Natural-Fiber Hotel Slippers.", links: [{ text: "Natural-Fiber Hotel Slippers", href: "/guides/eco-friendly-hotel-slippers-amenity-program/" }] },
-      { q: "How is the hotel logo applied?", a: "Embroidery on the vamp is standard, with thread colors matched to your artwork. Tonal embroidery is a popular choice for a quieter, more luxurious finish." },
+      { q: "How is the hotel logo applied?", a: "Embroidery on the vamp is standard, with thread colors matched to your design. Tonal embroidery is a popular choice for a quieter, more luxurious finish." },
       { q: "Are the slippers suitable for spa and wellness programs?", a: "Yes. The collection is designed for spa, suite, and wellness use: anti-slip soles, machine-washable terry, lightweight waffle weave, and a cushioned ribbed knit, each embroidered to match the program. For which style to order, and the published prices, see Buying a Spa Slipper Program.", links: [{ text: "Buying a Spa Slipper Program", href: "/guides/luxury-spa-resort-slippers-amenity-program/" }] },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Large amenity programs can be scheduled in staged deliveries; note your preference in the quote." }
     ],
