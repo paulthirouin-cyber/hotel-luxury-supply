@@ -228,14 +228,14 @@ window.HLQuotePage = (function () {
       '  <p class="qcard__intro">Add your logo now or send it later. Vector files are preferred for embroidery, etching, debossing, printing, and production review.</p>' +
       '  <label class="qdrop" id="logoDrop" for="logoInput">' +
       '    <span class="qdrop__main">Drop files here or choose files</span>' +
-      '    <span class="qdrop__sub">Vector artwork is preferred. AI, EPS, SVG, PDF, PNG, JPG.</span>' +
+      '    <span class="qdrop__sub">Vector design is preferred. AI, EPS, SVG, PDF, PNG, JPG.</span>' +
       '    <input type="file" id="logoInput" multiple accept=".ai,.eps,.svg,.pdf,.png,.jpg,.jpeg" />' +
       "  </label>" +
-      '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded artwork files"></ul>' +
+      '  <ul class="qfiles" id="logoFiles" aria-label="Uploaded design files"></ul>' +
       '  <input type="text" name="website" id="q-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '  <div class="qerror" id="upError" role="alert" hidden></div>' +
       '  <button type="button" class="btn btn--solid qaction" id="btnSubmit">Submit to a project lead</button>' +
-      '  <p class="qnote">Our team reviews artwork, customization, quantities, and production requirements, then follows up with a formal quote and proof.</p>' +
+      '  <p class="qnote">Our team reviews design, customization, quantities, and production requirements, then follows up with a formal quote and proof.</p>' +
       "</section>"
     );
   }
@@ -254,16 +254,16 @@ window.HLQuotePage = (function () {
 
   function successHTML(sub) {
     var files = (sub.fileNames || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
-    var artwork = files ? "<ul>" + files + "</ul>" : "To be sent later";
+    var design = files ? "<ul>" + files + "</ul>" : "To be sent later";
     return (
       '<div class="qsuccess">' +
       '  <div class="qsuccess__rule" aria-hidden="true"></div>' +
       "  <h1>Your selections have been sent to your project lead.</h1>" +
-      "  <p>Our team will review your artwork, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
+      "  <p>Our team will review your design, customization details, quantities, and production requirements. We\u2019ll follow up with a formal quote and proof.</p>" +
       '  <dl class="qsuccess__meta">' +
       "    <div><dt>Quote reference</dt><dd>" + esc(sub.ref) + "</dd></div>" +
       "    <div><dt>We'll reply to</dt><dd>" + esc(sub.email) + "</dd></div>" +
-      "    <div><dt>Artwork received</dt><dd>" + artwork + "</dd></div>" +
+      "    <div><dt>Design received</dt><dd>" + design + "</dd></div>" +
       "  </dl>" +
       '  <div class="btn-row">' +
       '    <a class="btn btn--solid" href="' + U("#/products") + '">Explore More Products</a>' +

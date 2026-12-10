@@ -57,7 +57,7 @@ Use the supplier's published per-piece price at the quantity you will actually o
 | 2,500 | $8.20 |
 | 5,000 | $7.50 |
 
-Prices are per piece as published on the product page on December 5, 2026, and include your logo. Canvas totes usually carry a screen-printed logo; embroidery is available on request. Final pricing is confirmed after artwork, customization, and production review.
+Prices are per piece as published on the product page on December 5, 2026, and include your logo. Canvas totes usually carry a screen-printed logo; embroidery is available on request. Final pricing is confirmed after design, customization, and production review.
 
 A few rules keep the line honest:
 

@@ -89,4 +89,4 @@ Yes. The Nautical is produced in any body and stripe pairing. Send Pantone refer
 **Do tote prices include our name?**
 Yes. Published tote prices include your hotel's name, screen-printed, which is the standard method on canvas.
 
-Send your shelf date, colors and artwork. Your project lead replies the same business day with a quote on published tiers and a schedule built back from May. [Request a quote](/quote/).
+Send your shelf date, colors and design. Your project lead replies the same business day with a quote on published tiers and a schedule built back from May. [Request a quote](/quote/).

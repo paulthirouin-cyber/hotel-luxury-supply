@@ -8,7 +8,7 @@ keywords: custom spa amenities, spa slippers with logo, hotel wellness program m
 products: cloud-fleece-slipper, lattice-waffle-slipper, verdant-eco-friendly-slipper, solace-sleeping-mask, marquis-bottle, aura-bottle, zenith-yoga-mat, nomad-drawstring-tote, vanity-bathroom-box, essential-flip-flop, clarity-lens-cloth
 categories: slippers, accessories, bottles, bags, leather-goods, flip-flops
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Treatment suite, changing area, studio, and take-home: a coordinated wellness collection in one palette.
 answer: Custom spa amenities are the slippers, sleep mask, bottle, yoga mat, and bag a spa or wellness program produces in its own colors so every touchpoint, from the changing area to the studio to the suite, reads as one calm identity. Hotel Luxury Supply's yoga mat starts at 100 units, bottles and bags at 200, the sleep mask at 250, and slippers at 1,000 pairs. Slippers and the sleep mask are finished with tone-on-tone embroidery; the bottle and the mat are laser-etched. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
@@ -67,7 +67,7 @@ The yoga mat from 100 units; bottles and the drawstring tote from 200; the sleep
 
 ### Can the whole collection be one color?
 
-Yes. Every piece is produced in any custom color and matched across textiles, foam, metal, and mat material on one proof, with tone-on-tone logos where a quiet mark suits the spa.
+Yes. Every piece is produced in any custom color and matched across textiles, metal, and mat material on one proof, with tone-on-tone logos where a quiet mark suits the spa.
 
 ### How is the logo applied on wellness pieces?
 

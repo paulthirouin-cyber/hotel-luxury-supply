@@ -20,7 +20,7 @@ author: Hotel Luxury Supply
 
 # Before January 4: a quote checklist for Q1 2027 hotel orders
 
-Three Q1 deadlines fall in January 2027: January 5 for woven totes needed by March 6, January 15 for most pieces needed by Valentine's Day, and January 27 for woven totes needed by Easter. To make them, have quantities, a need-by date, artwork and a delivery address ready before Monday, January 4, 2027, the first full working day of 2027.
+Three Q1 deadlines fall in January 2027: January 5 for woven totes needed by March 6, January 15 for most pieces needed by Valentine's Day, and January 27 for woven totes needed by Easter. To make them, have quantities, a need-by date, design and a delivery address ready before Monday, January 4, 2027, the first full working day of 2027.
 
 An order placed in late December will not arrive before Christmas, and this post doesn't pretend otherwise. It is for the purchasing manager, the retail lead or the GM who wants the first-quarter order moving on the first working day of the year instead of the third week.
 
@@ -40,12 +40,12 @@ These are proof-approval dates, before transit. Use the earlier date in each ran
 
 ## What should be in the quote request?
 
-Send everything a project lead needs to quote and proof in one round. Our process starts with three things from you: a brief, artwork or a brand guide, and the quantity range. In practice, that means:
+Send everything a project lead needs to quote and proof in one round. Our process starts with three things from you: a brief, design or a brand guide, and the quantity range. In practice, that means:
 
 1. **The pieces.** Product names from the catalog, or a description of the bespoke piece. If it is a tote, say which one. The [Signature Solid Tote](/products/bags/signature-tote/) and the [Nautical Striped Tote](/products/bags/nautical-striped-tote/) are different bags at different prices.
 2. **Quantities per style.** Check them against the tiers. Totes start at 200 pieces, hats and leather goods at 100, bottles at 200, flip-flops at 500 pairs and slippers at 1,000 pairs. A quantity between tiers takes the lower tier's price, so $14.99 per piece at the 200 tier is the price that applies at 450. At the 500 tier the price is $11.99 per piece.
 3. **The need-by date.** Give the date stock must be on property, not the date the season opens. Your project lead builds the schedule backward from it.
-4. **Artwork.** Vector files for your hotel's name, plus Pantone references for every color. If you have a brand guide, send it.
+4. **Design.** Vector files for your hotel's name, plus Pantone references for every color. If you have a brand guide, send it.
 5. **Where it goes.** The delivery address and any receiving rules, such as dock hours or a freight elevator booking. Our process asks for these at the start because they decide the transit quote.
 6. **Who approves.** Name the one person who signs off the proof, and their backup for the week they are away.
 
@@ -55,7 +55,7 @@ Item six is the one most teams skip, and it costs the most. A proof that waits f
 
 A project lead replies the same business day, usually with a few questions about direction. The design studio then prepares mockups and a proof showing placement, colors and materials. Production begins only once you approve the proof.
 
-The quote is built on the published quantity tiers for each piece. Final pricing is confirmed after artwork, customization, and production review. If you are budgeting before you request a quote, our [product catalog and price guide](/catalog/) has every piece with its minimum order and the unit price at each tier, plus a two-page price index.
+The quote is built on the published quantity tiers for each piece. Final pricing is confirmed after design, customization, and production review. If you are budgeting before you request a quote, our [product catalog and price guide](/catalog/) has every piece with its minimum order and the unit price at each tier, plus a two-page price index.
 
 For something the catalog doesn't hold, such as a key fob or a robe to match the slippers, start a [bespoke project](/bespoke/) instead. Be aware that new product developments add design and sampling time on top of the production window. A bespoke piece will not make a January deadline unless it was already in development.
 
@@ -72,8 +72,8 @@ Our opinion: if the budget isn't signed by January 4, 2027, send the request any
 **Can I get a quote before our 2027 budget is approved?**
 Yes. Send a quantity range. The quote is built on the published tiers, so you can see the per-piece price at each break before you commit.
 
-**Do I need final artwork to request a quote?**
-It helps. Vector artwork and Pantone references let the proof start straight away. A brand guide is a good start if final files are still with your agency.
+**Do I need final design to request a quote?**
+It helps. Vector design and Pantone references let the proof start straight away. A brand guide is a good start if final files are still with your agency.
 
 **Is the 20-to-30-day window from the order date?**
 No. It runs from proof approval. The quote and proof come first, and transit is added after production.
@@ -81,4 +81,4 @@ No. It runs from proof approval. The quote and proof come first, and transit is 
 **Can a large order arrive in stages?**
 Yes. Staged deliveries can be planned for large amenity programs. Put your delivery dates and receiving limits in the quote request.
 
-Send the pieces, quantities, need-by date and artwork before January 4, 2027. Your project lead replies the same business day and will tell you which January deadline your order has to meet. [Request a quote](/quote/).
+Send the pieces, quantities, need-by date and design before January 4, 2027. Your project lead replies the same business day and will tell you which January deadline your order has to meet. [Request a quote](/quote/).

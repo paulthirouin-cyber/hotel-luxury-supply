@@ -6,7 +6,7 @@ type: comparison
 keywords: canvas vs leather tote, woven vegan leather tote hotel, cotton canvas resort tote, hotel boutique tote bag
 products: signature-tote, atelier-woven-tote, sovereign-leather-strap-tote, nautical-striped-tote, pavilion-squared-tote, envoy-accent-tote
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Hand, durability, positioning, and program fit for the two materials that anchor a resort tote collection.
 answer: A cotton canvas tote is the resort amenity and retail workhorse: durable, natural in hand, and offered from 200 units across six Hotel Luxury Supply styles. A hand-woven vegan leather tote, The Atelier, is the boutique statement piece: larger, more structured, and positioned as a fashion object. Most properties run both in one colorway, canvas for the pool deck and woven for the shop floor.
 ---
@@ -80,7 +80,7 @@ The Atelier uses hand-woven vegan leather, chosen for consistent color and a sur
 
 ### Can both materials carry the same logo?
 
-Yes. Canvas styles usually carry a screen-printed logo, with embroidery available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. The same artwork can be prepared for each method and is confirmed on the proof, so a canvas tote and the Atelier can share a colorway and a mark.
+Yes. Canvas styles usually carry a screen-printed logo, with embroidery available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. The same design can be prepared for each method and is confirmed on the proof, so a canvas tote and the Atelier can share a colorway and a mark.
 
 ### What is the minimum order?
 

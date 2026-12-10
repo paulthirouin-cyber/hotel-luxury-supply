@@ -5,7 +5,7 @@ description: How to commission custom embroidered hotel slippers: terry, waffle,
 category: slippers
 keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers with logo, linen and cork hotel slippers
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-10
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
 answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a linen upper and a cork sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround is typically 20 to 30 days. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
@@ -52,7 +52,7 @@ Logos are embroidered on the vamp, the upper that faces the guest when the slipp
 
 1. **Tone-on-tone is the luxury default.** Thread one shade off the slipper color reads as a woven detail rather than a label. Properties that want the logo to be seen in photographs choose a contrast thread instead.
 2. **Simplify the mark.** Terry and waffle textures soften fine detail; a wordmark or a simple mark embroiders more cleanly than a detailed emblem. The mockup shows the result on the actual texture.
-3. **Supply vector artwork** for clean digitizing, and share Pantone references for both the slipper color and the thread.
+3. **Supply vector design** for clean digitizing, and share Pantone references for both the slipper color and the thread.
 
 ## Color
 
@@ -112,7 +112,7 @@ Plush terry cotton fleece, breathable waffle-weave cotton, ribbed knit with a cu
 
 ### How is the hotel logo applied?
 
-Embroidery on the vamp is standard, with thread colors matched to your artwork. Tone-on-tone embroidery is a popular choice for a quieter, more luxurious finish.
+Embroidery on the vamp is standard, with thread colors matched to your design. Tone-on-tone embroidery is a popular choice for a quieter, more luxurious finish.
 
 ### How many pairs should a property order?
 

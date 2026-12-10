@@ -45,7 +45,7 @@ Longer than the production window. Our [process page](/process/) gives productio
 | Transit to your address | Quoted per destination | Quoted per destination |
 | Receiving, tagging and shelving | Your number | Your number |
 
-Plan on the long end of production, 30 days for canvas. If the artwork and colors haven't changed, ask your project lead what the proof step looks like for a repeat order. Ask for the transit time to your address when you first quote, and write it down. It won't change much between orders.
+Plan on the long end of production, 30 days for canvas. If the design and colors haven't changed, ask your project lead what the proof step looks like for a repeat order. Ask for the transit time to your address when you first quote, and write it down. It won't change much between orders.
 
 ## Worked example: a canvas tote
 

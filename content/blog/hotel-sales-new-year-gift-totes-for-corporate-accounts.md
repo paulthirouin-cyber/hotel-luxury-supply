@@ -72,7 +72,7 @@ A second option is to share the run with the boutique or the front office, in th
 
 Treat it as a New Year send, not a late holiday send.
 
-- **Before you brief.** Confirm the recipient list and the style. Send the artwork and color references to a project lead.
+- **Before you brief.** Confirm the recipient list and the style. Send the design and color references to a project lead.
 - **Mid-December.** Approve the proof. The earlier you approve it, the earlier January delivery becomes.
 - **Early January.** Bags arrive at the sales office. Write the notes.
 - **Mid-January.** Deliver in person on account visits where you can, and ship the rest.

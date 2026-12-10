@@ -41,7 +41,7 @@
       directAnswer: "The Beach Club Collection curates five catalog pieces for beach clubs: the Nomad drawstring tote, the Canvas and Impression sand-print flip-flops, the Summit trucker hat, and the Petite mini tote. Minimums run from 100 units for the hat to 200 for the totes and 500 for the flip-flops, in any custom color, with a typical turnaround of 20 to 30 days.",
       hook: {
         title: "Need a club-specific stripe, strap, or sand-print mold?",
-        copy: "Send the club’s stripe, the artwork, and the season date; the design studio develops the outsole mold, the stripe weave, or the day-pass kit around these pieces.",
+        copy: "Send the club’s stripe, the design, and the season date; the design studio develops the outsole mold, the stripe weave, or the day-pass kit around these pieces.",
         cta: "Start a Beach Club Project"
       },
       products: ["nomad-drawstring-tote", "canvas-flip-flop", "impression-sand-print-flip-flop", "summit-trucker-hat", "petite-mini-tote"],
@@ -81,7 +81,7 @@
       directAnswer: "The Golf & Club Collection curates six catalog pieces for golf resorts and private clubs: the Fairway golf cap, the Regent classic cap, the Heritage dad hat, the Canopy umbrella, the Wayfarer luggage tag, and the Vanguard bottle. Hats and leather start at 100 units, the umbrella and bottle at 200, embroidered or laser-etched, with a typical turnaround of 20 to 30 days.",
       hook: {
         title: "Need a member gift, a locker-room set, or a season colorway?",
-        copy: "Send the artwork, the season, and the member count; the design studio develops the gift box, the locker amenity, or the event edition around these pieces.",
+        copy: "Send the design, the season, and the member count; the design studio develops the gift box, the locker amenity, or the event edition around these pieces.",
         cta: "Start a Club Project"
       },
       products: ["fairway-golf-cap", "regent-classic-cap", "heritage-dad-hat", "canopy-premium-umbrella", "wayfarer-luggage-tag", "vanguard-bottle"],

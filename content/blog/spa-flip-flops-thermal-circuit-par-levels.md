@@ -11,7 +11,7 @@ tags:
   - par levels
   - spa operations
 image: /assets/catalog/custom-hotel-flip-flops-essential.webp
-imageAlt: "The Essential Flip Flop, a foam spa flip-flop with a printed footbed, shown in a custom color."
+imageAlt: "The Essential Flip Flop, a spa flip-flop with a printed footbed, shown in a custom color."
 related:
   - /journal/reorder-points-resort-shop-totes-lead-time-math/
   - /journal/hotel-spa-amenities-to-hand-every-guest-in-2027/
@@ -30,7 +30,7 @@ Because circuit guests use footwear differently from treatment guests. A guest b
 
 The category is growing. The Global Wellness Institute reports that thermal and mineral springs grew 10.4% from 2024 to 2025, one of the five fastest-growing wellness markets in its [Global Wellness Economy Monitor 2026](https://globalwellnessinstitute.org/press-room/press-releases/global-wellness-economy-monitor-2026/). A spa that has added a circuit, or plans to, is ordering for a different pattern of use than its treatment menu alone.
 
-Our view: treat a foam pair on the circuit as single-issue. Hand it over at check-in and let the guest take it home. A pair with your hotel's name printed on the footbed then keeps working for you after the visit, and housekeeping never has to collect wet pairs from the changing rooms.
+Our view: treat a pair on the circuit as single-issue. Hand it over at check-in and let the guest take it home. A pair with your hotel's name printed on the footbed then keeps working for you after the visit, and housekeeping never has to collect wet pairs from the changing rooms.
 
 ## How do you set the par level?
 
@@ -56,7 +56,7 @@ When stock on the shelf falls to 2,820 pairs, the next order goes in. An order a
 
 ## What are the per-pair prices?
 
-The [Essential Flip Flop](/products/flip-flops/essential-flip-flop/) is the pair we would issue on a circuit: premium high-density foam with your hotel's name printed on the footbed.
+The [Essential Flip Flop](/products/flip-flops/essential-flip-flop/) is the pair we would issue on a circuit: a premium high-density sole with your hotel's name printed on the footbed.
 
 | Quantity | Essential, per pair |
 |---|---|

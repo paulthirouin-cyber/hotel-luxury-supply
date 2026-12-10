@@ -18,4 +18,4 @@ The cap is the piece that leaves the property. On the course, at the beach, and 
 
 ## The mark
 
-Embroidery sits on the front of the crown. Thread colors are matched to the artwork and confirmed on the proof. A small mark suits a relaxed brim. A crest suits a structured cap beside it on the same shelf.
+Embroidery sits on the front of the crown. Thread colors are matched to the design and confirmed on the proof. A small mark suits a relaxed brim. A crest suits a structured cap beside it on the same shelf.
