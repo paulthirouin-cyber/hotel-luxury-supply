@@ -6,7 +6,7 @@ category: bags
 products: signature-tote, pavilion-squared-tote, nautical-striped-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote
 keywords: custom canvas tote bags for hotels, screen printed canvas tote bags, screen printed hotel totes, custom hotel canvas bags, canvas tote bags with a logo
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-09
 summary: Logo options for custom hotel canvas totes: screen printing as the usual method, embroidery on request, style, placement, the 200-unit minimum and prices that include your logo.
 answer: A custom canvas tote is a cotton canvas bag in the property's color with your logo. At Hotel Luxury Supply the published tier price includes your logo. Screen printing is the usual method; embroidery is available on request. Every style starts at 200 units, from $13.99 to $26.99, in 20 to 30 days after approval.
 ---

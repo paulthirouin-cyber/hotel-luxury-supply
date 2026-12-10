@@ -862,6 +862,7 @@
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"
         : "") +
+      '    <p class="pd__capture"><a href="' + U("#/pricing") + '">Price matrix</a> · <a href="' + U("#/specs/" + product.slug) + '">' + esc(product.ref) + " specification</a></p>" +
       "  </div>" +
       "</div>" +
       productStoryHTML(product) +
@@ -999,6 +1000,15 @@
       showView("viewBespoke");
       if (!STATIC) document.title = (seoPage("/bespoke/") && seoPage("/bespoke/").title) || "Bespoke Design Studio \u2014 Hotel Luxury Supply";
       if (window.HLBespokePage) window.HLBespokePage.render(query);
+      scrollTop();
+      return;
+    }
+
+    if (window.HLCapture && window.HLCapture.owns(seg)) {
+      showView("viewPage");
+      var captureMount = document.getElementById("pageMount");
+      window.HLCapture.render(seg, captureMount, prerendered("viewPage"));
+      if (!STATIC) document.title = window.HLCapture.titleFor(seg);
       scrollTop();
       return;
     }

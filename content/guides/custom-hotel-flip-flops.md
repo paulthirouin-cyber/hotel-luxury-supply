@@ -5,7 +5,7 @@ description: How to commission custom flip-flops for a resort, spa, or beach clu
 category: flip-flops
 keywords: custom hotel flip flops, branded resort flip flops, spa flip flops with logo, sand print flip flops
 published: 2026-10-20
-updated: 2026-12-10
+updated: 2026-12-09
 summary: Four logo methods, four styles, and how spa amenity programs and beach club retail choose between them.
 answer: Custom hotel flip-flops are high-density sandals produced in a property's colors with the logo printed on the footbed, carried on the strap, printed edge to edge, or molded into the outsole so it stamps the sand. Hotel Luxury Supply offers four styles from 500 units, with quantity tiers at 500, 1,000, and 2,500. Turnaround is typically 20 to 30 days. Spa amenity programs favor the clean Essential; beach club retail favors the Signature, the Canvas, and the sand-print Impression.
 ---

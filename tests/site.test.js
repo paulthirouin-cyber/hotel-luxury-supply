@@ -140,6 +140,9 @@ function auditDoc(doc, ctx) {
       const seg = route.split("/").filter(Boolean);
       if (seg[0] === "quote") return;
       if (PAGE_SLUGS.includes(seg[0]) && seg.length === 1) return;
+      if ((seg[0] === "pricing" || seg[0] === "procurement") && seg.length === 1) return;
+      if (seg[0] === "programs" && seg[1] === "summer-pool-beach" && seg.length === 2) return;
+      if (seg[0] === "specs" && seg.length === 2 && prodBy[seg[1]]) return;
       if (seg[0] === "catalog" && seg[1] === "accessible" && seg.length === 2) return;
       if (seg[0] === "glossary" && seg.length === 1) return;
       if (seg[0] === "collections") { if (seg[1] && !colSlugs.has(seg[1])) t.ok(false, ctx + " unknown collection: " + href); return; }
@@ -162,6 +165,7 @@ function auditDoc(doc, ctx) {
       if (seg[2] && (!prodBy[seg[2]] || prodBy[seg[2]].category !== seg[1])) return t.ok(false, ctx + " bad product route: " + href);
       return;
     }
+    if (href === "/pricing/hls-pricing-matrix.csv") return;
     if (href.startsWith("products.html") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
     if (href === "downloads/hotel-luxury-supply-catalog.pdf") return; // on the page only after the catalog form is sent; the file itself is checked by the dist and catalog suites
     if (href.startsWith("index.html")) {
@@ -855,6 +859,17 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
   t.ok(atLine.textContent.includes("1,000 units") && !atLine.textContent.includes("1,000+") && atLine.textContent.includes("Above 1,000: quoted on request"), "quote hint closes the Atelier at 1,000 and shows the note");
   t.ok(atLine.querySelector("[data-qline-total] strong").textContent === "$88,485.00", "quote line total maths for 1,500 Atelier units is unchanged");
   t.ok(slipLine.textContent.includes("5,000+ pairs") && !slipLine.textContent.includes("quoted on request"), "quote hint keeps the slipper tier open");
+}
+{
+  const pricing = catalogDom("#/pricing").window.document;
+  t.ok(pricing.querySelector("#pageMount h1") && pricing.querySelectorAll("#pageMount tbody tr").length === PRODS.length, "pricing matrix renders one row per live product");
+  t.ok(!/\blogo\b/i.test(pricing.getElementById("pageMount").textContent), "pricing body does not say logo");
+  const spec = catalogDom("#/specs/atelier-woven-tote").window.document;
+  t.ok(/hand-woven vegan leather/i.test(spec.body.textContent) && /branded patch/i.test(spec.body.textContent) && !/\btag\b/i.test(spec.getElementById("pageMount").textContent), "SPA Atelier spec");
+  const packet = catalogDom("#/procurement").window.document;
+  t.ok(/Ramzi Ali, Sales Manager/.test(packet.body.textContent) && packet.getElementById("vendorPacketForm"), "SPA procurement packet");
+  const summer = catalogDom("#/programs/summer-pool-beach").window.document;
+  t.ok(summer.querySelector("#program-marquis-bottle") && /For anywhere and any activity/.test(summer.body.textContent), "SPA summer set frames the bottle");
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

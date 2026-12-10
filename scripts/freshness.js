@@ -50,6 +50,9 @@ function filesFor(urlPath) {
   if (urlPath === "/collections/") return COLLECTION_INDEX_FILES;
   if (/^\/collections\/[a-z0-9-]+\/$/.test(urlPath)) return COLLECTION_FILES;
   if (urlPath === "/bespoke/") return BESPOKE_FILES;
+  if (urlPath === "/pricing/" || urlPath === "/procurement/" || urlPath === "/programs/summer-pool-beach/" || /^\/specs\/[a-z0-9-]+\/$/.test(urlPath)) {
+    return SHELL.concat(["js/products.js", "js/pricing.js", "js/catalog.js"]);
+  }
   if (urlPath === "/guides/" || urlPath === "/for/" || urlPath === "/work/" || urlPath === "/journal/") return INDEX_FILES;
   if (STATIC_PATHS.indexOf(urlPath) !== -1) return STATIC_FILES;
   return null;
