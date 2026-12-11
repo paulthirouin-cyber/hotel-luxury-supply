@@ -3,8 +3,12 @@
 // redirects must come before dynamic ones. Each source is listed with and
 // without its trailing slash. A splat matches every remaining character, so
 // /product/* does not match /products/ (the next character is "s", not "/").
+// /blog/* likewise requires the slash, so bare /blog is a static rule. It
+// does not match /journal/. /home/cart/ is an exact rule, separate from
+// /home/, so the cart path is not sent to the homepage.
 
 const PAIRS = [
+  ["/blog/", "/journal/"],
   ["/product-category/accessories/", "/products/accessories/"],
   ["/product-category/bathroom-accessories/", "/products/leather-goods/"],
   ["/product-category/resort-amenities/", "/products/"],
@@ -21,13 +25,16 @@ const PAIRS = [
   ["/author/hlsupply/", "/about/"],
   ["/cart/", "/products/"],
   ["/guest-supplies/", "/products/"],
+  ["/home/cart/", "/products/"],
+  ["/home/", "/"],
   ["/shop/", "/products/"],
   ["/size/500ml/", "/guides/350ml-vs-500ml-hotel-bottles/"]
 ];
 
 const CATCHALLS = [
   ["/product-category/*", "/products/"],
-  ["/product/*", "/products/"]
+  ["/product/*", "/products/"],
+  ["/blog/*", "/journal/"]
 ];
 
 function rule(src, dest) {

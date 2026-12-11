@@ -882,10 +882,11 @@ for (const slug of USECASES) {
   const generated = legacy.lines();
   const body = parsed.map((row) => row.line);
   generated.specific.forEach((line) => t.ok(body.includes(line), "legacy redirect present: " + line));
-  t.ok(body.slice(-2).join("\n") === generated.catchalls.join("\n"), "splat catch-alls are last: /product-category/* then /product/*");
+  const catchallLines = generated.catchalls;
+  t.ok(body.slice(-catchallLines.length).join("\n") === catchallLines.join("\n"), "splat catch-alls are last: /product-category/*, /product/*, /blog/*");
   const firstDynamic = body.findIndex((line) => line.split(" ")[0].includes("*"));
-  t.ok(firstDynamic === body.length - 2 && body.slice(0, firstDynamic).every((line) => !line.split(" ")[0].includes("*")), "static redirects precede the two dynamic catch-alls");
-  t.ok(parsed.filter((row) => row.src.includes("*")).length === 2, "only two dynamic redirects (under the 100 limit)");
+  t.ok(firstDynamic === body.length - catchallLines.length && body.slice(0, firstDynamic).every((line) => !line.split(" ")[0].includes("*")), "static redirects precede the dynamic catch-alls");
+  t.ok(parsed.filter((row) => row.src.includes("*")).length === catchallLines.length && catchallLines.length < 100, "dynamic redirects stay within the 100 limit (" + catchallLines.length + ")");
   t.ok(parsed.filter((row) => !row.src.includes("*")).length < 2000, "static redirects stay under the 2,000 limit");
   const renamedNote = "/journal/woven-totes-summer-2027-resort-retail-run/";
   t.ok(body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest/ " + renamedNote + " 301") && body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest " + renamedNote + " 301"), "old woven note URL 301s to the new slug, with and without the trailing slash");
@@ -911,7 +912,7 @@ for (const slug of USECASES) {
   const shadows = [];
   parsed.forEach((row) => built.forEach((url) => { if (legacy.matches(row.src, url)) shadows.push(row.src + " shadows " + url); }));
   t.ok(shadows.length === 0, "no redirect source matches a built path: " + shadows.slice(0, 6).join("; "));
-  ["/products/", "/about/", "/products/accessories/", "/products/accessories/clarity-lens-cloth/"].forEach((url) =>
+  ["/products/", "/about/", "/products/accessories/", "/products/accessories/clarity-lens-cloth/", "/", "/journal/"].forEach((url) =>
     t.ok(!parsed.some((row) => legacy.matches(row.src, url)), "live path is not redirected: " + url));
   t.ok(!legacy.matches("/product/*", "/products/") && !legacy.matches("/product/*", "/products/slippers/verdant-eco-friendly-slipper/"), "/product/* does not match /products/ paths");
   const first = (pathname) => parsed.find((row) => legacy.matches(row.src, pathname));
@@ -919,6 +920,20 @@ for (const slug of USECASES) {
   t.ok(first("/product/unknown-old-page/").dest === "/products/" && first("/product-category/unknown/").dest === "/products/", "unknown product and category URLs use the catch-alls");
   t.ok(first("/product/valet-tray/feed/").dest === "/products/leather-goods/concierge-valet-tray/", "valet-tray feed is specific, not the catch-all");
   t.ok(first("/product/valet-tray/").dest === "/products/leather-goods/concierge-valet-tray/" && first("/product/valet-tray").dest === "/products/leather-goods/concierge-valet-tray/", "valet-tray, with and without a slash, wins over the product catch-all");
+  ["/blog", "/blog/", "/home", "/home/", "/home/cart", "/home/cart/"].forEach((src) => {
+    const hits = parsed.filter((row) => row.src === src);
+    t.ok(hits.length === 1 && hits[0].line.endsWith(" 301"), src + " has exactly one 301");
+  });
+  t.ok(parsed.filter((row) => row.src === "/blog/*").length === 1 && parsed.find((row) => row.src === "/blog/*").line === "/blog/* /journal/ 301", "/blog/* is one 301 splat to /journal/");
+  t.ok(first("/blog").dest === "/journal/" && first("/blog/").dest === "/journal/" && first("/blog/a-legacy-post").dest === "/journal/" && first("/blog/a/nested/post/").dest === "/journal/", "legacy /blog, /blog/, and /blog/* 301 to /journal/");
+  t.ok(first("/home").dest === "/" && first("/home/").dest === "/", "legacy /home and /home/ 301 to /");
+  t.ok(first("/home/cart").dest === "/products/" && first("/home/cart/").dest === "/products/", "legacy /home/cart and /home/cart/ 301 to /products/");
+  t.ok(!legacy.matches("/blog/*", "/blog") && legacy.matches("/blog/*", "/blog/") && legacy.matches("/blog/*", "/blog/a-legacy-post"), "/blog/* matches the slash form and descendants, not bare /blog");
+  t.ok(!legacy.matches("/blog/*", "/journal/") && !legacy.matches("/blog/*", "/journal/some-note/") && !legacy.matches("/home/", "/home/cart") && !legacy.matches("/home", "/home/cart/"), "/blog/* and /home do not swallow /journal/ or /home/cart");
+  ["/blog", "/blog/", "/blog/a-legacy-post/", "/home", "/home/", "/home/cart", "/home/cart/"].forEach((src) => {
+    const dest = first(src).dest;
+    t.ok(!parsed.some((row) => legacy.matches(row.src, dest)), src + " -> " + dest + " does not chain");
+  });
 }
 
 /* ---------- Phase 8.4: collections layer ---------- */
