@@ -5,7 +5,7 @@ description: How to commission custom guest accessories: sunglasses, umbrellas, 
 category: accessories
 keywords: custom hotel accessories, branded resort accessories, hotel guest amenities with logo, custom resort sunglasses
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: The seven guest extras, how to combine them into suite, pool, and wellness sets, and the minimums behind each.
 answer: Custom hotel accessories are the guest extras that complete a stay, including sunglasses, an umbrella, a sleep mask, a lens cloth, and a yoga mat, produced in a property's colors with laser-etched or embroidered logos. Hotel Luxury Supply offers seven pieces from 100 to 250 units depending on the item, with quantity tiers on each product page. Turnaround is typically 20 to 30 days. They work best specified as sets: a suite set, a pool set, and a wellness set.
 ---
@@ -77,9 +77,9 @@ Minimums depend on the item: the yoga mat starts at **100** units, the umbrella 
 
 Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. Sets are produced together and shipped together unless staged deliveries are requested. The [process page](page:process) shows each milestone; share the opening, season, or retreat date in the quote notes.
 
-## Packaging and presentation
+## Presentation
 
-Pieces ship individually wrapped; the Pilot includes a premium carry case and the Clarity a travel pouch. For in-room placement, the presentation is the tray, the pillow, or the wardrobe.
+The Pilot includes a premium carry case and the Clarity a travel pouch. For in-room placement, the presentation is the tray, the pillow, or the wardrobe.
 
 ## Beyond the catalog
 
@@ -87,7 +87,7 @@ A different frame shape, a compact umbrella, a printed mat, a robe to pair with 
 
 ## Writing the brief
 
-An accessories brief works best organized by set rather than by item: which pieces go in the suite set, the pool set, and the wellness set, in which colors, with which logo treatment, for which room count or program size. Add the logo in vector format, Pantone references for each color, the quantity per piece, and the date the first delivery is needed. If pieces are gifts, say where they are presented (the valet tray, the pillow, the mini tote at arrival) so packaging can be specified to match; if they are retail, add how they will be displayed.
+An accessories brief works best organized by set rather than by item: which pieces go in the suite set, the pool set, and the wellness set, in which colors, with which logo treatment, for which room count or program size. Add the logo in vector format, Pantone references for each color, the quantity per piece, and the date the first delivery is needed. If pieces are gifts, say where they are presented (the valet tray, the pillow, the mini tote at arrival); if they are retail, add how they will be displayed.
 
 Because minimums differ by item, the quote is where a set is balanced. The yoga mat reaches its minimum at 100 units, the umbrella at 200, and the sunglasses, lens cloth, and sleep mask at 250. A suite set for a 120-key property might pair 250 sleep masks and 250 lens cloths with 100 yoga mats for the studio, and a project lead can show the tiers side by side before anything is confirmed.
 

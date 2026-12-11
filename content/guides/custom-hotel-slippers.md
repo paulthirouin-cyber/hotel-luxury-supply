@@ -5,7 +5,7 @@ description: How to commission custom embroidered hotel slippers: terry, waffle,
 category: slippers
 keywords: custom hotel slippers, embroidered spa slippers, luxury hotel slippers with logo, linen and cork hotel slippers
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Four textures, the embroidery choices that read as luxury, and how to size and schedule a property-wide amenity program.
 answer: Custom hotel slippers are embroidered spa and suite slippers in plush terry, waffle weave, ribbed knit, or a linen upper and a cork sole, produced in a property's colors for turndown, spa, and wellness programs. Hotel Luxury Supply offers four styles from 1,000 pairs with three quantity tiers. Turnaround is typically 20 to 30 days. The minimum reflects their use as a property-wide amenity; staged deliveries spread stock across a season.
 ---
@@ -66,13 +66,13 @@ Slipper styles start at **1,000 pairs**. Quantity tiers differ by style and are 
 
 Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit. Because volumes are large, a project lead can plan staged deliveries so the property receives stock as it is needed rather than warehousing a season at once; note the preference and the restocking rhythm in the quote. The [process page](page:process) lays out each milestone.
 
-## Packaging and presentation
+## Presentation
 
-Slippers ship individually wrapped, which is the standard turndown presentation. A coordinated suite set often pairs them with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
+A coordinated suite set often pairs them with a sleep mask from the [accessories collection](category:accessories) and a valet tray from the [leather goods collection](category:leather-goods).
 
 ## Sustainability
 
-The Verdant has a linen upper and a cork sole. For the other textures, the anti-slip, machine-washable Cloud supports a launder-and-reissue program. Share any material standard in the brief so materials and packaging are evaluated against it from the start.
+The Verdant has a linen upper and a cork sole. For the other textures, the anti-slip, machine-washable Cloud supports a launder-and-reissue program. Share any material standard in the brief so materials are evaluated against it from the start.
 
 ## Beyond the catalog
 
@@ -80,7 +80,7 @@ An open-toe version, a specific sole, a woven label, a different weight of terry
 
 ## Writing the brief
 
-A slipper brief covers the texture (or textures) per program, the slipper color and thread color with Pantone references, the logo in vector format with a preferred size on the vamp, the size run and expected mix, the quantity per program with a restocking rhythm, and the date the first delivery is needed. State whether pairs are single-use or laundered and reissued, because that decides the texture (the machine-washable Cloud suits reissue) and the packaging (a simple wrap for turndown, a pouch for VIP suites).
+A slipper brief covers the texture (or textures) per program, the slipper color and thread color with Pantone references, the logo in vector format with a preferred size on the vamp, the size run and expected mix, the quantity per program with a restocking rhythm, and the date the first delivery is needed. State whether pairs are single-use or laundered and reissued, because that decides the texture (the machine-washable Cloud suits reissue).
 
 If the program is property-wide, give a project lead the key count, occupancy, and average length of stay. Those three numbers size the first order and the staged deliveries far more reliably than a guess, and they determine which quantity tier the program should be quoted at. A spa issuance estimate (treatments per day, pairs per treatment) is added on top.
 

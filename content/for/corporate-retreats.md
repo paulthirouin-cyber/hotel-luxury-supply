@@ -8,7 +8,7 @@ keywords: corporate retreat welcome kit, hotel group welcome gifts, destination 
 products: pavilion-squared-tote, signature-tote, petite-mini-tote, lumiere-bottle, aura-bottle, regent-classic-cap, heritage-dad-hat, solace-sleeping-mask, clarity-lens-cloth, link-cable-snap, wayfarer-luggage-tag, zenith-yoga-mat
 categories: bags, bottles, hats, accessories, leather-goods
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-11
 summary: Kits for the groups a property hosts, built from its own collection so they feel like the property, carry the group quietly, and survive the flight home.
 answer: A group welcome kit is the tote, bottle, cap, and small leather or wellness pieces a property produces for the groups it hosts, from a leadership offsite or a board meeting to a destination wedding or a family gathering, in the property's colors and co-branded with the group where wanted. Hotel Luxury Supply's hats and leather goods start at 100 units, bags and bottles at 200, and the sleep mask and lens cloth at 250. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
@@ -48,17 +48,17 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Kit contents, group size, colorway, both logos in vector form, delivery address | 10–12 weeks |
 | Mockup and proof | Logo hierarchy, placements, and threads approved | Confirmed with the quote |
 | Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
-| Delivery and assembly | Individually wrapped pieces delivered to the property; kits assembled on site or by request | 1–2 weeks |
+| Delivery and assembly | Pieces delivered to the property; kits assembled on site or by request | 1–2 weeks |
 
 For a short lead time, pieces that use the property's existing mark (no new digitizing) proof fastest; a Signature tote and a Lumière bottle in the group color can be the fastest kit in the catalog.
 
 ## Presentation
 
-Kits are assembled from individually wrapped pieces. A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
+A printed card carrying the event name, the agenda, or a welcome note is where the event identity lives, leaving the goods to look like the property. For boardrooms, place the Aura and the Link cable snap at each seat rather than in a bag.
 
 ## Beyond the catalog
 
-A notebook cover in the leather collection's color, a tote with an interior laptop sleeve, a co-branded packaging box, or a bespoke keepsake designed for a milestone event is a bespoke request. Open the [Bespoke Design Studio](bespoke) with the event brief, and browse the [bags](category:bags), [bottles](category:bottles), [hats](category:hats), [accessories](category:accessories), and [leather goods](category:leather-goods) collections.
+A notebook cover in the leather collection's color, a tote with an interior laptop sleeve, or a bespoke keepsake designed for a milestone event is a bespoke request. Open the [Bespoke Design Studio](bespoke) with the event brief, and browse the [bags](category:bags), [bottles](category:bottles), [hats](category:hats), [accessories](category:accessories), and [leather goods](category:leather-goods) collections.
 
 ## Frequently asked questions
 

@@ -275,7 +275,7 @@ for (const p of PRODS) {
 }
 {
   const doc = auditPage("/bespoke/");
-  t.ok(doc.querySelectorAll("#bespokeMount .bcap").length === 8 && doc.getElementById("bespokeForm"), "bespoke: content + form in source");
+  t.ok(doc.querySelectorAll("#bespokeMount .bcap").length === 7 && doc.getElementById("bespokeForm"), "bespoke: content + form in source");
 }
 {
   const doc = auditPage("/quote/");
@@ -1833,6 +1833,29 @@ for (const url of ["/", "/products/", "/products/hats/", "/products/hats/riviera
       if (line) t.ok(!/embroidered logo/i.test(line), "llms-full.txt " + p.slug + " does not list an embroidered logo");
     });
   }
+}
+
+
+/* No packaging language on any built page. JSON-LD lives in the HTML. */
+{
+  function walk(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p, acc);
+      else if (ent.name.endsWith(".html") || ent.name === "llms.txt" || ent.name === "llms-full.txt") acc.push(p);
+    }
+    return acc;
+  }
+  const hits = [];
+  walk(DIST, []).forEach((file) => {
+    const text = fs.readFileSync(file, "utf8");
+    const m = text.match(/packag/i);
+    if (m) {
+      const at = m.index;
+      hits.push(path.relative(DIST, file) + ": " + text.slice(Math.max(0, at - 40), at + 48).replace(/\s+/g, " "));
+    }
+  });
+  t.ok(hits.length === 0, "no built page contains /packag/i" + (hits.length ? " (" + hits.length + ")\n" + hits.slice(0, 8).join("\n") : ""));
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });

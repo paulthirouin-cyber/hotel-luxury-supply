@@ -60,7 +60,7 @@ Lead with a bag, then add one piece that fits the day. These are suggestions, no
 
 **Memorial Day.** If your pool season opens on Memorial Day weekend, this is the date for the poolside program: striped totes, bucket hats and flip-flops. Flip-flops start at 500 pairs.
 
-**Father's Day.** The pro shop and the golf package. A cap, starting at 100 pieces, or a stainless steel bottle for the cart.
+**Father's Day.** The pro shop and golf. A cap, starting at 100 pieces, or a stainless steel bottle for the cart.
 
 You can see every bag style and its tiers on our [hotel tote bags page](/products/bags/). Prices there are per piece, include your hotel's name, and a quantity between tiers takes the lower tier's price.
 

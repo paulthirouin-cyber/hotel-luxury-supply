@@ -26,14 +26,14 @@ This post is for GMs, rooms-division directors and sustainability leads at Washi
 
 ## What does Washington's mini-toiletry law require?
 
-The law is RCW 70A.245.140. It says a lodging establishment may not provide a personal health or beauty product in a small plastic container, a plastic wrapper or other single-use plastic packaging, either in a guest room or in bathrooms shared by guests ([Washington State Legislature, RCW 70A.245.140](https://app.leg.wa.gov/RCW/default.aspx?cite=70A.245.140)).
+The law is RCW 70A.245.140. It says a lodging establishment may not provide a personal health or beauty product in a small plastic container, either in a guest room or in bathrooms shared by guests ([Washington State Legislature, RCW 70A.245.140](https://app.leg.wa.gov/RCW/default.aspx?cite=70A.245.140)).
 
 The details that matter:
 
 - **Who.** Lodging establishments with 50 or more units from January 1, 2027, and those with fewer than 50 from January 1, 2028. The definition includes hotels, motels, resorts, inns, bed and breakfasts, timeshares and short-term rentals.
 - **Which products.** Shampoo, conditioner, bath soap, body wash, shower gel, lotion, hand soap and hand sanitizer.
 - **What counts as small.** A plastic container with less than a 6-ounce capacity that isn't intended to be reused by the guest.
-- **What stays allowed.** Guests may ask for restricted products. Refillable bulk dispensers are allowed, even plastic ones, and so is single-use packaging that isn't plastic. The law doesn't require dispensers.
+- **What stays allowed.** Guests may ask for restricted products. Refillable bulk dispensers are allowed, even plastic ones. The law doesn't require dispensers.
 
 The Department of Ecology's announcement, dated December 1, 2026, lists the three ways it expects properties to comply: refillable in-room dispensers or non-plastic minis, an on-request policy, or no longer providing the restricted products ([Washington State Department of Ecology, December 1, 2026](https://ecology.wa.gov/about-us/who-we-are/news/2026/dec-1-new-law-aims-to-reduce-plastic-waste-in-hotels)).
 

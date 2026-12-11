@@ -6,7 +6,7 @@ category: bags
 products: signature-tote, pavilion-squared-tote, nautical-striped-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote, sovereign-leather-strap-tote
 keywords: custom canvas tote bags for hotels, screen printed canvas tote bags, screen printed hotel totes, custom hotel canvas bags, canvas tote bags with a logo
 published: 2026-12-05
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Logo options for custom hotel canvas totes: screen printing as the usual method, embroidery on request, style, placement, the 200-unit minimum and prices that include your logo.
 answer: A custom canvas tote is a cotton canvas bag in the property's color with your logo. At Hotel Luxury Supply the published tier price includes your logo. Screen printing is the usual method; embroidery is available on request. Every style starts at 200 units, from $13.99 to $26.99, in 20 to 30 days after approval.
 ---
@@ -23,7 +23,6 @@ answer: A custom canvas tote is a cotton canvas bag in the property's color with
 | Colors | Any custom color, or a color pairing on striped and trimmed styles, matched to your Pantone references |
 | Approval | Placement, colors and size confirmed on a mockup and a proof before anything is produced |
 | Lead time | Typically 20 to 30 days after proof approval, plus transit to your property |
-| Packaging | Individually wrapped |
 
 A hotel tote leaves for the beach in the morning, sits beside a lounger all afternoon and often goes home in a suitcase. This guide covers the decisions that make a custom canvas tote look considered rather than promotional: the canvas, the construction, your logo method, the size and placement of the mark, its color, and the care. If you searched for custom embroidered canvas tote bags, the section on when embroidery is worth it is below. For what totes cost across every tier, see our separate guide, [how much custom hotel tote bags cost](guide:custom-hotel-tote-bag-cost).
 
@@ -143,8 +142,7 @@ A complete brief shortens the path to an approved proof, and the proof is the ga
 3. **Design:** vector files, plus a simplified version of the mark if the master logo carries fine detail.
 4. **Method, placement and size:** screen printing (the usual method) or embroidery on request; centered front panel or an alternative, with the approximate width you have in mind.
 5. **Fabric requirements:** any lining, finish or fiber standard your program needs.
-6. **Packaging:** bags ship individually wrapped.
-7. **Delivery date and address:** for an opening or a season launch, your project lead builds the schedule backwards from it. Large amenity programs can be delivered in stages.
+6. **Delivery date and address:** for an opening or a season launch, your project lead builds the schedule backwards from it. Large amenity programs can be delivered in stages.
 
 ## How long does a custom canvas tote order take?
 
