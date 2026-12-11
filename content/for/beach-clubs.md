@@ -52,7 +52,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 ## Presentation
 
-The Pilot includes a carry case. Cabana welcome sets are a Signature tote holding an Essential pair, a Marquis bottle, and a lens cloth.
+The Pilot includes a carry case.
 
 ## Beyond the catalog
 

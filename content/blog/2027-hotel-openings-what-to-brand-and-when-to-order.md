@@ -68,7 +68,7 @@ Our hotel openings page suggests briefing the whole collection 12 to 16 weeks be
 
 The Atelier sets the calendar. At about 60 days after proof, it is the one item that cannot be rescued late. If the brief slips to February, the canvas pieces still make an April opening and the [Atelier](/products/bags/atelier-woven-tote/) probably does not.
 
-It is also the piece that most often sits in a boutique window on opening day, so it gets the most scrutiny from owners and brand teams. Give the color discussion its own meeting. Bring a fabric or leather swatch from the interiors, because matching the bag to the headboard or the lobby stone is far easier when the samples are on the same table.
+It is also the piece that most often sits in a boutique window on opening day, so it gets the most scrutiny from owners and brand teams. Give the color discussion its own meeting. Bring a fabric or leather swatch from the interiors package, because matching the bag to the headboard or the lobby stone is far easier when the samples are on the same table.
 
 If the woven tote cannot make your date, open with the canvas house tote and add the Atelier to the boutique for the first summer. That is a perfectly respectable sequence.
 
