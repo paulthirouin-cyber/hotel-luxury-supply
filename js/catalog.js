@@ -317,6 +317,7 @@
       (colsForCat(cat.slug).length
         ? '  <small class="guide-link__collections">Curated in: ' + colLinksHTML(colsForCat(cat.slug)) + ".</small>"
         : "") +
+      '  <small class="guide-link__collections"><a href="' + U("#/specs") + '">Spec sheets</a></small>' +
       "</aside>"
     );
   }
@@ -841,6 +842,7 @@
       '    <div class="pd__specs">' +
       '      <h2>Product Specifications</h2>' +
       '      <dl>' + specs + "</dl>" +
+      '      <p class="page-note"><a href="' + U("#/specs/" + product.slug) + '">Spec sheet</a></p>' +
       "    </div>" +
       '    <div class="pd__notes">' +
       '      <label for="notes-' + product.slug + '">Product notes</label>' +
@@ -862,7 +864,7 @@
       (product.collections && product.collections.length
         ? '    <p class="pd__collections">Featured in: ' + colLinksHTML(product.collections.map(colBySlug).filter(Boolean)) + ".</p>"
         : "") +
-      '    <p class="pd__capture"><a href="' + U("#/pricing") + '">Price matrix</a> · <a href="' + U("#/specs/" + product.slug) + '">' + esc(product.ref) + " specification</a></p>" +
+      '    <p class="pd__capture"><a href="' + U("#/pricing") + '">Price matrix</a></p>' +
       "  </div>" +
       "</div>" +
       productStoryHTML(product) +
