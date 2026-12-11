@@ -88,7 +88,7 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Design prepared, placement approved | Confirmed with the quote |
 | Production | Cutting, sewing, logo application, quality review | typically 20 to 30 days; woven totes about 60 days |
-| Delivery | Transit to the property | Quoted per destination |
+| Delivery | | Transit quoted per destination |
 
 Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
 
@@ -132,4 +132,4 @@ Yes. Every bag is produced in any custom color; striped and trimmed styles accep
 
 ### Can we change the size, pockets, or straps?
 
-Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, or hardware through the Bespoke Design Studio. The catalog is a starting point for inspiration.
+Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, hardware through the Bespoke Design Studio. The catalog is a starting point for inspiration.

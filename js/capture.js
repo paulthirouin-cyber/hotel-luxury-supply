@@ -463,7 +463,7 @@
       "<div><dt>Decoration</dt><dd>" + esc((p.customization || []).join(", ")) + "</dd></div>" +
       "<div><dt>Color</dt><dd>Any custom color, matched to your palette. Pantone matching is part of the design step.</dd></div>" +
       "</dl>" +
-      "<p>Placement, colors, and materials are confirmed on the proof before production.</p>" +
+      "<p>Placement, colors, materials are confirmed on the proof before production.</p>" +
       '<p><a class="tlink" href="' + U("#/products/" + p.category + "/" + p.slug) + '">Product page</a> · <a class="tlink" href="' + U("#/pricing") + '">Price matrix</a></p>' +
       "</section></div>";
   }

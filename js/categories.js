@@ -18,7 +18,7 @@ window.HL_CATEGORIES = [
       { q: "Can the tote be made in our property’s exact colors?", a: "Yes. Every bag is produced in any custom color or color pairing, matched to your brand palette. Striped and trimmed styles accept bespoke color combinations for the body, stripes, straps, and trim." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Share your delivery date in the quote so a project lead can plan around an opening, season launch, or event." },
       { q: "Are the totes for guest amenities or boutique retail?", a: "Both, and for VIP gifts. Canvas styles are the usual amenity and hotel beach bag. The Atelier, a 20-inch hand-woven vegan leather tote, is the boutique and VIP piece, with the Sovereign leather-strap tote as a mid-tier companion. A property can run more than one style in the same colors. Every style starts at 200 units." },
-      { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, or closures through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
+      { q: "Can we change the size, pockets, or straps?", a: "Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures through the Bespoke Design Studio. The catalog is a starting point, not a limit." }
     ],
     metaTitle: "Custom Hotel Tote Bags & Resort Totes | Hotel Luxury Supply",
     metaDescription: "Custom tote bags for hotels, resorts, and beach clubs: cotton canvas, woven vegan leather, and striped totes with your logo. Bespoke colors, low MOQs, quote-based.",

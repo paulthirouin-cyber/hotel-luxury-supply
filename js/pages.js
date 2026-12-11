@@ -120,7 +120,7 @@ window.HL_PAGES = (function () {
       "Your part: a brief, a logo or brand guide, and the quantity range. Ours: product recommendations and the questions that define the piece.",
       "Day one"],
     ["II", "Design", "Design the piece",
-      "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, and hardware are refined. The design studio prepares mockups and a proof for approval.",
+      "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware are refined. The design studio prepares mockups and a proof for approval.",
       "Your part: design files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on the quantity tiers for each piece.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
@@ -170,7 +170,7 @@ window.HL_PAGES = (function () {
       "<thead><tr><th scope=\"col\">Milestone</th><th scope=\"col\">What happens</th><th scope=\"col\">Typical timing</th></tr></thead>" +
       "<tbody>" +
       "<tr><th scope=\"row\">Brief</th><td>Direction, quantity, and design shared with a project lead</td><td>Day one</td></tr>" +
-      "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, and materials confirmed</td><td>Confirmed with your quote</td></tr>" +
+      "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, materials confirmed</td><td>Confirmed with your quote</td></tr>" +
       "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>Typically 20 to 30 days; woven totes about 60 days.</td></tr>" +
       "<tr><th scope=\"row\">Delivery</th><td>Shipping to the destination in your quote</td><td>Quoted per destination</td></tr>" +
       "</tbody></table>" +

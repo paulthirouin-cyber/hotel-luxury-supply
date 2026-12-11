@@ -56,7 +56,7 @@ Canvas can be spot-cleaned, laundered where construction allows, and lives happi
 
 ## Customization on each material
 
-Canvas styles usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, and hardware on any style. Woven vegan leather holds a rich, saturated color particularly well.
+Canvas styles usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware on any style. Woven vegan leather holds a rich, saturated color particularly well.
 
 ## Running both
 

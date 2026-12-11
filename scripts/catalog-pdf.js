@@ -247,7 +247,7 @@ function compose(data, pageOf) {
     draw(doc, " name.", M + yw, 203, h1);
     let y = 232;
     y = para(doc, "Hotel Luxury Supply is a bespoke product design studio for luxury hospitality. We work with five-star resorts, luxury hotel groups, private clubs and spas to create custom hotel supplies that feel inherently connected to the place they come from.", M, y, colW, S.body, 14.8) + 7;
-    y = para(doc, "This catalog is a starting point, not a limit. Every piece is produced in your property’s colors, with your mark applied by embroidery, debossing, laser etching or print. Dimensions, materials and trims can be adapted, and a new piece can be developed from a brief.", M, y, colW, S.body, 14.8);
+    y = para(doc, "This catalog is a starting point, not a limit. Every piece is produced in your property’s colors, with your mark applied by embroidery, debossing, laser etching or print. Dimensions, materials, trims can be adapted, and a new piece can be developed from a brief.", M, y, colW, S.body, 14.8);
     if (y - 14.8 > 74 + ph) throw new Error("catalog: the welcome text runs past its photograph");
     photo(asset("assets/catalog/private-club-custom-embroidered-cap-bottle.jpg"), px, 74, pw, ph, { focus: [0.5, 0.55] });
 
@@ -518,7 +518,7 @@ function compose(data, pageOf) {
     const hs = { font: F.serif, size: 28, color: C.sun };
     draw(doc, "Need a piece the catalog", M + 36, by + 84, hs);
     draw(doc, "does not hold yet?", M + 36, by + 115, hs);
-    para(doc, "Start from any style in these pages, or send a sketch, a reference image, or simply an idea. The design studio develops the piece around your property: dimensions, materials, colors and trims.", M + 36, by + 144, 330, st(S.body, { color: C.onNavySoft }), 14.8);
+    para(doc, "Start from any style in these pages, or send a sketch, a reference image, or simply an idea. The design studio develops the piece around your property: dimensions, materials, colors, trims.", M + 36, by + 144, 330, st(S.body, { color: C.onNavySoft }), 14.8);
     tlink("Start a bespoke project", M + 36, by + 198, { url: ORIGIN + "/bespoke/?category=" + c.slug }, C.sun);
   }
 
