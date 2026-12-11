@@ -16,7 +16,7 @@ const blog = require("../scripts/blog");
 const t = harness("DIST SUITE");
 (async () => {
 const DIST = path.join(ROOT, "dist");
-const { CATS, PRODS, COLS } = data();
+const { CATS, PRODS, COLS, ALL_PRODS } = data();
 const OG_ALTS = ogImage.altMap(
   CATS.map((c) => ({ image: c.image, label: c.imageLabel }))
     .concat(PRODS.map((p) => ({ image: p.image, label: p.imageLabel })))
@@ -52,7 +52,7 @@ expected.push("/for/", ...COMPARISONS.map((s) => "/guides/" + s + "/"), ...RESOU
 expected.push("/collections/", ...COLS.map((c) => "/collections/" + c.slug + "/"));
 CATS.forEach((c) => expected.push("/products/" + c.slug + "/"));
 PRODS.forEach((p) => expected.push("/products/" + p.category + "/" + p.slug + "/"));
-expected.push("/pricing/", "/procurement/", "/programs/summer-pool-beach/");
+expected.push("/pricing/", "/procurement/", "/programs/summer-pool-beach/", "/specs/");
 PRODS.forEach((p) => expected.push("/specs/" + p.slug + "/"));
 expected.forEach((u) => t.ok(distExists(u), "exists: " + u));
 ["css/styles.css", "js/catalog.js", "js/routes.js", "assets/catalog/custom-embroidered-resort-bucket-hat.webp"].forEach((f) =>
@@ -194,6 +194,8 @@ for (const c of CATS) {
   t.ok(doc.querySelectorAll("#categoryGrid .pcard").length === COUNTS[c.slug], c.slug + ": product cards in source");
   t.ok(doc.querySelector('.cat-bespoke a[href="/bespoke/?category=' + c.slug + '"]'), c.slug + ": bespoke CTA prefill link");
   t.ok(!doc.querySelector(".pt-tier"), c.slug + ": no pricing UI on category page");
+  const sheets = [...doc.querySelectorAll("#categoryGuide a")].filter((a) => a.textContent === "Spec sheets");
+  t.ok(sheets.length === 1 && sheets[0].getAttribute("href") === "/specs/" && distExists("/specs/"), c.slug + ": hub links the spec sheet index");
   t.ok(!doc.getElementById("categoryGrid").textContent.includes("Quantity pricing shown on the product page"), c.slug + ": no quantity-pricing placeholder");
   doc.querySelectorAll("#categoryGrid .pcard").forEach((card) => {
     const p = PRODS.find((x) => x.slug === card.getAttribute("data-product"));
@@ -248,6 +250,8 @@ for (const p of PRODS) {
   t.ok(logoLine && logoLine.textContent === logoExpected, p.slug + ": logo line follows customization (" + (p.customization || []).join("; ") + ") → " + logoExpected + (logoLine ? ", page says " + logoLine.textContent : ", missing"));
   t.ok(pd.querySelectorAll(".rel-card").length === 3, p.slug + ": related in source");
   t.ok(pd.querySelector('.pd__crumbs a[href="/products/' + p.category + '/"]'), p.slug + ": breadcrumb link");
+  const specLinks = [...pd.querySelectorAll("a")].filter((a) => a.textContent === "Spec sheet");
+  t.ok(specLinks.length === 1 && specLinks[0].getAttribute("href") === "/specs/" + p.slug + "/" && distExists("/specs/" + p.slug + "/"), p.slug + ": Spec sheet link resolves");
   t.ok(doc.title === p.metaTitle, p.slug + ": title from metaTitle");
 }
 {
@@ -287,7 +291,7 @@ for (const url of PAGES) {
   t.ok(doc.querySelector('.pd__crumbs a[href="/"]'), url + " breadcrumb home link");
 }
 {
-  const capture = ["/pricing/", "/procurement/", "/programs/summer-pool-beach/"].concat(PRODS.map((p) => "/specs/" + p.slug + "/"));
+  const capture = ["/pricing/", "/procurement/", "/programs/summer-pool-beach/", "/specs/"].concat(PRODS.map((p) => "/specs/" + p.slug + "/"));
   capture.forEach((url) => {
     const doc = auditPage(url);
     t.ok(doc.getElementById("viewPage").hasAttribute("data-prerendered") && doc.querySelector("#pageMount h1"), url + " capture page in source");
@@ -308,6 +312,20 @@ for (const url of PAGES) {
   });
   t.ok(!/\bfoam\b|crest|guest[-\s]+goods|\bartwork\b|\blogo\b/i.test(csv), "csv has no banned words or logo");
   t.ok(!/Disallow:\s+\/pricing\/|Disallow:\s+\/procurement\/|Disallow:\s+\/specs\/|Disallow:\s+\/programs\//.test(readDist("robots.txt")), "robots allows the new sections");
+  const sheetSlugs = fs.readdirSync(path.join(DIST, "specs")).filter((name) => fs.statSync(path.join(DIST, "specs", name)).isDirectory());
+  const liveSlugs = PRODS.map((p) => p.slug);
+  const missingSheets = liveSlugs.filter((slug) => !sheetSlugs.includes(slug));
+  const orphanSheets = sheetSlugs.filter((slug) => !liveSlugs.includes(slug));
+  const parked = ALL_PRODS.filter((p) => !liveSlugs.includes(p.slug)).map((p) => p.slug);
+  t.ok(sheetSlugs.length === 39 && missingSheets.length === 0 && orphanSheets.length === 0, "39 spec sheets map 1:1 with live products (missing " + missingSheets.join(", ") + "; orphan " + orphanSheets.join(", ") + ")");
+  t.ok(parked.length === 6 && parked.every((slug) => !sheetSlugs.includes(slug)), "coming-soon products have no spec sheet (" + parked.join(", ") + ")");
+  const indexDoc = staticDom("/specs/").window.document;
+  t.ok(indexDoc.querySelector("h1").textContent === "Spec sheets" && liveSlugs.every((slug) => indexDoc.querySelector('a[href="/specs/' + slug + '/"]')), "spec index links every live sheet");
+  t.ok(PRODS.filter((p) => {
+    const page = staticDom("/products/" + p.category + "/" + p.slug + "/").window.document;
+    const link = [...page.querySelectorAll("a")].find((a) => a.textContent === "Spec sheet");
+    return link && link.getAttribute("href") === "/specs/" + p.slug + "/";
+  }).length === 39, "all 39 product pages link to their spec sheet");
   const atelier = staticDom("/specs/atelier-woven-tote/").window.document;
   t.ok(/hand-woven vegan leather/i.test(atelier.body.textContent) && /branded patch/i.test(atelier.body.textContent) && !/\btag\b/i.test(atelier.body.textContent), "Atelier spec is a branded patch");
   const verdant = staticDom("/specs/verdant-eco-friendly-slipper/").window.document;
