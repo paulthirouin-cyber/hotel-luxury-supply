@@ -155,19 +155,23 @@ html { overflow-x: clip; }
 .guide-body > p:first-of-type { font-size: 17.5px; color: var(--navy); }
 .guide-body > h2 + p { margin-top: 0; }
 
-/* contents rail: sticky on desktop, a scrollable chip row on small screens */
+/* contents rail: sticky on desktop, a scrollable chip row on small screens.
+   Desktop li is a 30px | 1fr grid so the roman numeral and the label share a row.
+   That grid must be turned off in the chip row: the numeral is hidden there, so
+   the link would otherwise be placed in the 30px track, overflow it, and paint
+   on top of the next chip. */
 .guide-toc { top: 92px; }
 .guide-toc li { font-size: 13.5px; display: grid; grid-template-columns: 30px 1fr; align-items: baseline; }
 .guide-toc li::before { width: auto; }
 .guide-toc li a { display: inline-flex; align-items: center; min-width: 24px; min-height: 24px; padding: 2px 0; box-sizing: border-box; }
 @media (max-width: 900px) {
-  .guide-toc { position: sticky; top: 68px; z-index: 5; background: var(--cream); border-top: none; border-bottom: 1px solid var(--hairline); padding: 10px 0; margin: 0 calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); }
+  .guide-toc { position: sticky; top: 68px; z-index: 5; background: var(--cream); border-top: none; border-bottom: 1px solid var(--hairline); padding: 10px 0; margin: 0 calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); width: calc(100% + 2 * var(--pad)); max-width: calc(100% + 2 * var(--pad)); }
   .guide-toc .eyebrow { display: none; }
-  .guide-toc ol { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .guide-toc ol { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px; margin: 0; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 0 4px; }
   .guide-toc ol::-webkit-scrollbar { display: none; }
-  .guide-toc li { flex: 0 0 auto; }
+  .guide-toc li { flex: 0 0 auto; display: flex; grid-template-columns: none; width: auto; max-width: none; min-width: max-content; }
   .guide-toc li::before { display: none; }
-  .guide-toc li a { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px; border: 1px solid var(--hairline); white-space: nowrap; }
+  .guide-toc li a { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 14px; border: 1px solid var(--hairline); white-space: nowrap; min-height: 44px; line-height: 1.2; }
 }
 
 /* at-a-glance facts strip (guides, programs, process) */
@@ -247,10 +251,11 @@ html { overflow-x: clip; }
 .statement .ph__art::before { display: none; }
 /* no decorative frames or stripes over real photography */
 .at-card__micro { display: none; }
-/* mobile contents strip must never widen the page */
+/* mobile contents strip must never widen the page.
+   Cap it to the padded column plus the negative margins that bleed it to the edges. */
 @media (max-width: 900px) {
   .guide-layout { grid-template-columns: minmax(0, 1fr); }
-  .guide-toc { min-width: 0; max-width: 100vw; overflow: hidden; }
+  .guide-toc { min-width: 0; max-width: calc(100% + 2 * var(--pad)); overflow-x: clip; }
 }
 
 /* ---- Quote Cart datums (2026-12-02) ----

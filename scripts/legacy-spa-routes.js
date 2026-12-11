@@ -104,7 +104,7 @@ function productsScript(data) {
     "if(r.charAt(0)===\"/\")r=r.slice(1);",
     "var q=\"\",i=r.indexOf(\"?\");",
     "if(i>-1){q=r.slice(i+1);r=r.slice(0,i);}",
-    "r=r.replace(/\\/+$/,\"\");",
+    "r=r.replace(/^[\\/\\\\]+/,\"\").replace(/\\/+$/,\"\");",
     "return \"/\"+(r?r+\"/\":\"\")+(q?\"?\"+q:\"\");",
     "}",
     "var hash=window.location.hash||\"\";",

@@ -491,7 +491,7 @@ function build() {
     }
   }
 
-  // Organic capture: price matrix, vendor packet, one spec sheet per SKU, summer set.
+  // Organic capture: price matrix, vendor packet, spec-sheet index and one sheet per SKU, summer set.
   // HTML comes from js/capture.js so the static pages and the SPA share one template.
   {
     const probe = new JSDOM(withStatic(read("products.html")), { runScripts: "outside-only", url: SITE + "/" });
@@ -519,6 +519,12 @@ function build() {
       mutate(doc, win) { doc.getElementById("pageMount").innerHTML = win.HLCapture.programHTML(); },
       ld: (win) => seo.programLd(programMeta, win.HLCapture.programProducts())
     }), programMeta);
+    const specsMeta = Cap.metaSpecs();
+    emit("specs/index.html", renderCatalogPage("#/specs", specsMeta, {
+      view: "viewPage",
+      mutate(doc, win) { doc.getElementById("pageMount").innerHTML = win.HLCapture.specsIndexHTML(); },
+      ld: () => seo.pageLd(specsMeta, "CollectionPage", "Spec sheets")
+    }), specsMeta);
     for (const p of Cap.liveProducts()) {
       const meta = Cap.metaSpec(p);
       const cat = CATS.find((c) => c.slug === p.category);
@@ -709,6 +715,7 @@ function build() {
     "  X-Frame-Options: SAMEORIGIN",
     "  Referrer-Policy: strict-origin-when-cross-origin",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+    "  Strict-Transport-Security: max-age=31536000",
     "",
     "/assets/*",
     "  Cache-Control: public, max-age=31536000, immutable",

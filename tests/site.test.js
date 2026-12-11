@@ -142,6 +142,7 @@ function auditDoc(doc, ctx) {
       if (PAGE_SLUGS.includes(seg[0]) && seg.length === 1) return;
       if ((seg[0] === "pricing" || seg[0] === "procurement") && seg.length === 1) return;
       if (seg[0] === "programs" && seg[1] === "summer-pool-beach" && seg.length === 2) return;
+      if (seg[0] === "specs" && seg.length === 1) return;
       if (seg[0] === "specs" && seg.length === 2 && prodBy[seg[1]]) return;
       if (seg[0] === "catalog" && seg[1] === "accessible" && seg.length === 2) return;
       if (seg[0] === "glossary" && seg.length === 1) return;
@@ -232,6 +233,8 @@ for (const c of CATS) {
   t.ok(answer && (answer.textContent.match(/\./g) || []).length === 1 && !/4[\u2013-]6/.test(answer.textContent), c.slug + " direct answer is one sentence without a blanket lead time");
   t.ok(!/^They\b/.test(answer.textContent), c.slug + " direct answer names its subject");
   t.ok(doc.querySelectorAll("#categoryFaq .faq__item").length === COPY.faqs[c.slug].length, c.slug + " FAQ count matches catalog copy");
+  const sheets = [...doc.querySelectorAll("#categoryGuide a")].filter((a) => a.textContent === "Spec sheets");
+  t.ok(sheets.length === 1 && sheets[0].getAttribute("href") === "products.html#/specs", c.slug + ": hub links the spec sheet index");
   const cards = doc.querySelectorAll("#categoryGrid .pcard");
   t.ok(cards.length === COUNTS[c.slug], c.slug + " product count");
   cards.forEach((card) => {
@@ -297,6 +300,8 @@ for (const p of PRODS) {
   else t.ok(/\$\d+\.\d{2}/.test(pd.textContent) && !pd.textContent.includes("Request a quote"), p.slug + " shows its unit price");
   t.ok(pd.querySelector('[data-add="' + p.slug + '"]') && pd.querySelector('[data-mockup="' + p.slug + '"]') && pd.querySelector('[data-bespoke="' + p.slug + '"]'), p.slug + " CTAs");
   t.ok(pd.textContent.includes("Product Specifications") && pd.textContent.includes(p.ref), p.slug + " specifications + ref");
+  const specLinks = [...pd.querySelectorAll("a")].filter((a) => a.textContent === "Spec sheet");
+  t.ok(specLinks.length === 1 && specLinks[0].getAttribute("href") === "products.html#/specs/" + p.slug, p.slug + ": Spec sheet link");
   const story = pd.querySelector(".pd__story");
   const grid = pd.querySelector(".pd__grid");
   t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + " long-form section follows the grid");
@@ -864,12 +869,31 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
   const pricing = catalogDom("#/pricing").window.document;
   t.ok(pricing.querySelector("#pageMount h1") && pricing.querySelectorAll("#pageMount tbody tr").length === PRODS.length, "pricing matrix renders one row per live product");
   t.ok(!/\blogo\b/i.test(pricing.getElementById("pageMount").textContent), "pricing body does not say logo");
+  const specIndex = catalogDom("#/specs").window.document;
+  t.ok(specIndex.querySelector("#pageMount h1") && specIndex.querySelector("#pageMount h1").textContent === "Spec sheets", "spec index renders");
+  t.ok(PRODS.every((p) => specIndex.querySelector('#pageMount a[href="products.html#/specs/' + p.slug + '"]')), "spec index links every live sheet");
   const spec = catalogDom("#/specs/atelier-woven-tote").window.document;
   t.ok(/hand-woven vegan leather/i.test(spec.body.textContent) && /branded patch/i.test(spec.body.textContent) && !/\btag\b/i.test(spec.getElementById("pageMount").textContent), "SPA Atelier spec");
   const packet = catalogDom("#/procurement").window.document;
   t.ok(/Ramzi Ali, Sales Manager/.test(packet.body.textContent) && packet.getElementById("vendorPacketForm"), "SPA procurement packet");
   const summer = catalogDom("#/programs/summer-pool-beach").window.document;
   t.ok(summer.querySelector("#program-marquis-bottle") && /For anywhere and any activity/.test(summer.body.textContent), "SPA summer set frames the bottle");
+}
+
+/* Mobile contents chips (guides, programs, about). The desktop numeral column is 30px.
+   Leaving that grid on while the numeral is hidden pins each label in 30px and the chips stack. */
+{
+  const css = read("css/system.css");
+  const blocks = css.split("@media (max-width: 900px)").slice(1);
+  const chip = blocks.find((block) => /\.guide-toc li a \{[^}]*white-space:\s*nowrap/.test(block));
+  const li = chip && chip.match(/\.guide-toc li \{([^}]*)\}/);
+  const link = chip && chip.match(/\.guide-toc li a \{([^}]*)\}/);
+  const ol = chip && chip.match(/\.guide-toc ol \{([^}]*)\}/);
+  t.ok(!!chip && li && /display:\s*flex/.test(li[1]) && /grid-template-columns:\s*none/.test(li[1]) && !/grid-template-columns:\s*30px/.test(li[1]), "mobile guide-toc items drop the 30px numeral grid");
+  t.ok(link && /white-space:\s*nowrap/.test(link[1]) && /min-height:\s*44px/.test(link[1]), "mobile guide-toc links stay on one line with a 44px tap height");
+  t.ok(ol && /overflow-x:\s*auto/.test(ol[1]) && !/100vw/.test(ol[1]), "mobile guide-toc row scrolls inside the column");
+  const gutter = blocks.find((block) => block.includes(".guide-layout") && block.includes("overflow-x: clip"));
+  t.ok(gutter && /max-width:\s*calc\(100% \+ 2 \* var\(--pad\)\)/.test(gutter) && !/100vw/.test(gutter), "mobile contents strip is clipped to the column, not the viewport unit");
 }
 
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });
