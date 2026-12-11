@@ -89,4 +89,4 @@ Brief 10 to 12 weeks before arrival. Production begins once you approve the proo
 
 ### Who assembles the room drops?
 
-the DMC or the concierge assembles the drops on site.
+The DMC or the concierge assembles the drops on site.
