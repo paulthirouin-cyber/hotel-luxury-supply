@@ -5,7 +5,7 @@ description: How to commission debossed leather goods for a hotel suite: valet t
 category: leather-goods
 keywords: custom hotel leather goods, debossed leather valet tray, hotel luggage tags with logo, leather suite accessories
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: The six suite pieces, how debossing works, and how to build a coordinated in-room collection from 100 units.
 answer: Custom hotel leather goods are debossed vegan-leather suite details, including valet trays, luggage tags, serving trays, cable snaps, tissue box covers, and bathroom boxes, produced in a property's colors to finish a room. Hotel Luxury Supply offers six pieces from 100 units with four quantity tiers. Turnaround is typically 20 to 30 days. Debossing presses the logo into the surface for a quiet, tactile mark that suits a suite better than print.
 ---
@@ -67,9 +67,9 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 
 Vegan leather wipes clean, resists moisture (the Vanity box specifically), and holds a crisp deboss. Hand-finished edges and reinforced stitching on the Wayfarer tag are the details that keep pieces looking new through housekeeping cycles. Plan spares into the first order rather than reordering a small quantity later.
 
-## Packaging and presentation
+## Presentation
 
-Pieces ship individually wrapped. For in-room fixtures, the presentation is the room itself.
+For in-room fixtures, the presentation is the room itself.
 
 ## Beyond the catalog
 

@@ -1,4 +1,4 @@
-// Organic capture pages: /pricing/, /procurement/, /specs/:slug/, /programs/summer-pool-beach/.
+// Organic capture pages: /pricing/, /procurement/, /specs/, /specs/:slug/, /programs/summer-pool-beach/.
 // One template over the live catalog. Prices, minimums, lead times, materials, and
 // decoration come from js/products.js. Nothing here invents a tier, a term, or a date promise.
 // The woven tote uses a branded patch. Bottles are for anywhere and any activity.
@@ -226,6 +226,8 @@
   var PROCUREMENT_DESC = fitDescription("Vendor packet for HL Supply LLC: Ramzi Ali, Sales Manager, a W-9 and insurance on request, proof before production, and published lead times.");
   var PROGRAM_TITLE = fitTitle("Summer Pool and Beach Set | Hotel Luxury Supply");
   var PROGRAM_DESC = fitDescription("Summer pool and beach set for the January through March ordering window: a tote, bucket hat, bottle, and flip-flop at published per-piece tiers.");
+  var SPECS_TITLE = fitTitle("Spec Sheets | Hotel Luxury Supply");
+  var SPECS_DESC = fitDescription("One specification sheet for each catalog piece, with its reference, minimum order, lead time, dimensions, and published per-piece quantity tiers.");
 
   function imageFor(slug) {
     var data = live();
@@ -245,6 +247,9 @@
   }
   function metaProgram() {
     return { title: PROGRAM_TITLE, description: PROGRAM_DESC, path: "/programs/summer-pool-beach/", image: imageFor("signature-tote"), keywords: ["summer hotel amenity program", "resort pool merchandise", "beach club product set"] };
+  }
+  function metaSpecs() {
+    return { title: SPECS_TITLE, description: SPECS_DESC, path: "/specs/", image: imageFor(null), keywords: ["hotel product specification sheet", "custom hospitality specification"] };
   }
   function metaSpec(p) {
     return {
@@ -283,7 +288,7 @@
     var cols = tierColumns(products);
     var head = '<tr><th scope="col">Product</th><th scope="col">Ref</th><th scope="col">Decoration included</th><th scope="col">MOQ</th>' +
       cols.map(function (q) { return '<th scope="col">At ' + qtyText(q) + "</th>"; }).join("") +
-      '<th scope="col">Above published tiers</th><th scope="col">Lead time</th><th scope="col">Packaging</th><th scope="col">Quote</th></tr>';
+      '<th scope="col">Above published tiers</th><th scope="col">Lead time</th><th scope="col">Quote</th></tr>';
     var body = products.map(function (p) {
       return "<tr>" +
         '<th scope="row"><a href="' + U("#/specs/" + p.slug) + '">' + esc(p.name) + "</a></th>" +
@@ -293,7 +298,6 @@
         cols.map(function (q) { return "<td>" + esc(priceCell(p, q)) + "</td>"; }).join("") +
         "<td>" + esc(aboveText(p) || "\u2014") + "</td>" +
         "<td>" + esc(specOf(p, "Lead time")) + "</td>" +
-        "<td>" + esc(specOf(p, "Packaging")) + "</td>" +
         "<td>" + quoteControl(p) + "</td>" +
         "</tr>";
     }).join("");
@@ -427,6 +431,21 @@
     });
   }
 
+  function specsIndexHTML() {
+    var data = live();
+    var groups = data.cats.map(function (c) {
+      var items = data.products.filter(function (p) { return p.category === c.slug; });
+      if (!items.length) return "";
+      return '<section class="page-section" id="specs-' + esc(c.slug) + '"><h2>' + esc(c.name) + "</h2><ul>" +
+        items.map(function (p) {
+          return '<li><a href="' + U("#/specs/" + p.slug) + '">' + esc(p.name) + "</a> <span>" + esc(p.ref) + "</span></li>";
+        }).join("") + "</ul></section>";
+    }).join("");
+    return crumbs([{ name: "Home", href: HOME() }, { name: "Spec sheets" }]) +
+      '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply</span><h1>Spec sheets</h1></header>' +
+      '<div class="guide-body">' + groups + "</div>";
+  }
+
   function specHTML(p) {
     var cat = live().cats.filter(function (c) { return c.slug === p.category; })[0];
     var parts = introParts(p);
@@ -449,8 +468,7 @@
       '<dl class="facts" aria-label="At a glance">' +
       "<div><dt>Reference</dt><dd>" + esc(p.ref) + "</dd></div>" +
       "<div><dt>Minimum</dt><dd>" + qtyText(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
-      "<div><dt>Lead time</dt><dd>" + esc(specOf(p, "Lead time")) + "</dd></div>" +
-      "<div><dt>Packaging</dt><dd>" + esc(specOf(p, "Packaging")) + "</dd></div></dl>" +
+      "<div><dt>Lead time</dt><dd>" + esc(specOf(p, "Lead time")) + "</dd></div></dl>" +
       '<section class="page-section"><h2>Per-piece tiers</h2>' +
       "<p>Tier prices include branding for your hotel's name. A quantity between two tiers takes the lower tier's per-piece price. Final pricing is confirmed at quote review.</p>" +
       '<div class="table-wrap" tabindex="0" role="region" aria-label="Per-piece tiers for ' + esc(p.ref) + '">' +
@@ -465,7 +483,7 @@
       "<div><dt>Decoration</dt><dd>" + esc((p.customization || []).join(", ")) + "</dd></div>" +
       "<div><dt>Color</dt><dd>Any custom color, matched to your palette. Pantone matching is part of the design step.</dd></div>" +
       "</dl>" +
-      "<p>Placement, colors, materials, and packaging are confirmed on the proof before production.</p>" +
+      "<p>Placement, colors, materials are confirmed on the proof before production.</p>" +
       '<p><a class="tlink" href="' + U("#/products/" + p.category + "/" + p.slug) + '">Product page</a> · <a class="tlink" href="' + U("#/pricing") + '">Price matrix</a></p>' +
       "</section></div>";
   }
@@ -516,7 +534,7 @@
   function csvText() {
     var data = live();
     var cols = allTierColumns(data.products);
-    var header = ["Product", "Ref", "Category", "Decoration included", "MOQ", "Unit", "Lead time", "Packaging"]
+    var header = ["Product", "Ref", "Category", "Decoration included", "MOQ", "Unit", "Lead time"]
       .concat(cols.map(function (q) { return "Per piece at " + q; }))
       .concat(["Above published tiers"]);
     var lines = [header.map(csvEscape).join(",")];
@@ -524,7 +542,7 @@
       var cat = data.cats.filter(function (c) { return c.slug === p.category; })[0];
       var row = [
         p.name, p.ref, cat ? cat.name : p.category, includedBranding(p),
-        String(p.moq), p.unitLabel, specOf(p, "Lead time"), specOf(p, "Packaging")
+        String(p.moq), p.unitLabel, specOf(p, "Lead time")
       ].concat(cols.map(function (q) {
         var cell = priceCell(p, q);
         return cell === "\u2014" ? "" : cell;
@@ -539,7 +557,6 @@
     var properties = [
       { "@type": "PropertyValue", name: "Minimum order quantity", value: p.moq, unitText: p.unitLabel },
       { "@type": "PropertyValue", name: "Lead time", value: specOf(p, "Lead time") },
-      { "@type": "PropertyValue", name: "Packaging", value: specOf(p, "Packaging") },
       { "@type": "PropertyValue", name: "Decoration", value: (p.customization || []).join(", ") }
     ];
     var dims = specOf(p, "Dimensions");
@@ -623,6 +640,7 @@
     banned(pricingHTML(), "pricing");
     banned(procurementHTML(), "procurement");
     banned(programHTML(), "program");
+    banned(specsIndexHTML(), "specs index");
     banned(csvText(), "csv");
     if (/\blogo\b/i.test(pricingHTML().replace(/your logo included/g, ""))) {
       // Meta description is not in the body. The body must not say logo.
@@ -634,13 +652,14 @@
     metaPricing();
     metaProcurement();
     metaProgram();
+    metaSpecs();
   }
 
   function owns(seg) {
     if (!seg || !seg.length) return false;
     if ((seg[0] === "pricing" || seg[0] === "procurement") && seg.length === 1) return true;
     if (seg[0] === "programs" && seg.length === 2 && seg[1] === "summer-pool-beach") return true;
-    if (seg[0] === "specs" && seg.length === 2) return true;
+    if (seg[0] === "specs" && (seg.length === 1 || seg.length === 2)) return true;
     return false;
   }
 
@@ -650,6 +669,7 @@
     if (seg[0] === "procurement") return PROCUREMENT_TITLE;
     if (seg[0] === "programs") return PROGRAM_TITLE;
     if (seg[0] === "specs") {
+      if (seg.length === 1) return SPECS_TITLE;
       var p = data.bySlug[seg[1]];
       return p ? specTitle(p) : "Specification not found | Hotel Luxury Supply";
     }
@@ -675,6 +695,11 @@
       return;
     }
     if (seg[0] === "specs") {
+      if (seg.length === 1) {
+        if (!pre) mount.innerHTML = specsIndexHTML();
+        mount.setAttribute("data-page", "specs");
+        return;
+      }
       var p = live().bySlug[seg[1]];
       if (!pre) mount.innerHTML = p ? specHTML(p) : notFoundHTML("Specification");
       mount.setAttribute("data-page", p ? "spec" : "missing");
@@ -687,10 +712,12 @@
     metaPricing: metaPricing,
     metaProcurement: metaProcurement,
     metaProgram: metaProgram,
+    metaSpecs: metaSpecs,
     metaSpec: metaSpec,
     pricingHTML: pricingHTML,
     procurementHTML: procurementHTML,
     programHTML: programHTML,
+    specsIndexHTML: specsIndexHTML,
     specHTML: specHTML,
     csvText: csvText,
     facts: facts,

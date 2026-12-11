@@ -6,7 +6,7 @@ category: bags
 products: petite-mini-tote, cloud-fleece-slipper, solace-sleeping-mask, concierge-valet-tray, nomad-drawstring-tote, signature-tote, sovereign-leather-strap-tote, atelier-woven-tote, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, clarity-lens-cloth, vanity-bathroom-box, hideaway-tissue-box-cover, marquis-bottle
 keywords: hotel welcome gifts, turndown amenities, spa arrival amenities, hotel turndown gifts, VIP welcome amenity
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 summary: How to build hotel welcome gifts as matched turndown and spa-arrival sets, with per-piece prices and lead times.
 answer: The hotel welcome gifts guests keep are matched sets, not single treats. Start with the bag that carries the set, then add slippers, the Solace sleep mask and the Concierge valet tray in one color. Each piece has its own published per-piece price, logo included. Typical orders take 20 to 30 days after proof approval.
 ---
@@ -118,7 +118,7 @@ Plan the set around its slowest piece.
 
 For a dated incentive or group program, the [incentive travel](for:incentive-travel) and [groups and retreats](for:corporate-retreats) pages work backwards from the arrival or event date.
 
-Production begins once you approve the proof. The live pages for the slippers, the Solace, the Petite, the Nomad and the valet tray state that each piece ships individually wrapped.
+Production begins once you approve the proof.
 
 ## What should a set brief include?
 

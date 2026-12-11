@@ -9,7 +9,7 @@ window.HLBespokeDrawers = (function () {
   var B = window.HLBespoke;
 
   var CUSTOMIZE_OPTIONS = ["Size / dimensions", "Material", "Color", "Logo placement",
-    "Logo method", "Strap / trim", "Hardware", "Packaging", "Full custom version", "Not sure yet"];
+    "Logo method", "Strap / trim", "Hardware", "Full custom version", "Not sure yet"];
 
   var state = { open: false, mode: null, product: null, files: [], inspo: [], lastFocused: null };
 
@@ -95,7 +95,6 @@ window.HLBespokeDrawers = (function () {
       field("pantone", "Custom Color / Pantone", false) +
       field("material", "Material Preference", false) +
       field("placement", "Logo Placement", false) +
-      field("packaging", "Packaging Needs", false) +
       upload("bdLogo", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       upload2() +
       area("notes", "Notes", false, "Anything else the design studio should know.") +
@@ -349,7 +348,6 @@ window.HLBespokeDrawers = (function () {
         pantone: val("pantone") || val("color"),
         material: val("material"),
         dimensions: "",
-        packaging: val("packaging"),
         customize: checks,
         logoPlacement: val("placement")
       },

@@ -8,7 +8,7 @@ keywords: golf resort merchandise, pro shop branded goods, custom golf club gift
 products: fairway-golf-cap, regent-classic-cap, aero-sports-cap, summit-trucker-hat, signature-tote, pavilion-squared-tote, vanguard-bottle, lumiere-bottle, wayfarer-luggage-tag, concierge-valet-tray, canopy-premium-umbrella, clarity-lens-cloth
 categories: hats, bags, bottles, leather-goods, accessories
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Pro shop retail, member gifts, and the on-course amenity program, briefed as one collection that looks like the club rather than a sponsor.
 answer: Custom golf resort merchandise is the caps, totes, bottles, leather pieces, and umbrellas a golf resort or private club produces in its own colors for the pro shop, for member and guest gifts, and for the amenity program on the course and in the locker room. Hotel Luxury Supply's hat styles and leather goods start at 100 units, bags and bottles at 200, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes, so a season's collection is briefed in winter and on the shelf by opening day.
 ---
@@ -22,7 +22,7 @@ A golf property has three places where branded goods do real work: the pro shop,
 The mistake most properties make is to brief the three surfaces separately: a sponsor-style cap for an event, a different cap for the shop, and a generic bottle on the cart. The stronger approach is one collection, one mark, and a seasonal colorway that moves across all three. Caps are embroidered. Canvas totes are screen-printed.
 
 - **Pro shop retail.** A hat family of two or three silhouettes in two colorways, a tote, a bottle, and a leather piece: the pieces a member buys for a guest and a guest buys to remember the round.
-- **Member gifts.** The same pieces in a presentation box: the renewal gift, the new-member welcome, the owners' weekend keepsake.
+- **Member gifts.** The same pieces: the renewal gift, the new-member welcome, the owners' weekend keepsake.
 - **The amenity program.** The bottle on the cart, the umbrella at the tee, the lens cloth in the locker, the valet tray in the clubhouse suite: issued, not sold, and restocked each season.
 
 ## The pieces, by surface
@@ -56,13 +56,13 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Shop range, member gift, amenity list, colorway, design files | 10–12 weeks out |
 | Mockup and proof | Design prepared, placements approved | Confirmed with the quote |
 | Production | Caps, totes, bottles, and leather pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
-| Delivery | Individually wrapped; member gifts boxed on request; cart and locker stock staged | 1–2 weeks before the season |
+| Delivery | Cart and locker stock staged | 1–2 weeks before the season |
 
 Share the opening date or renewal date in the quote notes and a project lead plans the schedule to it. For a late brief, the Signature tote and the Fairway cap are the fastest to proof because both use the club's existing mark.
 
 ## Presentation
 
-Shop pieces arrive individually wrapped. A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a member gift into a keepsake. Amenity pieces ship individually wrapped so the locker room and the cart fleet restock quickly.
+A printed card explaining the materials (performance twill, vacuum-insulated steel, debossed leather) is the detail that turns a member gift into a keepsake.
 
 ## Beyond the catalog
 

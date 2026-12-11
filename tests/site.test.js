@@ -26,7 +26,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(!/kids-amenities|woven pouch|hand-woven vegan leather pouch/i.test(blob), "catalog copy has no kids-amenities or pouch product");
   t.ok(Object.keys(COPY.categories).length === 7 && Object.keys(COPY.products).length === 39, "catalog copy is the 7 categories and 39 products");
   const faqTotal = Object.keys(COPY.faqs).reduce((n, key) => n + COPY.faqs[key].length, 0);
-  t.ok(faqTotal === 51, "catalog copy ships 51 FAQs (" + faqTotal + ")");
+  t.ok(faqTotal === 49, "catalog copy ships 49 FAQs (" + faqTotal + ")");
   const seo = require("../js/seo-copy");
   t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, with your logo. Starts at 200 units.", "bags meta names your logo, without a blanket lead time");
   const flopMeta = seo.pages["/products/flip-flops/"].description;
@@ -142,6 +142,7 @@ function auditDoc(doc, ctx) {
       if (PAGE_SLUGS.includes(seg[0]) && seg.length === 1) return;
       if ((seg[0] === "pricing" || seg[0] === "procurement") && seg.length === 1) return;
       if (seg[0] === "programs" && seg[1] === "summer-pool-beach" && seg.length === 2) return;
+      if (seg[0] === "specs" && seg.length === 1) return;
       if (seg[0] === "specs" && seg.length === 2 && prodBy[seg[1]]) return;
       if (seg[0] === "catalog" && seg[1] === "accessible" && seg.length === 2) return;
       if (seg[0] === "glossary" && seg.length === 1) return;
@@ -232,6 +233,8 @@ for (const c of CATS) {
   t.ok(answer && (answer.textContent.match(/\./g) || []).length === 1 && !/4[\u2013-]6/.test(answer.textContent), c.slug + " direct answer is one sentence without a blanket lead time");
   t.ok(!/^They\b/.test(answer.textContent), c.slug + " direct answer names its subject");
   t.ok(doc.querySelectorAll("#categoryFaq .faq__item").length === COPY.faqs[c.slug].length, c.slug + " FAQ count matches catalog copy");
+  const sheets = [...doc.querySelectorAll("#categoryGuide a")].filter((a) => a.textContent === "Spec sheets");
+  t.ok(sheets.length === 1 && sheets[0].getAttribute("href") === "products.html#/specs", c.slug + ": hub links the spec sheet index");
   const cards = doc.querySelectorAll("#categoryGrid .pcard");
   t.ok(cards.length === COUNTS[c.slug], c.slug + " product count");
   cards.forEach((card) => {
@@ -297,6 +300,8 @@ for (const p of PRODS) {
   else t.ok(/\$\d+\.\d{2}/.test(pd.textContent) && !pd.textContent.includes("Request a quote"), p.slug + " shows its unit price");
   t.ok(pd.querySelector('[data-add="' + p.slug + '"]') && pd.querySelector('[data-mockup="' + p.slug + '"]') && pd.querySelector('[data-bespoke="' + p.slug + '"]'), p.slug + " CTAs");
   t.ok(pd.textContent.includes("Product Specifications") && pd.textContent.includes(p.ref), p.slug + " specifications + ref");
+  const specLinks = [...pd.querySelectorAll("a")].filter((a) => a.textContent === "Spec sheet");
+  t.ok(specLinks.length === 1 && specLinks[0].getAttribute("href") === "products.html#/specs/" + p.slug, p.slug + ": Spec sheet link");
   const story = pd.querySelector(".pd__story");
   const grid = pd.querySelector(".pd__grid");
   t.ok(story && story.textContent.length > 500 && (grid.compareDocumentPosition(story) & 4) === 4, p.slug + " long-form section follows the grid");
@@ -864,6 +869,9 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
   const pricing = catalogDom("#/pricing").window.document;
   t.ok(pricing.querySelector("#pageMount h1") && pricing.querySelectorAll("#pageMount tbody tr").length === PRODS.length, "pricing matrix renders one row per live product");
   t.ok(!/\blogo\b/i.test(pricing.getElementById("pageMount").textContent), "pricing body does not say logo");
+  const specIndex = catalogDom("#/specs").window.document;
+  t.ok(specIndex.querySelector("#pageMount h1") && specIndex.querySelector("#pageMount h1").textContent === "Spec sheets", "spec index renders");
+  t.ok(PRODS.every((p) => specIndex.querySelector('#pageMount a[href="products.html#/specs/' + p.slug + '"]')), "spec index links every live sheet");
   const spec = catalogDom("#/specs/atelier-woven-tote").window.document;
   t.ok(/hand-woven vegan leather/i.test(spec.body.textContent) && /branded patch/i.test(spec.body.textContent) && !/\btag\b/i.test(spec.getElementById("pageMount").textContent), "SPA Atelier spec");
   const packet = catalogDom("#/procurement").window.document;

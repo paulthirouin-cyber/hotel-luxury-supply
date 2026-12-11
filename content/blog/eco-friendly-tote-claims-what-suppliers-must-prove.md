@@ -47,7 +47,6 @@ Ask for documents tied to the claim you actually want to print. This table match
 | A certification seal or "certified" | The certificate itself, who issued it, what it covers (the fiber, the fabric or the finished bag), and whether the seal states its basis | 260.6 |
 | "Recyclable" | Whether recycling programs that accept the bag are available to at least 60% of the consumers or communities where you sell it | 260.12 |
 | "Non-toxic" or "chemical-free" | Test evidence that supports the claim for people and for the environment | 260.10 |
-| Any claim on the packaging | Which part the claim covers, the bag or the packaging | 260.3(b) |
 
 A few of these deserve more detail.
 
