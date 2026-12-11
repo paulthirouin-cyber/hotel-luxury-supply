@@ -23,7 +23,8 @@ window.HLRoutes = (function () {
     var q = "";
     var i = r.indexOf("?");
     if (i > -1) { q = r.slice(i + 1); r = r.slice(0, i); }
-    return { path: r.replace(/\/+$/, ""), query: q };
+    // Never let a path start with "/" or "\" again: "/" + "/evil.com/" is a protocol-relative URL (open redirect).
+    return { path: r.replace(/^[\/\\]+/, "").replace(/\/+$/, ""), query: q };
   }
 
   function href(route) {

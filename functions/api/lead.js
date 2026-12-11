@@ -5,6 +5,7 @@
 // Environment variables (Pages → Settings → Environment variables):
 //   RESEND_API_KEY  — API key from resend.com (free tier is enough)
 //   LEAD_TO         — inbox that receives leads, e.g. info@hotelluxurysupply.com
+//   LEAD_ENDPOINT   — must be "on" or the endpoint answers 410 (retired)
 //   LEAD_FROM       — verified sender, e.g. concierge@hotelluxurysupply.com
 // Without them the function still answers 202 so the site never breaks;
 // the submission is simply not forwarded (the browser keeps a local copy).
@@ -83,6 +84,9 @@ function render(lead) {
 }
 
 export async function onRequestPost({ request, env }) {
+  // Retired rollback endpoint (Formspree is the live lead path). It stays deployed but inert so nobody can use it
+  // as a mail relay (it auto-replies to any address). Re-enable only for a rollback: LEAD_ENDPOINT=on in Pages env.
+  if (env.LEAD_ENDPOINT !== "on") return new Response(JSON.stringify({ ok: false, error: "gone" }), { status: 410, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
   const json = (body, status) => new Response(JSON.stringify(body), {
     status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
   });

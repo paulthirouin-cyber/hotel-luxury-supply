@@ -16,7 +16,7 @@ const t = harness("LEAD SUITE");
     request: new Request("https://hotelluxurysupply.com/api/lead", { method: "POST", headers: { "content-type": "application/json", "content-length": String(JSON.stringify(body).length) }, body: JSON.stringify(body) }),
     env: env || {}
   });
-  const ENV = { RESEND_API_KEY: "re_test", LEAD_TO: "info@hotelluxurysupply.com", LEAD_FROM: "HL Supply Concierge <concierge@hotelluxurysupply.com>" };
+  const ENV = { LEAD_ENDPOINT: "on", RESEND_API_KEY: "re_test", LEAD_TO: "info@hotelluxurysupply.com", LEAD_FROM: "HL Supply Concierge <concierge@hotelluxurysupply.com>" };
   const lead = (type, payload) => ({ type, payload, page: "https://hotelluxurysupply.com/contact/", sentAt: "2026-10-21T10:00:00.000Z" });
 
   let res = await post(lead("contact", { name: "Claire Laurent", email: "claire@grandriviera.com", message: "Arrival totes." }), ENV);
@@ -47,7 +47,7 @@ const t = harness("LEAD SUITE");
   t.ok(res.status === 200 && calls.length === 1 && body.autoReply === false, "LEAD_AUTOREPLY=off disables the courtesy reply");
 
   calls.length = 0;
-  res = await post(lead("contact", { name: "Claire", email: "claire@grandriviera.com", message: "x" }), {});
+  res = await post(lead("contact", { name: "Claire", email: "claire@grandriviera.com", message: "x" }), { LEAD_ENDPOINT: "on" });
   t.ok(res.status === 202 && calls.length === 0, "unconfigured: 202, nothing sent, site never breaks");
   res = await post(lead("contact", { name: "Bot", email: "bot@spam.test", message: "x", website: "http://spam" }), ENV);
   t.ok(res.status === 202 && calls.length === 0, "honeypot: 202, nothing sent");
@@ -63,6 +63,10 @@ const t = harness("LEAD SUITE");
   res = await post(lead("quote", { ref: "HLQ-2026-0099", email: "claire@grandriviera.com", details: { name: "Claire", email: "claire@grandriviera.com", property: "Grand Riviera" }, items: [{ ref: "H-005", quantity: 100 }] }), ENV);
   body = await res.json();
   t.ok(res.status === 200 && body.delivered === true && calls[0].body.text.includes("fileNames:"), "quote with no logo files is accepted");
+
+  calls.length = 0;
+  res = await post(lead("contact", { name: "Claire", email: "claire@grandriviera.com", message: "x" }), { ...ENV, LEAD_ENDPOINT: undefined });
+  t.ok(res.status === 410 && calls.length === 0, "retired endpoint: 410 and nothing sent unless LEAD_ENDPOINT=on (no open mail relay)");
 
   global.fetch = realFetch;
   t.done();
