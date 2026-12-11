@@ -6,7 +6,7 @@ category: slippers
 products: cloud-fleece-slipper, lattice-waffle-slipper, linear-ribbed-slipper, verdant-eco-friendly-slipper, nomad-drawstring-tote, solace-sleeping-mask, marquis-bottle, zenith-yoga-mat, essential-flip-flop, concierge-valet-tray, vanity-bathroom-box, aura-bottle
 keywords: hotel spa slippers, spa hotel slippers, spa amenity program, resort spa amenities
 published: 2026-12-05
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Which closed-toe style to order, at what quantity, and at what published price, for a spa that issues slippers and sells a bag.
 answer: Buying a spa slipper program means choosing a closed-toe style and a quantity. Published prices start at $2.65 a pair at 1,000 pairs, logo included, and the bag for the shop is a separate order from 200 units. Typical orders take 20 to 30 days.
 ---
@@ -146,7 +146,7 @@ In a mixed set, the longest piece sets the date. If the Atelier is in the progra
 
 ## How do the pieces arrive?
 
-Every piece ships individually wrapped, and every piece is held to our quality standard before it ships. How the set is placed on the bed is in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets). How the spa runs the journey is on the [spa and wellness program page](for:spa-wellness).
+Every piece is held to our quality standard before it ships. How the set is placed on the bed is in [Turndown and Spa-Arrival Amenity Sets](guide:turndown-spa-arrival-amenity-sets). How the spa runs the journey is on the [spa and wellness program page](for:spa-wellness).
 
 ## What if the program needs something we don't catalog?
 

@@ -36,7 +36,7 @@ Our view: give pieces that live on a desk or in a bag, and keep your hotel's nam
 
 **The Link Cable Snap.** A folded vegan leather snap with a soft-touch interior that keeps a charging cable coiled on the desk. Its product page says it is a compact travel size that guests carry in a laptop bag or a suitcase. The [Link Cable Snap](/products/leather-goods/link-cable-snap/) is the lowest-cost piece on the page.
 
-**The Concierge Valet Tray.** A collapsible vegan leather tray with snap corners for keys, a watch and cufflinks. The product page says that in a presentation box it is a considered VIP gift. The [Concierge Valet Tray](/products/leather-goods/concierge-valet-tray/) suits the desk of an account who travels.
+**The Concierge Valet Tray.** A collapsible vegan leather tray with snap corners for keys, a watch and cufflinks. The [Concierge Valet Tray](/products/leather-goods/concierge-valet-tray/) suits the desk of an account who travels.
 
 **The Wayfarer Luggage Tag.** A vegan leather tag with a privacy flap, a stainless steel buckle and reinforced stitching. The [Wayfarer Luggage Tag](/products/leather-goods/wayfarer-luggage-tag/) is a small piece guests attach before the trip home.
 

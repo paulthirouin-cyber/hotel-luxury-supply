@@ -67,7 +67,7 @@ If the clubhouse boutique wants a statement bag, the Atelier hand-woven vegan le
 
 ## How many caps should a resort order?
 
-Size the order from every place the cap will go, then put it in one run. A resort cap usually has three jobs: the shop shelf, a welcome piece in stay-and-play packages, and team uniforms on the range and in the starter's hut.
+Size the order from every place the cap will go, then put it in one run. A resort cap usually has three jobs: the shop shelf, a welcome piece for stay-and-play, and team uniforms on the range and in the starter's hut.
 
 Here is a worked example with assumed numbers, to show the tier effect. Say the shop expects to sell 180 Fairway caps over the spring and the resort gives 120 to stay-and-play guests. Ordered separately, each run stays at the 100 tier, at $25.00 per piece. Ordered together, 300 caps reach the 250 tier, at $20.49 per piece. Same caps, same colors, one proof.
 

@@ -6,7 +6,7 @@ type: comparison
 keywords: tote bag styles, resort tote comparison, custom tote shapes, hotel welcome bag styles
 products: signature-tote, atelier-woven-tote, nautical-striped-tote, sovereign-leather-strap-tote, pavilion-squared-tote, envoy-accent-tote, petite-mini-tote, nomad-drawstring-tote
 published: 2026-10-20
-updated: 2026-12-05
+updated: 2026-12-11
 summary: Shape, size, and program fit for all eight tote silhouettes, with a decision table.
 answer: The Hotel Luxury Supply tote collection spans eight silhouettes: a classic solid canvas, a hand-woven vegan leather statement, a striped coastal tote, a leather-strap boutique piece, a squared structured carryall, a contrast-trim accent tote, a 10-inch mini for gifts, and a drawstring for spa and gym. All are produced in any custom color, and start at 200 units. Choose by moment: pool deck, shop floor, arrival, or wellness.
 ---
@@ -68,7 +68,7 @@ A tote program rarely needs more than three silhouettes: an open amenity tote, a
 
 ## Common to all eight
 
-Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations), starts at 200 units with the per-piece tiers shown on its product page, and ships individually wrapped. The published price includes your logo. The Sovereign and the Atelier are quoted on request above 1,000 units. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Dimensions, pockets, straps, closures, and hardware on any style can be adjusted through the Bespoke Design Studio, and the [full buying guide](guide:custom-hotel-tote-bags) covers materials, logo methods, and timelines in depth.
+Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations), starts at 200 units with the per-piece tiers shown on its product page. The published price includes your logo. The Sovereign and the Atelier are quoted on request above 1,000 units. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. Dimensions, pockets, straps, closures, and hardware on any style can be adjusted through the Bespoke Design Studio, and the [full buying guide](guide:custom-hotel-tote-bags) covers materials, logo methods, and timelines in depth.
 
 ## Frequently asked questions
 

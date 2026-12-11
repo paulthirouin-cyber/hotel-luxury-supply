@@ -120,7 +120,7 @@ window.HL_PAGES = (function () {
       "Your part: a brief, a logo or brand guide, and the quantity range. Ours: product recommendations and the questions that define the piece.",
       "Day one"],
     ["II", "Design", "Design the piece",
-      "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, hardware, and packaging are refined. The design studio prepares mockups and a proof for approval.",
+      "Colors are matched to your palette, the logo method is chosen (embroidery, deboss, or laser etching), and dimensions, materials, trims, and hardware are refined. The design studio prepares mockups and a proof for approval.",
       "Your part: design files and feedback on the proof. Ours: mockups, material and color guidance, and a quote built on the quantity tiers for each piece.",
       "Proof and quote"],
     ["III", "Make", "Make it, properly",
@@ -170,7 +170,7 @@ window.HL_PAGES = (function () {
       "<thead><tr><th scope=\"col\">Milestone</th><th scope=\"col\">What happens</th><th scope=\"col\">Typical timing</th></tr></thead>" +
       "<tbody>" +
       "<tr><th scope=\"row\">Brief</th><td>Direction, quantity, and design shared with a project lead</td><td>Day one</td></tr>" +
-      "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, materials, and packaging confirmed</td><td>Confirmed with your quote</td></tr>" +
+      "<tr><th scope=\"row\">Mockup and proof</th><td>Logo placement, colors, and materials confirmed</td><td>Confirmed with your quote</td></tr>" +
       "<tr><th scope=\"row\">Production</th><td>Customization and quality review</td><td>Typically 20 to 30 days; woven totes about 60 days.</td></tr>" +
       "<tr><th scope=\"row\">Delivery</th><td>Shipping to the destination in your quote</td><td>Quoted per destination</td></tr>" +
       "</tbody></table>" +
@@ -554,7 +554,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "International Data Transfers",
-          "<p>To provide our custom manufacturing, your data may be transferred across international borders.</p><ul><li><strong>International Manufacturing:</strong> Your design files and shipping information are shared with our international manufacturing partners for production and packaging.</li><li><strong>Shipping:</strong> Shipping and any applicable duties are quoted separately and confirmed with your final quote. We share your contact and shipping data with logistics providers as needed to deliver your order.</li><li><strong>Data Protection:</strong> We ensure our international partners adhere to strict confidentiality standards regarding your intellectual property (logos) and personal data.</li></ul>"
+          "<p>To provide our custom manufacturing, your data may be transferred across international borders.</p><ul><li><strong>International Manufacturing:</strong> Your design files and shipping information are shared with our international manufacturing partners for production.</li><li><strong>Shipping:</strong> Shipping and any applicable duties are quoted separately and confirmed with your final quote. We share your contact and shipping data with logistics providers as needed to deliver your order.</li><li><strong>Data Protection:</strong> We ensure our international partners adhere to strict confidentiality standards regarding your intellectual property (logos) and personal data.</li></ul>"
         ],
         [
           "Sharing With Third Parties",
@@ -663,7 +663,7 @@ window.HL_PAGES = (function () {
       "sections": [
         [
           "Manufacturing and Origin Disclosure (EO 14392)",
-          "<p>In accordance with Executive Order 14392 (March 2026) regarding truth in advertising and origin transparency:</p><ul><li><strong>Brand Identity:</strong> HL Supply LLC is an American-owned entity registered in Delaware, with operations in New York and New Jersey.</li><li><strong>International Fulfillment:</strong> While design, customer service, and management are performed within the United States, physical products are manufactured and fulfilled by our international manufacturing partners.</li><li><strong>Country of Origin:</strong> We do not represent our products as \"Made in the USA.\" Customers should expect international origin markings on products and packaging in compliance with US Customs and Border Protection (CBP) regulations.</li></ul>"
+          "<p>In accordance with Executive Order 14392 (March 2026) regarding truth in advertising and origin transparency:</p><ul><li><strong>Brand Identity:</strong> HL Supply LLC is an American-owned entity registered in Delaware, with operations in New York and New Jersey.</li><li><strong>International Fulfillment:</strong> While design, customer service, and management are performed within the United States, physical products are manufactured and fulfilled by our international manufacturing partners.</li><li><strong>Country of Origin:</strong> We do not represent our products as \"Made in the USA.\" Customers should expect international origin markings on products in compliance with US Customs and Border Protection (CBP) regulations.</li></ul>"
         ],
         [
           "Pricing and Shipping",
@@ -745,7 +745,7 @@ window.HL_PAGES = (function () {
         ],
         [
           "What Qualifies as a Defect",
-          "<p>A defect is a material difference from the approved proof, sample, or written order specifications that affects the product's appearance, branding, construction, safety, or intended use.</p><p>Minor variations that are normal in textile, leather, and custom manufacturing are not considered defects when they remain within the tolerances disclosed before approval. These include:</p><ul><li><strong>Color variance:</strong> A reasonable variance between your screen's display (RGB) and physical thread, ink, or finish, which is why we provide a sample for approval first.</li><li><strong>Placement variance:</strong> Minor shifts in logo placement of up to a few millimeters.</li><li><strong>Measurement and packaging variance:</strong> Slight differences in dimensions or packaging that do not affect branding or intended use.</li></ul><p>Issues resulting from customer-approved design or specifications, improper storage, misuse, normal wear, or alterations made after delivery are not covered.</p>"
+          "<p>A defect is a material difference from the approved proof, sample, or written order specifications that affects the product's appearance, branding, construction, safety, or intended use.</p><p>Minor variations that are normal in textile, leather, and custom manufacturing are not considered defects when they remain within the tolerances disclosed before approval. These include:</p><ul><li><strong>Color variance:</strong> A reasonable variance between your screen's display (RGB) and physical thread, ink, or finish, which is why we provide a sample for approval first.</li><li><strong>Placement variance:</strong> Minor shifts in logo placement of up to a few millimeters.</li><li><strong>Measurement variance:</strong> Slight differences in dimensions that do not affect branding or intended use.</li></ul><p>Issues resulting from customer-approved design or specifications, improper storage, misuse, normal wear, or alterations made after delivery are not covered.</p>"
         ],
         [
           "How We Resolve Valid Claims",

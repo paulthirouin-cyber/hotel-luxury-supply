@@ -8,7 +8,7 @@ keywords: incentive trip gifts, room drop gifts, corporate incentive travel welc
 products: petite-mini-tote, regent-classic-cap, heritage-dad-hat, wayfarer-luggage-tag, link-cable-snap, concierge-valet-tray, solace-sleeping-mask, clarity-lens-cloth, zenith-yoga-mat, lumiere-bottle, signature-tote, canopy-premium-umbrella
 categories: bags, hats, leather-goods, accessories, bottles
 published: 2026-10-21
-updated: 2026-12-05
+updated: 2026-12-11
 summary: Room drops and welcome kits that look like the property, carry the program quietly, and fit an incentive group's size and timeline.
 answer: Incentive trip gifts are the welcome kit and nightly room drops an incentive travel house, destination management company, or corporate event agency places for a qualifying group at a luxury property. Hotel Luxury Supply produces the pieces from the property's own collection, co-branded with the program's mark: a Petite mini tote as the room-drop vehicle, with caps, luggage tags, cable snaps, sleep masks, lens cloths, and bottles inside. Hats and leather goods start at 100 units, the sleep mask and lens cloth at 250, bags and bottles at 200. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes.
 ---
@@ -57,17 +57,17 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Kit and drop contents, qualifier count, colorway, both logos in vector form, property delivery address | 10–12 weeks |
 | Mockup and proof | Logo hierarchy, placements, and threads approved | Confirmed with the quote |
 | Production | Pieces held to our quality standard before they ship | typically 20 to 30 days; woven totes about 60 days |
-| Delivery and staging | Individually wrapped pieces delivered to the property; drops assembled on site by the DMC or the concierge | 1–2 weeks |
+| Delivery and staging | Pieces delivered to the property; drops assembled on site by the DMC or the concierge | 1–2 weeks |
 
 For a short lead time, pieces that use the property's existing mark with no new digitizing proof fastest: a Petite and a Lumière in the program color can be the fastest drop in the catalog.
 
 ## Presentation
 
-Every piece arrives individually wrapped. The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
+The card is where the program lives: the night's message, tomorrow's schedule, a note from the sponsor. Keep the goods looking like the property and the card carrying the program, and the gift reads as a property gift rather than a corporate one, which is the point.
 
 ## Beyond the catalog
 
-A co-branded packaging box, a tote with an interior laptop sleeve for a sales-meeting program, a notebook cover in the leather collection's color, or a bespoke keepsake for a milestone trip is a bespoke request. Open the [Bespoke Design Studio](bespoke) with the program brief, and browse the [bags](category:bags), [hats](category:hats), [leather goods](category:leather-goods), [accessories](category:accessories), and [bottles](category:bottles) collections. Programs built around a sport or a spa day can start from the [Sports & Wellness](collection:sports-wellness) or [Spa Suite](collection:spa-suite) collections.
+A tote with an interior laptop sleeve for a sales-meeting program, a notebook cover in the leather collection's color, or a bespoke keepsake for a milestone trip is a bespoke request. Open the [Bespoke Design Studio](bespoke) with the program brief, and browse the [bags](category:bags), [hats](category:hats), [leather goods](category:leather-goods), [accessories](category:accessories), and [bottles](category:bottles) collections. Programs built around a sport or a spa day can start from the [Sports & Wellness](collection:sports-wellness) or [Spa Suite](collection:spa-suite) collections.
 
 ## Frequently asked questions
 
@@ -89,4 +89,4 @@ Brief 10 to 12 weeks before arrival. Production begins once you approve the proo
 
 ### Who assembles the room drops?
 
-Pieces arrive individually wrapped at the property; the DMC or the concierge assembles the drops on site.
+The DMC or the concierge assembles the drops on site.

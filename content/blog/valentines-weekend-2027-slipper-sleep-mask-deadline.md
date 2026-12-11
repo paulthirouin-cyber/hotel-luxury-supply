@@ -22,7 +22,7 @@ author: Hotel Luxury Supply
 
 Valentine's Day 2027 falls on a Sunday, so the nights hotels sell are Friday, February 12 and Saturday, February 13. For a couples' turndown set in the room by Friday, approve the proof by about January 13, 2027. Slippers and sleep masks take 20 to 30 days to produce after approval, and transit comes on top.
 
-This post is for rooms-division managers, spa directors and F&B teams building a Valentine's package for their own guests. It covers what the in-room touch needs, how to size it against our minimums, and what to do if the date has already slipped.
+This post is for rooms-division managers, spa directors and F&B teams building Valentine's for their own guests. It covers what the in-room touch needs, how to size it against our minimums, and what to do if the date has already slipped.
 
 ## What does a couples' arrival touch need?
 
@@ -48,9 +48,9 @@ This is where most Valentine's plans need an honest second look. The pieces have
 
 Prices are as published on December 5, 2026. A quantity between tiers takes the lower tier's price.
 
-The mask and the bag fit a Valentine's weekend. Here is the arithmetic with assumed numbers: 40 package rooms over two nights is 80 room-nights, which is 160 masks and 80 bags. The minimums lift that to 250 masks and 200 bags. The extras aren't a problem. Masks keep for suite turndown and spa retail, and the bags work for Mother's Day.
+The mask and the bag fit a Valentine's weekend. Here is the arithmetic with assumed numbers: 40 rooms over two nights is 80 room-nights, which is 160 masks and 80 bags. The minimums lift that to 250 masks and 200 bags. The extras aren't a problem. Masks keep for suite turndown and spa retail, and the bags work for Mother's Day.
 
-Slippers are different. At 1,000 pairs, slippers are a year-round program, not a weekend SKU. If your property already has a house slipper, use it for Valentine's and spend the package budget on the mask and the bag. If you don't, Valentine's is a reasonable launch date for a slipper program, as long as the order is sized for the year. Our [hotel slipper collection](/products/slippers/) has four closed-toe styles, from the plush [Cloud](/products/slippers/cloud-fleece-slipper/) to the lightweight [Lattice Waffle](/products/slippers/lattice-waffle-slipper/) at $2.95 per pair at the 1,000-pair tier.
+Slippers are different. At 1,000 pairs, slippers are a year-round program, not a weekend SKU. If your property already has a house slipper, use it for Valentine's and spend the budget on the mask and the bag. If you don't, Valentine's is a reasonable launch date for a slipper program, as long as the order is sized for the year. Our [hotel slipper collection](/products/slippers/) has four closed-toe styles, from the plush [Cloud](/products/slippers/cloud-fleece-slipper/) to the lightweight [Lattice Waffle](/products/slippers/lattice-waffle-slipper/) at $2.95 per pair at the 1,000-pair tier.
 
 ## When is the real deadline?
 
@@ -69,7 +69,7 @@ Count transit backward from February 12, 2027 too. With a week of transit, the J
 
 Don't force it. A rushed set that arrives on Valentine's Day itself has missed both nights.
 
-Use plan B instead. Run Valentine's on what you already have, such as house slippers and a printed card, and move the custom set to the next occasion that suits it. Mother's Day, Sunday, May 9, needs proofs approved by about April 9 at 30 days of production. The same mask and bag work for a spring spa package, or as a standing suite turndown. The [Spa Suite Collection](/collections/spa-suite/) shows the four slippers, the Solace mask and the other suite pieces in one palette if you want to brief a year-round set instead.
+Use plan B instead. Run Valentine's on what you already have, such as house slippers and a printed card, and move the custom set to the next occasion that suits it. Mother's Day, Sunday, May 9, needs proofs approved by about April 9 at 30 days of production. The same mask and bag work for spring at the spa, or as a standing suite turndown. The [Spa Suite Collection](/collections/spa-suite/) shows the four slippers, the Solace mask and the other suite pieces in one palette if you want to brief a year-round set instead.
 
 Our opinion: an order placed after mid-January is better spent on a set that runs from March to June than on a weekend you can't make.
 
@@ -84,7 +84,7 @@ Yes. Slippers are sold in pairs, starting at 1,000 pairs, with the price per pai
 **Is the mask embroidered?**
 Yes. The Solace carries your hotel's name in embroidery, with placement and thread colors confirmed on the proof.
 
-**What if Valentine's falls outside our package plans?**
-Plan the same set for Mother's Day or a spring spa package. The mask and the bag aren't tied to February.
+**What if Valentine's falls outside our plans?**
+Plan the same set for Mother's Day or spring at the spa. The mask and the bag aren't tied to February.
 
-Send your package room count, the dates and design for your hotel's name. Your project lead replies the same business day and will confirm whether February 12, 2027 is still realistic. [Request a quote](/quote/).
+Send your room count, the dates and design for your hotel's name. Your project lead replies the same business day and will confirm whether February 12, 2027 is still realistic. [Request a quote](/quote/).

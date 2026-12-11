@@ -145,7 +145,7 @@ window.HLQuotePage = (function () {
       '    <div class="qline__notes">' +
       '      <label for="qline-notes-' + p.slug + '">Product notes</label>' +
       '      <textarea id="qline-notes-' + p.slug + '" rows="2" data-qline-notes="' + p.slug + '"' +
-      '        placeholder="Colors, placement, packaging, or anything the design studio should know.">' + esc(item.notes) + "</textarea>" +
+      '        placeholder="Colors, placement, or anything the design studio should know.">' + esc(item.notes) + "</textarea>" +
       "    </div>" +
       "  </div>" +
       "</article>"
@@ -211,7 +211,7 @@ window.HLQuotePage = (function () {
       fieldHTML("deliveryDate", "Desired Delivery Date", d.deliveryDate, "date", true) +
       '    <div class="qd-field qd-field--wide">' +
       '      <label for="pd-notes">Project Notes <span class="qd-optional">(optional)</span></label>' +
-      '      <textarea id="pd-notes" rows="3" data-pd="notes" placeholder="Tell us anything important about your property, event, timeline, brand standards, packaging, or customization needs.">' + esc(d.notes) + "</textarea>" +
+      '      <textarea id="pd-notes" rows="3" data-pd="notes" placeholder="Tell us anything important about your property, event, timeline, brand standards, or customization needs.">' + esc(d.notes) + "</textarea>" +
       "    </div>" +
       "  </div>" +
       '  <div class="qerror" id="pdError" role="alert" hidden></div>' +

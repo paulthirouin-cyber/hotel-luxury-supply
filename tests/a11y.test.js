@@ -36,7 +36,7 @@ function described(doc, el) {
   Object.keys(tokens).forEach((id) => {
     t.ok(doc.getElementById(id).getAttribute("autocomplete") === tokens[id], "bespoke " + id + " autocomplete=" + tokens[id]);
   });
-  ["bf-propertyType", "bf-projectType", "bf-category", "bf-quantity", "bf-deliveryDate", "bf-notes", "bf-pantone", "bf-material", "bf-dimensions", "bf-packaging"].forEach((id) => {
+  ["bf-propertyType", "bf-projectType", "bf-category", "bf-quantity", "bf-deliveryDate", "bf-notes", "bf-pantone", "bf-material", "bf-dimensions"].forEach((id) => {
     const el = doc.getElementById(id);
     t.ok(el && !el.hasAttribute("autocomplete"), "bespoke " + id + " has no autocomplete token");
   });
