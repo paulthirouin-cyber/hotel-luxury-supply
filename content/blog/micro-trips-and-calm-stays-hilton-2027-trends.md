@@ -52,7 +52,7 @@ That is the case for a mini tote. The [Petite Mini Tote](/products/bags/petite-m
 
 Quantities between tiers take the price of the tier below, so 800 pieces are priced at $14.99 each.
 
-Our opinion is that a mini tote should not go into every room by default. At these prices it works better as something a guest is handed: at check-in for suite guests, for members booking direct, or on request at the front desk. Placed on a desk with no explanation, it can look like packaging. Handed over with a line like "for your walk into town," it looks like a service. A small bag that leaves the hotel on the guest's shoulder also puts your hotel's name in the neighborhood every day of the stay.
+Our opinion is that a mini tote should not go into every room by default. At these prices it works better as something a guest is handed: at check-in for suite guests, for members booking direct, or on request at the front desk. Handed over with a line like "for your walk into town," it looks like a service. A small bag that leaves the hotel on the guest's shoulder also puts your hotel's name in the neighborhood every day of the stay.
 
 ## What does a calm-stay guest want in the room?
 

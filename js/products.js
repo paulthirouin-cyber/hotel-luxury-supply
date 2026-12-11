@@ -88,7 +88,6 @@
       { label: "Material", value: o.material },
       { label: "Dimensions", value: o.dimensions || "Confirmed at proofing" },
       { label: "Features", value: o.features.join(" \u00b7 ") },
-      { label: "Packaging", value: "Individually wrapped" },
       { label: "Lead time", value: isWovenTote(o) ? "About 60 days" : "20 to 30 days" }
     ];
     return {

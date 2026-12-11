@@ -74,7 +74,6 @@ window.HLBespokePage = (function () {
     ["Color", "Match property colors, seasonal palettes, cabana stripes, Pantone references, or custom combinations.", "swatch-pool"],
     ["Logo Treatment", "Embroidery, debossing, laser etching, printed logos, molded details, all-over design, and more.", "swatch-navy"],
     ["Trim & Hardware", "Customize straps, closures, buckles, snaps, handles, edging, woven labels, and finish details.", "swatch-chrome"],
-    ["Packaging", "Retail hangtags and property-specific finishing, confirmed on the proof.", "swatch-terra"],
     ["Collections", "Build coordinated sets for poolside, spa, golf, beach club, suite, arrival, or retail moments.", "swatch-green"],
     ["Production Review", "Our team reviews design, material, quantity, timing, and feasibility before confirming production.", "swatch-stone"]
   ];
@@ -120,7 +119,7 @@ window.HLBespokePage = (function () {
     );
   }
 
-  // 1.3.5 / H98. Free-text project fields (notes, Pantone, material, dimensions, packaging, quantity, date) have no autofill token.
+  // 1.3.5 / H98. Free-text project fields (notes, Pantone, material, dimensions, quantity, date) have no autofill token.
   var AUTOCOMPLETE = { name: "name", email: "email", phone: "tel", property: "organization" };
 
   function inputHTML(key, label, required, type, value, placeholder) {
@@ -149,10 +148,10 @@ window.HLBespokePage = (function () {
   }
 
   var FAQS = [
-    { q: "What does \u201cbespoke\u201d mean at Hotel Luxury Supply?", a: "Bespoke means the catalog is a starting point, not a limit. We adapt an existing piece (dimensions, materials, colors, trims, hardware, packaging, logo method) or develop an entirely new product from a sketch, reference image, or guest moment." },
+    { q: "What does \u201cbespoke\u201d mean at Hotel Luxury Supply?", a: "Bespoke means the catalog is a starting point, not a limit. We adapt an existing piece (dimensions, materials, colors, trims, hardware, logo method) or develop an entirely new product from a sketch, reference image, or guest moment." },
     { q: "What is the minimum order for a bespoke product?", a: "Minimums follow the closest catalog category: hats and leather goods from 100 units, bags and bottles from 200, flip-flops from 500, slippers from 1,000 pairs. Fully custom developments are quoted individually once the design is defined." },
     { q: "How long does a bespoke project take?", a: "Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
-    { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware, and coordinated packaging are part of the bespoke process, evaluated against production feasibility and quantity." },
+    { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware are part of the bespoke process, evaluated against production feasibility and quantity." },
     { q: "Do we need finished design to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
     { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. A project lead replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
   ];
@@ -169,7 +168,7 @@ window.HLBespokePage = (function () {
       '    <div class="bhero__copy">' +
       '      <span class="eyebrow">Hotel Luxury Supply / Bespoke Design Studio</span>' +
       "      <h1>" + esc(((window.HL_SEO_COPY && window.HL_SEO_COPY.pages["/bespoke/"]) || {}).h1 || "Beyond the catalog.") + "</h1>" +
-      "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims, packaging and logo treatment are developed with the design studio until the piece could belong nowhere else.</p>" +
+      "      <p>Start from a catalog piece or from nothing more than a sketch. Dimensions, materials, colors, trims and logo treatment are developed with the design studio until the piece could belong nowhere else.</p>" +
       '      <div class="btn-row">' +
       '        <a class="btn btn--solid" href="#bespokeForm">Start Bespoke Project</a>' +
       '        <a class="btn" href="#bespokeForm">Request a Mockup</a>' +
@@ -189,7 +188,7 @@ window.HLBespokePage = (function () {
       '  <div class="section-head">' +
       '    <span class="eyebrow">Two Ways In</span>' +
       "    <h2>Start with a signature item. Make it entirely your own.</h2>" +
-      "    <p>Choose a product from the collection, then refine the details \u2014 size, material, color, trim, logo method, packaging, and finish. Some projects begin with a tote or cap. Others become a full property collection.</p>" +
+      "    <p>Choose a product from the collection, then refine the details \u2014 size, material, color, trim, logo method, and finish. Some projects begin with a tote or cap. Others become a full property collection.</p>" +
       "  </div>" +
       '  <div class="bpaths">' +
       '    <article class="bpath">' +
@@ -242,7 +241,7 @@ window.HLBespokePage = (function () {
       '  <div class="bscen">' +
       '    <article><h3>The cabana-stripe tote</h3><p>A beach club matches The Nautical Striped Tote to its umbrella stripe, adds a woven label, and sells the same bag it issues at the cabana.</p></article>' +
       '    <article><h3>The tournament cap</h3><p>A golf property gives The Fairway Golf Cap a Pantone-matched crown and side embroidery for a member-guest weekend, then keeps the colorway for the season.</p></article>' +
-      '    <article><h3>The suite collection</h3><p>A resort brings slippers, a valet tray and a sleep mask into one arrival presentation, packaged in the suite’s palette so the room and the gift agree.</p></article>' +
+      '    <article><h3>The suite collection</h3><p>A resort brings slippers, a valet tray and a sleep mask into one arrival presentation, in the suite’s palette so the room and the gift agree.</p></article>' +
       "  </div>" +
       "</section>"
     );
@@ -283,7 +282,6 @@ window.HLBespokePage = (function () {
       inputHTML("pantone", "Pantone / Color Reference", false) +
       inputHTML("material", "Desired Material", false) +
       inputHTML("dimensions", "Custom Dimensions", false) +
-      inputHTML("packaging", "Packaging Requirements", false) +
       uploadHTML("bfLogo", "Upload Logo / Design", "Vector files are preferred for logos. AI, EPS, SVG, PDF, PNG, JPG.") +
       uploadHTML("bfInspo", "Upload Inspiration / Reference Images", "Pantone references, sketches, inspiration images, or brand standards.") +
       '      <input type="text" name="website" id="bf-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
@@ -415,8 +413,7 @@ window.HLBespokePage = (function () {
         notes: val("notes"),
         pantone: val("pantone"),
         material: val("material"),
-        dimensions: val("dimensions"),
-        packaging: val("packaging")
+        dimensions: val("dimensions")
       },
       {
         logoFiles: logoFiles.map(function (f) { return f.name; }),

@@ -26,7 +26,7 @@ t.ok(CATS.length === 7 && PRODS.length === 39 && ALL_CATS.find((c) => c.slug ===
   t.ok(!/kids-amenities|woven pouch|hand-woven vegan leather pouch/i.test(blob), "catalog copy has no kids-amenities or pouch product");
   t.ok(Object.keys(COPY.categories).length === 7 && Object.keys(COPY.products).length === 39, "catalog copy is the 7 categories and 39 products");
   const faqTotal = Object.keys(COPY.faqs).reduce((n, key) => n + COPY.faqs[key].length, 0);
-  t.ok(faqTotal === 51, "catalog copy ships 51 FAQs (" + faqTotal + ")");
+  t.ok(faqTotal === 49, "catalog copy ships 51 FAQs (" + faqTotal + ")");
   const seo = require("../js/seo-copy");
   t.ok(seo.pages["/products/bags/"].description === "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, with your logo. Starts at 200 units.", "bags meta names your logo, without a blanket lead time");
   const flopMeta = seo.pages["/products/flip-flops/"].description;

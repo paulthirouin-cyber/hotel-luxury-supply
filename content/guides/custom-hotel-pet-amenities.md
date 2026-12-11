@@ -5,7 +5,7 @@ description: How a hotel builds a branded pet program: etched steel bowls, banda
 category: pets
 keywords: hotel pet amenities, luxury hotel pet program, pet friendly hotel supplies, custom dog bandana, branded pet amenities
 published: 2026-10-21
-updated: 2026-12-10
+updated: 2026-12-11
 summary: The six pieces of a pet program, which finish suits which use, how in-room and retail differ, and the brief that gets the collection produced.
 answer: A hotel pet program is the set of branded pieces a property keeps for guests who travel with a dog: a bowl and toy waiting in the room, a bandana as the take-home, and a lead, travel bowl, and waste-bag pouch for the walk or the boutique. Hotel Luxury Supply produces six one-size pet pieces from 100 or 200 units in any custom color, finished with laser etching, embroidery or print, woven labels, or debossed vegan leather. Turnaround is typically 20 to 30 days. No incumbent supplier serves this category, so a property's own collection is usually the first branded pet object its guests have seen.
 ---
@@ -61,7 +61,7 @@ The two halves of a pet program have different jobs, and the brief should treat 
 
 **The in-room program** is an amenity. It is set before arrival for a guest who declared a pet at booking, and it has to be presentable on the floor of a suite, washable, and easy for housekeeping to reset. The usual set is the Companion Bowl, the Harbor Rope Toy, and a Scout Bandana folded on the bed, with a card inviting the guest to keep the bandana and the toy. The bowl stays and is washed; the textile pieces are consumed at a predictable rate per pet stay, which is the number to brief. Properties that run a declared-pet rate of a few stays a week need a modest run of textile pieces and a single bowl inventory with spares.
 
-**Boutique retail** is a product line. The Promenade Leash, the Beacon pouch, the Voyager Travel Bowl, and the Scout Bandana sit together as a small collection, priced and merchandised with the rest of the [retail collection](glossary:retail-collection), ideally beside the leather goods they match. Retail pieces need presentation packaging and a hangtag, both quoted alongside the goods. The practical advice is to launch both halves in one colorway so the guest who met the bowl in the room recognizes the lead in the shop.
+**Boutique retail** is a product line. The Promenade Leash, the Beacon pouch, the Voyager Travel Bowl, and the Scout Bandana sit together as a small collection, priced and merchandised with the rest of the [retail collection](glossary:retail-collection), ideally beside the leather goods they match. The practical advice is to launch both halves in one colorway so the guest who met the bowl in the room recognizes the lead in the shop.
 
 ## Color, logo, and coordination with the rest of the collection
 
@@ -69,15 +69,14 @@ Every pet piece is produced in any custom color, and the program works best when
 
 ## Writing the brief
 
-A complete brief for a pet program covers seven things, and a brief that covers them all is quoted in days rather than weeks.
+A complete brief for a pet program covers six things, and a brief that covers them all is quoted in days rather than weeks.
 
 1. **The two uses.** Which pieces are in-room, which are retail, and which are both.
 2. **The pet stays.** Declared-pet stays per month, so textile consumption and bowl inventory can be sized.
 3. **The pieces.** Any of the six catalog pieces, with quantities at or above the minimums: bowl, leash, and pouch from 100; bandana, travel bowl, and rope toy from 200.
 4. **Colors.** Pantone references or the matching catalog pieces the program should sit beside.
 5. **Design.** Vector logo files and a note on which mark goes where: wordmark on steel and leather, the mark on textile.
-6. **Packaging.** Whether retail pieces need presentation packaging and hangtags, and whether the in-room set needs a card.
-7. **The date.** A season launch, an opening, or a boutique reset. Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery; staged delivery suits programs that launch in-room first and retail second.
+6. **The date.** A season launch, an opening, or a boutique reset. Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus delivery; staged delivery suits programs that launch in-room first and retail second.
 
 Put the pieces in the [quote cart](quote) with notes on each, and a project lead replies with direction, a mockup, and the quote. A piece the catalog does not include, a different material, or a program-specific finish is a request for the [Bespoke Design Studio](bespoke).
 

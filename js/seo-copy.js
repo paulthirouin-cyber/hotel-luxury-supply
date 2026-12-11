@@ -69,7 +69,7 @@
     },
     "/bespoke/": {
       title: "Bespoke Hotel Products & Supplies | Hotel Luxury Supply",
-      description: "Bespoke hotel products developed from your brief: custom dimensions, materials, colors, trims, packaging and logo treatments. Start a bespoke project.",
+      description: "Bespoke hotel products developed from your brief: custom dimensions, materials, colors, trims and logo treatments. Start a bespoke project.",
       h1: "Bespoke Hotel Products and Custom Hotel Supplies"
     },
     "/collections/beach-club/": {

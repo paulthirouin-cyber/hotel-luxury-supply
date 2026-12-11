@@ -278,7 +278,7 @@
     var cols = tierColumns(products);
     var head = '<tr><th scope="col">Product</th><th scope="col">Ref</th><th scope="col">Decoration included</th><th scope="col">MOQ</th>' +
       cols.map(function (q) { return '<th scope="col">At ' + qtyText(q) + "</th>"; }).join("") +
-      '<th scope="col">Above published tiers</th><th scope="col">Lead time</th><th scope="col">Packaging</th><th scope="col">Quote</th></tr>';
+      '<th scope="col">Above published tiers</th><th scope="col">Lead time</th><th scope="col">Quote</th></tr>';
     var body = products.map(function (p) {
       return "<tr>" +
         '<th scope="row"><a href="' + U("#/specs/" + p.slug) + '">' + esc(p.name) + "</a></th>" +
@@ -288,7 +288,6 @@
         cols.map(function (q) { return "<td>" + esc(priceCell(p, q)) + "</td>"; }).join("") +
         "<td>" + esc(aboveText(p) || "\u2014") + "</td>" +
         "<td>" + esc(specOf(p, "Lead time")) + "</td>" +
-        "<td>" + esc(specOf(p, "Packaging")) + "</td>" +
         "<td>" + quoteControl(p) + "</td>" +
         "</tr>";
     }).join("");
@@ -459,8 +458,7 @@
       '<dl class="facts" aria-label="At a glance">' +
       "<div><dt>Reference</dt><dd>" + esc(p.ref) + "</dd></div>" +
       "<div><dt>Minimum</dt><dd>" + qtyText(p.moq) + " " + esc(p.unitLabel) + "</dd></div>" +
-      "<div><dt>Lead time</dt><dd>" + esc(specOf(p, "Lead time")) + "</dd></div>" +
-      "<div><dt>Packaging</dt><dd>" + esc(specOf(p, "Packaging")) + "</dd></div></dl>" +
+      "<div><dt>Lead time</dt><dd>" + esc(specOf(p, "Lead time")) + "</dd></div></dl>" +
       '<section class="page-section"><h2>Per-piece tiers</h2>' +
       "<p>Tier prices include branding for your hotel's name. A quantity between two tiers takes the lower tier's per-piece price. Final pricing is confirmed at quote review.</p>" +
       '<div class="table-wrap" tabindex="0" role="region" aria-label="Per-piece tiers for ' + esc(p.ref) + '">' +
@@ -475,7 +473,7 @@
       "<div><dt>Decoration</dt><dd>" + esc((p.customization || []).join(", ")) + "</dd></div>" +
       "<div><dt>Color</dt><dd>Any custom color, matched to your palette. Pantone matching is part of the design step.</dd></div>" +
       "</dl>" +
-      "<p>Placement, colors, materials, and packaging are confirmed on the proof before production.</p>" +
+      "<p>Placement, colors, materials are confirmed on the proof before production.</p>" +
       '<p><a class="tlink" href="' + U("#/products/" + p.category + "/" + p.slug) + '">Product page</a> · <a class="tlink" href="' + U("#/pricing") + '">Price matrix</a></p>' +
       "</section></div>";
   }
@@ -526,7 +524,7 @@
   function csvText() {
     var data = live();
     var cols = allTierColumns(data.products);
-    var header = ["Product", "Ref", "Category", "Decoration included", "MOQ", "Unit", "Lead time", "Packaging"]
+    var header = ["Product", "Ref", "Category", "Decoration included", "MOQ", "Unit", "Lead time"]
       .concat(cols.map(function (q) { return "Per piece at " + q; }))
       .concat(["Above published tiers"]);
     var lines = [header.map(csvEscape).join(",")];
@@ -534,7 +532,7 @@
       var cat = data.cats.filter(function (c) { return c.slug === p.category; })[0];
       var row = [
         p.name, p.ref, cat ? cat.name : p.category, includedBranding(p),
-        String(p.moq), p.unitLabel, specOf(p, "Lead time"), specOf(p, "Packaging")
+        String(p.moq), p.unitLabel, specOf(p, "Lead time")
       ].concat(cols.map(function (q) {
         var cell = priceCell(p, q);
         return cell === "\u2014" ? "" : cell;
@@ -549,7 +547,6 @@
     var properties = [
       { "@type": "PropertyValue", name: "Minimum order quantity", value: p.moq, unitText: p.unitLabel },
       { "@type": "PropertyValue", name: "Lead time", value: specOf(p, "Lead time") },
-      { "@type": "PropertyValue", name: "Packaging", value: specOf(p, "Packaging") },
       { "@type": "PropertyValue", name: "Decoration", value: (p.customization || []).join(", ") }
     ];
     var dims = specOf(p, "Dimensions");

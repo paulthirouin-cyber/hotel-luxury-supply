@@ -5,7 +5,7 @@ description: How to commission custom insulated bottles for a hotel, spa, or res
 category: bottles
 keywords: custom hotel water bottles, branded insulated bottles for resorts, laser etched logo bottles, hotel suite water bottle
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Sizes, insulation, laser etching, and the programs (suite, spa, fitness, retail) that make a custom bottle worth its place on the nightstand.
 answer: A custom hotel water bottle is a triple-wall vacuum-insulated stainless steel bottle in 350 ml or 500 ml, finished in the property's colors with a laser-etched logo, placed in suites and spas, issued in fitness programs, or sold in the boutique. Hotel Luxury Supply offers four bottle styles from 200 units, with quantity tiers from that minimum. Turnaround is typically 20 to 30 days. Choosing comes down to silhouette and setting: suite carafe, trail companion, or travel piece.
 ---
@@ -68,9 +68,9 @@ Every bottle style starts at **200 units**, with per-piece tiers at 200, 500, 1,
 
 Production begins once you approve the proof. Turnaround is typically 20 to 30 days, plus transit to the property. Share the opening or event date with the quote and a project lead builds the schedule backwards from it; the [process page](page:process) shows every milestone.
 
-## Packaging and the suite presentation
+## The suite presentation
 
-Bottles ship individually wrapped. For suites, the presentation is usually the bottle itself beside a filtered-water station or on a leather tray from the [leather goods collection](category:leather-goods). For retail and VIP gifting, a custom box with a card explaining the insulation and the etch turns the bottle into a gift. Properties combining programs frequently place the Aura in suites, the Marquis in the spa, and the Vanguard or Lumière in the boutique.
+For suites, the presentation is usually the bottle itself beside a filtered-water station or on a leather tray from the [leather goods collection](category:leather-goods). Properties combining programs frequently place the Aura in suites, the Marquis in the spa, and the Vanguard or Lumière in the boutique.
 
 ## Sustainability
 

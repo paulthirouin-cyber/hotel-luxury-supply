@@ -709,7 +709,7 @@
       "hats": ["Need a specific fabric, closure, brim, or color?", "Start from one of our hat styles or send us your desired fabric, closure, color, logo placement, and quantity.", "Start Bespoke Hat Project"],
       "bottles": ["Need a specific finish, size, handle, or color?", "Start from one of our bottle styles or send us your desired finish, capacity, etching, and quantity.", "Start Bespoke Bottle Project"],
       "flip-flops": ["Need custom design, strap design, outsole mold, or color?", "Start from one of our flip-flop styles or send us your design, strap direction, and quantity.", "Start Bespoke Flip-flop Project"],
-      "leather-goods": ["Need a suite-specific size, leather color, debossing, or packaging detail?", "Start from one of our leather pieces or send us your dimensions, deboss design, and quantity.", "Start Bespoke Leather Project"],
+      "leather-goods": ["Need a suite-specific size, leather color, debossing?", "Start from one of our leather pieces or send us your dimensions, deboss design, and quantity.", "Start Bespoke Leather Project"],
       "slippers": ["Need a specific texture, color, fabric, or suite standard?", "Start from one of our slipper styles or send us your texture, embroidery, and quantity.", "Start Bespoke Slipper Project"],
       "accessories": ["Need a custom guest accessory or coordinated retail detail?", "Send us the guest moment, design direction, and quantity and we\u2019ll shape the right accessory.", "Start Bespoke Accessories Project"],
       "pets": ["Need a pet piece we don\u2019t make yet, or a program-specific finish?", "Start from one of the six pet pieces or send us the program moment, materials, logo treatment, and quantity.", "Start Bespoke Pet Project"]
@@ -846,7 +846,7 @@
       "    </div>" +
       '    <div class="pd__notes">' +
       '      <label for="notes-' + product.slug + '">Product notes</label>' +
-      '      <textarea id="notes-' + product.slug + '" rows="3" placeholder="Colors, packaging, event date, or anything the design studio should know."></textarea>' +
+      '      <textarea id="notes-' + product.slug + '" rows="3" placeholder="Colors, event date, or anything the design studio should know."></textarea>' +
       "    </div>" +
       '    <div class="pd__ctas">' +
       '      <button type="button" class="btn btn--solid" data-add="' + product.slug + '">Add to Quote</button>' +

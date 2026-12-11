@@ -6,7 +6,7 @@ type: comparison
 keywords: canvas vs leather tote, woven vegan leather tote hotel, cotton canvas resort tote, hotel boutique tote bag
 products: signature-tote, atelier-woven-tote, sovereign-leather-strap-tote, nautical-striped-tote, pavilion-squared-tote, envoy-accent-tote
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Hand, durability, positioning, and program fit for the two materials that anchor a resort tote collection.
 answer: A cotton canvas tote is the resort amenity and retail workhorse: durable, natural in hand, and offered from 200 units across six Hotel Luxury Supply styles. A hand-woven vegan leather tote, The Atelier, is the boutique statement piece: larger, more structured, and positioned as a fashion object. Most properties run both in one colorway, canvas for the pool deck and woven for the shop floor.
 ---
@@ -32,7 +32,7 @@ Cotton canvas is a densely woven plain-weave fabric with a natural hand that rea
 
 **Strengths.** Durability on a pool deck; a price position that works as an amenity; easy repair and a material that ages gracefully; the broadest range of silhouettes.
 
-**Limits.** Canvas is familiar. On a boutique shelf beside fashion brands it needs a strong color, a restrained logo, and good packaging to justify a premium price.
+**Limits.** Canvas is familiar. On a boutique shelf beside fashion brands it needs a strong color and a restrained logo to justify a premium price.
 
 **Choose canvas when** the bag will be gifted, issued at the pool, used hard, or sold as an accessible retail piece.
 
@@ -56,7 +56,7 @@ Canvas can be spot-cleaned, laundered where construction allows, and lives happi
 
 ## Customization on each material
 
-Canvas styles usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware, and packaging on any style. Woven vegan leather holds a rich, saturated color particularly well.
+Canvas styles usually carry a screen-printed logo; embroidery is available on request. Your brand is screen-printed on a patch on the Atelier; debossing into the patch is available on request. Every style is produced in any custom color (the Nautical and the Envoy in custom pairings and combinations). Beyond that, the Bespoke Design Studio can change dimensions, pockets, strap length, closures, hardware on any style. Woven vegan leather holds a rich, saturated color particularly well.
 
 ## Running both
 

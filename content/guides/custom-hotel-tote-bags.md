@@ -5,7 +5,7 @@ description: How to commission custom tote bags for a hotel, resort, or beach cl
 category: bags
 keywords: custom hotel tote bags, branded resort totes, custom beach bags for resorts, hotel boutique tote
 published: 2026-10-20
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Materials, sizes, logo methods, minimums, and timelines for resort totes that guests carry to the pool and pack to take home.
 answer: A custom hotel tote bag is a canvas, woven, or leather-trimmed carryall produced in a property's own colors and finished with your logo, used as an arrival gift, a pool and beach amenity, or a boutique retail piece. Hotel Luxury Supply offers eight tote styles from 200 units, each with quantity tiers on the product page. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. The right choice depends on where the bag will live: the pool deck, the suite, or the shop floor.
 ---
@@ -59,7 +59,7 @@ Dimensions in the catalog are width by height. A few rules of thumb from how pro
 - **Gift and VIP (10″ wide):** the Petite is the right scale for an arrival gift that holds a bottle, a lens cloth, and a note card without looking empty.
 - **Wellness (14″ wide, drawstring):** the Nomad carries slippers, a yoga mat strap, and a bottle to the spa.
 
-If the exact dimensions matter to a program (a specific towel, a retail shelf, a packaging box), the Bespoke Design Studio can adjust size, pockets, strap length, and closures starting from any catalog style.
+If the exact dimensions matter to a program (a specific towel or a retail shelf), the Bespoke Design Studio can adjust size, pockets, strap length, and closures starting from any catalog style.
 
 ## Logo methods and placement
 
@@ -88,17 +88,17 @@ Production begins once you approve the proof. Turnaround is typically 20 to 30 d
 | Brief | Styles, colors, quantity, and delivery date shared with a project lead | Week 0 |
 | Mockup and proof | Design prepared, placement approved | Confirmed with the quote |
 | Production | Cutting, sewing, logo application, quality review | typically 20 to 30 days; woven totes about 60 days |
-| Delivery | Individually wrapped | Transit quoted per destination |
+| Delivery | | Transit quoted per destination |
 
 Share the target date in the quote notes and a project lead builds the schedule backwards from it. Large amenity runs can be split into staged deliveries.
 
-## Packaging and presentation
+## Presentation
 
-Totes ship individually wrapped. The Petite Mini Tote holds smaller amenities from the accessories collection in many arrival programs.
+The Petite Mini Tote holds smaller amenities from the accessories collection in many arrival programs.
 
 ## Retail versus amenity: two briefs, one bag
 
-A retail tote has to earn its price on a shelf next to fashion brands. That argues for the Atelier, the Sovereign, or the Envoy, a restrained logo, and packaging that supports the price point. An amenity tote has to survive sunscreen, sand, and a hundred laps of the pool deck, then still look good enough to pack. That argues for the Signature or the Nautical in a saturated color that hides wear. Properties running both tend to keep the colorway identical and let material signal the difference.
+A retail tote has to earn its price on a shelf next to fashion brands. That argues for the Atelier, the Sovereign, or the Envoy, and a restrained logo. An amenity tote has to survive sunscreen, sand, and a hundred laps of the pool deck, then still look good enough to pack. That argues for the Signature or the Nautical in a saturated color that hides wear. Properties running both tend to keep the colorway identical and let material signal the difference.
 
 ## Sustainability notes
 
@@ -132,4 +132,4 @@ Yes. Every bag is produced in any custom color; striped and trimmed styles accep
 
 ### Can we change the size, pockets, or straps?
 
-Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, hardware, or packaging through the Bespoke Design Studio. The catalog is a starting point for inspiration.
+Yes. Start from any catalog style and request custom dimensions, interior pockets, strap length, closures, hardware through the Bespoke Design Studio. The catalog is a starting point for inspiration.
