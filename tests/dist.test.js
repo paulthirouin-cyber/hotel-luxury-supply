@@ -426,6 +426,8 @@ function liveDom(url, opts) {
   const dom = liveDom(url, { before(win) { h1Before = win.document.querySelector("#productDetail h1"); } });
   const win = dom.window, doc = win.document;
   t.ok(win.HLRoutes.isStatic && win.HLCatalog.isStatic, "static mode detected");
+  t.ok(win.HLRoutes.href("#//example.com/") === "/example.com/" && win.HLRoutes.href("#/\\example.com") === "/example.com/", "HLRoutes.href never yields a protocol-relative URL (no open redirect via #//host)");
+  t.ok(/^\/\/[^/]/.test(win.HLRoutes.href("#//example.com/")) === false, "redirect target does not start with //");
   t.ok(doc.querySelector("#productDetail h1") === h1Before, "product page NOT re-rendered by JS (same h1 node)");
   t.ok(doc.querySelectorAll("#productDetail h1").length === 1 && doc.querySelectorAll(".pt-tier").length === 5, "no duplicate markup after hydration");
   t.ok(doc.title === require("../js/seo-copy").pages[url].title, "JS leaves the SEO title alone");
@@ -1083,6 +1085,7 @@ for (const c of COLS) {
 {
   const h = readDist("_headers");
   const previewHosts = require("../scripts/preview-hosts");
+  t.ok(/Strict-Transport-Security: max-age=31536000\n/.test(h), "_headers: HSTS");
   t.ok(/X-Content-Type-Options: nosniff/.test(h) && /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/.test(h), "_headers: security + immutable asset caching");
   const blocks = [];
   let cur = null;
