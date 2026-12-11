@@ -872,4 +872,20 @@ t.ok(catalogDom("#/collections/nope").window.document.getElementById("pageMount"
   t.ok(summer.querySelector("#program-marquis-bottle") && /For anywhere and any activity/.test(summer.body.textContent), "SPA summer set frames the bottle");
 }
 
+/* Mobile contents chips (guides, programs, about). The desktop numeral column is 30px.
+   Leaving that grid on while the numeral is hidden pins each label in 30px and the chips stack. */
+{
+  const css = read("css/system.css");
+  const blocks = css.split("@media (max-width: 900px)").slice(1);
+  const chip = blocks.find((block) => /\.guide-toc li a \{[^}]*white-space:\s*nowrap/.test(block));
+  const li = chip && chip.match(/\.guide-toc li \{([^}]*)\}/);
+  const link = chip && chip.match(/\.guide-toc li a \{([^}]*)\}/);
+  const ol = chip && chip.match(/\.guide-toc ol \{([^}]*)\}/);
+  t.ok(!!chip && li && /display:\s*flex/.test(li[1]) && /grid-template-columns:\s*none/.test(li[1]) && !/grid-template-columns:\s*30px/.test(li[1]), "mobile guide-toc items drop the 30px numeral grid");
+  t.ok(link && /white-space:\s*nowrap/.test(link[1]) && /min-height:\s*44px/.test(link[1]), "mobile guide-toc links stay on one line with a 44px tap height");
+  t.ok(ol && /overflow-x:\s*auto/.test(ol[1]) && !/100vw/.test(ol[1]), "mobile guide-toc row scrolls inside the column");
+  const gutter = blocks.find((block) => block.includes(".guide-layout") && block.includes("overflow-x: clip"));
+  t.ok(gutter && /max-width:\s*calc\(100% \+ 2 \* var\(--pad\)\)/.test(gutter) && !/100vw/.test(gutter), "mobile contents strip is clipped to the column, not the viewport unit");
+}
+
 })().then(() => t.done()).catch((e) => { console.error(e); process.exit(1); });
