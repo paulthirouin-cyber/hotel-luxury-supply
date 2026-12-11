@@ -1,4 +1,4 @@
-// Organic capture pages: /pricing/, /procurement/, /specs/:slug/, /programs/summer-pool-beach/.
+// Organic capture pages: /pricing/, /procurement/, /specs/, /specs/:slug/, /programs/summer-pool-beach/.
 // One template over the live catalog. Prices, minimums, lead times, materials, and
 // decoration come from js/products.js. Nothing here invents a tier, a term, or a date promise.
 // The woven tote uses a branded patch. Bottles are for anywhere and any activity.
@@ -216,6 +216,8 @@
   var PROCUREMENT_DESC = fitDescription("Vendor packet for HL Supply LLC: Ramzi Ali, Sales Manager, a W-9 and insurance on request, proof before production, and published lead times.");
   var PROGRAM_TITLE = fitTitle("Summer Pool and Beach Set | Hotel Luxury Supply");
   var PROGRAM_DESC = fitDescription("Summer pool and beach set for the January through March ordering window: a tote, bucket hat, bottle, and flip-flop at published per-piece tiers.");
+  var SPECS_TITLE = fitTitle("Spec Sheets | Hotel Luxury Supply");
+  var SPECS_DESC = fitDescription("One specification sheet for each catalog piece, with its reference, minimum order, lead time, dimensions, and published per-piece quantity tiers.");
 
   function imageFor(slug) {
     var data = live();
@@ -235,6 +237,9 @@
   }
   function metaProgram() {
     return { title: PROGRAM_TITLE, description: PROGRAM_DESC, path: "/programs/summer-pool-beach/", image: imageFor("signature-tote"), keywords: ["summer hotel amenity program", "resort pool merchandise", "beach club product set"] };
+  }
+  function metaSpecs() {
+    return { title: SPECS_TITLE, description: SPECS_DESC, path: "/specs/", image: imageFor(null), keywords: ["hotel product specification sheet", "custom hospitality specification"] };
   }
   function metaSpec(p) {
     return {
@@ -415,6 +420,21 @@
         ok.hidden = false;
       });
     });
+  }
+
+  function specsIndexHTML() {
+    var data = live();
+    var groups = data.cats.map(function (c) {
+      var items = data.products.filter(function (p) { return p.category === c.slug; });
+      if (!items.length) return "";
+      return '<section class="page-section" id="specs-' + esc(c.slug) + '"><h2>' + esc(c.name) + "</h2><ul>" +
+        items.map(function (p) {
+          return '<li><a href="' + U("#/specs/" + p.slug) + '">' + esc(p.name) + "</a> <span>" + esc(p.ref) + "</span></li>";
+        }).join("") + "</ul></section>";
+    }).join("");
+    return crumbs([{ name: "Home", href: HOME() }, { name: "Spec sheets" }]) +
+      '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply</span><h1>Spec sheets</h1></header>' +
+      '<div class="guide-body">' + groups + "</div>";
   }
 
   function specHTML(p) {
@@ -613,6 +633,7 @@
     banned(pricingHTML(), "pricing");
     banned(procurementHTML(), "procurement");
     banned(programHTML(), "program");
+    banned(specsIndexHTML(), "specs index");
     banned(csvText(), "csv");
     if (/\blogo\b/i.test(pricingHTML().replace(/your logo included/g, ""))) {
       // Meta description is not in the body. The body must not say logo.
@@ -630,7 +651,7 @@
     if (!seg || !seg.length) return false;
     if ((seg[0] === "pricing" || seg[0] === "procurement") && seg.length === 1) return true;
     if (seg[0] === "programs" && seg.length === 2 && seg[1] === "summer-pool-beach") return true;
-    if (seg[0] === "specs" && seg.length === 2) return true;
+    if (seg[0] === "specs" && (seg.length === 1 || seg.length === 2)) return true;
     return false;
   }
 
@@ -640,6 +661,7 @@
     if (seg[0] === "procurement") return PROCUREMENT_TITLE;
     if (seg[0] === "programs") return PROGRAM_TITLE;
     if (seg[0] === "specs") {
+      if (seg.length === 1) return SPECS_TITLE;
       var p = data.bySlug[seg[1]];
       return p ? specTitle(p) : "Specification not found | Hotel Luxury Supply";
     }
@@ -665,6 +687,11 @@
       return;
     }
     if (seg[0] === "specs") {
+      if (seg.length === 1) {
+        if (!pre) mount.innerHTML = specsIndexHTML();
+        mount.setAttribute("data-page", "specs");
+        return;
+      }
       var p = live().bySlug[seg[1]];
       if (!pre) mount.innerHTML = p ? specHTML(p) : notFoundHTML("Specification");
       mount.setAttribute("data-page", p ? "spec" : "missing");
@@ -677,10 +704,12 @@
     metaPricing: metaPricing,
     metaProcurement: metaProcurement,
     metaProgram: metaProgram,
+    metaSpecs: metaSpecs,
     metaSpec: metaSpec,
     pricingHTML: pricingHTML,
     procurementHTML: procurementHTML,
     programHTML: programHTML,
+    specsIndexHTML: specsIndexHTML,
     specHTML: specHTML,
     csvText: csvText,
     facts: facts,

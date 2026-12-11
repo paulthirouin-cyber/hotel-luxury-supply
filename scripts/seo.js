@@ -545,6 +545,7 @@ function llmsTxt(CATS, PRODS, extra) {
     `- [How it works](${SITE}/process/): Begin, Design, Make, Deliver`,
     `- [Talk to a project lead](${SITE}/contact/)`,
     `- [Price and MOQ matrix](${SITE}/pricing/): every published per-piece tier, minimum, and lead time. CSV: ${SITE}/pricing/hls-pricing-matrix.csv`,
+    `- [Spec sheets](${SITE}/specs/): one specification sheet for each catalog piece`,
     `- [Vendor onboarding](${SITE}/procurement/): HL Supply LLC. Ramzi Ali, Sales Manager. A W-9 and a certificate of insurance are available on request`,
     `- [Summer pool and beach set](${SITE}/programs/summer-pool-beach/): tote, bucket hat, bottle, and flip-flop for the January through March ordering window`,
     `- [Buying guides](${SITE}/guides/)`,
