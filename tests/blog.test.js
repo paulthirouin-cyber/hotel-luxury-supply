@@ -51,10 +51,37 @@ const t = harness("BLOG SUITE");
     "new-year-thank-you-totes-hotel-team",
     "order-by-dates-valentines-easter-mothers-day-memorial-day-2027",
     "valentines-weekend-2027-slipper-sleep-mask-deadline",
-    "soft-opening-vs-full-opening-branded-goods-timing"
+    "soft-opening-vs-full-opening-branded-goods-timing",
+    "canvas-beach-totes-pool-season-2027",
+    "spa-flip-flops-thermal-circuit-par-levels",
+    "executive-floor-welcome-cable-snap-tote",
+    "loyalty-tier-welcome-gifts-tote-top-tier",
+    "fitness-center-spa-water-bottle-program",
+    "mens-spa-slippers-what-to-check-before-ordering",
+    "custom-large-tote-bags-resort-shops-may",
+    "mothers-day-2027-resort-shop-totes-order-by-march-10",
+    "large-woven-totes-gift-shop-memorial-day",
+    "small-custom-tote-bags-spa-shop-in-room",
+    "in-room-pieces-by-room-category-standard-suite-villa",
+    "in-room-dining-leather-tray-par-levels-and-price",
+    "pga-show-2027-questions-before-ordering-pro-shop-caps",
+    "small-first-order-what-100-to-250-pieces-can-brand",
+    "spa-treatment-room-leather-tissue-cover-vanity-box",
+    "seasonal-resort-reopening-shop-stocking-countdown",
+    "sales-team-small-leather-gifts-under-15-per-piece",
+    "resort-shop-margin-worksheet-per-piece-costs",
+    "in-suite-wellness-set-yoga-mat-bottle-tote",
+    "spring-break-2027-last-open-proof-dates",
+    "screen-printed-tote-bags-for-hotels",
+    "canvas-totes-with-leather-handles-resort-shop-spec",
+    "hotel-gift-shop-suppliers-sundries-souvenirs-custom-branded",
+    "hotel-merchandise-ideas-ten-branded-pieces-guests-take-home",
+    "custom-bucket-hats-resort-shop-fit-fabric-embroidery",
+    "custom-insulated-water-bottles-resorts-outdoor-retail-in-room",
+    "luxury-valet-trays-for-hotels-suite-placement-branding"
   ];
   const blogDir = fs.readdirSync(path.join(ROOT, "content", "blog")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => f.replace(/\.md$/, "")).sort();
-  t.ok(blogDir.join() === NOTES.slice().sort().join(), "content/blog has the twenty notes and the README");
+  t.ok(blogDir.join() === NOTES.slice().sort().join(), "content/blog has the forty-seven notes and the README");
   t.ok(!fs.readFileSync(path.join(ROOT, "content", "blog", NOTES[0] + ".md"), "utf8").includes("Do not publish this comment"), "draft comment is not in the note source");
   const fixtures = fs.readdirSync(FIX).filter((f) => f.endsWith(".md")).sort();
   t.ok(fixtures.join() === "a-cap-for-the-pro-shop.md,specifying-a-hotel-slipper.md", "two fixture notes, not in content/blog");
@@ -279,7 +306,7 @@ const t = harness("BLOG SUITE");
     fs.rmSync(outDir, { recursive: true, force: true });
   }
 
-  /* ---------- unpublished journal links are text, and preview-all renders the twenty notes ---------- */
+  /* ---------- unpublished journal links are text, and preview-all renders the forty-seven notes ---------- */
   {
     let threwMain = false, threwMainCase = false, threwMaster = false, threwProduction = false, threwUnset = false, threwProd = false;
     try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "main" }); } catch (e) { threwMain = /preview branch/.test(e.message); }
@@ -291,8 +318,8 @@ const t = harness("BLOG SUITE");
     t.ok(threwMain && threwMainCase && threwMaster && threwProduction && threwUnset && threwProd && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL only runs for a named preview branch");
     const live = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z") });
     const all = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z"), previewAll: true });
-    t.ok(live.length === 0, "on December 5 none of the twenty notes is released");
-    t.ok(all.length === 20 && all[0].publishDate === "2027-01-04" && all[19].publishDate === "2026-12-08", "preview-all returns the twenty notes, newest first");
+    t.ok(live.length === 0, "on December 5 none of the forty-seven notes is released");
+    t.ok(all.length === 47 && all[0].publishDate === "2027-02-10" && all[46].publishDate === "2026-12-08", "preview-all returns the forty-seven notes, newest first");
     t.ok(all.every((p) => p.metaTitle.length <= 60 && /\| Hotel Luxury Supply$/.test(p.metaTitle)), "each seoTitle is at most 60 characters and ends with the full brand (" + all.map((p) => p.metaTitle.length).join(",") + ")");
     let longTitle = false;
     try { blog.documentTitle("A long headline", "This written title is far too long for a search result | Hotel Luxury Supply", "note.md"); } catch (e) { longTitle = /over 60/.test(e.message); }
@@ -358,7 +385,7 @@ const t = harness("BLOG SUITE");
         if (src.startsWith("/assets/") && !fs.existsSync(path.join(previewDir, src.slice(1)))) missing.push(slug + " image " + src);
       });
     });
-    t.ok(missing.length === 0, "every internal link and image in the twenty notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
+    t.ok(missing.length === 0, "every internal link and image in the forty-seven notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
     t.ok(journalHrefs.length >= NOTES.length && journalHrefs.every((h) => h === "/journal/" || h.startsWith("/journal/?") || /\/journal\/[a-z0-9-]+\/$/.test(h.split("?")[0])), "the link check includes /journal/ links, and each note URL has a trailing slash (" + journalHrefs.length + ")");
     const publishedIndex = ["sitemap.xml", "journal/rss.xml", "journal/index.json", "llms.txt"].map((rel) => fs.readFileSync(path.join(previewDir, rel), "utf8")).join("\n");
     t.ok(publishedIndex.includes("/journal/woven-totes-summer-2027-resort-retail-run/") && !publishedIndex.includes("woven-beach-totes-for-summer-2027-search-interest"), "sitemap, feed, index, and llms.txt use the renamed note only");

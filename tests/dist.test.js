@@ -908,8 +908,10 @@ for (const slug of USECASES) {
   t.ok(parsed.filter((row) => !row.src.includes("*")).length < 2000, "static redirects stay under the 2,000 limit");
   const renamedNote = "/journal/woven-totes-summer-2027-resort-retail-run/";
   t.ok(body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest/ " + renamedNote + " 301") && body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest " + renamedNote + " 301"), "old woven note URL 301s to the new slug, with and without the trailing slash");
+  const wovenPost = blog.loadPosts({ previewAll: true }).find((p) => p.slug === "woven-totes-summer-2027-resort-retail-run");
+  const wovenReleased = !!(wovenPost && blog.isReleased(wovenPost.publishDate, new Date()));
   parsed.forEach((row) => {
-    if (row.dest === renamedNote) {
+    if (row.dest === renamedNote && !wovenReleased) {
       t.ok(fs.existsSync(path.join(ROOT, "content/blog/woven-totes-summer-2027-resort-retail-run.md")) && !distExists(row.dest), "renamed note redirect points at the scheduled note, which is not built until its publish date");
       return;
     }
