@@ -78,10 +78,12 @@ const t = harness("BLOG SUITE");
     "hotel-merchandise-ideas-ten-branded-pieces-guests-take-home",
     "custom-bucket-hats-resort-shop-fit-fabric-embroidery",
     "custom-insulated-water-bottles-resorts-outdoor-retail-in-room",
-    "luxury-valet-trays-for-hotels-suite-placement-branding"
+    "luxury-valet-trays-for-hotels-suite-placement-branding",
+    "hotel-luggage-tags-custom-vegan-leather-arrival-bell-desk",
+    "hotel-branded-umbrellas-entrance-pool-deck-resort-shop"
   ];
   const blogDir = fs.readdirSync(path.join(ROOT, "content", "blog")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => f.replace(/\.md$/, "")).sort();
-  t.ok(blogDir.join() === NOTES.slice().sort().join(), "content/blog has the forty-seven notes and the README");
+  t.ok(blogDir.join() === NOTES.slice().sort().join(), "content/blog has the forty-nine notes and the README");
   t.ok(!fs.readFileSync(path.join(ROOT, "content", "blog", NOTES[0] + ".md"), "utf8").includes("Do not publish this comment"), "draft comment is not in the note source");
   const fixtures = fs.readdirSync(FIX).filter((f) => f.endsWith(".md")).sort();
   t.ok(fixtures.join() === "a-cap-for-the-pro-shop.md,specifying-a-hotel-slipper.md", "two fixture notes, not in content/blog");
@@ -306,7 +308,7 @@ const t = harness("BLOG SUITE");
     fs.rmSync(outDir, { recursive: true, force: true });
   }
 
-  /* ---------- unpublished journal links are text, and preview-all renders the forty-seven notes ---------- */
+  /* ---------- unpublished journal links are text, and preview-all renders the forty-nine notes ---------- */
   {
     let threwMain = false, threwMainCase = false, threwMaster = false, threwProduction = false, threwUnset = false, threwProd = false;
     try { blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "main" }); } catch (e) { threwMain = /preview branch/.test(e.message); }
@@ -318,8 +320,8 @@ const t = harness("BLOG SUITE");
     t.ok(threwMain && threwMainCase && threwMaster && threwProduction && threwUnset && threwProd && blog.previewAllEnabled({ BLOG_PREVIEW_ALL: "1", CF_PAGES_BRANCH: "dev" }) === true && blog.previewAllEnabled({ CF_PAGES_BRANCH: "dev" }) === false, "BLOG_PREVIEW_ALL only runs for a named preview branch");
     const live = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z") });
     const all = blog.loadPosts({ dir: path.join(ROOT, "content", "blog"), now: new Date("2026-12-05T17:00:00Z"), previewAll: true });
-    t.ok(live.length === 0, "on December 5 none of the forty-seven notes is released");
-    t.ok(all.length === 47 && all[0].publishDate === "2027-02-10" && all[46].publishDate === "2026-12-08", "preview-all returns the forty-seven notes, newest first");
+    t.ok(live.length === 0, "on December 5 none of the forty-nine notes is released");
+    t.ok(all.length === 49 && all[0].publishDate === "2027-02-12" && all[48].publishDate === "2026-12-08", "preview-all returns the forty-nine notes, newest first");
     t.ok(all.every((p) => p.metaTitle.length <= 60 && /\| Hotel Luxury Supply$/.test(p.metaTitle)), "each seoTitle is at most 60 characters and ends with the full brand (" + all.map((p) => p.metaTitle.length).join(",") + ")");
     let longTitle = false;
     try { blog.documentTitle("A long headline", "This written title is far too long for a search result | Hotel Luxury Supply", "note.md"); } catch (e) { longTitle = /over 60/.test(e.message); }
@@ -385,7 +387,7 @@ const t = harness("BLOG SUITE");
         if (src.startsWith("/assets/") && !fs.existsSync(path.join(previewDir, src.slice(1)))) missing.push(slug + " image " + src);
       });
     });
-    t.ok(missing.length === 0, "every internal link and image in the forty-seven notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
+    t.ok(missing.length === 0, "every internal link and image in the forty-nine notes resolves" + (missing.length ? ": " + missing.slice(0, 6).join("; ") : ""));
     t.ok(journalHrefs.length >= NOTES.length && journalHrefs.every((h) => h === "/journal/" || h.startsWith("/journal/?") || /\/journal\/[a-z0-9-]+\/$/.test(h.split("?")[0])), "the link check includes /journal/ links, and each note URL has a trailing slash (" + journalHrefs.length + ")");
     const publishedIndex = ["sitemap.xml", "journal/rss.xml", "journal/index.json", "llms.txt"].map((rel) => fs.readFileSync(path.join(previewDir, rel), "utf8")).join("\n");
     t.ok(publishedIndex.includes("/journal/woven-totes-summer-2027-resort-retail-run/") && !publishedIndex.includes("woven-beach-totes-for-summer-2027-search-interest"), "sitemap, feed, index, and llms.txt use the renamed note only");
