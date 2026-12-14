@@ -579,7 +579,7 @@ function build() {
       }), meta);
       GUIDE_SUMMARIES.push({ title: r.meta.title, path: g.path, summary: r.meta.summary || r.meta.description, words: r.words });
     }
-    const forMeta = { title: "Hotel Supplies by Property & Event | Hotel Luxury Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"], contentDates: USECASES.map((g) => g.meta.updated) };
+    const forMeta = { title: "Hotel Supplies by Property Type | Hotel Luxury Supply", description: "What golf resorts, beach clubs, spas, openings, and incentive programs commission from Hotel Luxury Supply, with the quantities and timelines that fit.", path: "/for/", keywords: ["custom hospitality products by use case", "hotel merchandise programs"], contentDates: USECASES.map((g) => g.meta.updated) };
     emit("for/index.html", renderCatalogPage("#/for", forMeta, {
       view: "viewPage",
       mutate(doc) { doc.getElementById("pageMount").innerHTML = content.renderUseCasesIndex(data); },
