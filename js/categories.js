@@ -48,7 +48,7 @@ window.HL_CATEGORIES = [
       { q: "Can we match our brand colors exactly?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made." },
       { q: "How long does production take?", a: "Turnaround is typically 20 to 30 days. Tournament and season dates can be noted in the quote so timing is built into the production plan." }
     ],
-    metaTitle: "Custom Hotel & Resort Hats with Logo | Hotel Luxury Supply",
+    metaTitle: "Custom Hotel & Resort Hats & Caps | Hotel Luxury Supply",
     metaDescription: "Custom embroidered caps, bucket hats, and trucker hats for hotels, golf clubs, and beach clubs. Any color, with an embroidered mark, quote-based pricing.",
     keywords: ["custom resort hats","embroidered hotel caps","golf club hats with logo"],
     tagline: "Bespoke Embroidered Detail",
@@ -139,7 +139,7 @@ window.HL_CATEGORIES = [
     image: A("assets/catalog/custom-leather-hotel-suite-amenities.jpg"),
     imageSquare: A("assets/catalog/custom-leather-hotel-suite-amenities-square.jpg"), // square crop centred on the product for the homepage card
     catalogSubtitle: "Debossed trays, tags, and in-room details for a more finished suite.",
-    catalogIntro: "Quiet leather details, debossed rather than printed: trays and boxes that finish a suite, and a tag that travels with the guest for years.",
+    catalogIntro: "Leather for hotels, debossed rather than printed: valet trays and boxes that finish a suite, and a luggage tag that travels with the guest for years.",
     name: "Leather Goods",
     line: "Debossed trays, tags, and in-room details for a more finished suite.",
     imageLabel: "Saddle-brown leather tissue box cover on a marble nightstand beside a brass lamp and a glass water bottle on a leather coaster, bed linens behind.",

@@ -306,7 +306,7 @@ function renderGuide(guide, data, helpers) {
     ? '<section class="guide-products" aria-labelledby="guideProductsTitle">' +
       '<div class="section-head"><span class="eyebrow">' + (isUse ? "The collection" : "In this guide") + '</span><h2 id="guideProductsTitle">' + esc(productsTitle) + "</h2></div>" +
       '<div class="pgrid">' + prods.map((p) => helpers.cardHTML(p)).join("") + "</div>" +
-      '<div class="btn-row">' + (cat ? '<a class="btn btn--solid" href="/products/' + esc(meta.category) + '/">View the ' + esc(cat.name) + " collection</a>" : '<a class="btn btn--solid" href="/products/">Explore the catalog</a>') + '<a class="btn" href="/quote/">Build a Quote</a></div>' +
+      '<div class="btn-row">' + (cat ? '<a class="btn btn--solid" href="/products/' + esc(meta.category) + '/">' + esc(guide.slug === "custom-hotel-leather-goods" ? "View the leather goods for hotels" : "View the " + cat.name + " collection") + "</a>" : '<a class="btn btn--solid" href="/products/">Explore the catalog</a>') + '<a class="btn" href="/quote/">Build a Quote</a></div>' +
       "</section>"
     : "";
 
@@ -391,7 +391,7 @@ function renderGlossary(data) {
 function renderUseCasesIndex(data) {
   const usecases = data.USECASES || [];
   return crumbs([{ name: "Home", href: "/" }, { name: "For" }]) +
-    '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Programs</span><h1>Custom hotel supplies by property and event</h1>' +
+    '<header class="page-intro"><span class="eyebrow">Hotel Luxury Supply / Programs</span><h1>Custom hotel supplies by property type</h1>' +
     '<p class="page-intro__lede">Golf resorts, beach clubs, spas, openings, the groups a property hosts, and the incentive programs that arrive each ask something different of a branded collection. These pages show what properties commission for each, built from the catalog, with the quantities and timelines that fit.</p></header>' +
     '<div class="gcards gcards--index' + gridClass(usecases.length) + '">' + usecases.map(guideCard).join("") + "</div>" +
     '<section class="page-section page-section--tint"><h2>Buying guides and comparisons</h2><p>Materials, minimums, logo methods, and timelines by category, plus side-by-side comparisons of the decisions buyers ask about most.</p><p><a class="tlink" href="/guides/">Read the guides</a></p></section>';

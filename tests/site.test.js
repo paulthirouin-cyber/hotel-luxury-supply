@@ -261,7 +261,7 @@ for (const c of CATS) {
     t.ok(/about 60 days for woven totes\./.test(COPY.categories.bags.intro) && !/including the Atelier/.test(COPY.categories.bags.intro), "bags intro lead time is unchanged");
     t.ok(!/guest goods/i.test(doc.body.textContent), "bags page has no guest goods");
     const bagSeo = require("../js/seo-copy").pages["/products/bags/"];
-    t.ok(bagSeo.title === "Custom Hotel Tote Bags & Beach Bags | Hotel Luxury Supply" && bagSeo.h1 === "Custom Hotel Tote Bags and Resort Beach Bags", "bags title uses the full brand suffix and the h1 is unchanged");
+    t.ok(bagSeo.title === "Custom Hotel & Resort Tote Bags | Hotel Luxury Supply" && bagSeo.h1 === "Custom Hotel Tote Bags and Resort Beach Bags", "bags title uses the full brand suffix and the h1 is unchanged");
     t.ok(/They are used as hotel beach bags, resort tote bags, boutique retail pieces and VIP gifts\.$/.test(bagSeo.inCopy), "bags inCopy names the uses");
   } else {
     t.ok(!doc.getElementById("categoryUseCases").textContent.trim(), c.slug + " has no use-cases block");
