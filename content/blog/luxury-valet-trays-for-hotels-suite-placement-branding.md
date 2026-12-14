@@ -26,7 +26,7 @@ This post is for rooms division leaders, suite and villa managers and purchasing
 
 ## What does a valet tray hold, and where does it go?
 
-Whatever a guest empties from their pockets at the end of the day. The product page lists a watch, keys and cufflinks. We would add rings, earrings and a bracelet, because the same shallow tray works for jewelry on a dresser.
+Whatever a guest empties from their pockets at the end of the day. The product page lists a watch, jewelry, keys and cufflinks. So it holds rings, earrings and a bracelet on the dresser, not only what comes out of a pocket.
 
 Three places work. The nightstand is the first: guests set things down there before bed and reach for them in the morning. The dresser or vanity is the second. The entry console is the third, where keys and a wallet land when the guest comes in. A single tray in one of those spots is enough for a standard suite. A villa can take one in each.
 
