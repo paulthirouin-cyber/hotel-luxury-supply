@@ -36,7 +36,7 @@
       inCopy: "It runs from {category:flip-flops|custom hotel flip-flops} and {category:accessories|hotel guest accessories} to the {collection:beach-club|beach club collection}, and the {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} is there when a tote program is the brief."
     },
     "/products/bags/": {
-      title: "Custom Hotel Tote Bags & Beach Bags | Hotel Luxury Supply",
+      title: "Custom Hotel & Resort Tote Bags | Hotel Luxury Supply",
       description: "Custom hotel tote bags and resort beach bags in cotton canvas, hand-woven vegan leather and stripes, with your logo. Starts at 200 units.",
       h1: "Custom Hotel Tote Bags and Resort Beach Bags",
       inCopy: "Beach clubs usually order these beside {category:flip-flops|custom hotel flip-flops} from the {collection:beach-club|beach club collection}, with {category:accessories|hotel guest accessories} in the same colors. The {guide:custom-hotel-tote-bags|custom hotel tote bags buyer's guide} covers materials, minimums, and how the logo is applied. They are used as hotel beach bags, resort tote bags, boutique retail pieces and VIP gifts."
@@ -55,12 +55,12 @@
       h1: "Custom Hotel and Resort Hats with Embroidered Logo"
     },
     "/products/bottles/": {
-      title: "Custom Hotel Water Bottles with Logo | Hotel Luxury Supply",
+      title: "Custom Insulated Hotel Water Bottles | Hotel Luxury Supply",
       description: "Custom insulated hotel water bottles, triple-wall vacuum stainless steel, 350 or 500 ml, laser-etched with your logo in your colors. MOQ 200 units.",
       h1: "Custom Insulated Hotel Water Bottles with Logo"
     },
     "/products/leather-goods/": {
-      title: "Custom Hotel Leather Goods | Hotel Luxury Supply",
+      title: "Custom Hotel Leather Goods for Suites | Hotel Luxury Supply",
       description: "Debossed vegan leather valet trays, luggage tags, tissue box covers and bathroom boxes for luxury hotel suites, in your colors. MOQ 100 units, quote-based.",
       h1: "Custom Leather Valet Trays and Suite Goods for Hotels"
     },

@@ -463,7 +463,7 @@
       type: "Valet Tray",
       material: "Premium vegan leather, hand-finished edges",
       tierPattern: "t100",
-      description: "The Concierge is a collapsible valet tray in premium vegan leather with hand-finished edges and snap corners, the place for a watch, keys and cufflinks on the nightstand. In the suite’s color with a blind-debossed mark, it reads as part of the room.",
+      description: "The Concierge is a collapsible valet tray in premium vegan leather with hand-finished edges and snap corners, the place for a watch, jewelry, keys and cufflinks on the nightstand. In the suite’s color with a blind-debossed mark, it reads as part of the room.",
       customization: ["Any custom color", "Debossed logo"],
       features: ["Collapsible snap corners", "Premium vegan leather", "Hand-finished edges"],
       alt: "The Concierge Valet Tray — forest-green leather valet tray with snap corners and brass studs, seen from above, for luxury hotels and resorts",
