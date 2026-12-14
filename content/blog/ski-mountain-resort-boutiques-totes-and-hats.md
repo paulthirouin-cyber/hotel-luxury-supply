@@ -1,5 +1,5 @@
 ---
-title: "Ski and Mountain Resort Boutiques: Restocking Logo Totes and Hats for February and March"
+title: "Ski and Mountain Resort Boutiques: Restocking Branded Totes and Hats for February and March"
 seoTitle: Totes and Hats for Mountain Shops | Hotel Luxury Supply
 description: "Approve tote and hat proofs before Christmas and a 20-to-30-day run finishes in January, in time to restock a mountain resort boutique for February."
 publishDate: 2026-12-15
@@ -19,7 +19,7 @@ related:
 author: Hotel Luxury Supply
 ---
 
-# Ski and mountain resort boutiques: restocking logo totes and hats for February and March
+# Ski and mountain resort boutiques: restocking branded totes and hats for February and March
 
 A mountain resort boutique that approves its tote and hat proofs before Christmas can have a fresh run made by mid-January. Production on canvas totes and hats typically takes 20 to 30 days after proof approval, plus transit. That covers Presidents' Day week and March skiing. Approve in late January and the restock lands during the rush, or after it.
 
@@ -48,7 +48,7 @@ Our pick for a ski property is a structured tote. The [Pavilion Squared Tote](/p
 
 Think about how a mountain guest carries things. Gloves, a neck gaiter and sunscreen go to the lodge in the morning. A bottle of wine and a book come back to the room at four. A bag that keeps its shape with that load inside gets used for the rest of the trip, and your hotel's name goes with it.
 
-Pavilion pricing is per piece and includes your logo. Canvas totes usually carry a screen-printed logo; embroidery is available on request.
+Pavilion pricing is per piece and includes your hotel's name. Canvas totes usually carry a screen-printed mark; embroidery is available on request.
 
 | Quantity | Per piece |
 |---|---|
@@ -64,7 +64,7 @@ Color deserves more thought than it usually gets. A white or natural canvas tote
 
 ## Which hat should sit beside it?
 
-The [Summit Trucker Hat](/products/hats/summit-trucker-hat/) is the one we would put next to the tote. It has a structured cotton front crown, a breathable mesh back and an adjustable snap, and the live product page lists it for mountain properties. Hats take an embroidered logo, and a stitched mark sits well on a structured front crown.
+The [Summit Trucker Hat](/products/hats/summit-trucker-hat/) is the one we would put next to the tote. It has a structured cotton front crown, a breathable mesh back and an adjustable snap, and the live product page lists it for mountain properties. Hats take an embroidered mark, and a stitched mark sits well on a structured front crown.
 
 | Quantity | Per piece |
 |---|---|
@@ -103,8 +103,8 @@ Send these with your brief:
 **Can a December order arrive before Christmas?**
 No. Production typically takes 20 to 30 days after proof approval, so a December approval is for January and later. Plan holiday-week stock from what you already have.
 
-**Do tote prices include my logo?**
-Yes. Published tote prices include your logo. The usual method is screen printing.
+**Do tote prices include my hotel's name?**
+Yes. Published tote prices include your hotel's name. The usual method is screen printing.
 
 **Can we reorder for March?**
 Yes. A proof approved around February 20 finishes production between March 12 and March 22. That can cover late March and Easter week, depending on transit to your property.
