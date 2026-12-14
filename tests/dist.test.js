@@ -908,9 +908,11 @@ for (const slug of USECASES) {
   t.ok(parsed.filter((row) => !row.src.includes("*")).length < 2000, "static redirects stay under the 2,000 limit");
   const renamedNote = "/journal/woven-totes-summer-2027-resort-retail-run/";
   t.ok(body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest/ " + renamedNote + " 301") && body.includes("/journal/woven-beach-totes-for-summer-2027-search-interest " + renamedNote + " 301"), "old woven note URL 301s to the new slug, with and without the trailing slash");
+  const renamedPost = blog.loadPosts({ previewAll: true }).find((p) => p.path === renamedNote);
   parsed.forEach((row) => {
     if (row.dest === renamedNote) {
-      t.ok(fs.existsSync(path.join(ROOT, "content/blog/woven-totes-summer-2027-resort-retail-run.md")) && !distExists(row.dest), "renamed note redirect points at the scheduled note, which is not built until its publish date");
+      const released = renamedPost && blog.isReleased(renamedPost.publishDate, new Date());
+      t.ok(!!renamedPost && distExists(row.dest) === released, "renamed note redirect points at the scheduled note, built only after 07:00 America/New_York on " + (renamedPost ? renamedPost.publishDate : "its publish date"));
       return;
     }
     t.ok(distExists(row.dest), "redirect destination is a built page: " + row.dest);
