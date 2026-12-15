@@ -12,7 +12,7 @@ const ORG = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "Hotel Luxury Supply",
-  alternateName: "HL Supply",
+  legalName: "HL Supply LLC",
   url: SITE + "/",
   description: "Bespoke product design and supply for luxury hospitality: custom products for hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
@@ -332,7 +332,7 @@ function pricingLd(meta, faqs, products) {
     }),
     {
       "@type": "DataDownload",
-      name: "HL Supply pricing matrix",
+      name: "Hotel Luxury Supply pricing matrix",
       encodingFormat: "text/csv",
       contentUrl: SITE + "/pricing/hls-pricing-matrix.csv"
     },
@@ -348,7 +348,7 @@ function procurementLd(meta) {
     {
       "@type": "Organization",
       "@id": vendor,
-      name: "HL Supply LLC",
+      name: "Hotel Luxury Supply",
       legalName: "HL Supply LLC",
       url: SITE + "/",
       email: "info@hotelluxurysupply.com",
@@ -523,7 +523,7 @@ function llmsTxt(CATS, PRODS, extra) {
   const lines = [
     "# Hotel Luxury Supply",
     "",
-    "> Hotel Luxury Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
+    "> Hotel Luxury Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, and golf properties. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
     "",
     "Essence: We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.",
     "",
