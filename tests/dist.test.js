@@ -1528,6 +1528,7 @@ for (const p of PRODS) {
   }
   const llms = readDist("llms.txt");
   t.ok(llms.startsWith("# Hotel Luxury Supply"), "llms.txt header");
+  t.ok(!llms.includes("destination events"), "llms.txt does not list destination events");
   t.ok(!/(^|[^\w])HL Supply(?! LLC)/.test(llms), "llms.txt leads with Hotel Luxury Supply and has no bare HL Supply");
   t.ok((llms.match(/HL Supply LLC/g) || []).length === 1 && /Vendor onboarding/.test(llms.split("\n").find((line) => line.includes("HL Supply LLC")) || ""), "llms.txt uses HL Supply LLC only on the procurement legal line");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));

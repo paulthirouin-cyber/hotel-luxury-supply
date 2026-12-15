@@ -523,7 +523,7 @@ function llmsTxt(CATS, PRODS, extra) {
   const lines = [
     "# Hotel Luxury Supply",
     "",
-    "> Hotel Luxury Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, golf properties, and destination events. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
+    "> Hotel Luxury Supply (hotelluxurysupply.com) is a bespoke product design studio for luxury hospitality. It creates custom branded hotel supplies — bags, hats, bottles, flip-flops, leather goods, slippers, and accessories — for five-star resorts, luxury hotel groups, private clubs, spas, and golf properties. Sales are B2B and quote-based (no online checkout). The catalog is a starting point: every piece can be adapted or developed from scratch.",
     "",
     "Essence: We don't simply put hotel names on products. We help hotels create products worthy of carrying their names.",
     "",
