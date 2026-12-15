@@ -344,6 +344,8 @@ for (const url of PAGES) {
   t.ok(summer.querySelector('a[href="/journal/summer-2027-resort-tote-orders-january-window/"]'), "summer set links the January window note");
   const packet = staticDom("/procurement/").window.document;
   t.ok(/Ramzi Ali, Sales Manager/.test(packet.body.textContent) && /HL Supply LLC/.test(packet.body.textContent) && /W-9/.test(packet.body.textContent) && /certificate of insurance/i.test(packet.body.textContent), "procurement names the entity, Ramzi, and documents on request");
+  const packetOrgs = JSON.parse(packet.querySelector('script[type="application/ld+json"]').textContent)["@graph"].filter((n) => n["@type"] === "Organization");
+  t.ok(packetOrgs.length === 2 && packetOrgs.every((n) => n.name === "Hotel Luxury Supply" && n.legalName === "HL Supply LLC" && !("alternateName" in n)), "procurement JSON-LD organizations use Hotel Luxury Supply and legalName HL Supply LLC");
   t.ok(!/net\s*30|same business day|within 24 hours/i.test(packet.body.textContent), "procurement makes no net-term or reply-time promise");
   t.ok(readDist("sitemap.xml").includes("https://hotelluxurysupply.com/pricing/</loc>") && readDist("sitemap.xml").includes("/specs/atelier-woven-tote/") && readDist("llms.txt").includes("/pricing/hls-pricing-matrix.csv"), "sitemap and llms list the capture assets");
 }
@@ -1273,8 +1275,51 @@ function ldOf(url) {
   const { graph, types } = ldOf("/");
   t.ok(types.includes("WebPage"), "home: WebPage node");
   const org = graph.find((n) => n["@type"] === "Organization");
-  t.ok(org && org.name === "Hotel Luxury Supply" && org.alternateName === "HL Supply", "organization name with HL Supply as the short alternate");
+  t.ok(org && org["@id"] === "https://hotelluxurysupply.com/#organization" && org.name === "Hotel Luxury Supply" && org.legalName === "HL Supply LLC" && !("alternateName" in org), "organization name is Hotel Luxury Supply, legalName is HL Supply LLC, no alternateName");
   t.ok(org && Array.isArray(org.knowsAbout) && !org.knowsAbout.some((k) => /pet/i.test(k)), "organization knowsAbout has no pet amenities");
+}
+{
+  function walkHtml(dir, acc) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkHtml(p, acc);
+      else if (ent.name.endsWith(".html")) acc.push(p);
+    }
+    return acc;
+  }
+  const roles = ["brand", "seller", "manufacturer", "publisher", "author"];
+  const bad = [];
+  let pages = 0;
+  walkHtml(DIST, []).forEach((file) => {
+    const html = fs.readFileSync(file, "utf8");
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    if (!blocks.length) return;
+    pages++;
+    const rel = path.relative(DIST, file);
+    blocks.forEach((m) => {
+      const raw = m[1];
+      if (/"alternateName"/.test(raw)) bad.push(rel + " alternateName");
+      if (/"name":"HL Supply"/.test(raw)) bad.push(rel + " bare HL Supply name");
+      let data;
+      try { data = JSON.parse(raw); } catch (e) { bad.push(rel + " json"); return; }
+      const orgNode = (data["@graph"] || []).find((n) => n["@id"] === "https://hotelluxurysupply.com/#organization");
+      if (!orgNode || orgNode.name !== "Hotel Luxury Supply" || orgNode.legalName !== "HL Supply LLC" || ("alternateName" in orgNode)) bad.push(rel + " organization");
+      const stack = (data["@graph"] || []).slice();
+      const seen = new Set();
+      while (stack.length) {
+        const n = stack.pop();
+        if (!n || typeof n !== "object" || seen.has(n)) continue;
+        if (Array.isArray(n)) { stack.push.apply(stack, n); continue; }
+        seen.add(n);
+        roles.forEach((role) => {
+          const v = n[role];
+          if (v && typeof v === "object" && !Array.isArray(v) && v.name === "HL Supply") bad.push(rel + " " + role);
+        });
+        Object.keys(n).forEach((k) => { if (n[k] && typeof n[k] === "object") stack.push(n[k]); });
+      }
+    });
+  });
+  t.ok(pages > 50 && bad.length === 0, "built JSON-LD keeps Hotel Luxury Supply, legalName HL Supply LLC, and no alternateName (" + pages + " pages; " + bad.slice(0, 4).join("; ") + ")");
 }
 {
   const { graph, types } = ldOf("/products/");
@@ -1481,6 +1526,8 @@ for (const p of PRODS) {
   }
   const llms = readDist("llms.txt");
   t.ok(llms.startsWith("# Hotel Luxury Supply"), "llms.txt header");
+  t.ok(!/(^|[^\w])HL Supply(?! LLC)/.test(llms), "llms.txt leads with Hotel Luxury Supply and has no bare HL Supply");
+  t.ok((llms.match(/HL Supply LLC/g) || []).length === 1 && /Vendor onboarding/.test(llms.split("\n").find((line) => line.includes("HL Supply LLC")) || ""), "llms.txt uses HL Supply LLC only on the procurement legal line");
   CATS.forEach((c) => t.ok(llms.includes("https://hotelluxurysupply.com/products/" + c.slug + "/"), "llms.txt lists " + c.slug));
   PRODS.forEach((p) => t.ok(llms.includes("/products/" + p.category + "/" + p.slug + "/") && llms.includes(p.ref), "llms.txt lists " + p.slug));
   t.ok(/MOQ|Minimum order/.test(llms) && /Lead time: most orders typically take 20 to 30 days; woven totes take about 60 days\. Production starts after proof approval\./.test(llms) && /info@hotelluxurysupply\.com/.test(llms), "llms.txt key facts");

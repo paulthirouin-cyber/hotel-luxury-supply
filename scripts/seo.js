@@ -12,7 +12,7 @@ const ORG = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "Hotel Luxury Supply",
-  alternateName: "HL Supply",
+  legalName: "HL Supply LLC",
   url: SITE + "/",
   description: "Bespoke product design and supply for luxury hospitality: custom products for hotels, resorts, private clubs, spas, and destination events.",
   email: "info@hotelluxurysupply.com",
@@ -348,7 +348,7 @@ function procurementLd(meta) {
     {
       "@type": "Organization",
       "@id": vendor,
-      name: "HL Supply LLC",
+      name: "Hotel Luxury Supply",
       legalName: "HL Supply LLC",
       url: SITE + "/",
       email: "info@hotelluxurysupply.com",
