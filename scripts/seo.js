@@ -332,7 +332,7 @@ function pricingLd(meta, faqs, products) {
     }),
     {
       "@type": "DataDownload",
-      name: "HL Supply pricing matrix",
+      name: "Hotel Luxury Supply pricing matrix",
       encodingFormat: "text/csv",
       contentUrl: SITE + "/pricing/hls-pricing-matrix.csv"
     },

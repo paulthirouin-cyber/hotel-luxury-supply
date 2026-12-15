@@ -304,6 +304,8 @@ for (const url of PAGES) {
   });
   const pricing = staticDom("/pricing/").window.document;
   t.ok(pricing.querySelector('a[href="/pricing/hls-pricing-matrix.csv"]'), "pricing links the csv");
+  const matrixDownload = JSON.parse(pricing.querySelector('script[type="application/ld+json"]').textContent)["@graph"].find((n) => n["@type"] === "DataDownload");
+  t.ok(matrixDownload && matrixDownload.name === "Hotel Luxury Supply pricing matrix" && matrixDownload.contentUrl === "https://hotelluxurysupply.com/pricing/hls-pricing-matrix.csv", "pricing JSON-LD names the matrix Hotel Luxury Supply");
   t.ok(PRODS.every((p) => pricing.querySelector('a[href="/specs/' + p.slug + '/"]') && pricing.body.textContent.includes(p.ref)), "pricing lists every live ref and spec");
   const csv = fs.readFileSync(path.join(DIST, "pricing", "hls-pricing-matrix.csv"), "utf8");
   t.ok(csv.startsWith("Product,Ref,Category,"), "csv header");
