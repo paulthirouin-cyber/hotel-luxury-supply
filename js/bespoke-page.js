@@ -153,7 +153,8 @@ window.HLBespokePage = (function () {
     { q: "How long does a bespoke project take?", a: "Production begins once you approve the proof. Turnaround is typically 20 to 30 days for most orders, and about 60 days for woven totes. New product developments add design and sampling time, which the design studio confirms in the project proposal." },
     { q: "Can you match our property\u2019s Pantone colors and materials?", a: "We match to your Pantone references and send a proof or physical sample for approval before production. Expect very slight variation between materials and dye lots, which is natural to how they're made. Alternate fabrics and leathers, custom hardware are part of the bespoke process, evaluated against production feasibility and quantity." },
     { q: "Do we need finished design to start?", a: "No. Start with a logo, a brand guide, a sketch, or a reference image. The design studio prepares mockups and a proof. Add your logo now or send it later." },
-    { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. A project lead replies with questions, directions, and a project reference (HLB-) to track the inquiry." }
+    { q: "How do we begin?", a: "Submit the bespoke form below, or open any catalog product and choose Make It Bespoke. A project lead replies with questions, directions, and a project reference (HLB-) to track the inquiry." },
+    { q: "Do you only supply toiletries?", a: "We supply custom hotel products beyond toiletries \u2014 bags, hats, insulated bottles and leather goods." }
   ];
 
   function faqHTML() {
