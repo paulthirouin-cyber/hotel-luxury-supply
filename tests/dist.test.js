@@ -13,6 +13,7 @@ const SUBS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/product-subheading
 
 const ogImage = require("../scripts/og-image");
 const blog = require("../scripts/blog");
+const seo = require("../scripts/seo");
 const t = harness("DIST SUITE");
 (async () => {
 const DIST = path.join(ROOT, "dist");
@@ -1361,27 +1362,45 @@ for (const p of PRODS) {
   const approvedLead = p.slug === "atelier-woven-tote" ? "About 60 days" : "20 to 30 days";
   const leadDays = approvedLead === "About 60 days" ? [60, 60] : [20, 30];
   t.ok(lead && (lead.value === "20 to 30 days" || lead.value === "About 60 days") && lead.value === approvedLead && lead.minValue === leadDays[0] && lead.maxValue === leadDays[1] && lead.unitCode === "DAY" && lead.unitText === "days" && doc.querySelector(".pd__specs").textContent.includes(approvedLead), p.slug + ": page and schema show the approved lead time");
-  t.ok(!("shippingDetails" in prod) && !(prod.offers && "shippingDetails" in prod.offers), p.slug + ": no shippingDetails without a rate or destination");
+  t.ok(!("shippingDetails" in prod) && !(prod.offers && "shippingDetails" in prod.offers) && !(prod.offers && (prod.offers.offers || []).some((o) => "shippingDetails" in o)), p.slug + ": no shippingDetails without a rate or destination");
   t.ok(prod.sku === p.ref && prod.name === p.name && prod.brand && prod.brand.name === "Hotel Luxury Supply" && !("manufacturer" in prod), p.slug + ": product sku/name/brand, no manufacturer");
   t.ok(prod.description === p.description && !JSON.stringify(graph).includes(SUBS.products[p.slug].subheading), p.slug + ": schema description unchanged; subheading is not in JSON-LD");
   if (p.image) t.ok(prod.image === "https://hotelluxurysupply.com/" + p.image.replace(/^\//, "") && distExists(prod.image.replace("https://hotelluxurysupply.com", "")), p.slug + ": product image absolute + exists");
   else t.ok(!("image" in prod) && staticDom(url).window.document.querySelector(".pd__ph .ph__cap"), p.slug + ": draft piece has no fake schema image and shows the designed placeholder");
   const priced = p.tiers.filter((tier) => typeof tier.price === "number");
   if (!priced.length) {
-    t.ok(!("offers" in prod), p.slug + ": no offers without a visible tier price");
+    t.ok(!types.includes("Product"), p.slug + ": no Product markup without a published price");
   } else {
     const prices = priced.map((tier) => tier.price);
     const low = Math.min.apply(null, prices);
     const high = Math.max.apply(null, prices);
+    const entry = priced[0];
+    const pageUrl = "https://hotelluxurysupply.com" + url;
     const offer = prod.offers;
-    t.ok(offer && offer["@type"] === "AggregateOffer" && offer.priceCurrency === "USD" && offer.lowPrice === low && offer.highPrice === high && offer.offerCount === priced.length, p.slug + ": AggregateOffer from visible tiers (" + low + "–" + high + ", " + priced.length + ")");
+    t.ok(offer && offer["@type"] === "AggregateOffer" && offer.priceCurrency === "USD" && offer.price === entry.price && offer.lowPrice === low && offer.highPrice === high && offer.offerCount === priced.length && offer.url === pageUrl && offer.availability === "https://schema.org/OnlineOnly", p.slug + ": AggregateOffer from visible tiers (" + (offer && offer.price) + ", " + low + "–" + high + ", " + priced.length + ")");
+    t.ok(offer && typeof offer.price === "number" && offer.price > 0 && offer.lowPrice <= offer.price && offer.price <= offer.highPrice, p.slug + ": price is a positive published tier inside the range");
+    t.ok(offer && offer.eligibleQuantity && offer.eligibleQuantity["@type"] === "QuantitativeValue" && offer.eligibleQuantity.minValue === entry.qty && offer.eligibleQuantity.unitText === p.unitLabel, p.slug + ": offer starts at the minimum published quantity");
+    t.ok(offer && Array.isArray(offer.offers) && offer.offers.length === priced.length && offer.offers.every((o, i) => o["@type"] === "Offer" && o.price === priced[i].price && o.priceCurrency === "USD" && o.availability === "https://schema.org/OnlineOnly" && o.url === pageUrl && o.eligibleQuantity && o.eligibleQuantity["@type"] === "QuantitativeValue" && o.eligibleQuantity.value === priced[i].qty && o.eligibleQuantity.unitText === p.unitLabel && !("shippingDetails" in o)), p.slug + ": one Offer per published tier, with that tier's price and quantity");
     const handling = offer && offer.deliveryLeadTime;
     t.ok(handling && handling["@type"] === "QuantitativeValue" && handling.minValue === leadDays[0] && handling.maxValue === leadDays[1] && handling.unitCode === "DAY" && !("shippingDetails" in offer), p.slug + ": deliveryLeadTime is " + leadDays[0] + "–" + leadDays[1] + " days, with no shippingDetails");
     const visible = staticDom(url).window.document.body.textContent;
-    t.ok(visible.includes(money(low)) && visible.includes(money(high)), p.slug + ": offer prices are shown on the page");
+    t.ok(priced.every((tier) => visible.includes(money(tier.price))), p.slug + ": every offer price is shown on the page");
   }
   t.ok(!("review" in prod) && !("aggregateRating" in prod), p.slug + ": no review or aggregateRating");
   t.ok(prod.additionalProperty.some((a) => a.name === "Minimum order quantity" && a.value === p.moq), p.slug + ": MOQ property");
+}
+{
+  const unpriced = ALL_PRODS.filter((p) => !(p.tiers || []).some((tier) => typeof tier.price === "number"));
+  t.ok(unpriced.length === 6 && unpriced.every((p) => p.category === "pets") && unpriced.every((p) => !distExists("/products/" + p.category + "/" + p.slug + "/")), "only the six unbuilt pet pieces have no published price");
+  const fixture = {
+    slug: "unpriced-fixture", name: "Unpriced Fixture", ref: "X-000", category: "bags",
+    description: "A piece with no published unit price.", unitLabel: "units", customization: ["Embroidery"],
+    moq: 200, tiers: [{ qty: 200, price: null }, { qty: 500, price: null }], specifications: []
+  };
+  const ld = seo.productLd({ path: "/products/bags/unpriced-fixture/", title: "Unpriced", description: "No price." }, fixture, { name: "Bags", slug: "bags" });
+  const types = ld["@graph"].map((n) => n["@type"]);
+  t.ok(!types.includes("Product") && types.includes("ItemPage") && types.includes("BreadcrumbList"), "unpriced fixture: Product markup omitted, page and breadcrumb remain");
+  t.ok(!/"offers"|"priceCurrency"|"lowPrice"|"review"|"aggregateRating"/.test(JSON.stringify(ld)), "unpriced fixture: no offer, price, review, or rating");
 }
 {
   const { graph, types, doc } = ldOf("/bespoke/");

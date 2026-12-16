@@ -1,8 +1,10 @@
 // Hotel Luxury Supply — SEO artefacts generated at build time (Phase 2).
 // JSON-LD graphs per page type, sitemap.xml, robots.txt, llms.txt.
 // Rule: never emit data we do not have. Product offers are AggregateOffer
-// nodes built from the quantity-tier prices already shown on the page.
-// No review and no aggregateRating: none are published.
+// nodes built from the quantity-tier prices already shown on the page,
+// including price, priceCurrency, availability and url. A product with no
+// published price gets no Product node. No review and no aggregateRating:
+// none are published.
 
 const SITE = "https://hotelluxurysupply.com";
 const ORG_ID = SITE + "/#organization";
@@ -125,7 +127,16 @@ function categoryLd(meta, cat, prods) {
 }
 
 // Visible quantity-tier unit prices only. A product with no numeric tier
-// price gets no offers node, so we never publish a price the page does not show.
+// price gets no offer, and its page then carries no Product node, so a
+// Product is never published without a price.
+//
+// price is the unit price at the minimum published quantity (the "From"
+// price the page leads with). lowPrice and highPrice are the cheapest and
+// dearest published unit prices. Each tier is also its own Offer, with the
+// quantity printed on that tier. Nothing here is a price the page does not show.
+//
+// availability is https://schema.org/OnlineOnly: the pieces are offered
+// through the site, not from a store and not from warehouse stock.
 //
 // Lead time is a production figure (20 to 30 days, or about 60 days for a
 // woven tote), not a carrier transit time. It is stated on the Product as a
@@ -135,17 +146,37 @@ function categoryLd(meta, cat, prods) {
 // and this catalog does not publish a freight rate or a single destination
 // (shipping is quoted per destination). An incomplete shippingDetails node
 // would make the offer ineligible for that enhancement.
-function aggregateOffer(p) {
+const OFFER_AVAILABILITY = "https://schema.org/OnlineOnly";
+
+function aggregateOffer(p, pageUrl) {
   const priced = (p.tiers || []).filter((t) => typeof t.price === "number");
   if (!priced.length) return null;
   const prices = priced.map((t) => t.price);
+  const entry = priced[0];
+  const unitText = p.unitLabel || "units";
+  const tierOffer = (t) => {
+    const node = {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: t.price,
+      availability: OFFER_AVAILABILITY,
+      eligibleQuantity: { "@type": "QuantitativeValue", value: t.qty, unitText: unitText }
+    };
+    if (pageUrl) node.url = pageUrl;
+    return node;
+  };
   const offer = {
     "@type": "AggregateOffer",
     priceCurrency: "USD",
+    price: entry.price,
     lowPrice: Math.min.apply(null, prices),
     highPrice: Math.max.apply(null, prices),
-    offerCount: priced.length
+    offerCount: priced.length,
+    availability: OFFER_AVAILABILITY,
+    eligibleQuantity: { "@type": "QuantitativeValue", minValue: entry.qty, unitText: unitText },
+    offers: priced.map(tierOffer)
   };
+  if (pageUrl) offer.url = pageUrl;
   const days = leadTimeDays(p);
   if (days) {
     offer.deliveryLeadTime = {
@@ -181,6 +212,16 @@ function leadTimeProperty(p) {
 }
 
 function productLd(meta, p, cat) {
+  const crumbs = breadcrumb([
+    { name: "Home", path: "/" }, { name: "Products", path: "/products/" },
+    { name: cat ? cat.name : p.category, path: "/products/" + p.category + "/" },
+    { name: p.name, path: meta.path }
+  ]);
+  const offer = aggregateOffer(p, SITE + meta.path);
+  // A Product with no offers, review, or aggregateRating is rejected by
+  // Search Console. Unpublished prices are not invented, and no review is
+  // published, so the Product node is omitted.
+  if (!offer) return graph([webPage(meta, { "@type": "ItemPage" }), crumbs]);
   const spec = (label) => { const s = (p.specifications || []).find((x) => x.label === label); return s ? s.value : null; };
   const moq = p.moq != null ? p.moq : (p.tiers && p.tiers[0] ? p.tiers[0].qty : null);
   const product = {
@@ -204,18 +245,13 @@ function productLd(meta, p, cat) {
       p.quoteAboveMax && p.tiers && p.tiers.length
         ? { "@type": "PropertyValue", name: "Pricing above the last published tier", value: "Above " + Number(p.tiers[p.tiers.length - 1].qty).toLocaleString("en-US") + ": quoted on request" }
         : null
-    ].filter(Boolean)
+    ].filter(Boolean),
+    offers: offer
   };
-  const offer = aggregateOffer(p);
-  if (offer) product.offers = offer;
   return graph([
     webPage(meta, { "@type": "ItemPage", mainEntity: { "@id": product["@id"] } }),
     product,
-    breadcrumb([
-      { name: "Home", path: "/" }, { name: "Products", path: "/products/" },
-      { name: cat ? cat.name : p.category, path: "/products/" + p.category + "/" },
-      { name: p.name, path: meta.path }
-    ])
+    crumbs
   ]);
 }
 
@@ -405,7 +441,7 @@ function specLd(meta, p, facts, cat) {
     audience: { "@type": "BusinessAudience", audienceType: "Luxury hotels, resorts, private clubs, spas, and destination events" },
     additionalProperty: facts.properties
   };
-  const offer = aggregateOffer(p);
+  const offer = aggregateOffer(p, SITE + productPath);
   if (offer) product.offers = offer;
   return graph([
     webPage(meta, { "@type": "ItemPage", mainEntity: { "@id": product["@id"] } }),
