@@ -125,9 +125,12 @@ lead, contrast, google-ads); `npm run lighthouse` enforces ≥ 95.
   the price lines. A product with no tiers, or a null first price, shows
   "Request a quote". Every live product has a ladder, including the three
   sunglasses and the Wayfarer tag, Estate tray, and Link cable snap. Product
-  JSON-LD includes an AggregateOffer from those published tiers. `price`,
-  `availability`, and `url` on that offer are being added in PR #35. The
-  number on the page is a preliminary tier, confirmed on the quote.
+  JSON-LD `offers` repeats those published USD tiers: an AggregateOffer with
+  `price` at the minimum quantity, `lowPrice`/`highPrice`, `offerCount`,
+  `priceCurrency`, `availability` (`https://schema.org/OnlineOnly`), `url`,
+  and one Offer per tier. A product with no numeric tier price gets no
+  Product node. No `review` and no `aggregateRating`. The number on the page
+  is a preliminary tier, confirmed on the quote.
 
 ## Brand system (non-negotiable)
 
